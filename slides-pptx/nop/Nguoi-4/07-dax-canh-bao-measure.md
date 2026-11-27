@@ -6,11 +6,11 @@ Nguồn: `powerbi/olist_base/olist_base.SemanticModel/definition/tables/_Measure
 
 | # | Tiêu đề (≤ 65 ký tự) | Cách | Hình | Nguồn số |
 | ---: | --- | --- | --- | --- |
-| 1 | DAX cảnh báo: 7 measure màu, đỏ chỉ khi vượt ngưỡng | Vừa | bảng ngưỡng (mục A) + hộp code `Color Freight ratio` | [TMDL], [PBI], [SUA-DB3] |
+| 1 | DAX cảnh báo: 7 measure màu, đỏ chỉ khi vượt ngưỡng | Lướt | bảng ngưỡng (mục A) + hộp code `Color Freight ratio` | [TMDL], [PBI], [SUA-DB3] |
 | 2 | DAX cảnh báo: gắn màu vào visual bằng fx trong 4 bước | Lướt | 4 ô nối mũi tên (shape) | [SUA-DB3], `huong-dan/dashboards/README.md` |
-| 3 | Thư viện measure: 76 measure theo 7 nhóm chủ đề | Vừa | bảng thư mục (mục B) | [TMDL] |
+| 3 | Thư viện measure: 99 measure, 7 nhóm chủ đề | Lướt | bảng thư mục (mục B) | [PBIP `semi_final`] |
 
-Tổng: 2 Vừa, 1 Lướt.
+Tổng: 3 Lướt.
 
 ---
 
@@ -26,9 +26,9 @@ Cơ chế: measure trả về **mã màu** (chuỗi hex). Visual gắn vào *Con
 | `Color Cancel rate` | Cancel rate > 2% | > 1% | DB1: thẻ "Tỷ lệ hủy" | có |
 | `Color Avg review` | Avg review < 3,8 | < 4,2 | DB1: thẻ "Điểm đánh giá TB" | có |
 | `Color Freight ratio` | Freight ratio > 25% | > 18% | DB1 Sản phẩm (thẻ, phân tán); DB3 (6 visual trang chính, 2 ở Chi tiết bang, 1 ở tooltip) | có |
-| `Color Late rate` | Late rate > 10% | > 5% | DB3: thẻ trang chính, thẻ Chi tiết bang, thẻ tooltip | **không** (chỉ file tổng); ngưỡng theo [SUA-DB3] |
-| `Color MQL to won rate` | `[__]` | `[__]` | DB4: thanh "Tỷ lệ chốt MQL theo kênh (%)" | **không** (chỉ file tổng) |
-| `Color Seller late rate` | `[__]` (dự kiến trên 10%, theo `DB4.md` §6) | `[__]` | DB4 Chi tiết seller: thẻ tỷ lệ trễ | **không** (chỉ file tổng) |
+| `Color Late rate` | Late rate > 10% | > 5% | DB3: thẻ trang chính, thẻ Chi tiết bang, thẻ tooltip | **không** (chỉ file tổng); công thức ở `powerbi/measures.md` §9.2, ngưỡng khớp [SUA-DB3] |
+| `Color MQL to won rate` | MQL to won rate < 5% | không có mức vàng; còn lại màu cam `#C8742A` | DB4: thanh "Tỷ lệ chốt MQL theo kênh (%)" | **không** (chỉ file tổng); công thức ở `powerbi/measures.md` §9.2 |
+| `Color Seller late rate` | Seller late rate > 10% | > 5% | DB4 Chi tiết seller: thẻ tỷ lệ trễ | **không** (chỉ file tổng); công thức ở `powerbi/measures.md` §9.2 |
 
 Trong repo còn 3 measure màu **chưa gắn vào visual nào của file tổng**: `Color % negative` (đỏ trên 20%, vàng trên 12%), `Color growth` (đỏ khi GMV MoM âm, xanh khi dương), `Color promised vs actual` (đỏ khi giao chậm hơn lời hứa, vàng khi sớm dưới 5 ngày, xanh từ 5 ngày); và `Alert text` (gom cảnh báo thành một dòng chữ). Trang DB2 dùng định dạng có điều kiện theo thang giá trị của `Late rate` thay vì measure `Color …`; ba thẻ KPI của DB1 dùng nhóm measure `KPI … color`. [PBI]
 
@@ -60,7 +60,7 @@ Giải thích một dòng: `SWITCH ( TRUE (), … )` duyệt điều kiện từ
 
 ## B. Thư viện measure (đếm theo thư mục hiển thị trong `_Measures.tmdl`)
 
-Mô hình gốc có **76 measure** trong một bảng `_Measures`, chia theo thư mục (display folder) để người dựng dashboard tìm theo chủ đề. [TMDL]
+Mô hình gốc có 76 measure; **file tổng có 100 measure (99 có công thức)** trong một bảng `_Measures`. Bảng dưới đếm theo thư mục hiển thị (display folder) của file tổng: 79 measure đã xếp thư mục, 21 chưa xếp (20 có công thức: nhóm `KPI …`, `Color …` mới, so sánh tháng, ngày lễ; và 1 measure rỗng nên xoá), danh sách ở `powerbi/measures.md` §9.1. [PBIP `semi_final`]
 
 | Thư mục | Số measure | Ví dụ |
 | --- | ---: | --- |
@@ -69,17 +69,18 @@ Mô hình gốc có **76 measure** trong một bảng `_Measures`, chia theo th�
 | DB2 Giao hàng và trải nghiệm khách \ Xử lý đơn | 16 | On-time rate, Late rate, Avg lead days, Avg promised days, Promised vs actual (days) |
 | DB2 Giao hàng và trải nghiệm khách \ Review và khách hàng | 8 | Avg review, % negative, Avg review - late delivery, Repeat customer rate |
 | DB2 Giao hàng và trải nghiệm khách \ Thanh toán | 4 | Payment value, Payments, Avg installments, Payment share |
-| DB3 Địa lý và phí vận chuyển | 1 | GMV by seller state |
+| DB3 Địa lý và phí vận chuyển | 3 | GMV by seller state, DB3 bang đang xem, Freight per order |
 | DB4 Thu hút và hiệu quả seller \ Thu hút seller | 9 | MQLs, Won deals, MQL to won rate, Avg days to close, Sellers with first sale |
 | DB4 Thu hút và hiệu quả seller \ Hiệu suất seller | 4 | Active sellers, Seller GMV (monthly), Seller late rate, Small sample warning |
-| Cảnh báo màu | 8 | 7 measure `Color …` và `Alert text` |
+| Cảnh báo màu | 9 | 8 measure `Color …` (thêm `Color Late rate`) và `Alert text` |
 | D8 Thị trường Brazil | 11 | Population, GMV per 1000 pop, GMV USD, GMV real, GMV real YoY % |
 | Giám sát ETL | 1 | Latest pass pct |
-| **Cộng** | **76** | 14 (DB1) + 28 (DB2) + 1 (DB3) + 13 (DB4) + 8 (màu) + 11 (D8) + 1 (ETL) |
+| Chưa xếp thư mục | 21 | 13 `KPI …` (thẻ KPI DB1), `Orders last month`, `AOV last month`, `GMV per normal day`, `Color holiday`, `Color Seller late rate`, `Color MQL to won rate`, `Seller orders`, `Measure` (rỗng) |
+| **Cộng** | **100** (99 có công thức) | 14 (DB1) + 28 (DB2) + 3 (DB3) + 13 (DB4) + 9 (màu) + 11 (D8) + 1 (ETL) + 21 (chưa xếp) |
 
-Cách nói gọn trên slide: "76 measure trong 7 nhóm chủ đề: DB1 14, DB2 28, DB3 1, DB4 13, cảnh báo màu 8, D8 11, giám sát ETL 1."
+Cách nói gọn trên slide: "99 measure trong 7 nhóm chủ đề: DB1 14, DB2 28, DB3 3, DB4 13, cảnh báo màu 9, D8 11, giám sát ETL 1; 20 measure KPI và màu mới đang chờ xếp thư mục." (Nếu Nhi xếp xong thư mục thì cập nhật bảng.)
 
 Ghi chú:
 - Measure dùng chung giữa dashboard (ví dụ `GMV`, `Late rate`, `Avg lead days` dùng ở DB1, DB2, DB3) nằm ở thư mục của dashboard đầu tiên cần đến nó, nên DB3 chỉ có 1 measure riêng.
 - Mỗi measure có giá trị kỳ vọng tính bằng SQL cho 4 phạm vi thời gian (toàn bộ, cửa sổ, năm 2017, tháng 11/2017) trong `powerbi/measures.md`; người dựng đối chiếu từng measure. [`huong-dan/04-cau-hoi-van-dap.md` Q37]
-- File tổng có thêm ít nhất 17 measure không có trong repo (12 measure `KPI GMV/Orders/AOV` + `prev` / `delta` / `color`, 3 `Color …`, `DB3 bang đang xem`, `Freight per order`): số measure cuối của file tổng `[__]`, đếm lại trong Power BI khi chốt file.
+- File tổng có thêm 24 measure so với repo (số đã chốt 100 / 99 có công thức); công thức đã ghi ở `powerbi/measures.md` mục 9.

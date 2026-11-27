@@ -6,11 +6,11 @@ Nguồn: `powerbi/model.md` mục 9 `[model §9]`, `huong-dan/dashboards/README.
 
 | # | Tiêu đề (≤ 65 ký tự) | Cách | Hình | Nguồn số |
 | ---: | --- | --- | --- | --- |
-| 1 | Publish to web: bốn bước đưa dashboard lên một liên kết công khai | Vừa | 4 ô đánh số (shape) | [model §9] |
-| 2 | Publish và QR: quét để xem 4 dashboard công khai | Nói kỹ | khung chờ link `[__]` + `figures/4_qr_dashboard.png` | chưa có |
-| 3 | Checklist dashboard: đủ dự báo, Key Influencers, drill-through | Nói kỹ | bảng rút gọn 12 dòng × 4 cột, chọn từ 18 dòng của mục B (bỏ Số lượng, Thanh tiêu đề, Theme, Bộ lọc InWindow, Tiêu đề đồ thị, Menu) | [PBI] |
+| 1 | Publish to web: bốn bước đưa dashboard lên một liên kết công khai | Lướt | 4 ô đánh số (shape) | [model §9] |
+| 2 | Publish và QR: quét để xem 4 dashboard công khai | Vừa | khung chờ link `[__]` + `figures/4_qr_dashboard.png` | chưa có |
+| 3 | Checklist dashboard: đủ dự báo, Key Influencers, drill-through | Lướt | bảng rút gọn 12 dòng × 4 cột, chọn từ 18 dòng của mục B (bỏ Số lượng, Thanh tiêu đề, Theme, Bộ lọc InWindow, Tiêu đề đồ thị, Menu) | [PBI] |
 
-Tổng: 2 Nói kỹ, 1 Vừa.
+Tổng: 1 Vừa, 2 Lướt.
 
 ---
 
@@ -41,7 +41,7 @@ Cách đọc: **✓** = đọc được trong file tổng; **◐** = có một p
 | --- | :-: | :-: | :-: | :-: | --- |
 | Số lượng dashboard (4) | ✓ | ✓ | ✓ | ✓ | file có 4 dashboard (DB1 hai trang) và thêm trang D8 |
 | Thanh tiêu đề | ✓ | ✓ | ✓ | ✓ | tiêu đề "D1 – Phân tích tổng quan doanh thu", "D2 – …", "D3 – …", "D4 – …" |
-| Icon minh hoạ | ✓ | ✓ | ✓ | ◐ | DB1, DB2, DB3 mỗi trang 6 hình (logo + icon thẻ KPI); DB4 chỉ có logo, thẻ KPI chưa có icon |
+| Icon minh hoạ | ✓ | ✓ | ✓ | ✓ | DB1, DB2, DB3, DB4 mỗi trang chính 6 hình (logo + icon thẻ KPI); DB4 đã bổ sung icon ở bản `semi_final` (bản `half_done` chỉ có logo) |
 | Menu điều hướng giữa các trang | ✓ | ✓ | ✓ | ✓ | nút `PageNavigation` D1–D4 (và D8) mỗi trang, thêm nút *Đặt lại bộ lọc* |
 | Tiêu đề mỗi đồ thị | ✓ | ✓ | ✓ | ✓ | mọi biểu đồ có tiêu đề cụm danh từ kèm đơn vị; DB1: ba thẻ KPI cùng mang tiêu đề "GMV (R$)" cần sửa |
 | Định dạng số có nghĩa (13,5M; 98,2K; 93,2%) | ◐ | ◐ | ◐ | ◐ | có thiết lập *Display units* (DB1 5+5 visual, DB2 1, DB3 3+3, DB4 1+5); **cần bấm thử** xem hiển thị |
@@ -59,23 +59,24 @@ Cách đọc: **✓** = đọc được trong file tổng; **◐** = có một p
 | Publish web và mã QR | ☐ | ☐ | ☐ | ☐ | chưa publish (xem mục A) |
 
 Tóm tắt (đếm từ bảng): 18 dòng, mỗi dashboard có 16 dòng áp dụng (2 dòng "–").
-- ✓ đáp ứng trong file tổng, trên 16 dòng áp dụng: DB1 13 (◐ 1, ☐ 2), DB2 11 (◐ 3, ☐ 2), DB3 13 (◐ 1, ☐ 2), DB4 9 (◐ 4, ☐ 3). Hai ô ☐ chung của mỗi dashboard là "số liệu khớp kỳ vọng" (cần bấm thử) và "publish và QR" (chưa làm).
+- ✓ đáp ứng trong file tổng, trên 16 dòng áp dụng: DB1 13 (◐ 1, ☐ 2), DB2 11 (◐ 3, ☐ 2), DB3 13 (◐ 1, ☐ 2), DB4 10 (◐ 3, ☐ 3). Hai ô ☐ chung của mỗi dashboard là "số liệu khớp kỳ vọng" (cần bấm thử) và "publish và QR" (chưa làm).
 - Mục mỗi checklist có ít nhất một dashboard đáp ứng: dự báo (DB1), Key Influencers (DB2), drill-down (DB1–DB3), drill-through (DB3, DB4), tooltip (DB1–DB3): **đủ**.
-- Mục còn thiếu hoặc cần sửa theo thứ tự ưu tiên: (1) DB4 drill-down và trang tooltip; (2) DB2 màu đỏ gán tay; (3) DB4 icon thẻ KPI; (4) định dạng số và số liệu kỳ vọng của cả 4: **cần bấm thử**; (5) publish và QR.
+- Mục còn thiếu hoặc cần sửa theo thứ tự ưu tiên: (1) DB4 drill-down, trang tooltip và thẻ `Small sample warning` (Nhi); (2) DB2 màu đỏ gán tay và hai lỗi số ở mục C; (3) định dạng số và số liệu kỳ vọng của cả 4: **cần bấm thử**; (4) đổi tên trang và nút D8; (5) publish và QR.
 
 ## C. Các chỗ lệch phát hiện khi đối chiếu (báo người dựng)
 
 | # | Dashboard | Điều thấy | Cần làm |
 | ---: | --- | --- | --- |
 | 1 | DB1 | ba thẻ `KPI GMV`, `KPI Orders`, `KPI AOV` cùng tiêu đề "GMV (R$)" | Người 1 đặt lại tiêu đề từng thẻ |
-| 2 | DB2 | cột "Điểm đánh giá trung bình theo mức độ giao trễ" (ảnh Người 2) đọc được khoảng 4,3 / 3,8 / 3,3 / 2,2 / 1,8; kho cho 4,29 / 4,03 / 3,29 / 2,10 / 1,70 | Người 2 kiểm cột `Delay bucket` |
-| 3 | DB2 | thẻ "Điểm trung bình" ở `Tooltip_Muc_tre` = 3,08 (trung bình đơn giản 5 nhóm), điểm review đúng là 4,09 | Người 2 đổi sang measure có trọng số |
+| 2 | DB2 | cột "Điểm đánh giá trung bình theo mức độ giao trễ" (ảnh Người 2) đọc được khoảng 4,3 / 3,8 / 3,3 / 2,2 / 1,8; kho cho 4,29 / 4,03 / 3,29 / 2,10 / 1,70 (nguyên nhân theo Nhi: trung bình của trung bình tháng trên `v_review_vs_delay`) | Vẽ từ `fact_review[Delay bucket]` với measure `Avg review`; PBIP `semi_final` đã làm vậy ở biểu đồ chính: chụp lại và kiểm 5 số (Người 2, Nhi) |
+| 3 | DB2 | thẻ "Điểm trung bình" ở `Tooltip_Muc_tre` = 3,08 (trung bình đơn giản 5 nhóm), điểm review đúng là 4,09 | Người 2 đổi sang measure `Avg review` |
+| 3b | DB2 | 6 màu đỏ gán tay (5 nằm trong rule có điều kiện, 1 `#E23939` ở biểu đồ combo là màu cố định) | đổi sang màu thường; đỏ chỉ qua rule cảnh báo (Người 2, Nhi) |
 | 4 | DB2 | ảnh Người 2 có ma trận cohort và hai thẻ 2,27 / 4,29 mà trang DB2 trong file tổng chưa có | Người 2 bổ sung hoặc bỏ khỏi ảnh |
-| 5 | DB4 | chưa có trang `Tooltip_Kenh`; biểu đồ theo `origin` chưa có drill | Người 4 bổ sung |
-| 6 | DB4 | thẻ "chốt chưa bán": kho 463 (842 − 379), tài liệu cũ ghi 462 (842 − 380) | thống nhất 463, sửa tài liệu cũ |
-| 7 | Chung | trang D8 trong file tổng mang tên "DB5 Thị trường" và nút "D5" | đổi thành D8 cho khớp tài liệu (Phú) |
-| 8 | Chung | số measure và quan hệ của file tổng khác mô hình gốc (47 bảng, ≥ 93 measure) | đếm lại khi chốt file (xem `01-tong-quan-dashboard.md` mục D) |
+| 5 | DB4 | chưa có trang `Tooltip_Kenh`; biểu đồ thanh theo `origin` chưa có drill-down Nhóm kênh → Kênh; chưa có thẻ `Small sample warning` ở trang chi tiết | Nhi sẽ làm (xem `05-DB4.md` mục 7) |
+| 6 | DB4 | thẻ "chốt chưa bán": kho 463 (842 − 379), tài liệu cũ ghi 462 (842 − 380) | **đã thống nhất 463** và sửa tài liệu cũ (P13a2) |
+| 7 | Chung | trang D8 trong file tổng mang tên "DB5 Thị trường", tiêu đề trang "D5 - Thị trường Brazil: …" và nút "D5" trên thanh điều hướng của 5 trang (DB1 Tổng quan, DB1 Sản phẩm, DB2, DB3, DB4) | **cần đổi tên trang và nút thành D8** cho khớp slide và báo cáo (Nhi hoặc Phú) |
+| 8 | Chung | file tổng khác mô hình gốc: 47 bảng, 35 quan hệ, 100 measure (99 có công thức; 1 measure rỗng tên `Measure` nên xoá) | đã đếm từ PBIP; xoá measure rỗng (Nhi); xem `powerbi/measures.md` mục 9 |
 
 ## Việc còn mở
-- `[__]` link Publish to web và ảnh QR (Phú).
+- `[__]` link Publish to web và ảnh QR: **Phú**.
 - Bấm thử trong Power BI Desktop để chuyển các ô ☐ và ◐ "cần bấm thử" thành ✓ hoặc ghi lỗi.

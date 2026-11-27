@@ -246,3 +246,5 @@ Mỗi câu có số liệu, các phương án và khuyến nghị. GMV = tổng 
 3. **Mốc sớm hơn** (2017-06-30): nhiều đợt incremental hơn nhưng nạp ban đầu quá ít dữ liệu và không có deal nào.
 
 **Khuyến nghị:** giữ **2017-12-31**: đủ 8 đợt incremental và nạp ban đầu vẫn có hơn 45% số đơn; việc funnel gần như trống lúc đầu là điểm để kể chuyện, không phải lỗi (dashboard dựng trên trạng thái cuối).
+
+> Ghi chú 28/11/2026 (P13a2): số "462" ở trên là 842 − 380, với 380 seller từ funnel có đơn ở mọi trạng thái (kể cả Failed). Dashboard và tài liệu mới dùng số deal chốt chưa bán = 842 − 379 = **463** (379 = `Sellers with first sale`, không tính đơn Failed).

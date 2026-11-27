@@ -154,3 +154,5 @@ Ví dụ một thành phố có nhiều cách viết trong cùng bang:
 | voucher | 5.775 | 5,56% |
 | debit_card | 1.529 | 1,47% |
 | not_defined | 3 | 0,00% |
+
+> Ghi chú 28/11/2026 (P13a2): số "462" ở trên là 842 − 380, với 380 seller từ funnel có đơn ở mọi trạng thái (kể cả Failed). Dashboard và tài liệu mới dùng số deal chốt chưa bán = 842 − 379 = **463** (379 = `Sellers with first sale`, không tính đơn Failed).

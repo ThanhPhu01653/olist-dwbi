@@ -18,7 +18,7 @@ Gộp mọi ảnh mà các file `01`…`09` trỏ tới. Chụp từ **file tổ
 | 3 | `4_DB1_san_pham.png` | *DB1 · Sản phẩm* | bấm nút "Chi tiết sản phẩm" ở trang Tổng quan | Pareto 18/74 danh mục | chưa | Người 1 | `02-DB1.md` |
 | 4 | `4_DB1_tooltip.png` | tooltip `Tooltip_Thang` | rê chuột vào tháng 2017-11 trên đường doanh số | GMV 11/2017; GMV YoY trống (chưa có năm trước) | chưa | Người 1 | `02-DB1.md` |
 | 5 | `4_DB2_ca_trang.png` | *DB2 Giao hàng và trải nghiệm khách* | bỏ chọn slicer | đúng hạn 93,2%; giao 12,5 ngày; review 4,09; tiêu cực 14,6%; quay lại 3,11% | chưa (ảnh #8 là bản của Người 2) | Người 2 | `03-DB2.md` |
-| 6 | `4_DB2_key_influencers.png` | visual Key Influencers | *Focus mode*; chọn kết quả *Tiêu cực*; bấm yếu tố đứng đầu để hiện biểu đồ chi tiết | giao trễ đứng đầu (5,38 lần theo ảnh Người 2) | chưa | Người 2 | `03-DB2.md` |
+| 6 | `4_DB2_key_influencers.png` | visual Key Influencers | *Focus mode*; chọn kết quả *Tiêu cực*; bấm yếu tố đứng đầu để hiện biểu đồ chi tiết | giao trễ đứng đầu (×5,56; bốn hạng đầu ở `gia-tri-doc-tay.md`) | chưa | Người 2 | `03-DB2.md` |
 | 7 | `4_DB2_tooltips_muc_tre.png` | trang `Tooltip_Muc_tre` | – | **thẻ "Điểm trung bình" đang 3,08 (sai, phải 4,09)**: chỉ dùng sau khi Người 2 sửa | **có** `attach/Nguoi 2/ảnh/` | Người 2 (chụp lại sau sửa) | `03-DB2.md` |
 | 8 | `4_DB2_khach_hang.png` | ảnh cả trang DB2 bản của Người 2 | – | có ma trận cohort và 2 thẻ không có trong file tổng; chỉ dùng tạm cho khung chờ | **có** `attach/Nguoi 2/ảnh/` | – | `03-DB2.md` |
 | 9 | `4_DB3_ca_trang.png` | *DB3 Địa lý và phí vận chuyển* | bỏ chọn slicer | phí 16,6%; MA 26,2%; RR 27,8%; SP 13,8% | chưa (Người 3 đặt tên `4_DB3_trang1_dia_ly.png`, chưa nằm trong `attach/`) | Người 3 | `04-DB3.md` |

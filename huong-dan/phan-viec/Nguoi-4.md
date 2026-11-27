@@ -132,7 +132,7 @@ Hình: ảnh chụp dashboard `4_DBx_<mô-tả>.png` (nhóm chụp), `figures/2-
 | 32 | 104 | DB4 – Dashboard: trang 2 scorecard seller | Scorecard seller, GMV/seller theo kênh | khung chờ | cần ảnh: CHÈN ẢNH CHỤP DB4 trang 2 TRANG 2 |
 | 33 | 147 | DB4 – Dashboard: trang 3 chi tiết seller | Trường drill-through dim_seller[seller_id]; Đường GMV theo tháng nhờ snapshot dày đặc, kèm cảnh báo mẫu nhỏ | khung chờ | cần ảnh: CHÈN ẢNH CHỤP DB4 trang 3 (Chi tiết seller) |
 | 34 | – | DB4 – Phát hiện: ba số cần nhớ | Tỷ lệ chốt theo kênh từ 2,7% (other) đến 16,7% (unknown); Seller từ funnel chỉ tạo 4,99% GMV | – | đã có |
-| 35 | – | DB4 – Quyết định: hành động đề xuất | Đánh giá kênh kèm cỡ mẫu, không chỉ theo tỷ lệ; Hỗ trợ 462 deal đã chốt nhưng chưa bán gì | – | đã có |
+| 35 | – | DB4 – Quyết định: hành động đề xuất | Đánh giá kênh kèm cỡ mẫu, không chỉ theo tỷ lệ; Hỗ trợ 463 deal đã chốt nhưng chưa bán gì | – | đã có |
 | 36 | – | DB4 – DAX chính |  | khung chờ | cần ảnh: CHÈN ẢNH / ĐOẠN DAX: measure chính của DB4 (powerbi/measures |
 | 37 | 106 | Publish và QR: chia sẻ bốn dashboard bằng một liên kết | Dữ liệu Olist công khai nên chấp nhận được | khung chờ | cần ảnh: CHÈN HÌNH: ảnh Publish to web và mã QR của link |
 | 38 | 143 | Checklist dashboard: dự báo, Key Influencers, OLAP, drill-through | Số đơn 12.3K, tiền 13.5M, phần trăm một chữ số thập phân; Màu đỏ chỉ để cảnh báo; theme không còn đỏ trong màu dữ liệu | – | đã có |
@@ -180,7 +180,7 @@ Hướng dẫn đầy đủ: [`../dashboards/DB4.md`](../dashboards/DB4.md). Cá
 
 **Câu hỏi trả lời:** bao nhiêu % MQL được chốt, theo kênh; chốt deal và có đơn đầu tiên mất bao lâu; seller từ funnel đóng góp GMV bao nhiêu, giao trễ và review ra sao; seller nào GMV cao nhưng hay trễ. **Luôn ghi cỡ mẫu.**
 
-**Các trang:** trang 1 *Funnel theo kênh* (funnel MQLs → Won deals → Sellers with first sale; thanh MQL to won rate theo origin; cột Avg days to close theo nhóm kênh; đường MQLs theo tháng; thẻ Won to first sale rate, Avg days won to first sale, Seller GMV first 90d); trang 2 *Seller từ funnel và hiệu suất* (bảng `v_seller_scorecard` lọc `is_from_funnel`, cột GMV/seller theo kênh từ `v_seller_by_channel` kèm cảnh báo mẫu nhỏ, scatter GMV – late rate, thẻ deal chốt chưa bán = 462; **ghi "toàn bộ giai đoạn" vì dùng bảng mart không lọc ngày**); trang 3 *Chi tiết seller* (drill-through theo `dim_seller[seller_id]`); trang tooltip `Tooltip_Kenh`.
+**Các trang:** trang 1 *Funnel theo kênh* (funnel MQLs → Won deals → Sellers with first sale; thanh MQL to won rate theo origin; cột Avg days to close theo nhóm kênh; đường MQLs theo tháng; thẻ Won to first sale rate, Avg days won to first sale, Seller GMV first 90d); trang 2 *Seller từ funnel và hiệu suất* (bảng `v_seller_scorecard` lọc `is_from_funnel`, cột GMV/seller theo kênh từ `v_seller_by_channel` kèm cảnh báo mẫu nhỏ, scatter GMV – late rate, thẻ deal chốt chưa bán = 463; **ghi "toàn bộ giai đoạn" vì dùng bảng mart không lọc ngày**); trang 3 *Chi tiết seller* (drill-through theo `dim_seller[seller_id]`); trang tooltip `Tooltip_Kenh`.
 
 **Measure chính** (thư mục `DB4 Thu hút và hiệu quả seller`, thư mục con *Thu hút seller* và *Hiệu suất seller*): MQLs, Won deals, MQL to won rate, Avg days to close, Sellers with first sale, Won to first sale rate, Avg days won to first sale, Seller GMV first 90d, Active sellers, Seller GMV (monthly), Seller late rate, Small sample warning.
 
@@ -189,7 +189,7 @@ Hướng dẫn đầy đủ: [`../dashboards/DB4.md`](../dashboards/DB4.md). Cá
 **Các bước dựng:**
 1. Mở `olist_base.pbix`, *Save as* `DB4_thu-hut-seller.pbix`; Refresh.
 2. Trang 1: bộ lọc `InWindow = TRUE`; funnel; thanh `MQL to won rate` theo `dim_lead_origin[origin]`; cột Avg days to close theo `channel_group`; đường MQLs theo `year_month` tách theo `channel_group`; ba thẻ.
-3. Trang 2: bảng seller từ `v_seller_scorecard` (lọc `is_from_funnel = TRUE`) và **bảng drill-through** dùng `dim_seller[seller_id]`, `dim_seller[acquisition_channel]`, `Seller GMV (monthly)`, `Seller late rate` (bảng này có quan hệ với `fact_seller_monthly`, nên drill-through lọc đúng; `v_seller_scorecard` là bảng rời, chỉ để hiển thị điểm review); cột GMV/seller theo kênh có `selling_sellers` và `small_sample`; scatter; thẻ `Won deals − Sellers with first sale` (462).
+3. Trang 2: bảng seller từ `v_seller_scorecard` (lọc `is_from_funnel = TRUE`) và **bảng drill-through** dùng `dim_seller[seller_id]`, `dim_seller[acquisition_channel]`, `Seller GMV (monthly)`, `Seller late rate` (bảng này có quan hệ với `fact_seller_monthly`, nên drill-through lọc đúng; `v_seller_scorecard` là bảng rời, chỉ để hiển thị điểm review); cột GMV/seller theo kênh có `selling_sellers` và `small_sample`; scatter; thẻ `Won deals − Sellers with first sale` (463).
 4. Định dạng có điều kiện: `late_rate_pct` đỏ khi > 10%; `small_sample = TRUE` chữ xám; `avg_review_score` theo `Color Avg review`.
 5. **Trang 3 Chi tiết seller:** *Page type = Drillthrough*, trường drill-through `dim_seller[seller_id]`; thẻ seller_id, kênh, bang, Seller GMV (monthly), Seller late rate; đường GMV theo `year_month` (thấy tháng seller ngừng bán nhờ snapshot dày đặc); bảng tháng – số đơn – số đơn trễ; `Small sample warning`; nút Back. Kiểm tra: chuột phải một seller ở trang 2 → *Drill through* → *Chi tiết seller*.
 6. Tooltip `Tooltip_Kenh` (MQLs, Won deals, MQL to won rate, cỡ mẫu), gán cho thanh `MQL to won rate`.
@@ -199,7 +199,7 @@ Hướng dẫn đầy đủ: [`../dashboards/DB4.md`](../dashboards/DB4.md). Cá
 **Giá trị kỳ vọng để tự kiểm** (cửa sổ 2017-01 → 2018-08 = toàn bộ giai đoạn cho funnel): MQLs 8,000; Won deals 842; MQL to won rate 10.5%; Avg days to close 48.5; Sellers with first sale 379; Won to first sale rate 45.0%; Avg days won to first sale 51.9; Seller GMV first 90d 538,271.72; Seller GMV (monthly) 13,449,529.68; Seller late rate 6.7%.
 
 **Câu chuyện khi demo (3 điểm, có số):**
-1. 8.000 MQL → 842 deal (10,5%) → 379 seller có đơn bán được (45,0% số đã chốt); 462 deal chốt nhưng chưa bán.
+1. 8.000 MQL → 842 deal (10,5%) → 379 seller có đơn bán được (45,0% số đã chốt); 463 deal chốt nhưng chưa bán (842 − 379; tài liệu cũ ghi 462 vì tính theo 380 seller, có tính đơn Failed).
 2. Tỷ lệ chốt theo kênh: `unknown` 16,7%, `paid_search` 12,3%, `organic_search` 11,8%; thấp nhất `email` 3,0% (493 MQL) và `other` 2,7% (150 MQL, mẫu nhỏ).
 3. Seller từ funnel chỉ tạo khoảng 5% GMV của sàn; kênh nhỏ (Email 6 seller, Other 2 seller) bị gắn cảnh báo mẫu nhỏ; GMV/seller cao nhất ở nhóm Unknown (2.526 BRL, 85 seller) nên khi so sánh phải nói cỡ mẫu.
 

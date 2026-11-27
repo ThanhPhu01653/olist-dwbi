@@ -69,3 +69,5 @@ Hình: `figures/3-3-1_funnel_seller_overlap.png`.
 - Các seller còn lại có đơn (2.715 seller, không nằm trong deal đã chốt có đơn) trung bình 4.722 BRL / seller.
 - Từ ngày chốt đến đơn đầu tiên (nhóm có đơn): trung vị 44 ngày; không có seller nào có đơn đầu trước ngày chốt (won_date), nên `days_won_to_first_sale` luôn không âm.
 - Mọi seller trong `oltp.sellers` đều có ít nhất một đơn (3.095 seller, 3.095 seller có dòng hàng): bảng sellers của hệ thống bán hàng chỉ chứa seller đã bán được.
+
+> Ghi chú 28/11/2026 (P13a2): số "462" ở trên là 842 − 380, với 380 seller từ funnel có đơn ở mọi trạng thái (kể cả Failed). Dashboard và tài liệu mới dùng số deal chốt chưa bán = 842 − 379 = **463** (379 = `Sellers with first sale`, không tính đơn Failed).

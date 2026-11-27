@@ -58,7 +58,7 @@ Mỗi mốc thời gian của quy trình là một cột trong kho và kho biế
 - **AOV** = GMV ÷ Orders = 137,42 BRL. **Freight ratio** = phí vận chuyển ÷ giá hàng = 16,6%.
 - **MoM** (so với tháng trước) và **YoY** (so với cùng kỳ năm trước): tháng 11/2017 tăng 52,1% so với 10/2017 (Black Friday 24/11/2017); tháng 8/2018 tăng 49,4% so với 8/2017.
 - **On-time rate** 93,2% nhưng Olist hứa trung bình 24,4 ngày và giao 12,6 ngày: ngày dự kiến quá rộng nên cần thêm KPI *Promised vs actual* (11,8 ngày).
-- **Funnel:** 8.000 MQL → 842 deal đã chốt (10,5%) → 379 seller có đơn bán được (45,0% số deal chốt); 462 deal chưa bán gì (bản khám phá dữ liệu đếm 380 seller vì tính cả đơn bị hủy; kho đếm 379 vì chỉ tính đơn không thuộc *Failed*).
+- **Funnel:** 8.000 MQL → 842 deal đã chốt (10,5%) → 379 seller có đơn bán được (45,0% số deal chốt); 463 deal chưa bán gì (bản khám phá dữ liệu đếm 380 seller vì tính cả đơn bị hủy; kho đếm 379 vì chỉ tính đơn không thuộc *Failed*).
 
 **Giới hạn dữ liệu.** Nói trước giới hạn để KPI không bị hiểu sai: dữ liệu 2016 chỉ 329 đơn và tháng 09–10/2018 chỉ 20 đơn, nên so sánh theo thời gian chỉ dùng cửa sổ 2017-01 → 2018-08 (99,6% số đơn); một đơn có thể có nhiều review; so sánh theo kênh có cỡ mẫu nhỏ.
 
@@ -201,8 +201,8 @@ Order Management theo Kimball có đủ giao dịch đơn, chu trình xử lý �
 **Q23. GMV khác tổng giá hàng thế nào?**
 GMV = Σ `price` của đơn **không** thuộc nhóm Failed (canceled, unavailable) = 13.494.400,74; tổng giá hàng mọi đơn = 13.591.643,70; chênh 97.242,96 là hàng của 1.234 đơn Failed. Dùng GMV làm KPI vì đơn hủy không tạo doanh thu.
 
-**Q24. Vì sao 462 deal đã chốt lại không có đơn?**
-Trong 842 deal, chỉ 380 seller (45,1%) có đơn trong hệ thống bán hàng (mọi trạng thái đơn); nếu chỉ tính đơn không thuộc nhóm Failed (huỷ / không có sẵn) thì còn 379 seller (45,0%) có đơn bán được, là số `Sellers with first sale` trên dashboard. Đây là một **kết quả phân tích**, không phải lỗi: các seller này vẫn có dòng trong `dim_seller` (địa chỉ Unknown, `is_from_funnel = true`) và dashboard DB4 hiển thị như một kết quả.
+**Q24. Vì sao 463 deal đã chốt lại không có đơn?**
+Trong 842 deal, chỉ 380 seller (45,1%) có đơn trong hệ thống bán hàng (mọi trạng thái đơn); nếu chỉ tính đơn không thuộc nhóm Failed (huỷ / không có sẵn) thì còn 379 seller (45,0%) có đơn bán được, là số `Sellers with first sale` trên dashboard. Số deal chốt chưa bán là 842 − 379 = 463; tài liệu cũ ghi 462 vì tính theo 380 seller (có tính đơn Failed). Đây là một **kết quả phân tích**, không phải lỗi: các seller này vẫn có dòng trong `dim_seller` (địa chỉ Unknown, `is_from_funnel = true`) và dashboard DB4 hiển thị như một kết quả.
 
 **Q35. Vì sao chọn cửa sổ thời gian 2017-01 → 2018-08?**
 Dữ liệu 2016 chỉ 329 đơn và 09–10/2018 chỉ 20 đơn nên xu hướng và MoM/YoY bị méo; cửa sổ này chứa 99,6% số đơn. Cột `InWindow` trong `dim_date` làm bộ lọc trang cho DB1–DB4.

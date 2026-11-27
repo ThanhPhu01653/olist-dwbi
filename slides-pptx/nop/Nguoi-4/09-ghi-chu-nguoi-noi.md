@@ -16,9 +16,29 @@ Cộng 6 slide có lời ở đây: 8 phút 30 giây; slide 7 lấy phần thờ
 
 ---
 
+## Bảng mức mới (P13a2): phần Người 4 còn khoảng 9 phút
+
+Quy tắc hạ mức (theo P13a2): ảnh dashboard giữ **Nói kỹ**; "Câu chuyện" giữ **Vừa**; DAX, thư viện measure, checklist hạ xuống **Lướt**. Tính giờ theo công thức của P13 (Nói kỹ 30 giây, Vừa 12 giây, Lướt 4 giây).
+
+| File | Slide (theo số trong bảng "Slide đề xuất" của file) | Nói kỹ | Vừa | Lướt | Giây |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 01 tổng quan | 1 bản đồ: Nói kỹ; 2 thống kê, 3 mô hình, 4 khuôn trang, 5 màu và số: Vừa; 6 role-playing: Lướt | 1 | 4 | 1 | 82 |
+| 02 DB1 | 1 ảnh, 3 ảnh trang Sản phẩm: Nói kỹ; 2 câu chuyện, 4 phát hiện: Vừa; 5 DAX: Lướt | 2 | 2 | 1 | 88 |
+| 03 DB2 | 1 ảnh, 3 Key Influencers: Nói kỹ; 2 câu chuyện, 4 phát hiện: Vừa; 5 DAX, 6 tooltip: Lướt | 2 | 2 | 2 | 92 |
+| 04 DB3 | 1 ảnh, 3 drill-through: Nói kỹ; 2 câu chuyện, 4 phát hiện: Vừa; 5 DAX: Lướt | 2 | 2 | 1 | 88 |
+| 05 DB4 | 1 ảnh, 3 drill-through: Nói kỹ; 2 câu chuyện, 4 phát hiện: Vừa; 5 DAX: Lướt | 2 | 2 | 1 | 88 |
+| 06 OLAP, đi sâu | 1 roll-up và drill-down: Nói kỹ; 2 slice và dice, 3 phát hiện bất thường, 6 bảng phát hiện, nguyên nhân, hành động: Vừa; 4 lọc slicer, 5 drill-through: Lướt | 1 | 3 | 2 | 74 |
+| 07 DAX, thư viện | 1 DAX cảnh báo, 2 gắn fx, 3 thư viện measure: Lướt | 0 | 0 | 3 | 12 |
+| 08 publish, checklist | 1 bốn bước publish: Lướt; 2 link và QR: Vừa; 3 checklist: Lướt | 0 | 1 | 2 | 20 |
+| **Cộng** | 39 slide | **10** | **16** | **13** | **544** (9 phút 4 giây) |
+
+Trước đây (P13a): 16 Nói kỹ, 19 Vừa, 4 Lướt, 724 giây (khoảng 12 phút).
+
+Ghi chú: slide 6 của file 06 hạ từ Nói kỹ xuống Vừa vì bảng "Phát hiện, nguyên nhân, hành động" là phần lời kể của slide DB3 đã nói ở trên; slide 2 của file 08 (link và QR) giữ Vừa để có thời gian mời quét mã. Nếu vẫn dư giờ, đưa thêm slide 3, 4, 5 của file 01 xuống Lướt (tiết kiệm 24 giây).
+
 ## Slide 1 – Bản đồ bộ dashboard
 
-Nhóm có bốn dashboard, mỗi dashboard một loại phân tích mà môn học yêu cầu: DB1 theo dòng thời gian có dự báo, DB2 vận hành kèm thống kê bằng Key Influencers, DB3 OLAP, DB4 vận hành theo funnel. Cả bốn dùng chung một mô hình sao và cùng định nghĩa KPI: mô hình gốc có 46 bảng, 33 quan hệ, 76 measure. Mọi dashboard theo cùng một khuôn trang, có nút chuyển giữa D1 đến D4, và đều lọc cùng cửa sổ 01/2017 đến 08/2018. Hai chỗ đi sâu là drill-through: DB3 sang chi tiết bang, DB4 sang chi tiết seller.
+Nhóm có bốn dashboard, mỗi dashboard một loại phân tích mà môn học yêu cầu: DB1 theo dòng thời gian có dự báo, DB2 vận hành kèm thống kê bằng Key Influencers, DB3 OLAP, DB4 vận hành theo funnel. Cả bốn dùng chung một mô hình sao và cùng định nghĩa KPI: file tổng có 47 bảng, 35 quan hệ, 99 measure có công thức. Mọi dashboard theo cùng một khuôn trang, có nút chuyển giữa D1 đến D4, và đều lọc cùng cửa sổ 01/2017 đến 08/2018. Hai chỗ đi sâu là drill-through: DB3 sang chi tiết bang, DB4 sang chi tiết seller.
 
 *Demo:* mở trang DB1, bấm lần lượt nút D2, D3, D4 để thấy cùng một khuôn.
 
@@ -26,11 +46,11 @@ Nhóm có bốn dashboard, mỗi dashboard một loại phân tích mà môn h�
 
 Câu hỏi của ban điều hành là doanh thu tăng hay giảm. GMV cửa sổ là 13,45 triệu BRL từ 97.905 đơn, AOV 137,37 BRL. Doanh thu đạt đỉnh 1,0 triệu BRL ở tháng 11/2017, tăng 52,1% so với tháng 10, nhờ Black Friday ngày 24/11 một ngày bán 152.654 BRL. Cũng tháng đó, đúng hạn tụt từ 95,8% xuống 87,6%, thấp hơn mục tiêu 95%: cao điểm làm giao chậm. Đường dự báo ba điểm chỉ để thấy hướng đi vì dữ liệu mới có 20 tháng.
 
-*Demo:* rê chuột vào tháng 11/2017 trên đường doanh số để hiện tooltip; bấm vùng Sudeste ở biểu đồ donut rồi drill xuống bang (Sudeste chiếm 65,4% GMV).
+*Demo:* chỉ vào đường dự báo: giữ mức quanh 0,85 triệu BRL mỗi tháng, khoảng tin cậy rộng nên không nói con số chính xác; rê chuột vào tháng 11/2017 trên đường doanh số để hiện tooltip; bấm vùng Sudeste ở biểu đồ donut rồi drill xuống bang (Sudeste chiếm 65,4% GMV).
 
 ## Slide 3 – DB2: giao hàng và trải nghiệm khách (`chờ Người 2` bổ sung và xác nhận)
 
-Olist hứa giao trung bình 24,3 ngày nhưng thực tế chỉ 12,5 ngày, nên chỉ số đúng hạn 93,2% dễ đạt và không nói hết trải nghiệm. Khi trễ thì điểm review rơi từ 4,29 xuống 3,29 nếu trễ một đến ba ngày, và 1,70 nếu trễ trên bảy ngày. Visual Key Influencers xếp giao trễ đứng đầu các yếu tố đi kèm review tiêu cực (khả năng tăng 5,38 lần theo ảnh của Người 2); đây là liên hệ thống kê, không chứng minh nhân quả.
+Olist hứa giao trung bình 24,3 ngày nhưng thực tế chỉ 12,5 ngày, nên chỉ số đúng hạn 93,2% dễ đạt và không nói hết trải nghiệm. Khi trễ thì điểm review rơi từ 4,29 xuống 3,29 nếu trễ một đến ba ngày, và 1,70 nếu trễ trên bảy ngày. Visual Key Influencers xếp giao trễ đứng đầu các yếu tố đi kèm review tiêu cực (khả năng tăng 5,56 lần); đây là liên hệ thống kê, không chứng minh nhân quả. Các hạng sau (số lượng sản phẩm ≤ 0, giá trị đơn ≤ 0: đơn không giao được; có nhận xét: quan hệ ngược) là đặc điểm dữ liệu, không nêu như insight.
 
 *Demo:* trên visual Key Influencers chọn kết quả Tiêu cực, chỉ vào yếu tố đứng đầu; rê chuột vào cột điểm review của nhóm trễ để hiện tooltip.
 
@@ -48,7 +68,7 @@ Funnel có 8.000 khách tiềm năng, chốt được 842 deal, tức 10,5%, và
 
 ## Slide 6 – Checklist, publish và QR
 
-Cả bốn dashboard đủ các mục thầy yêu cầu: dự báo ở DB1, Key Influencers ở DB2, drill-down ở DB3, drill-through ở DB3 và DB4, tooltip ở DB1, DB2, DB3. Màu đỏ chỉ xuất hiện qua định dạng có điều kiện bằng DAX khi giá trị vượt ngưỡng, ví dụ phí trên 25% hay đúng hạn dưới 90%. Còn hai việc: DB4 cần thêm drill-down và tooltip, và publish lên web. Quét mã QR để xem cả bốn dashboard.
+Theo kiểm tra file tổng (checklist ở `08-publish-checklist.md`), cả bốn dashboard đủ các mục thầy yêu cầu: dự báo ở DB1, Key Influencers ở DB2, drill-down ở DB3, drill-through ở DB3 và DB4, tooltip ở DB1, DB2, DB3. Màu đỏ chỉ xuất hiện qua định dạng có điều kiện bằng DAX khi giá trị vượt ngưỡng, ví dụ phí trên 25% hay đúng hạn dưới 90%. Còn ba việc: DB4 cần thêm drill-down và tooltip, đổi tên trang D8, và publish lên web. Quét mã QR để xem cả bốn dashboard.
 
 *Demo:* mở slide QR; nếu mất mạng thì chuyển sang ảnh chụp dự phòng (`danh-sach-anh-can-chup.md`). Câu trên về hai việc còn lại chỉ nói nếu đến ngày nói vẫn chưa xong; sửa câu cho khớp tình trạng lúc đó.
 

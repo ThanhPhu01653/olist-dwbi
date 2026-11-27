@@ -76,3 +76,7 @@ lakehouse/dbt/dbt_packages/
 
 slides_overleaf_*.zip
 tex-nop/
+
+# File tổng lưu dạng PBIP để Claude Code đọc (không commit)
+powerbi/_file_tong_pbip/
+powerbi/_tmp_icon/

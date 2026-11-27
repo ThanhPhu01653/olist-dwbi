@@ -74,8 +74,8 @@ Có 789 `review_id` xuất hiện ở nhiều đơn nên không dùng làm khoá
 **23. GMV khác tổng giá hàng thế nào?**
 GMV = Σ `price` của đơn **không** thuộc nhóm Failed (canceled, unavailable) = 13.494.400,74; tổng giá hàng mọi đơn = 13.591.643,70; chênh 97.242,96 là hàng của 1.234 đơn Failed. Dùng GMV làm KPI vì đơn hủy không tạo doanh thu.
 
-**24. Vì sao 462 deal đã chốt lại không có đơn?**
-Trong 842 deal, chỉ 380 seller (45,1%) có đơn trong hệ thống bán hàng (mọi trạng thái đơn); nếu chỉ tính đơn không thuộc nhóm Failed (huỷ / không có sẵn) thì còn 379 seller (45,0%) có đơn bán được, là số `Sellers with first sale` trên dashboard. Đây là một **kết quả phân tích**, không phải lỗi: các seller này vẫn có dòng trong `dim_seller` (địa chỉ Unknown, `is_from_funnel = true`) và dashboard DB4 hiển thị như một kết quả.
+**24. Vì sao 463 deal đã chốt lại không có đơn?**
+Trong 842 deal, chỉ 380 seller (45,1%) có đơn trong hệ thống bán hàng (mọi trạng thái đơn); nếu chỉ tính đơn không thuộc nhóm Failed (huỷ / không có sẵn) thì còn 379 seller (45,0%) có đơn bán được, là số `Sellers with first sale` trên dashboard. Số deal chốt chưa bán là 842 − 379 = 463; tài liệu cũ ghi 462 vì tính theo 380 seller (có tính đơn Failed). Đây là một **kết quả phân tích**, không phải lỗi: các seller này vẫn có dòng trong `dim_seller` (địa chỉ Unknown, `is_from_funnel = true`) và dashboard DB4 hiển thị như một kết quả.
 
 ## D. OLAP và mô hình phân tích (5 câu)
 **25. Vì sao chọn ROLAP mà không dùng MOLAP?**

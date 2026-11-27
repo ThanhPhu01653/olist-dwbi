@@ -92,7 +92,7 @@ Ký hiệu: **[nhóm xác nhận]** = nội dung cần nhóm kiểm tra hoặc t
 - Nói: Hai khoảng thời gian này là hai chỉ số của fact lead funnel.
 
 ### S23. Phễu thu hút: 8.000 MQL → 842 deal (10,5%) → 379 seller có đơn bán được (45,0% số deal)
-- 462 deal đã chốt nhưng chưa bán gì
+- 463 deal đã chốt nhưng chưa bán gì (842 − 379; tài liệu cũ ghi 462 vì tính theo 380 seller, có tính đơn Failed)
 - Hình: `figures/3-3-1_funnel_seller_overlap.png`
 - Nói: Đây là kết quả phân tích, không phải lỗi dữ liệu.
 
