@@ -38,7 +38,7 @@ Trang 16:9 chia 12 cột; số hàng là thứ tự từ trên xuống. Mỗi d�
 | 2 | 1–6 | Table | `v_seller_scorecard` lọc `is_from_funnel = TRUE`: `seller_id`, `acquisition_channel`, `orders`, `gmv`, `late_rate_pct`, `avg_review_score`, `small_sample` |
 | 2 | 7–12 | Column + chữ | `v_seller_by_channel`: `acquisition_channel` → `gmv_per_selling_seller`; `selling_sellers` và `small_sample` hiện kèm |
 | 2 | 1–6 | Scatter | `v_seller_scorecard`: x `gmv`, y `late_rate_pct`, kích thước `orders` (seller GMV cao nhưng hay trễ) |
-| 2 | 7–12 | Card | Won deals − Sellers with first sale = deal chốt nhưng chưa bán (462) |
+| 2 | 7–12 | Card | Won deals − Sellers with first sale = deal chốt nhưng chưa bán (463) |
 
 ### Trang 3 – Chi tiết seller (drill-through)
 
@@ -146,7 +146,7 @@ Checklist chung ở [`README.md`](README.md); ma trận mục × dashboard ở �
 
 ## 8. Insight gợi ý (có số thật, để viết vào báo cáo và slide)
 
-1. **8.000 MQL → 842 deal (10,5%) → 379 seller có đơn bán được (45,0% số đã chốt, tức 4,74% MQL)**; 462 deal chốt nhưng chưa bán.
+1. **8.000 MQL → 842 deal (10,5%) → 379 seller có đơn bán được (45,0% số đã chốt, tức 4,74% MQL)**; 463 deal chốt nhưng chưa bán (842 − 379; tài liệu cũ ghi 462 vì tính theo 380 seller, có tính đơn Failed).
 2. Tỷ lệ chốt theo origin: `unknown` 16,7%, `paid_search` 12,3%, `organic_search` 11,8%… thấp nhất `email` 3,0% (493 MQL) và `other` 2,7% (150 MQL).
 3. Thời gian chốt TB 48,5 ngày (Social 61,0; Paid 55,0; Organic 45,9; Unknown 41,9); từ chốt đến đơn đầu TB 51,9 ngày.
 4. Seller từ funnel chỉ tạo ~5% GMV: kênh Organic 153 seller có đơn (GMV 246.767), Unknown 85 (214.726), Paid 103 (153.720), Social 31, Email 6 (**mẫu nhỏ**), Other 2 (**mẫu nhỏ**).

@@ -12,10 +12,10 @@ Nguồn số: `attach/Nguoi 3/goi-cho-Phu-nguoi3/noi-dung/GUI-NGUOI-4.md` `[GUI4
 | 2 | OLAP – Slice và dice: cắt theo vùng, rồi theo vùng và cỡ hàng | Vừa | `4_OLAP_slice.png`, `4_OLAP_dice.png` | [SQL] |
 | 3 | Đi sâu (1/4) – Phát hiện bất thường: MA phí 26,2% giá hàng | Vừa | ảnh cắt thanh "Tỷ lệ phí vận chuyển theo Bang" (từ `4_DB3_ca_trang.png`) | [GUI4], [SQL] |
 | 4 | Đi sâu (2/4) – Lọc bằng slicer về vùng Nordeste | Lướt | `4_OLAP_slice.png` | [SQL] |
-| 5 | Đi sâu (3/4) – Drill-through vào MA, thiết lập 3 bước | Vừa | `4_DB3_chi_tiet_bang.png` + 3 ô nối mũi tên (shape) | [GUI4], [SQL] |
-| 6 | Đi sâu (4/4) – Phát hiện, nguyên nhân, hành động cho MA | Nói kỹ | bảng 3 cột | [SQL], [GEO] |
+| 5 | Đi sâu (3/4) – Drill-through vào MA, thiết lập 3 bước | Lướt | `4_DB3_chi_tiet_bang.png` + 3 ô nối mũi tên (shape) | [GUI4], [SQL] |
+| 6 | Đi sâu (4/4) – Phát hiện, nguyên nhân, hành động cho MA | Vừa | bảng 3 cột | [SQL], [GEO] |
 
-Tổng: 2 Nói kỹ, 3 Vừa, 1 Lướt. Khuôn: 4 bước của phần phân tích đi sâu (dò → slicer → drill-through → nguyên nhân và hành động).
+Tổng: 1 Nói kỹ, 3 Vừa, 2 Lướt. Khuôn: 4 bước của phần phân tích đi sâu (dò → slicer → drill-through → nguyên nhân và hành động).
 
 ---
 
@@ -62,7 +62,7 @@ Cấu hình trong file tổng khớp ba bước này: trang loại *Drillthrough
 | Phát hiện | Nguyên nhân (yếu tố đi kèm) | Hành động |
 | --- | --- | --- |
 | MA phí **26,2%** giá hàng (toàn sàn 16,6%), giao **21,5 ngày** (toàn sàn 12,5), trễ **17,5%** (toàn sàn 6,8%) [GUI4; SQL] | Seller ở xa: khoảng cách seller → khách TB ở MA **2.106 km** so với **248 km** ở SP; chỉ **1,8%** dòng hàng MA có seller cùng bang, SP là 75,8% [SQL: `v_shipping_distance`, toàn bộ dữ liệu có toạ độ, không gồm đơn Failed] | Làm việc với hãng vận chuyển theo tuyến đến MA, bắt đầu từ São Luís (50.343 BRL) |
-| Hai đỉnh giao chậm: **30,4 ngày (11/2017)** và **29,3 ngày (02/2018)** [GUI4; SQL] | Trùng giai đoạn cao điểm của sàn (Black Friday 11/2017); nguyên nhân tháng 02/2018 chưa kiểm `[__]` | Dự phòng năng lực vận chuyển trước tháng cao điểm |
+| Hai đỉnh giao chậm: **30,4 ngày (11/2017)** và **29,3 ngày (02/2018)** [GUI4; SQL] | Nguyên nhân của hai đỉnh chưa kiểm: `[__]` (hỏi Người 3, không đoán) | Chỉ nêu hành động sau khi biết nguyên nhân |
 | **77/121** thành phố của MA phí trên 27% [SQL] | Phần lớn là thành phố nhỏ, ít đơn (São Luís chiếm 42% GMV của MA) | Xem xét seller hoặc điểm nhận hàng gần hơn cho cụm thành phố nhỏ |
 
 Lưu ý khi nói: các nguyên nhân là yếu tố **đi kèm** quan sát được, không phải kết luận nhân quả (`handoff/geo-distance.md`: tương quan không chứng minh nhân quả). Quan hệ chung giữa khoảng cách, phí và lead time toàn sàn: dưới 100 km → trên 1.000 km, phí TB 11,75 → 31,65 BRL và lead time 6,5 → 19,0 ngày [GEO].
@@ -73,4 +73,4 @@ Lưu ý khi nói: các nguyên nhân là yếu tố **đi kèm** quan sát đư�
 
 ## Việc còn mở
 - Bốn ảnh OLAP và ảnh cắt thanh phí: cần chụp từ file tổng (xem `danh-sach-anh-can-chup.md`). `4_DB3_drill_down.png` của Người 3 có thể dùng lại làm `4_OLAP_drill_down.png` nếu cùng số.
-- `[__]` nguyên nhân giao chậm tháng 02/2018 ở MA.
+- `[__]` nguyên nhân giao chậm tháng 02/2018 ở MA: **hỏi Người 3**; không đoán, nếu chưa có thì không nêu trên slide.

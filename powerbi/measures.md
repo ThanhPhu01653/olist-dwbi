@@ -682,6 +682,126 @@ Orders on official holidays = CALCULATE ( [Orders], dim_date[is_holiday_official
 ```
 Số đơn có doanh thu trong các ngày lễ quốc gia (BrasilAPI). Định dạng: `#,0`.
 
+## 9. Measure thêm khi ghép file tổng
+
+Nguồn: `powerbi/_file_tong_pbip/DB_nhom_19_semi_final` (bản PBIP của file tổng, đọc ngày 28/11/2026; thư mục không commit). File tổng có **47 bảng**, **35 quan hệ** (25 hoạt động, 10 không hoạt động) và **100 measure**; mô hình gốc `powerbi/olist_base` có 46 bảng, 33 quan hệ, 76 measure. Chênh lệch:
+- **+1 bảng** `DimState` (bảng tính toán `SUMMARIZE ( fact_state_year, state_code, state_name, region )`), **+2 quan hệ** hoạt động: `fact_state_year[state_code]` → `DimState[state_code]` và `dim_geography[state_code]` → `DimState[state_code]`.
+- **+24 measure** (liệt kê dưới đây); trong đó measure tên `Measure` là measure rỗng không có công thức, nên xoá. Còn lại **99 measure có công thức**.
+
+### 9.1. Measure mới (24)
+
+Hầu hết nằm ngoài thư mục hiển thị (không có `displayFolder`); đề xuất thư mục ở cột cuối.
+
+| Measure | Dùng ở | Đề xuất thư mục |
+| --- | --- | --- |
+| `KPI GMV`, `KPI GMV prev`, `KPI GMV delta`, `KPI GMV color` | DB1: thẻ KPI GMV (tháng cuối đang chọn so với tháng trước) | DB1 \ KPI thẻ |
+| `KPI Orders n`, `KPI Orders`, `KPI Orders prev`, `KPI Orders delta`, `KPI Orders color` | DB1: thẻ KPI Orders | DB1 \ KPI thẻ |
+| `KPI AOV`, `KPI AOV prev`, `KPI AOV delta`, `KPI AOV color` | DB1: thẻ KPI AOV | DB1 \ KPI thẻ |
+| `Orders last month`, `AOV last month` | so sánh theo tháng (chưa gắn vào visual nào) | DB1 \ So sánh theo thời gian |
+| `GMV per normal day`, `Color holiday` | phân tích ngày lễ, Black Friday (chưa gắn vào visual nào) | DB1 \ Bán hàng |
+| `DB3 bang đang xem`, `Freight per order` | DB3: dòng "Bang đang xem" ở trang Chi tiết bang; tooltip cỡ hàng | DB3 (đã có thư mục) |
+| `Color Late rate` | DB3: thẻ tỷ lệ giao trễ (chính, chi tiết bang, tooltip) | Cảnh báo màu (đã có thư mục) |
+| `Color Seller late rate` | DB4 Chi tiết seller: thẻ tỷ lệ trễ | Cảnh báo màu |
+| `Color MQL to won rate` | DB4: thanh "Tỷ lệ chốt MQL theo kênh (%)" | Cảnh báo màu |
+| `Seller orders` | tổng đơn của seller (chưa gắn vào visual nào) | DB4 \ Hiệu suất seller |
+| `Measure` | không có công thức | xoá |
+
+**Thẻ KPI của DB1** (tháng cuối của bộ lọc, so với tháng trước; `REMOVEFILTERS` bỏ bộ lọc ngày khác, giữ lọc vùng, ngành):
+
+```dax
+KPI GMV      = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [GMV], REMOVEFILTERS ( dim_date ), dim_date[Month start] = m )
+KPI GMV prev = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [GMV], REMOVEFILTERS ( dim_date ), dim_date[Month start] = EDATE ( m, -1 ) )
+KPI GMV delta = VAR c = [KPI GMV] VAR p = [KPI GMV prev] VAR r = DIVIDE ( c - p, p )
+    RETURN IF ( ISBLANK ( r ), BLANK (), IF ( r >= 0, "▲ ", "▼ " ) & FORMAT ( r, "0.0%", "vi-VN" ) )
+KPI GMV color = IF ( [KPI GMV] >= [KPI GMV prev], "#1E8E3E", "#D93025" )
+
+KPI Orders n    = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [Orders], REMOVEFILTERS ( dim_date ), dim_date[Month start] = m )
+KPI Orders      = FORMAT ( [KPI Orders n], "#,0", "vi-VN" )
+KPI Orders prev = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [Orders], REMOVEFILTERS ( dim_date ), dim_date[Month start] = EDATE ( m, -1 ) )
+KPI Orders delta = VAR c = [KPI Orders n] VAR p = [KPI Orders prev] VAR r = DIVIDE ( c - p, p )
+    RETURN IF ( ISBLANK ( r ), BLANK (), IF ( r >= 0, "▲ ", "▼ " ) & FORMAT ( r, "0.0%", "vi-VN" ) )
+KPI Orders color = IF ( [KPI Orders n] >= [KPI Orders prev], "#1E8E3E", "#D93025" )
+
+KPI AOV      = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [AOV], REMOVEFILTERS ( dim_date ), dim_date[Month start] = m )
+KPI AOV prev = VAR m = MAX ( dim_date[Month start] ) RETURN CALCULATE ( [AOV], REMOVEFILTERS ( dim_date ), dim_date[Month start] = EDATE ( m, -1 ) )
+KPI AOV delta = VAR c = [KPI AOV] VAR p = [KPI AOV prev] VAR r = DIVIDE ( c - p, p )
+    RETURN IF ( ISBLANK ( r ), BLANK (), IF ( r >= 0, "▲ ", "▼ " ) & FORMAT ( r, "0.0%", "vi-VN" ) )
+KPI AOV color = IF ( [KPI AOV] >= [KPI AOV prev], "#1E8E3E", "#D93025" )
+```
+
+Ghi chú: `KPI … color` dùng xanh `#1E8E3E` và đỏ `#D93025` (khác bảng `#2E9E6B` / `#D64545` của các measure `Color …`); đỏ ở đây chỉ hiện khi tháng cuối thấp hơn tháng trước, nên vẫn là cảnh báo.
+
+**So sánh tháng, ngày lễ**:
+
+```dax
+Orders last month = CALCULATE ( [Orders], DATEADD ( dim_date[full_date], -1, MONTH ) )
+AOV last month    = CALCULATE ( [AOV], DATEADD ( dim_date[full_date], -1, MONTH ) )
+GMV per normal day =
+AVERAGEX ( FILTER ( dim_date, NOT dim_date[is_holiday_br] && NOT dim_date[is_black_friday] ), [GMV] )
+Color holiday =
+VAR bf  = SELECTEDVALUE ( dim_date[is_black_friday] )
+VAR hol = SELECTEDVALUE ( dim_date[is_holiday_br] )
+RETURN SWITCH ( TRUE (), bf = TRUE (), "#D64545", hol = TRUE (), "#E0A100", "#2E75B6" )
+```
+
+`Color holiday` đang tô **đỏ cho Black Friday** (không phải giá trị xấu): nếu gắn vào visual thì nên đổi sang màu thường để giữ quy tắc "đỏ chỉ để cảnh báo". Hiện chưa visual nào dùng.
+
+**DB3, DB4**:
+
+```dax
+DB3 bang đang xem =
+IF ( HASONEVALUE ( dim_geography[state_code] ),
+    "Bang " & SELECTEDVALUE ( dim_geography[state_code] ) & " – " & SELECTEDVALUE ( dim_geography[state_name] )
+        & " · vùng " & SELECTEDVALUE ( dim_geography[region] ),
+    "Chưa chọn bang: đang xem cả nước" )
+Freight per order = DIVIDE ( [Freight], [Orders] )
+Seller orders = SUM ( fact_seller_monthly[orders] )
+```
+
+### 9.2. Ngưỡng của các measure `Color …` mới
+
+```dax
+Color Late rate =           -- đỏ trên 10%, vàng trên 5%, xanh còn lại, xám khi trống
+VAR r = [Late rate]
+RETURN SWITCH ( TRUE (), ISBLANK ( r ), "#8A94A6", r * 100 > 10, "#D64545", r * 100 > 5, "#E0A100", "#2E9E6B" )
+
+Color Seller late rate =    -- cùng ngưỡng với Color Late rate
+VAR r = [Seller late rate]
+RETURN SWITCH ( TRUE (), ISBLANK ( r ), "#8A94A6", r * 100 > 10, "#D64545", r * 100 > 5, "#E0A100", "#2E9E6B" )
+
+Color MQL to won rate =     -- chỉ hai mức: đỏ khi dưới 5%, còn lại cam #C8742A (không có xanh)
+VAR r = [MQL to won rate]
+RETURN SWITCH ( TRUE (), ISBLANK ( r ), "#8A94A6", r * 100 < 5, "#D64545", "#C8742A" )
+```
+
+| Measure | Đỏ | Vàng | Xanh |
+| --- | --- | --- | --- |
+| `Color Late rate` | trên 10% | trên 5% | còn lại |
+| `Color Seller late rate` | trên 10% | trên 5% | còn lại |
+| `Color MQL to won rate` | dưới 5% (email 3,0%, other 2,7%, display 5,1% không đỏ, other_publicities 4,6% đỏ) | – | không có; màu cam `#C8742A` cho các kênh còn lại |
+
+### 9.3. Measure đã sửa công thức so với mục 1–4 (file tổng khác mô hình gốc)
+
+Bảy measure thêm nhánh `ISCROSSFILTERED` + `TREATAS` để slicer sản phẩm, vùng, trạng thái lọc đúng khi measure tính trên `fact_order_fulfillment` hoặc `fact_review` (vì `dim_product` chỉ nối với `fact_order_item`). Khi không có bộ lọc đó, kết quả bằng bản gốc, nên các giá trị kỳ vọng ở mục 7 không đổi:
+
+| Measure | Nhánh thêm |
+| --- | --- |
+| `On-time rate`, `Late rate` | `ISCROSSFILTERED ( dim_product )` → `TREATAS ( VALUES ( fact_order_item[order_id] ), fact_order_fulfillment[order_id] )` |
+| `Avg lead days`, `Avg promised days` | như trên, thêm `is_delivered = 1` |
+| `Reviews`, `Avg review`, `% negative` | `ISCROSSFILTERED` của `dim_product`, `dim_geography` hoặc `dim_order_status` → `TREATAS` sang `fact_review[order_id]` |
+
+Mẫu (`Late rate`):
+
+```dax
+Late rate =
+IF ( ISCROSSFILTERED ( dim_product ),
+    CALCULATE ( DIVIDE ( [Late orders], [Delivered orders] ),
+        TREATAS ( VALUES ( fact_order_item[order_id] ), fact_order_fulfillment[order_id] ) ),
+    DIVIDE ( [Late orders], [Delivered orders] ) )
+```
+
+Ngoài ra `Color Cancel rate` viết lại bằng `r * 100 > 2` thay cho `r > 0.02` (ngưỡng không đổi: đỏ trên 2%, vàng trên 1%); `GMV`, `Orders`, `Items` và các measure còn lại chỉ khác định dạng hiển thị (`formatString`, đơn vị K / M).
+
 ## Phụ lục: Giám sát ETL (dùng ở mục 3.3)
 Không có dashboard giám sát ETL. Các bảng `etl_log` vẫn được xuất CSV (`job_run`, `v_run_summary`, `v_dq_summary`, `v_rejected_summary`, `batch_metrics`, `fact_load_issue`) để dùng làm số liệu cho mục 3.3 của báo cáo (bảng kết quả nạp và giám sát). Nếu muốn xem trong Power BI, measure dưới đây tính tỷ lệ test đạt của lô mới nhất.
 

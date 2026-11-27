@@ -3,7 +3,7 @@
 Nội dung cho P13 dựng slide chương Dashboard (phần Người 4). Ngày lập: 28/11/2026.
 
 **Quy ước nguồn** (ghi cạnh mỗi số):
-- `[PBI]` đọc từ file tổng `powerbi/DB_nhom_19_half_done.pbix` (bản sao giải nén, định dạng PBIR; không sửa file gốc).
+- `[PBI]` đọc từ file tổng dạng PBIP `powerbi/_file_tong_pbip/DB_nhom_19_semi_final.pbip` (TMDL và PBIR; thư mục không commit). P13a đọc bản `half_done.pbix` (tên cũ); P13a2 đọc lại bản `semi_final`: số trang, visual, slicer không đổi.
 - `[SQL]` truy vấn kho `olist_dw` ngày 28/11/2026.
 - `[DBx §n]` mục n của `huong-dan/dashboards/DBx.md`.
 - `[MEAS]` `powerbi/measures.md` hoặc `_Measures.tmdl`.
@@ -62,7 +62,7 @@ Liên kết vẽ trên sơ đồ:
 - Mũi tên hai chiều **điều hướng** giữa D1–D4 (nút `PageNavigation` trên thanh tiêu đề), thêm nút sang D8 (chương 5).
 - Mũi tên từ thanh mô hình dùng chung lên cả 4 khối: "một mô hình, cùng một định nghĩa KPI".
 
-Thanh dưới cùng: "Mô hình dùng chung: 46 bảng, 33 quan hệ, 76 measure" (số mô hình gốc `powerbi/olist_base`; file tổng có thêm, xem mục D).
+Thanh dưới cùng: "Mô hình dùng chung: 47 bảng, 35 quan hệ, 99 measure" (số của file tổng; mô hình gốc `powerbi/olist_base` là 46 / 33 / 76, xem mục D).
 
 Ghi chú vẽ: dạng sơ đồ cấu trúc (khối và liên kết), không vẽ thành luồng dữ liệu. Không có đường đỏ. Tên loại phân tích viết ngay trong khối vì thầy hay bắt lỗi "không nêu loại phân tích".
 
@@ -98,15 +98,15 @@ Số thẻ và biểu đồ thực tế theo trang: DB1 Tổng quan 5 thẻ + 4 
 
 ## D. Mô hình Power BI
 
-| Thành phần | Mô hình gốc (`powerbi/olist_base`, trong repo) | File tổng `.pbix` | Nguồn |
+| Thành phần | Mô hình gốc (`powerbi/olist_base`, trong repo) | File tổng (PBIP `semi_final`) | Nguồn |
 | --- | ---: | ---: | --- |
-| Bảng | **46** (1 bảng measure `_Measures`, dim, fact, bảng `v_*` từ mart) | **47**: thêm `DimState` (dùng ở D8 và thẻ bang của DB4 chi tiết seller) | TMDL; `DiagramLayout` của file tổng |
-| Quan hệ | **33** (23 hoạt động, 10 không hoạt động) | [__] (DataModel nén, không đọc được; ít nhất 33) | `relationships.tmdl` |
-| Measure | **76** | **ít nhất 93**: 76 + 17 measure chỉ có trong file tổng (xem dưới) | TMDL; tham chiếu trong báo cáo của file tổng |
+| Bảng | **46** (1 bảng measure `_Measures`, dim, fact, bảng `v_*` từ mart) | **47**: thêm `DimState` (bảng tính toán từ `fact_state_year`; dùng ở D8 và thẻ bang của DB4 chi tiết seller) | `definition/tables/*.tmdl` |
+| Quan hệ | **33** (23 hoạt động, 10 không hoạt động) | **35** (25 hoạt động, 10 không hoạt động): thêm 2 quan hệ tới `DimState` | `relationships.tmdl` |
+| Measure | **76** | **100**, trong đó 99 có công thức (24 measure thêm, 1 trong số đó là measure rỗng tên `Measure` nên xoá) | `_Measures.tmdl` |
 
-17 measure có trong file tổng nhưng **không có** trong repo (suy từ tham chiếu của các visual; công thức không đọc được): `KPI GMV`, `KPI Orders`, `KPI AOV` mỗi cái kèm `… prev`, `… delta`, `… color` (12 measure cho 3 thẻ KPI DB1), `Color Late rate`, `Color MQL to won rate`, `Color Seller late rate`, `DB3 bang đang xem`, `Freight per order`. Số measure cuối cùng `[__]`: cần đếm trong Power BI (Model view hoặc Tabular Editor) khi nhóm chốt file tổng.
+24 measure thêm ở file tổng (công thức ghi ở `powerbi/measures.md` mục 9): 13 measure cho ba thẻ KPI của DB1 (`KPI GMV`, `KPI Orders`, `KPI AOV`, mỗi thẻ kèm `prev`, `delta`, `color`, riêng Orders có thêm `KPI Orders n` là số thô), `Orders last month`, `AOV last month`, `GMV per normal day`, `Color holiday`, `Color Late rate`, `Color Seller late rate`, `Color MQL to won rate`, `DB3 bang đang xem`, `Freight per order`, `Seller orders` và `Measure` (rỗng). Bảy measure cũ (`On-time rate`, `Late rate`, `Avg lead days`, `Avg promised days`, `Reviews`, `Avg review`, `% negative`) được sửa để slicer sản phẩm và vùng lọc đúng (nhánh `TREATAS`); giá trị khi không lọc không đổi.
 
-Khuyến nghị cho slide 3: dùng số mô hình gốc (46 bảng, 33 quan hệ, 76 measure), thêm chú thích nhỏ "file tổng bổ sung `DimState` và các measure KPI / màu"; đổi sang số của file tổng khi đã đếm được.
+Số cho slide 3 (đếm từ PBIP ngày 28/11/2026): **47 bảng, 35 quan hệ, 99 measure có công thức**. Chú thích nhỏ: "mô hình gốc 46 bảng, 33 quan hệ, 76 measure; file tổng thêm bảng `DimState` và các measure KPI, màu".
 
 Role-playing date (slide 6, Lướt): mỗi fact có một quan hệ ngày **hoạt động** (ngày mua) và các quan hệ **không hoạt động** (ngày giao, ngày chốt, hạn giao…); muốn tính theo ngày khác thì gọi `USERELATIONSHIP` trong `CALCULATE`, vẫn chỉ một bảng `dim_date`. [MEAS]
 
@@ -123,6 +123,6 @@ CALCULATE ( [Won deals],
 Ghi chú nói: 10 quan hệ không hoạt động chính là các "ngày thứ hai" này; nhờ vậy không có đường đi mơ hồ (ambiguous path). [`huong-dan/04-cau-hoi-van-dap.md` Q36]
 
 ## Việc còn mở của file này
-- `[__]` số quan hệ và số measure cuối của file tổng.
+- Số bảng, quan hệ, measure của file tổng đã chốt theo PBIP `semi_final` (47 / 35 / 99); đếm lại nếu nhóm sửa tiếp.
 - Ảnh `4_mo_hinh_power_bi.png` (Model view) chưa có: xem `danh-sach-anh-can-chup.md`.
 - DB4 chưa có trang tooltip `Tooltip_Kenh` (hướng dẫn `DB4.md` có): nếu nhóm bổ sung thì cập nhật cột Tooltip của bảng A (DB4: 1, cộng 5).
