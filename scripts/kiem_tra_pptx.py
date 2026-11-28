@@ -123,6 +123,21 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
         for sh in body:
             if sh.has_text_frame and sh.text_frame.text.strip().lower().rstrip(".") == title_txt:
                 add(err, n, sid, "thân slide trùng tiêu đề")
+        # P13e: empty lower half, small picture, draft words
+        if sid not in ("pl-007", "pl-008", "pl-009", "pl-010"):
+            bottoms = [(sh.top + sh.height) / IN for sh in body if not sh.name.startswith("Chú thích")]
+            if bottoms and max(bottoms) < 0.6 * SH:
+                add(warn, n, sid, "nửa dưới trống: đáy nội dung thấp nhất %.1f in (< %.1f in)" % (max(bottoms), 0.6 * SH))
+            pics_ = [sh for sh in body if sh.shape_type == 13]
+            if len(pics_) == 1 and pics_[0].width / IN < 0.5 * SW and pics_[0].height / IN < 0.55 * SH:
+                add(warn, n, sid, "hình nhỏ: %.1f × %.1f in" % (pics_[0].width / IN, pics_[0].height / IN))
+            if len(pics_) == 1 and not any(sh.has_table for sh in body):
+                pw, ph = pics_[0].width / IN, pics_[0].height / IN
+                has_kl_ = any(p_.placeholder_format.idx == 113 for p_ in sl.placeholders)
+                if pw < 0.85 * 12.133 and ph < 0.8 * (4.5 if has_kl_ else 5.1):
+                    add(warn, n, sid, "hình chưa đủ to: %.1f × %.1f in (cần rộng ≥ 85%% hoặc cao ≥ 80%% vùng nội dung)" % (pw, ph))
+        for m in re.finditer(r"nháp|draft|todo", re.sub(r"\[__[^\]]*\]", "", vis), re.I):
+            add(warn, n, sid, "chữ nháp trên slide: " + m.group(0))
         # picture share of the content area (0.6..12.73 x 1.55..6.15 in), grid of 0.1 in
         pics = [sh for sh in body if sh.shape_type == 13]
         if pics and not any(sh.has_table for sh in body):
@@ -249,7 +264,7 @@ for k in ("Phú", "Người 1", "Người 2", "Người 3", "Người 4"):
     lines.append("- %s: %d" % (k, person_ph.get(k, 0)))
 lines += ["", "## Khung chờ ảnh (thả file đúng tên vào `slides-pptx/anh-dashboard/` hoặc đường dẫn trong khung)", ""] + ["- `%s`" % w for w in wait]
 lines += ["", "## Lỗi", ""] + (["- " + e for e in err] or ["(không)"])
-lines += ["", "## Cảnh báo (%d, hiện tối đa 60)" % len(warn), ""] + ["- " + w for w in warn[:60]]
+lines += ["", "## Cảnh báo (%d, hiện tối đa 400)" % len(warn), ""] + ["- " + w for w in warn[:400]]
 (SP / "_kiem_tra.md").write_text("\n".join(lines), encoding="utf-8")
 print("\n".join(lines[:22]))
 print("... chi tiết: slides-pptx/_kiem_tra.md")

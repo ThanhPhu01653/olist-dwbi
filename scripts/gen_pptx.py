@@ -298,9 +298,12 @@ def split_rows(head, rows, ws, pt, max_h):
     return chunks or [[]]
 
 
-def draw_table(sl, x, y, w, head, rows, pt=14, hl_first_col=False, center_cols=(), col_fill=None, name="Bảng", sid=""):
+def draw_table(sl, x, y, w, head, rows, pt=14, hl_first_col=False, center_cols=(), col_fill=None, name="Bảng", sid="", stretch_to=None, cell_fill=None):
     ws = col_widths(head, rows, w, pt)
     hh, rhs = row_heights(head, rows, ws, pt)
+    if stretch_to and rows:
+        extra = min(max(0.0, stretch_to - hh - sum(rhs)) / (len(rows) + 1), 0.5)
+        hh, rhs = hh + extra, [r_ + extra for r_ in rhs]
     gf = sl.shapes.add_table(len(rows) + 1, len(head), Inches(x), Inches(y), Inches(w), Inches(hh + sum(rhs)))
     gf.name = name
     tbl = gf.table
@@ -322,6 +325,8 @@ def draw_table(sl, x, y, w, head, rows, pt=14, hl_first_col=False, center_cols=(
             fill = "FDF0DA" if i % 2 == 0 else None
             if col_fill and j in col_fill:
                 fill = col_fill[j]
+            if cell_fill and (i - 1, j) in cell_fill:
+                fill = cell_fill[(i - 1, j)]
             set_cell(tbl.cell(i, j), R(v, sid), pt, bold=(j == 0 and hl_first_col), fill=fill, align=PP_ALIGN.CENTER if j in center_cols else PP_ALIGN.LEFT)
             cell_border(tbl.cell(i, j))
     return gf, hh + sum(rhs)
@@ -603,7 +608,7 @@ def r_cam_on(deck, s, c):
     return sl
 
 
-def bullets_block(sl, x, y, w, h, items, pt=18, color=None, bold_nums=False):
+def bullets_block(sl, x, y, w, h, items, pt=18, color=None, bold_nums=False, space_pt=8):
     """Draw bullets; returns height used."""
     tb = sl.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
@@ -611,7 +616,7 @@ def bullets_block(sl, x, y, w, h, items, pt=18, color=None, bold_nums=False):
     tf.margin_left = Inches(0.05)
     for i, it in enumerate(items):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.space_after = Pt(8)
+        p.space_after = Pt(space_pt)
         pPr = p._p.get_or_add_pPr()
         pPr.set("marL", str(int(Inches(0.28))))
         pPr.set("indent", str(-int(Inches(0.28))))
@@ -648,7 +653,12 @@ def r_text(deck, s, c, bullets, tail_kl=True):
     has_kl = bool(c.get("ket_luan_final"))
     lay = "PHU_LUC" if s["phu_luc"] else ("NOI_DUNG_KL" if has_kl else "NOI_DUNG")
     x, y, w, h = area(has_kl and not s["phu_luc"])
-    chunks = chunk_bullets(bullets, w, 18, h - 0.2) or [[]]
+    pt = 18
+    for cand in (24, 22, 20):
+        if len(chunk_bullets(bullets, w, cand, h * 0.8)) == 1:
+            pt = cand
+            break
+    chunks = chunk_bullets(bullets, w, pt, h - 0.2) or [[]]
     out = []
     for k, ch in enumerate(chunks):
         sx = dict(s)
@@ -656,7 +666,9 @@ def r_text(deck, s, c, bullets, tail_kl=True):
         sx["_parts"], sx["_k"] = len(chunks), k
         sl, n = frame(deck, sx, c, lay, has_kl)
         drop_ph(n, "noi_dung")
-        bullets_block(sl, x, y + 0.1, w, h, ch)
+        used_text = sum(text_h(it, w - 0.4, pt) for it in ch)
+        sp = max(8, min(30, (0.64 * h - used_text) / max(1, len(ch)) * 72)) if len(chunks) == 1 else 8   # spread so the block covers about two thirds
+        bullets_block(sl, x, y + 0.1, w, h, ch, pt, space_pt=sp)
         add_source_and_notes(deck, sl, s, c)
         out.append(sl)
     return out
@@ -668,7 +680,7 @@ def right_panel(sl, x, y, w, h, items, pt=18):
     return box
 
 
-DENSE = ("kien_truc", "erd", "erd_mapping", "so_do", "heatmap", "chieu_khai_niem", "pipeline", "bpmn", "mindmap", "hinh", "anh_cong_cu")
+DENSE = ("kien_truc", "erd", "erd_mapping", "so_do", "heatmap", "chieu_khai_niem", "pipeline", "bpmn", "mindmap", "hinh", "anh_cong_cu", "nhanh_taxonomy", "cay_taxonomy")
 
 
 def img_mode(s, text):
@@ -726,14 +738,16 @@ def r_cards(deck, s, c, cards, bullets=None):
     k = len(cards)
     gap = 0.3
     w = (12.133 - gap * (k - 1)) / k
-    big = 44 if k <= 4 else 36
+    tall = not bullets
+    big = (54 if tall else 44) if k <= 4 else 36
+    ch = 3.5 if tall else 2.15
     for i, cd in enumerate(cards):
         x = 0.6 + i * (w + gap)
-        add_box(sl, x, 1.8, w, 2.15, fill="F4F0FB")
+        add_box(sl, x, 1.8, w, ch, fill="F4F0FB")
         add_box(sl, x + 0.35, 1.8, w - 0.7, 0.07, fill="F2C46D" if i % 2 else "6F55A8", shape=MSO_SHAPE.RECTANGLE)
         so = R(cd["so"], s["id"])
-        add_text(sl, x, 2.0, w, 0.85, so, big if len(so) < 9 else 32, True, C["chu_dam"], PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-        add_text(sl, x + 0.1, 2.95, w - 0.2, 0.95, R(cd["nhan"], s["id"]), 18, False, GREY, PP_ALIGN.CENTER)
+        add_text(sl, x, 2.0, w, 0.85 + (0.8 if tall else 0), so, (big if len(so) <= 5 or not tall else (44 if len(so) <= 8 else 32)) if len(so) < 9 else 32, True, C["chu_dam"], PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+        add_text(sl, x + 0.1, 2.95 + (0.95 if tall else 0), w - 0.2, 0.95 + (0.5 if tall else 0), R(cd["nhan"], s["id"]), 20 if tall else 18, False, GREY, PP_ALIGN.CENTER)
     if bullets:
         bullets_block(sl, 0.6, 4.15, 12.133, 1.9 if has_kl else 2.6, [R(b, s["id"]) for b in bullets])
     add_source_and_notes(deck, sl, s, c)
@@ -759,7 +773,7 @@ def r_table(deck, s, c, t, img_tok=None):
         relaxed = split_rows(head, rows, ws, 14, h + (0.15 if has_kl else 0.45) - 0.15)
         if len(relaxed) < len(chunks):
             chunks = relaxed
-        elif len(chunks[-1]) <= 2 and len(chunks) == 2:
+        elif len(chunks) == 2:
             half = (len(rows) + 1) // 2
             chunks = [rows[:half], rows[half:]]
     out = []
@@ -769,7 +783,8 @@ def r_table(deck, s, c, t, img_tok=None):
         sx["_parts"], sx["_k"] = len(chunks), k
         sl, n = frame(deck, sx, c, lay, has_kl)
         drop_ph(n, "noi_dung")
-        draw_table(sl, x, y + 0.05, w, head, ch, pt, hl_first_col=True, center_cols=(1, 2, 3, 4) if c.get("cols_center") else (), sid=s["id"])
+        draw_table(sl, x, y + 0.05, w, head, ch, pt, hl_first_col=True, center_cols=(1, 2, 3, 4) if c.get("cols_center") else (), sid=s["id"],
+                   stretch_to=0.72 * h)
         add_source_and_notes(deck, sl, s, c)
         out.append(sl)
     return out
@@ -799,7 +814,7 @@ def r_tables2(deck, s, c, tabs):
     for j, t in enumerate(tabs):
         w = ws[j]
         add_text(sl, x, 1.62, w, 0.34, t.get("title", ""), 14, True, C["tim_chu"], name="Tên bảng")
-        draw_table(sl, x, 1.98, w, t["head"], t["rows"], 14, hl_first_col=True, sid=s["id"])
+        draw_table(sl, x, 1.98, w, t["head"], t["rows"], 14, hl_first_col=True, sid=s["id"], stretch_to=3.0)
         x += w + 0.3
     add_source_and_notes(deck, sl, s, c)
     return [sl]
@@ -1090,6 +1105,65 @@ def r_img_table(deck, s, c, toks, t):
     return [sl]
 
 
+def r_truoc_sau(deck, s, c, tabs):
+    """Before table above, after table below; cells of the after table that changed are highlighted."""
+    has_kl = bool(c.get("ket_luan_final"))
+    sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
+    drop_ph(n, "noi_dung")
+    y = 1.6
+    before = tabs[0]
+    for j, t in enumerate(tabs[:2]):
+        add_text(sl, 0.6, y, 12.1, 0.36, t.get("title", ""), 16, True, C["tim_chu"], name="Tên bảng")
+        cf = None
+        if j == 1:
+            cf = {}
+            nb = len(before["head"])
+            for ri, r_a in enumerate(t["rows"]):
+                for ci in range(len(t["head"])):
+                    new_col = ci >= nb
+                    if new_col or (ri < len(before["rows"]) and r_a[ci] != before["rows"][ri][ci]):
+                        cf[(ri, ci)] = "FFF2CC"
+        gf, hgt = draw_table(sl, 0.6, y + 0.4, 12.133, t["head"], t["rows"], 14, hl_first_col=True, sid=s["id"], cell_fill=cf)
+        y += 0.4 + hgt + 0.2
+    add_source_and_notes(deck, sl, s, c)
+    return [sl]
+
+
+def r_text_table(deck, s, c, bullets, t):
+    """Bullets on top, table below it filling the rest of the content area."""
+    has_kl = bool(c.get("ket_luan_final"))
+    sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
+    drop_ph(n, "noi_dung")
+    x, y, w, h = 0.6, 1.65, 12.133, (4.35 if has_kl else 5.0)
+    used = bullets_block(sl, x, y, w, 2.2, bullets, 18)
+    ty = y + used + 0.15
+    room = y + h - ty
+    head = [R(v, s["id"]) for v in t["head"]]
+    rows = [[R(v, s["id"]) for v in r] for r in t["rows"]]
+    pt = 16
+    ws = col_widths(head, rows, w, pt)
+    hh, rhs = row_heights(head, rows, ws, pt)
+    if hh + sum(rhs) > room:
+        pt = 14
+    draw_table(sl, x, ty, w, head, rows, pt, hl_first_col=True, sid=s["id"], stretch_to=room)
+    add_source_and_notes(deck, sl, s, c)
+    return [sl]
+
+
+def r_img_beside_table(deck, s, c, toks, t):
+    """Picture on the left (full content height), small table on the right."""
+    has_kl = bool(c.get("ket_luan_final"))
+    sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
+    drop_ph(n, "noi_dung")
+    H = 4.35 if has_kl else 5.0
+    put_image(sl, toks[0], 0.6, 1.65, 7.5, H, s["id"])
+    head = [R(v, s["id"]) for v in t["head"]]
+    rows = [[R(v, s["id"]) for v in r] for r in t["rows"]]
+    draw_table(sl, 8.35, 1.7, 4.38, head, rows, 14, hl_first_col=True, sid=s["id"], stretch_to=H * 0.85)
+    add_source_and_notes(deck, sl, s, c)
+    return [sl]
+
+
 def r_qr(deck, s, c, bullets, toks):
     has_kl = bool(c.get("ket_luan_final"))
     sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
@@ -1226,6 +1300,10 @@ def render(deck, s, c):
     if lay == "chart_nap":
         t = deck.nap_table
         return r_chart_nap(deck, s, c, t)
+    if lay == "bullets_bang" and c.get("table"):
+        return r_text_table(deck, s, c, bullets, c["table"])
+    if lay == "anh_canh_bang" and c.get("table") and toks:
+        return r_img_beside_table(deck, s, c, toks, c["table"])
     if lay == "anh_tren_bang" and c.get("table"):
         return r_img_table(deck, s, c, toks, c["table"])
     if c.get("code"):
@@ -1240,6 +1318,8 @@ def render(deck, s, c):
         if bc in ("bai_hoc_dong_danh_so", "bai_hoc", "vi_du") or len(c["steps"]) <= 3 and not toks and bc not in ("buoc_danh_so", "hop_code_dax", "di_sau_2"):
             return r_steps_rows(deck, s, c, c["steps"])
         return r_steps_boxes(deck, s, c, c["steps"], [t for t in toks] or None)
+    if lay == "truoc_sau" and c.get("tables"):
+        return r_truoc_sau(deck, s, c, c["tables"])
     if c.get("tables"):
         return r_tables2(deck, s, c, c["tables"])
     if c.get("cards"):

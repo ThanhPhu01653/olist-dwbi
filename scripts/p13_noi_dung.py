@@ -853,6 +853,9 @@ def build():
     apply_p13c(out)
     from p13d_noi_dung import apply_p13d
     apply_p13d(out, cl, tex_clean)
+    from p13e_noi_dung import apply_p13e
+    for x in apply_p13e(out):
+        print("ảnh:", x[0], "|", x[1], "->", x[2])
     for v in out.values():
         v.pop("tieu_de", None)   # titles live in khung.yaml (P13d)
     return slides, out, src

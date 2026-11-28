@@ -1940,7 +1940,7 @@ slides:
   tieu_de: Mô hình logic
   bo_cuc: erd
   y: ''
-  hinh: figures/3-5_data_model_logic.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/bao-cao/3-5_data_model_logic.png
   ket_luan: ''
   ghi_chu: ''
   nguoi: Người 3
@@ -2005,9 +2005,9 @@ slides:
   phan: 2
   muc_nho: 3.5 Data model OLAP
   tieu_de: Data mart
-  bo_cuc: bang
+  bo_cuc: hinh
   y: Sơ đồ
-  hinh: figures/3-5_data_mart.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/bao-cao/3-5_data_mart.png
   ket_luan: ''
   ghi_chu: ''
   nguoi: Người 3
@@ -3550,7 +3550,7 @@ slides:
 - id: pl-018
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Container và healthcheck
+  tieu_de: Hạ tầng và healthcheck
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3618,7 +3618,7 @@ slides:
 - id: pl-022
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Spark UI
+  tieu_de: Spark UI – Streaming
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3632,6 +3632,22 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: Spark UI ghi lại hai lô dồn việc 20.000 dòng và 448 job
+- id: pl-022b
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: Spark UI – Jobs
+  bo_cuc: phu_luc
+  y: ''
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Phú
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: slides/sections/99-du-phong.tex (frame 22)
+  trang_thai: du
+  phu_luc: true
 - id: pl-023
   phan: 9
   muc_nho: Phụ lục
@@ -3737,7 +3753,7 @@ slides:
 - id: pl-029
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Kiểm thử ba lớp
+  tieu_de: Kiểm thử ba lớp và kiểm thử API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3771,7 +3787,7 @@ slides:
 - id: pl-031
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Collector thử lại
+  tieu_de: Collector và landing zone của API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3785,23 +3801,6 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: Collector thử lại tối đa 5 lần, chờ tăng dần từ 1,5 đến 12 giây
-- id: pl-032
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Landing zone của API
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 32)
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 'Thu thập API: landing zone 69 lời gọi, 48.016 bản ghi'
 - id: pl-033
   phan: 9
   muc_nho: Phụ lục
@@ -3887,23 +3886,6 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: 'Phân tích API (tuỳ chọn): mưa và giao trễ'
-- id: pl-038
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Kiểm thử mở rộng API
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 38)
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 20 phép kiểm thử SQL mới và 18 test pytest đều đạt
 - id: pl-040
   phan: 9
   muc_nho: Phụ lục
@@ -3975,7 +3957,7 @@ slides:
 - id: pl-067
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Before – After: products, sellers'
+  tieu_de: 'Before – After: products'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3989,10 +3971,26 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: 'Before – after: sản phẩm và seller'
+- id: pl-067b
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: 'Before – After: sellers'
+  bo_cuc: phu_luc
+  y: ''
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: slides/sections/99-du-phong.tex (frame 67)
+  trang_thai: du
+  phu_luc: true
 - id: pl-068
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Before – After: mql, closed_deals'
+  tieu_de: 'Before – After: mql'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4006,6 +4004,22 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: 'Before – after: MQL và deal có giá trị trống'
+- id: pl-068b
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: 'Before – After: closed_deals'
+  bo_cuc: phu_luc
+  y: ''
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: slides/sections/99-du-phong.tex (frame 68)
+  trang_thai: du
+  phu_luc: true
 - id: pl-069
   phan: 9
   muc_nho: Phụ lục
@@ -4191,7 +4205,7 @@ slides:
 - id: pl-086
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: DB1 – Tình huống sử dụng
+  tieu_de: Tình huống sử dụng dashboard
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4205,57 +4219,6 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: 'DB1 – Tình huống: ban điều hành hỏi gì'
-- id: pl-087
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB2 – Tình huống sử dụng
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 87)
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 'DB2 – Tình huống: vận hành và chăm sóc khách'
-- id: pl-088
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB3 – Tình huống sử dụng
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 88)
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 'DB3 – Tình huống: địa lý và phí vận chuyển'
-- id: pl-089
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB4 – Tình huống sử dụng
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 89)
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 'DB4 – Tình huống: thu hút và hiệu quả seller'
 - id: pl-091
   phan: 9
   muc_nho: Phụ lục
@@ -4409,20 +4372,3 @@ slides:
   trang_thai: du
   phu_luc: true
   tieu_de_goc: 'MCA: bản đồ giao trễ, review, vùng khách, trạng thái'
-- id: pl-101
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Checklist dashboard
-  bo_cuc: anh_dashboard
-  y: bảng rút gọn 12 dòng × 4 cột, chọn từ 18 dòng của mục B (bỏ Số lượng, Thanh tiêu đề, Theme, Bộ lọc InWindow, Tiêu đề đồ thị, Menu)
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 4
-  cach: Lướt
-  giay: 0
-  muc_bc: 4.1.7
-  nguon: 'slides-pptx/nop/Nguoi-4/08-publish-checklist.md (slide 3); số: [PBI]'
-  trang_thai: du
-  phu_luc: true
-  tieu_de_goc: 'Checklist dashboard: đủ dự báo, Key Influencers, drill-through'
