@@ -1,115 +1,206 @@
-# P13 – Chuyển bộ slide sang PowerPoint (.pptx) theo khung slide mới
+# P13 – Dựng bộ slide PowerPoint (.pptx) từ bài nhóm đã gửi
 
-Làm trên nhánh `phase/P13`, commit sau từng bước. Xong thì merge vào `main` và push. **Không xoá** `slides/` (bộ Beamer) và `report/` (báo cáo LaTeX vẫn giữ nguyên).
+Làm trên nhánh `phase/P13`, commit sau từng bước. Xong thì merge vào `main`. Không push nếu chưa được bảo.
 
-## Bối cảnh và quyết định của Phú
-- **Bỏ mẫu Beamer.** Bộ thuyết trình làm bằng **PowerPoint (.pptx)**, do script sinh ra từ repo. Thành viên không sửa file nữa, chỉ gửi **ảnh và nội dung** cho Phú.
-- **Khung slide:** theo `attach/huong-dan-lam-slide.md` (6 phần, công thức số slide, ba mức Nói kỹ / Vừa / Lướt, bảng khung slide mục 7, checklist mục 6). Đây là hướng dẫn phương pháp của nhóm khác: chỉ dùng cách làm, **không chép** câu chữ, ví dụ hay số liệu Synthea trong đó.
-- **Nội dung: tạo nội dung mới** bằng cách kết hợp ba nguồn:
-  1. nội dung đã kiểm trong `slides/sections/*.tex` (tiêu đề, `\KetLuan`, gạch đầu dòng, bảng, hình, `\note`), cùng handoff và báo cáo;
-  2. khung slide và yêu cầu trong `attach/huong-dan-lam-slide.md`;
-  3. ảnh và nội dung thành viên gửi về `slides-pptx/nop/` (bước 2).
+**Không xoá** `slides/` (bộ Beamer cũ) và `report/` (báo cáo LaTeX vẫn dùng cho giai đoạn 2).
 
-  Viết lại câu chữ cho hợp khổ PowerPoint và cách nói, nhưng **mọi con số lấy từ số liệu chốt**, không tự đổi.
-- **Giao diện đã có sẵn, không thiết kế lại.** Tím pastel (`7E66B8` nền, `6F55A8` chữ nhấn, `3A2C5E` chữ đậm) nhấn vàng pastel (`F2C46D`). Bố cục thoáng, tham khảo cách trình bày của nhóm 5 nhưng màu và chi tiết khác hẳn:
-  - `slides-pptx/template/Olist_Nhom19_template.pptx`: 9 layout BIA, CHUYEN_PHAN, NOI_DUNG, NOI_DUNG_KL, HINH, HINH_KL, HAI_COT_KL, PHU_LUC, CAM_ON. Placeholder `muc` (góc trên phải), `tieu_de`, `noi_dung`/`cot_trai`, `chu_thich`, `ket_luan`, `phan` (chân trang trái, ví dụ "Phần 1 · Khảo sát");
-  - `layout_spec.json`: tên và `idx` placeholder, vùng tự do để đặt hình, bảng, thẻ, cùng màu và cỡ chữ;
-  - `Olist_Nhom19_giao_dien_mau.pptx` và `.pdf`: 12 slide mẫu gồm bìa, thành viên (viên số), mục lục 5 thẻ, chuyển phần, nội dung + hộp tối điểm nhấn, sơ đồ bằng shape, hình + chú thích, bảng, thẻ số, hộp code DAX, phụ lục, cảm ơn.
+**Thứ tự chạy:**
+1. P13a: sinh nội dung Người 4;
+2. P14: bản nháp bài học;
+3. P13 (prompt này).
 
-  `gen_pptx.py` làm như sau:
-  - mở template bằng python-pptx, thêm slide theo tên layout, điền placeholder theo `idx`;
-  - hình, bảng, thẻ, sơ đồ đặt vào vùng tự do trong spec, **vẽ giống hệt file mẫu** (màu, bo góc, cỡ chữ);
-  - nội dung dài hơn vùng thì tách slide, không thu nhỏ chữ.
+P13 **dừng sau bước 1** để nhóm duyệt khung. Sau đó mới làm bước 2–4.
 
-  Muốn đổi giao diện thì sửa `build.js`, rồi chạy lần lượt `python make_shapes.py`, `node build.js`, `python fix_names.py`. Không sửa tay file template.
-- **Thời lượng: 30–35 phút** (khung md ghi 30–45). Tính theo công thức của khung: Nói kỹ 30 s, Vừa 12 s, Lướt 4 s, demo khoảng 120 s. Nếu vượt thì chuyển Vừa → Lướt, hoặc đưa sang phụ lục.
-- **Lỗi hiện tại phải tránh:** chữ trong hình bị răng cưa khi chiếu hoặc phóng to (ví dụ sơ đồ "Quy trình thu hút seller", vì hình raster bị phóng). Mục 3 bên dưới đặt quy tắc chống lỗi này.
+---
 
-## Chỗ khung mới mâu thuẫn với những gì nhóm đã chốt: giữ cách của nhóm
-- **Tương quan giữa các measure:** dùng **Spearman** (P12c, đã giải thích vì sao không dùng Pearson), không đổi sang Pearson.
-- **Dashboard:** mỗi dashboard **1 trang** (P12f), cộng trang drill-through hoặc tooltip ẩn. Mỗi dashboard trong slide có các khối Ảnh dashboard, Câu chuyện, Phát hiện và khuyến nghị, DAX chính.
-- **Chủ đề mở rộng:** nhóm có **hai** phần, Lakehouse (5.1) và Thu thập API (5.2), cùng D8. Giữ cả hai trong phần 4 của khung, mỗi phần theo khung chung (lý thuyết → thiết kế → triển khai → thử nghiệm → so sánh → đánh giá), gọn hơn gợi ý 15–25 slide của khung.
-- **Tiêu đề:** tên mục theo checklist của thầy + kết luận ngắn (≤ 65 ký tự, quy tắc R1 cũ). Tiêu đề biểu đồ là cụm danh từ có đơn vị, **không đặt dạng câu hỏi**.
-- **Chỉ nói cái lớn:** slide Lướt được phép nhiều, nhưng lỗi nhỏ và quyết định nhỏ vẫn để ở ghi chú hoặc phụ lục, không chiếm slide Nói kỹ.
+## 0. Bối cảnh và quyết định đã chốt
 
-## Bước 1 – Số liệu chốt và khung slide (nguồn duy nhất)
-1. **`slides-pptx/so-lieu-chot.xlsx`:** mỗi con số dùng trên slide là một dòng gồm mã (ví dụ `GMV_TOTAL`), giá trị, đơn vị, nguồn (handoff, truy vấn, script). Lấy từ handoff, `powerbi/measures.md` mục kỳ vọng và các bảng `report/tables/`.
-2. **`slides-pptx/khung.yaml`** (hoặc `.json`): mỗi slide một mục, gồm:
-   - `id`, `phan` (0–5), `muc_nho`, `tieu_de`, `y` (gạch đầu dòng hoặc bảng), `hinh`, `ket_luan`, `ghi_chu` (ghi chú người nói), `nguoi` (Phú, Người 1–4 theo phân công cũ), `cach` (Nói kỹ / Vừa / Lướt), `giay` (30 / 12 / 4), `muc_bc` (mục báo cáo), `trang_thai`.
-   - Con số trong chữ viết dạng `{GMV_TOTAL}` để lấy từ file số liệu chốt.
-   - Chuyển đổi từ `.tex` bằng script `scripts/tex_sang_khung.py` (đọc frame, `\KetLuan`, `itemize`, `BangTC`, `\HinhLon` / `\AnhChup` / `\khungchen`, `\note`), rồi sắp lại theo khung 6 phần.
-   - Frame của `99-du-phong.tex` thành **phụ lục** (cuối file, cách Lướt, không tính giờ).
-3. **Đối chiếu khung mới (mục 4 và checklist mục 6 của md) với nội dung đang có.** Mục nào còn thiếu thì thêm slide với `trang_thai: thieu`, nội dung `[__]` và người phụ trách. Ví dụ dự kiến:
-   - Thành viên và phân công; Mục tiêu đề tài;
-   - Trường dữ liệu từng bảng; Pareto ≥ 3; Before–After ≥ 4 bảng;
-   - Lựa chọn fact; Thuộc tính dẫn xuất; Chỉ mục và phân vùng; Cây KPI;
-   - Thao tác OLAP (4 ảnh); Đi sâu vấn đề (4 bước); Demo.
+- **Bỏ Beamer**, chuyển sang **.pptx do script sinh ra từ repo**. Thành viên không sửa file pptx, chỉ gửi **ảnh và nội dung**.
+- **Thời lượng 30–35 phút**, kể cả demo khoảng 2 phút. Tính theo ba mức:
+  - Nói kỹ: 30 giây;
+  - Vừa: 12 giây;
+  - Lướt: 4 giây.
 
-   Không bịa số. Số nào lấy được từ kho bằng truy vấn thì tính và thêm vào số liệu chốt, ghi nguồn.
-4. **Xuất `slides-pptx/khung.xlsx`** (bảng khung theo mục 7 của md): một dòng mỗi slide, có cột Trạng thái, `SUM` cột Giây, và tổng giờ theo phần.
+  Nếu vượt thì chuyển Vừa → Lướt, hoặc đưa sang phụ lục.
+- **Ảnh dashboard:** mọi ảnh dashboard (DB1–DB4, D8, gồm trang drill-through, tooltip, OLAP và đi sâu) **đều sẽ chụp lại** từ file tổng `powerbi/DB_nhom_19_half_done.pbix` sau khi nhóm góp ý xong.
+  - **Không dùng** ảnh dashboard cũ nào (`attach/Nguoi 2/ảnh/4_DB2_*`, `figures/human_takes/`, ảnh trong `TV1.docx`, ảnh trong `slides/`…). Chỉ dùng chúng để hiểu bố cục.
+  - Mọi slide ảnh dashboard đặt **khung chờ** có tên file cố định, trỏ vào một thư mục duy nhất `slides-pptx/anh-dashboard/`. Tên file theo `slides-pptx/nop/Nguoi-4/danh-sach-anh-can-chup.md` (P13a sinh).
+  - Vòng tròn số trên slide *Câu chuyện* đặt theo toạ độ tỷ lệ %. Khi ảnh thật vào, vòng tròn vẫn đúng chỗ, nếu ảnh chụp cả trang và đúng khung 16:9.
+- **Giao diện có sẵn, không thiết kế lại** (mọi thứ nằm trong `slides-pptx/template/`):
+  - màu: tím pastel (`7E66B8` nền, `6F55A8` chữ nhấn, `3A2C5E` chữ đậm), nhấn vàng pastel `F2C46D`;
+  - `slides-pptx/template/Olist_Nhom19_template.pptx` có 9 layout: BIA, CHUYEN_PHAN, NOI_DUNG, NOI_DUNG_KL, HINH, HINH_KL, HAI_COT_KL, PHU_LUC, CAM_ON;
+  - placeholder: `muc`, `tieu_de`, `noi_dung` / `cot_trai`, `chu_thich`, `ket_luan`, `phan`;
+  - `layout_spec.json`: idx của placeholder, vùng tự do, màu, cỡ chữ;
+  - `assets/`: ảnh nền, panel, viên (pill), logo HUST, dùng lại khi vẽ;
+  - `Olist_Nhom19_giao_dien_mau.pptx` / `.pdf`: 12 slide mẫu (bìa, thành viên, mục lục 5 thẻ, chuyển phần, hộp điểm nhấn, sơ đồ shape, hình + chú thích, bảng, thẻ số, hộp code DAX, phụ lục, cảm ơn).
 
-## Bước 2 – Nhận bài nhóm đã nộp (chạy khi nhóm đã gửi đủ)
-Thành viên gửi ảnh và nội dung, Phú đặt vào `slides-pptx/nop/<Nguoi-1 … Nguoi-4>/`. Định dạng tự do: `.docx`, `.md`, `.txt`, `.pptx`, `.tex`, ảnh `.png`/`.jpg`.
-1. Đọc hết, lập bảng ghép trong handoff: file nào → slide nào trong `khung.yaml`; nội dung nào không khớp slide nào.
-2. **Câu chữ của thành viên:** giữ ý, sửa cho gọn theo quy tắc (tiêu đề ≤ 65 ký tự, chữ ≥ 18 pt).
-3. **Số liệu thành viên ghi:** đối chiếu với số liệu chốt.
-   - Lệch thì dùng số liệu chốt và liệt kê chỗ lệch cho Phú.
-   - Số mới chưa có trong số liệu chốt thì kiểm bằng truy vấn kho, đúng thì thêm vào.
-4. **Ảnh:**
-   - kiểm độ phân giải theo quy tắc mục 3;
-   - ảnh quá nhỏ hoặc mờ thì vẫn dùng, nhưng liệt kê để chụp lại;
-   - ảnh Power BI cắt bỏ viền và thanh công cụ.
-5. **Mục còn thiếu:**
-   - mục **tự làm được từ repo** thì tự làm, không chờ ai: trường dữ liệu từng bảng, bảng quan hệ khoá, dung lượng cập nhật mới, lựa chọn fact, thuộc tính dẫn xuất, xây `dim_date`, cây KPI, DAX cảnh báo (`SWITCH` trong `powerbi/measures.md`), thư viện measure, mapping;
-   - mục **chỉ người làm được** (ảnh Power BI, ảnh Excel ToolPak, bài học nhóm…) thì để `[__]` và liệt kê theo người.
+  Muốn đổi giao diện thì sửa `build.js` (hoặc `apply_theme.js` nếu chỉ đổi màu), rồi chạy `python make_shapes.py`, `node build.js`, `python fix_names.py`. Không sửa tay template.
+- **Phân công nói** (theo `huong-dan/phan-viec/README.md`):
 
-## Bước 3 – Sinh .pptx (`scripts/gen_pptx.py`, python-pptx trong `.venv`)
-**Khổ và chữ**
-- 16:9 (13,333 × 7,5 inch).
-- Font **Arial** (an toàn với tiếng Việt, máy chiếu nào cũng có).
-- Tiêu đề 28 pt, thân bài tối thiểu **18 pt**, bảng tối thiểu 14 pt, ghi nguồn 11 pt.
+  | Người | Phần nói |
+  | --- | --- |
+  | Phú | mở đầu, mở rộng (Lakehouse, API, D8), kết luận |
+  | Người 1 | khảo sát 2.1–2.3, DB1 |
+  | Người 2 | dữ liệu nguồn, ERD, khám phá dữ liệu, DB2 |
+  | Người 3 | kiến trúc, ETL, chiều khái niệm, data model, DB3 |
+  | Người 4 | phần Dashboard và bài học |
 
-**Layout:** dùng template (xem phần Bối cảnh). Khi sinh slide:
-- Ghi chú người nói vào **Notes** của slide.
-- Mục lục dạng thẻ; trang chuyển phần cho 5 phần.
-- Thẻ số và trước/sau vẽ giống file mẫu.
+  Ghi `nguoi` cho từng slide theo bảng này.
 
-**Chống răng cưa** (quan trọng, áp dụng cho mọi hình)
-- **Sơ đồ khối đơn giản** (≤ 12 khối, mũi tên, nhãn: quy trình, pipeline, phễu, kiến trúc tổng quan, data flow…): **vẽ bằng shape PowerPoint thật**, không dùng ảnh, để chữ sắc nét ở mọi mức phóng to và sửa tay được. Màu fact cam, dim xanh như quy ước.
-- **Biểu đồ dữ liệu** (matplotlib/R): vẽ lại bằng `scripts/slide_fig.py` với kích thước bằng đúng ô đặt trên slide pptx, **300 dpi**, antialias. Chữ sau khi đặt ≥ 12 pt. Không bao giờ phóng ảnh to hơn kích thước gốc. Script kiểm tra: số pixel ÷ kích thước đặt (inch) phải ≥ 250 ppi.
-- **Bảng:** bảng PowerPoint thật (dòng nhấn tô màu), không dùng ảnh bảng.
-- **Ảnh chụp** (Power BI, Spark UI, terminal…): đặt không vượt quá độ phân giải gốc. Ảnh quá nhỏ thì liệt kê để chụp lại, không phóng.
-- **Hình số thứ tự và chú thích** dưới mỗi hình ("Hình 3.4. …"). Mỗi biểu đồ có 1–2 câu nhận xét (thanh kết luận tính là một câu).
+## 1. Nguồn nội dung (đọc hết trước khi làm)
 
-**Thứ tự và phụ lục**
-- Đi theo `khung.yaml`.
-- Mục lục dạng thẻ ở đầu.
-- Trang chuyển phần cho 5 phần.
-- Phụ lục sau trang Cảm ơn.
+**Bài thành viên đã gửi.** Đọc thẳng trong `attach/`, không chuyển file đi:
 
-**Kết quả**
-- `slides-pptx/Olist_Nhom19.pptx` (không commit file `.pptx` nếu nặng hơn 20 MB; ghi đường dẫn vào handoff).
+| Người | Thư mục | Ghi chú |
+| --- | --- | --- |
+| Người 1 | `attach/Nguoi 1/`: `TV1.docx` (2.1 khảo sát → 2.3 KPI và cây phân tích dashboard, 15 hình nhúng) và các ảnh `3-2-*` (BPMN, BMC, cây nghiệp vụ, chủ điểm, cây yêu cầu) | Ảnh rời nét hơn ảnh trong docx thì dùng ảnh rời |
+| Người 2 | `attach/Nguoi 2/ảnh/`: taxonomy, data flow, ERD gạch chân, OLTP → OLAP, ToolPak (ảnh DB2 trong đó sẽ chụp lại, không dùng) | **Nội dung chữ sẽ bổ sung sau** (xem mục 6) |
+| Người 3 | `attach/Nguoi 3/goi-cho-Phu-nguoi3/`: đọc `00_DOC-TRUOC.md` trước. Dàn ý 39 slide ở `noi-dung/DAN-Y-SLIDE-NGUOI-3.md`, báo cáo ở `BAO-CAO-NGUOI-3.md`, hình ở `hinh/` (không dùng `hinh/bao-cao/` cho slide). Thư mục `dashboard/` (ảnh DB3) **chưa có** trong attach; ảnh DB3 sẽ chụp lại từ file tổng | Gói này đã rà soát ngày 27/11; số đã đối chiếu với kho |
+| Người 4 | `slides-pptx/nop/Nguoi-4/` (do P13a sinh) | |
+| Bài học | `slides-pptx/nop/bai-hoc/` (do P14 sinh) | Nhóm có thể đã sửa sau khi góp ý: dùng bản mới nhất |
+| Phú | `slides/sections/00-mo-dau.tex`, `04-mo-rong.tex`, `05-tong-ket.tex`, handoff P9, P10, `huong-dan/dashboards/D8.md` | Ảnh D8 cũng chụp lại: khung chờ `slides-pptx/anh-dashboard/4_D8_mot_trang.png` |
 
-## Bước 4 – Kiểm tra (bắt buộc)
+**Nguồn bổ trợ:** dùng khi bài thành viên thiếu, và để đối chiếu số.
+- `slides/sections/*.tex`: nội dung đã kiểm qua P12–P12g.
+- `handoff/`, `report/`, `huong-dan/dashboards/DBx.md`, `powerbi/measures.md`.
+
+**Khung phương pháp:** `attach/huong-dan-lam-slide.md`. Dùng cấu trúc 6 phần, công thức số slide, khung chi tiết mục 4, checklist mục 6. Đây là hướng dẫn của nhóm khác: chỉ học cách làm, không chép câu, ví dụ hay số liệu Synthea.
+
+**Cách trình bày tham khảo:** slide nhóm 5 (213 trang).
+- **Dùng bản trích sẵn** `attach/nhom5-tham-khao/`:
+  - `danh-sach-trang.md`: tiêu đề và dòng đầu của cả 213 trang;
+  - `xem-truoc-01.png` … `10.png`: 60 trang tiêu biểu, 6 trang mỗi ảnh, có ghi số trang. Mở từng ảnh để xem bố cục.
+- PDF gốc `attach/Slide_Nhom05_DW_BI.pdf` có thể không mở được trên máy này. Không cần mở khoá.
+- **Chỉ học cách trình bày**, không chép câu, số hay hình.
+- `attach/dont do this/` là ví dụ cần tránh (nhóm 11, 15 bị trừ điểm). Xem `checklist.jpg` và `diem.jpg` để biết vì sao.
+
+## 2. Học cách trình bày của nhóm 5 (áp dụng bằng giao diện tím của nhóm mình)
+
+Những điểm làm nên chất lượng bộ slide nhóm 5, cần làm tương đương:
+
+1. **Khung trang nhất quán:**
+   - tên nhóm ở góc trên trái, tiêu đề đậm căn trái;
+   - chân trang trái ghi "Phần N · tên phần", chân trang phải là viên số "x / tổng".
+
+   Template của mình đã có `muc`, `phan`. Thêm số trang dạng "x / tổng".
+2. **Mở đầu 4 slide:**
+   - bìa có chủ đề lớn và 2 viên "Thực hiện / Giảng viên";
+   - thành viên;
+   - mục lục 5 thẻ đánh số;
+   - mục tiêu (một hộp câu mục tiêu tổng quát + 5 thẻ icon).
+3. **Mỗi quy trình 2 slide:** sơ đồ BPMN (Nói kỹ), rồi bảng *Mô tả quy trình* (bước – dữ liệu sinh ra – KPI).
+4. **Bảng chủ điểm 3 cột** (chủ điểm | chỉ số | khía cạnh), rồi mỗi chủ điểm 1 slide Lướt.
+5. **Thẻ số lớn** cho quy mô:
+   - tổ chức giả định: bản đồ + 4 thẻ;
+   - quy mô dữ liệu;
+   - kết quả đạt được.
+6. **Slide EDA:** biểu đồ bên trái, 2–3 gạch đầu dòng có **số in đậm** bên phải.
+7. **Before–After:** ảnh trước/sau có shape khoanh, kèm danh sách "Các thay đổi". Ít nhất 4 bảng.
+8. **Kiến trúc:** các cột tầng tô màu, có logo công nghệ, ghi tên fact/dim/mart/dashboard cụ thể.
+9. **Bảng KPI:** các cột nhóm KPI tô màu khác nhau, mã KPI ngắn (V1, T1…).
+10. **Tổng quan dashboard:** lưới thẻ màu, mỗi thẻ có tên DB, câu hỏi in nghiêng, 3–4 gạch đầu dòng. Dưới cùng có viên tóm tắt (số DB, số measure, nguồn).
+11. **Mỗi dashboard 3–4 slide:**
+    - **ảnh** cả trang (Nói kỹ);
+    - **Câu chuyện:** hộp *Tình huống* có icon; ảnh dashboard đặt các **vòng tròn số 1–4** đè lên visual; cột phải là 4 phát hiện đánh số khớp vòng tròn;
+    - **Phát hiện và khuyến nghị:** hộp *Kết luận từ dashboard* (nhãn đậm → số → ý nghĩa), rồi hộp *Quyết định* nổi màu nhấn;
+    - **DAX chính:** hộp code nền tối bên trái, các bước gắn vào visual bên phải.
+12. **Phân tích đi sâu 4 slide:** cách dò → slicer → drill-through (3 ô nối mũi tên + "Cách thiết lập" 3 bước) → bảng *Phát hiện – Nguyên nhân – Hành động*.
+13. **Publish:** 4 bước đánh số; slide link + QR riêng.
+14. **Tổng kết:**
+    - 4 thẻ số kết quả, kèm một dải "Mở rộng";
+    - bảng đối chiếu yêu cầu;
+    - 5 mảng kiến thức;
+    - bài học dạng dòng đánh số (tiêu đề | chi tiết có số);
+    - hạn chế | hướng phát triển (2 cột);
+    - cảm ơn.
+
+Quy mô nhóm 5: 213 slide trong khoảng 40 phút (P0 4, P1 59, P2 86, P3 34, P4 22, P5 8). Phần lớn là slide Lướt.
+
+Mình có 30–35 phút: tính số slide theo công thức ở mục 3 của khung md, và kiểm giờ theo ba mức.
+
+## 3. Chỗ khác nhóm 5 hoặc khung md: giữ cách của nhóm mình
+- **Tương quan giữa các measure:** dùng Spearman (P12c), không dùng Pearson. Tương quan phân loại–phân loại: χ² → Cramér's V → Theil's U; OR giao trễ → review tiêu cực 16,3. MCA đưa vào phụ lục.
+- **Dashboard:** mỗi DB 1 trang (cộng trang drill-through, tooltip ẩn). DB1 giữ Forecast, DB2 giữ Key Influencers.
+- **Chủ đề mở rộng có hai phần:** Lakehouse (5.1) và Thu thập API (5.2) kèm D8. Mỗi phần theo khung: lý thuyết → thiết kế → triển khai → thử nghiệm → so sánh → đánh giá. Gọn hơn mức 15–25 slide khung gợi ý.
+- **Tiêu đề slide:** tên mục theo checklist của thầy + kết luận ngắn, ≤ 65 ký tự. Tiêu đề biểu đồ là cụm danh từ có đơn vị, không dùng dạng câu hỏi.
+- **Chỉ nói cái lớn:** lỗi nhỏ và quyết định nhỏ để ở ghi chú hoặc phụ lục.
+- **Phạm vi số:**
+  - slide có ảnh dashboard dùng số cửa sổ 01/2017–08/2018 và ghi rõ phạm vi;
+  - slide tổng quan kho dùng số toàn bộ dữ liệu (GMV 13.494.400,74; cửa sổ 13.449.529,68; 98.199 đơn).
+
+## Bước 1 – Số liệu chốt và khung slide (DỪNG sau bước này để nhóm duyệt)
+1. **`slides-pptx/so-lieu-chot.xlsx`:** mỗi con số trên slide là một dòng gồm mã (ví dụ `GMV_TOTAL`), giá trị, đơn vị, phạm vi (toàn bộ / cửa sổ), nguồn.
+   - Lấy từ handoff, `measures.md` (mục kỳ vọng), `report/tables/` và bài thành viên.
+   - **Số thành viên ghi** thì đối chiếu với nguồn. Lệch thì ghi cả hai số và đánh dấu.
+2. **`slides-pptx/khung.yaml`:** mỗi slide một mục, gồm các trường:
+   - `id`, `phan` (0–5), `muc_nho`, `tieu_de`;
+   - `bo_cuc`: tên mẫu trình bày ở mục 2 (ví dụ `cau_chuyen_dashboard`, `the_so`, `bpmn_mo_ta`);
+   - `y`, `hinh` (đường dẫn thật trong `attach/` hoặc `figures/`; chưa có thì `[__]` kèm tên file dự kiến), `ket_luan`, `ghi_chu`;
+   - `nguoi`, `cach`, `giay`, `muc_bc`, `nguon` (file thành viên nào);
+   - `trang_thai`: `du` / `thieu` / `cho_nguoi_2` / `cho_anh`.
+
+   Con số viết dạng `{MA}`. Phụ lục (từ `99-du-phong.tex`) để cuối file, cách Lướt, không tính giờ.
+3. **Ghép bài:** lập bảng *file thành viên → slide*.
+   - Nội dung thành viên không vào slide nào thì ghi lý do (trùng, quá chi tiết → phụ lục).
+   - Mục khung yêu cầu mà chưa ai gửi:
+     - **tự làm được từ repo** thì tự làm: trường dữ liệu từng bảng, bảng quan hệ khoá, dung lượng cập nhật mới, lựa chọn fact, thuộc tính dẫn xuất, `dim_date`, cây KPI, DAX cảnh báo, thư viện measure, mapping;
+     - **chỉ người làm được** thì để `[__]` và ghi tên người.
+4. **`slides-pptx/khung.xlsx`:** một dòng mỗi slide, có cột Trạng thái, SUM cột Giây, tổng phút theo phần và theo người.
+5. **Dừng.** Báo lại:
+   - số slide theo phần, theo mức và theo người, tổng phút;
+   - bảng ghép bài;
+   - chỗ số lệch;
+   - danh sách `[__]` theo người.
+
+## Bước 2 – Sinh .pptx (`scripts/gen_pptx.py`, python-pptx trong `.venv`)
+- Tách **nội dung** (`khung.yaml` + `so-lieu-chot.xlsx`) khỏi **dựng hình** (`gen_pptx.py`). Đổi ảnh hoặc sửa câu chữ thì chỉ chạy lại `gen_pptx.py`, không chạy lại cả P13.
+- `gen_pptx.py`:
+  - mở template, thêm slide theo layout, điền placeholder theo idx;
+  - vẽ mỗi `bo_cuc` ở mục 2 bằng một hàm riêng (thẻ số, câu chuyện dashboard có vòng tròn số, hộp quyết định, before–after, bảng KPI nhiều cột màu, lưới thẻ dashboard, đi sâu 3 ô mũi tên…), giống phong cách file mẫu;
+  - nội dung dài hơn vùng thì tách slide, **không thu nhỏ chữ**;
+  - ghi chú người nói vào Notes;
+  - **ảnh chưa có:** vẽ khung chờ có tên file. Khi thả file đúng tên vào thư mục ảnh rồi chạy lại, ảnh tự vào chỗ.
+- **Khổ và chữ:** 16:9 (13,333 × 7,5 inch), font Arial. Tiêu đề 28 pt, thân bài ≥ 18 pt, bảng ≥ 14 pt, nguồn 11 pt.
+- **Chống răng cưa:**
+  - **sơ đồ khối đơn giản** (≤ 12 khối) vẽ bằng shape thật: pipeline, phễu, data flow tổng quan, bản đồ bộ dashboard (theo `slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md`), cây KPI;
+  - **biểu đồ** vẽ lại bằng `scripts/slide_fig.py` đúng kích thước ô, 300 dpi;
+  - **bảng** là bảng PowerPoint thật;
+  - **ảnh chụp** không phóng vượt độ phân giải gốc. Ảnh dưới 250 ppi tại kích thước đặt thì vẫn đặt, nhưng liệt kê để chụp lại.
+  - Sơ đồ draw.io thành viên gửi dạng PNG: ưu tiên bản `drawio/slide/` hoặc PNG lớn nhất.
+- Mỗi hình có số và chú thích ("Hình 3.4. …"); mỗi biểu đồ có 1–2 câu nhận xét.
+- Kết quả: `slides-pptx/Olist_Nhom19.pptx`. Không commit nếu nặng hơn 20 MB; ghi đường dẫn vào handoff.
+
+## Bước 3 – Kiểm tra (bắt buộc)
 1. **`scripts/kiem_tra_pptx.py`:**
-   - mọi slide có tiêu đề ≤ 65 ký tự;
-   - không có chữ < 18 pt ở thân bài (bảng < 14 pt);
-   - không có shape nào ra ngoài slide hay chồng lên footer hoặc thanh tiêu đề;
-   - ước lượng tràn chữ theo số dòng × cỡ chữ;
-   - mọi ảnh ≥ 250 ppi tại kích thước đặt;
+   - tiêu đề ≤ 65 ký tự;
+   - thân bài ≥ 18 pt, bảng ≥ 14 pt;
+   - không có shape ra ngoài slide hay đè footer;
+   - ước lượng tràn chữ;
+   - ảnh ≥ 250 ppi;
    - không còn `{MA}` chưa thay;
    - đếm `[__]` theo người;
-   - tổng giờ theo công thức (Nói kỹ 30 s, Vừa 12 s, Lướt 4 s, demo khoảng 120 s) nằm trong **30–35 phút** (phụ lục không tính).
-2. **Xem bằng mắt:** nếu máy có LibreOffice (`soffice`) thì xuất PDF → PNG, ghép ảnh xem trước, rồi mở từng ảnh để kiểm tràn chữ, chữ răng cưa, bố cục. Nếu không có thì **dừng và báo Phú**, không tự cài phần mềm. Chỉ ghi lại danh sách trang cần Phú mở PowerPoint kiểm tra.
-3. Đối chiếu checklist mục 6 của md: bảng có / thiếu, kèm số slide.
+   - tổng giờ trong khoảng 30–35 phút (phụ lục không tính).
+2. **Xem bằng mắt:**
+   - có `soffice` thì xuất PDF → PNG, ghép ảnh xem trước, mở từng trang kiểm tra;
+   - không có thì dừng và báo, **không tự cài**.
+3. **Đối chiếu checklist** mục 6 của khung md và barem của thầy (`attach/chamdiem.jpg`, `attach/muctieu.jpg`): bảng có / thiếu, kèm số slide.
+4. **So với nhóm 5:** mỗi mẫu trình bày ở mục 2 đã có slide nào dùng. Mẫu nào chưa dùng thì nêu lý do.
+
+## Bước 4 – Cập nhật khi có thêm bài (chạy lại một phần)
+- **Người 2 gửi nội dung chữ** (sẽ đặt ở `attach/Nguoi 2/`): chỉ cập nhật các slide có `trang_thai: cho_nguoi_2` và số liệu liên quan, rồi chạy lại `gen_pptx.py` và kiểm tra. Không dựng lại slide của người khác.
+- **Ảnh dashboard chụp lại** (sau khi nhóm góp ý): thả ảnh đúng tên vào `slides-pptx/anh-dashboard/`, chạy lại `gen_pptx.py` và `kiem_tra_pptx.py`. Báo những khung chờ còn trống.
+- **Bài học sau góp ý:** cập nhật từ `slides-pptx/nop/bai-hoc/`.
 
 ## Kết thúc
-- Commit (không commit `attach/`), merge, push.
-- Handoff: `handoff/2026-11-26-P13-pptx.md`.
+- Commit (không commit `attach/`, `.pbix`, `.env`), rồi merge.
+- Handoff `handoff/2026-11-28-P13-pptx.md`.
+- Báo lại:
+  - số slide theo phần, mức, người; tổng phút;
+  - `[__]` theo người; chỗ số lệch;
+  - kết quả kiểm tra;
+  - 6–8 ảnh xem trước tiêu biểu: bìa, sơ đồ shape, câu chuyện dashboard, bảng KPI, thẻ số, bài học;
+  - chỗ khác nhóm 5 hoặc khung md và cách đã xử lý.
 
-Báo lại cho Phú:
-- số slide theo phần và theo mức (Nói kỹ / Vừa / Lướt), tổng phút;
-- danh sách slide còn `[__]` theo người, và chỗ số liệu thành viên lệch số liệu chốt;
-- kết quả kiểm tra;
-- 6–8 ảnh xem trước tiêu biểu: bìa, chuyển phần, sơ đồ shape, biểu đồ, bảng, ảnh dashboard;
-- những chỗ khung md mâu thuẫn với cách của nhóm và đã xử lý thế nào.
+## Tiết kiệm quota
+- Chạy **một lần** khi đủ bài; bổ sung sau thì dùng bước 4.
+- Việc máy móc (đọc docx, đếm, xuất PNG, kiểm tra) có thể giao cho model nhẹ hơn.
