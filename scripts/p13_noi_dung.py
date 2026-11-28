@@ -447,6 +447,198 @@ def parse_baihoc():
     return res
 
 
+TITLES_13C = {
+ "s0-02": "Thành viên nhóm 19",
+ "s0-04": "Mục tiêu: kho chạy được, 4 dashboard, 1 chủ đề mở rộng",
+ "s0-05": "{SRC_ROWS} dòng nguồn → {FACT_N} fact, {MART_VIEWS} view mart, 4 dashboard",
+ "s1-36": "Quy mô chi tiết (1/2): đơn, dòng hàng, thanh toán, review",
+ "s2-11": "Thống kê đặc trưng (Python): giá lệch phải, review lệch trái",
+ "s2-16": "Tương quan dim–fact: trễ kéo review từ {REVIEW_EARLY} xuống {REVIEW_L7}",
+ "s2-21": "Mùa vụ: đỉnh Black Friday {BF_DAY} BRL một ngày",
+ "s2-46": "Chiều khái niệm: phân cấp và số giá trị mỗi cấp",
+ "s2-60": "Hiệu năng: star nhanh hơn OLTP {BENCH_STAR}, tra cứu {BENCH_LOOKUP}",
+ "s2-61": "Dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây",
+ "s3-03": "Mô hình Power BI: một mô hình sao cho 4 dashboard",
+ "s3-06": "Mô hình: ngày giao, ngày chốt dùng USERELATIONSHIP",
+ "s3-08": "DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt",
+ "s3-10": "DB1 – Phát hiện và quyết định: Black Friday, Sudeste",
+ "s3-13": "DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày",
+ "s3-14": "DB2 – Key Influencers: giao trễ đứng đầu yếu tố tiêu cực",
+ "s3-19": "DB3 – Câu chuyện: Norte, Nordeste chịu phí 22–23%",
+ "s3-21": "DB3 – Phát hiện và quyết định: Norte, Nordeste, hàng nhỏ",
+ "s3-24": "DB4 – Câu chuyện: 8.000 MQL, 842 deal, 379 seller có đơn",
+ "s3-27": "DB4 – DAX chính: tỷ lệ chốt, seller trễ, cảnh báo mẫu nhỏ",
+ "s4-11": "Bài học: Silver thiếu {SILVER_MISSING} đơn mà log không báo",
+ "s3-29": "OLAP – Slice và dice: theo vùng, rồi vùng và cỡ hàng",
+ "s3-37": "Publish to web: bốn bước ra một liên kết công khai",
+ "s3-39": "Checklist dashboard: dự báo, Key Influencers, drill-through",
+ "s4-07": "Lakehouse: CDC bằng Debezium, {LAKE_SNAPSHOT} dòng snapshot",
+ "s4-15": "Lý thuyết: thu thập dữ liệu qua API và landing zone",
+ "s4-22": "Hướng mở rộng AI: đã dùng, Copilot, khai phá",
+ "s5-02": "Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa",
+ "pl-013": "Ba loại fact và hai kiểu SCD đủ cho bài toán",
+ "pl-018": "Hạ tầng: bảy container có healthcheck, Iceberg REST",
+ "pl-019": "Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn",
+ "pl-020": "Bảng Iceberg: tệp Parquet cộng metadata JSON trên MinIO",
+ "pl-024": "Lineage bốn tầng: 18 nguồn, 10 dimension, 6 fact, 4 mart",
+ "pl-025": "Đủ 27 bang: GMV/1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)",
+ "pl-027": "Thông lượng: nạp bù 2.100 sự kiện/giây, MERGE chỉ 241",
+ "pl-028": "RAM đỉnh khi chạy liên tục: Spark 1.534 trên 1.536 MiB",
+ "pl-029": "Kiểm thử ba lớp: 18 pytest, 71 dbt, đối soát 16 bảng",
+ "pl-033": "Staging giữ giá trị API; ODS ép kiểu, ghi dòng bị loại",
+ "pl-035": "Ghép luỹ kế: zip lên 96,3%, GMV lên 99,5% sau bốn tầng",
+}
+
+
+HAVE_CODE = """CREATE FUNCTION dw.haversine_km(lat1, lng1, lat2, lng2)
+RETURNS double precision LANGUAGE sql IMMUTABLE AS $$
+  SELECT 2 * 6371.0088 * asin(sqrt(least(1.0,
+         power(sin(radians(lat2 - lat1) / 2), 2)
+       + cos(radians(lat1)) * cos(radians(lat2))
+         * power(sin(radians(lng2 - lng1) / 2), 2))))
+$$;"""
+
+
+def apply_p13c(out):
+    """P13c: rewrite text that used to be cut with an ellipsis, move speaker scripts to the notes, fix content found while reviewing."""
+    def O(i):
+        return out.setdefault(i, {})
+
+    def setf(i, key, idx, field, new):
+        e = O(i)[key][idx]
+        e.setdefault(field + "_full", e[field])
+        e[field] = new
+
+    for k, v in TITLES_13C.items():
+        O(k)["tieu_de"] = v
+    # --- stories and findings (find / decision): shorter text on the slide, the full text stays in the notes
+    setf("s3-08", "find", 0, "nhan", "Hàng thẻ KPI: GMV, Orders, AOV")
+    setf("s3-08", "find", 1, "y", "GMV đỉnh 1.003.862 BRL (11/2017), +52,1% so với tháng trước; từ 03/2018 đi ngang 0,85–0,99 triệu")
+    setf("s3-08", "find", 3, "y", "Đúng hạn 93,2%, dưới mục tiêu 95%; 11/2017 còn 87,6%, 03/2018 còn 81,0%")
+    setf("s3-10", "find", 0, "so", "1.003.862 BRL tháng 11/2017, +52,1% so với tháng trước; ngày 24/11/2017 một ngày 152.654 BRL, gấp {BF_GMV_MULT} lần GMV TB các ngày còn lại của tháng")
+    O("s3-10")["decision_full"] = list(O("s3-10")["decision"])
+    O("s3-10")["decision"][0] = "Chuẩn bị tồn kho và vận chuyển trước Black Friday: một ngày gấp {BF_GMV_MULT} lần GMV TB các ngày còn lại của tháng."
+    setf("s3-13", "find", 0, "y", "Đúng hạn 93,2%; giao TB 12,5 ngày; review 4,09; tiêu cực {NEG_WINDOW}; khách quay lại 3,11%")
+    setf("s3-13", "find", 1, "y", "Olist hứa TB 24,3 ngày, giao 12,5 ngày; đúng hạn tụt 87,6% (11/2017) và 81,0% (03/2018)")
+    setf("s3-13", "find", 2, "y", "Điểm review 4,29 (giao sớm) → 1,70 (trễ trên 7 ngày); % tiêu cực 9,2% → 79,2%")
+    setf("s3-13", "find", 3, "y", "Giao trễ đứng đầu: khi tình trạng giao trễ = 1, khả năng review tiêu cực tăng 5,56 lần")
+    setf("s3-15", "find", 1, "so", "4,29 → 1,70 theo mức trễ; trễ chỉ 6,5% số review nhưng tạo 27,4% review tiêu cực (4.000 / 14.575, toàn bộ dữ liệu)")
+    setf("s3-15", "find", 2, "so", "9,3 ngày vận chuyển, 2,9 ngày seller bàn giao, 10,3 giờ duyệt đơn (toàn bộ dữ liệu)")
+    setf("s3-19", "find", 0, "y", "GMV 13,45 triệu BRL; phí 2,23 triệu, tức 16,6% giá hàng; giao TB 12,5 ngày; trễ 6,8%")
+    setf("s3-19", "find", 1, "y", "10 bang phí cao nhất đều thuộc Norte hoặc Nordeste: RR 27,8%, MA 26,2%; SP thấp nhất 13,8%")
+    setf("s3-19", "find", 2, "y", "Seller dồn về Đông Nam hơn khách: Sudeste khách 8,8 triệu BRL, seller 10,5 triệu")
+    setf("s3-21", "find", 2, "so", "dưới 100 km → trên 1.000 km: phí TB 11,75 → 31,65 BRL, lead time 6,5 → 19,0 ngày (111.552 dòng hàng có toạ độ, không tính đơn Failed)")
+    O("s3-21")["decision_full"] = list(O("s3-21")["decision"])
+    O("s3-21")["decision"][0] = "Ưu tiên giao hàng và đàm phán phí ở Norte, Nordeste, bắt đầu từ MA (phí 26,2%) và RR (27,8%)."
+    O("s3-21")["decision"][1] = "Cân nhắc đưa seller (hoặc kho) gần các bang xa: seller Norte chỉ tạo 5.939 BRL GMV, khách Norte mua 332.614 BRL."
+    setf("s3-24", "find", 0, "y", "8.000 MQL → 842 deal (10,5%) → 379 seller có đơn (4,74% MQL)")
+    setf("s3-24", "find", 1, "y", "Chốt cao nhất: unknown 16,7%, paid_search 12,3%; thấp nhất: email 3,0%, other 2,7%")
+    setf("s3-24", "find", 2, "y", "Chốt TB 48,5 ngày (Social 61,0, Organic 45,9); từ chốt đến đơn đầu TB 51,9 ngày")
+    setf("s3-24", "find", 3, "y", "GMV/seller: Unknown 2.526 BRL (85 seller), Organic 1.613; Email và Other là mẫu nhỏ")
+    setf("s3-26", "find", 3, "so", "seller từ funnel tạo 4,99% GMV (674.005 / 13.494.401 BRL, toàn giai đoạn)")
+    O("s3-26")["decision_full"] = list(O("s3-26")["decision"])
+    O("s3-26")["decision"][2] = "Theo dõi seller GMV cao nhưng hay trễ (ví dụ 7d13fca1…, trễ 11,5%); 50/380 seller từ funnel trễ trên 10%."
+    # --- steps of the how-to slides
+    O("s3-32")["steps"] = [
+        dict(t="1", d="Tạo trang DB3 Chi tiết bang, Type = Drillthrough; kéo state_code vào ô Drill through, bật Keep all filters"),
+        dict(t="2", d="Đặt 5 thẻ, bảng thành phố, cột GMV theo tháng, đường thời gian giao; thêm nút Quay lại; visual tự lọc theo bang"),
+        dict(t="3", d="Chuột phải một cột hoặc bong bóng của MA → Drill through; trang chi tiết MA mở ra, bộ lọc giữ nguyên")]
+    O("s3-35")["steps"] = [
+        dict(t="1", d="Viết measure trả mã màu, đặt trong thư mục Cảnh báo màu"),
+        dict(t="2", d="Chọn visual → Format visual → ô màu cần đổi → bấm fx"),
+        dict(t="3", d="Format style = Field value; chọn measure Color tương ứng → OK"),
+        dict(t="4", d="Lặp lại cho mọi visual cùng chỉ số; kiểm bằng số thật")]
+    O("s3-37")["steps"] = [
+        dict(t="1", d="Lưu báo cáo; kiểm mọi trang không còn lỗi, giá trị khớp tài liệu measure"),
+        dict(t="2", d="Home → Publish → đăng nhập Power BI → chọn My workspace"),
+        dict(t="3", d="Mở app.powerbi.com → File → Embed report → Publish to web → Create embed code"),
+        dict(t="4", d="Mở link trong Edge → ⋯ → Share → Create QR code, lưu ảnh QR")]
+    O("s3-37")["notes"] = "Tài liệu measure: powerbi/measures.md. Ảnh QR lưu thành figures/4_qr_dashboard.png. Bước 3 đầy đủ: Embed report → Publish to web (public) → xác nhận cảnh báo → Create embed code → sao chép link."
+    for r in O("s3-39")["table"]["rows"]:
+        r[0] = r[0].replace("(Color …)", "(measure Color)")
+    # --- ellipsis in lists
+    tb = O("s3-04")["table"]
+    tb["rows"][1][2] = "3–4 slicer (thời gian, vùng / bang, nhóm ngành, cỡ hàng, kênh)"
+    tb["rows"][0][2] = "tên dashboard, logo, nút D1–D4 và D8, nút Đặt lại bộ lọc"
+    tb["rows"][4][2] = "ghi chú dữ liệu 01/2017 – 08/2018 và đơn vị BRL, GMV không gồm đơn huỷ"
+    O("s3-04")["notes"] = O("s3-04").get("notes", "") + " Vị trí các vùng theo % chiều rộng × chiều cao: " + "; ".join("%s %s" % (r[0], r[1]) for r in tb["rows"]) + "."
+    full27 = list(O("s3-27")["bullets"])
+    O("s3-27")["bullets"] = ["MQL to won rate: deal chốt chia số MQL (10,5% toàn funnel)", "Seller late rate: đơn trễ chia đơn đã giao của seller (6,7% toàn sàn)",
+                             "Small sample warning: cảnh báo khi dưới 30 seller; có trong mô hình, chưa gắn vào trang nào của file tổng"]
+    O("s3-27")["notes"] = (O("s3-27").get("notes", "") + " Bản đầy đủ: " + " | ".join(full27)).strip()
+    for r in O("s1-11")["table"]["rows"]:
+        r[1] = r[1].replace("email…)", "email)")
+    # --- measure-group table (whole measure names, no cut)
+    EX = {"DB2": "On-time rate, Late rate, Avg lead days, Avg promised days, Promised vs actual", "DB4": "MQLs, Won deals, MQL to won rate, Avg days to close",
+          "Cảnh báo màu": "8 measure Color (thêm Color Late rate) và Alert text", "D8": "Population, GMV per 1000 pop, GMV USD, GMV real",
+          "Chưa xếp": "thẻ KPI DB1, Orders last month, AOV last month, Seller orders"}
+    for r in O("s3-36")["table"]["rows"]:
+        for key, ex in EX.items():
+            if r[0].startswith(key):
+                r[2] = ex
+    # --- right panels of the analysis-area slides (whole items)
+    full = {k: list(O(k)["right"]) for k in ("s1-31", "s1-32", "s1-33", "s1-34") if "right" in O(k)}
+    O("s1-31")["right"] = ["Quy mô và tăng trưởng: GMV, Orders, AOV, so tháng trước (MoM)", "Dự báo: GMV 3 tháng tới (tin cậy 95%)", "Ngành hàng: GMV, AOV, tăng trưởng YoY, Pareto A/B/C",
+                           "Thị trường: GMV, tỷ trọng GMV", "Cỡ hàng và phí vận chuyển: tỷ trọng GMV, Freight ratio, AOV", "Sức khỏe vận hành: On-time rate (mục tiêu 95%), Cancel rate, Avg review"]
+    O("s1-32")["right"] = ["Thời gian từng chặng: duyệt, bàn giao, vận chuyển, lead time", "Đúng hạn và lời hứa: On-time rate, Late rate, ngày hứa so với thực tế", "Hủy đơn: Cancel rate, số đơn qua từng giai đoạn",
+                           "Đánh giá: Avg review, % negative, điểm khi trễ / đúng hạn", "Yếu tố đi kèm đánh giá tiêu cực: Key Influencers", "Thanh toán: Payment value, Payment share, Avg installments"]
+    O("s1-33")["right"] = ["Phân bố doanh số: GMV, Orders, GMV theo bang seller", "Phí vận chuyển: Freight, Freight ratio", "Khoảng cách và thời gian giao: Avg lead days, Late rate, khoảng cách (km)",
+                           "Chi tiết bang (drill-through): GMV, Orders, Freight ratio, Avg lead days, Late rate"]
+    O("s1-34")["right"] = ["Funnel theo kênh: MQLs, Won deals, MQL to won rate", "Tốc độ chuyển đổi: Avg days to close, Avg days won to first sale", "Hiệu quả seller theo kênh: GMV 90 ngày đầu mỗi seller",
+                           "Scorecard seller: GMV, Orders, Seller late rate, điểm đánh giá", "Chi tiết seller (drill-through): GMV, số đơn và đơn trễ theo tháng"]
+    for k in ("s1-31", "s1-32", "s1-33", "s1-34"):
+        O(k)["notes"] = (O(k).get("notes", "") + " Danh sách đầy đủ: " + " | ".join(full.get(k, []))).strip()
+    # --- one-line conclusions
+    O("s2-15")["ket_luan"] = "Xa hơn thì phí và thời gian giao đều tăng, đi kèm vùng và loại hàng"
+    O("s2-15")["notes"] = O("s2-15").get("notes", "") + " Kết luận đầy đủ: xa hơn thì phí và thời gian giao đều tăng, nhưng khoảng cách đi kèm vùng, loại hàng, cân nặng."
+    # --- speaker scripts moved to the notes; pictures instead of file names
+    O("s2-32")["bullets"] = ["112.095 dòng hàng có khoảng cách", "555 dòng thiếu toạ độ (0,49%), vẫn giữ, khoảng cách để trống", "São Paulo – Rio de Janeiro: 360,9 km"]
+    O("s2-32")["code"] = HAVE_CODE
+    O("s2-32")["notes"] = O("s2-32").get("notes", "") + " Đoạn mã rút gọn từ sql/70_geo/010_geo.sql."
+    O("s2-52")["bullets"] = ["Hình: bán hàng, giao hàng, trải nghiệm khách (mart_sales, mart_fulfillment, mart_cx)", "Thu hút seller (mart_acquisition) vẽ riêng, dùng chung chiều seller và ngày",
+                             "Ngày, khách, seller là chiều dùng chung nên vẽ thành thanh ngang"]
+    O("s2-52")["notes"] = O("s2-52").get("notes", "") + " Hình trang 2 (thu hút seller): attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_constellation_b.png; bản báo cáo: 3-5_data_model_logic.png, 3-5_data_mart.png."
+    H = "attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_"
+    O("s2-55").pop("bullets", None)
+    O("s2-55")["hinh"] = H + "order_item.png"
+    O("s2-55")["notes"] = O("s2-55").get("notes", "") + " Hình tiêu biểu trên slide: fact_order_item. Năm hình còn lại cùng thư mục: fact_order_fulfillment, fact_payment, fact_review, fact_lead_funnel, fact_seller_monthly; mở nếu được hỏi."
+    O("s2-60").pop("bullets", None)
+    O("s2-60")["notes"] = O("s2-60").get("notes", "") + " Lời nói (không phóng đại): lợi ích chính của mô hình chiều là truy vấn đơn giản và số liệu nhất quán; tốc độ lớn đến từ materialized view và index chứ không từ bản thân star schema."
+    O("s2-42")["table"]["head"][0] = "Bước dựng lại"
+    O("s2-61").pop("layout", None)
+    O("s2-61")["hinh"] = "figures/slide/3-5-3_thoi_gian_dung_lai.png"
+    O("s2-61")["ket_luan"] = "Tổng {REBUILD_SEC} giây không gọi API; 11 đợt tăng dần chiếm 298,9 giây"
+    # --- video demo dropped; demo is live on the published link
+    O("s3-40")["bullets"] = ["Khoảng 2 phút trên link công khai và mã QR", "Thứ tự: DB1 → DB2 → DB3 → DB4, mỗi dashboard một thao tác lọc hoặc drill-through"]
+    O("s3-40")["notes"] = "Link Publish to web và mã QR nằm ở slide Publish và QR."
+    # --- Nguoi 4: line about teamwork
+    O("s5-04")["steps"][2]["d"] = "[__ Người 4] dòng làm việc nhóm: phân công, Git, khó khăn thực tế. Số sẵn có: 45 CSV và hơn 50 file handoff cho cả nhóm làm từ file."
+    O("s5-04")["notes"] = O("s5-04").get("notes", "") + " Gợi ý nội dung dòng thứ ba: xem mau-gop-y.md."
+    # --- reviewed slides written by Claude Code (P13c, 4c)
+    O("s2-48")["table"] = dict(head=["Thuộc tính", "Bảng", "Tính từ", "Quy tắc"], rows=[
+        ["lead_days, transit_days, approval_hours", "fact_order_fulfillment", "mốc thời gian của đơn", "chênh lệch giữa hai mốc; âm thì NULL"],
+        ["is_late", "fact_order_fulfillment", "ngày giao thực, ngày hứa", "1 khi đã giao và giao sau ngày hứa"],
+        ["category_group", "dim_product", "danh mục sản phẩm", "gom 74 giá trị danh mục (71 từ bảng dịch nguồn, 2 bổ sung, 1 unknown) vào 13 nhóm ngành (seed)"],
+        ["size_class (cỡ hàng)", "dim_product", "cân nặng (g)", "S dưới 500 g, M dưới 2 kg, L dưới 10 kg, XL từ 10 kg; thiếu hoặc 0 thì Unknown"],
+        ["distance_km", "v_shipping_distance (mart)", "toạ độ seller và khách", "công thức haversine bằng SQL"]])
+    O("s2-48")["ket_luan"] = "Thuộc tính dẫn xuất tính trong kho (fact, dim, view mart), không tính lại ở Power BI"
+    O("s2-48")["notes"] = "Đối chiếu với sql/40_dw/030_dim_procs.sql (size_class, category_group), docs/DW_DESIGN.md và sql/70_geo/010_geo.sql. 74 giá trị danh mục gồm 71 dòng của bảng dịch nguồn, 2 dòng bổ sung (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos) và giá trị unknown."
+    rows = O("s2-49")["table"]["rows"]
+    rows[3][0] = "Ngày lễ Brazil, Black Friday"
+    rows[3][1] = "Natal; 24/11/2017"
+    rows[4] = ["InWindow (chỉ trong Power BI)", "1 nếu trong 01/2017–08/2018", "cột thêm ở Power BI làm bộ lọc trang; trong kho có cờ in_window ở view mart"]
+    O("s2-49")["notes"] = "Trong dw.dim_date có is_weekend, is_holiday_br, holiday_name, is_black_friday. Cột InWindow do Power BI thêm (docs/DW_DESIGN.md, mục 05/11); mart_sales có cờ in_window."
+    for row in O("s4-04")["table"]["rows"]:
+        row[1] = row[1].replace("136 kiểm thử", "{TESTS_DW} kiểm thử")
+        row[2] = row[2].replace("bảy dịch vụ, cần 4 GB RAM", "bảy dịch vụ, chạy trong 4 GB RAM (cấu hình WSL)")
+    O("s4-22")["table"]["rows"][0][2] = "dùng trên Desktop; Publish to web không hỗ trợ, bản publish thay bằng cột tỷ lệ tiêu cực theo mức trễ"
+    O("s4-22")["table"]["rows"][3][1] = "RFM là mart v_customer_rfm trong kho, chưa có trên trang DB2"
+    O("s4-22")["ket_luan"] = "Hai tính năng AI đã dùng; Copilot và khai phá là hướng tiếp"
+    O("s4-22")["notes"] = O("s4-22").get("notes", "") + " Tài liệu Copilot: microsoft.com/power-bi/create-reports/copilot-introduction."
+    return out
+
+
+
 def build():
     frames = parse_beamer()
     n3 = parse_n3()
@@ -552,7 +744,7 @@ def build():
             key = cl(r[0]).split("\\")[0].strip()
             g = grp.setdefault(key, [0, cl(r[2])])
             g[0] += int(re.findall(r"\d+", r[1])[0])
-        put("s3-36", dict(table=dict(head=["Nhóm", "Số measure", "Ví dụ"], rows=[[k, str(v[0]), v[1][:70]] for k, v in grp.items()])), "n4")
+        put("s3-36", dict(table=dict(head=["Nhóm", "Số measure", "Ví dụ"], rows=[[k, str(v[0]), v[1]] for k, v in grp.items()])), "n4")
     ta = md_table(f8, "A1", 0, first="Bước")
     put("s3-37", dict(steps=[dict(t=cl(r[0]), d=cl(r[1])) for r in ta["rows"]] if ta else None), "n4")
     tc = md_table(f8, "B.", 0, first="Mục checklist")
@@ -580,7 +772,16 @@ def build():
             extra = "Còn %d cột: %s." % (len(rows) - 9, ", ".join(r[0] for r in rows[9:]))
             rows = rows[:9]
         if short:
-            rows = [[r[0], r[1], r[2].split(",")[0][:34]] for r in rows]
+            rows = [[r[0], r[1], r[2].split(",")[0].strip()] for r in rows]   # whole text, never cut
+            pre = []
+            for r in rows:
+                mm = re.match(r"^(\w+)\.(\w+)$", r[2])
+                if mm:
+                    r[2] = mm.group(2)
+                    if mm.group(1) not in pre:
+                        pre.append(mm.group(1))
+            if pre:
+                name = name + " " + chr(8594) + " " + ", ".join(pre)
         return dict(title=name, head=head, rows=rows), extra
 
     TF = {"s1-40": ["orders"], "s1-41": ["order_items", "order_payments"], "s1-42": ["customers", "sellers"], "s1-43": ["products", "order_reviews"],
@@ -649,6 +850,7 @@ def build():
     b = bh.get(5)
     if b and b["table"]:
         put("s5-06", dict(table=dict(head=["Mảng", "Nội dung"], rows=[[cl(r[0]), cl(r[1])] for r in b["table"]["rows"]]), notes=b["notes"]), "baihoc")
+    apply_p13c(out)
     return slides, out, src
 
 

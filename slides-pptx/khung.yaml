@@ -375,15 +375,15 @@ slides:
   tieu_de: 'Chủ điểm 5 – Seller: scorecard, GMV theo seller'
   bo_cuc: the_chu_diem
   y: như trên
-  hinh: '[__] 3-2-6 chủ điểm 5 - seller.jpg'
-  ket_luan: 'Hình chủ điểm 5: [__] Người 1'
+  hinh: attach/Nguoi 1/Chu diem 5.png
+  ket_luan: ''
   ghi_chu: ''
   nguoi: Người 1
   cach: Lướt
   giay: 4
   muc_bc: '2.2'
   nguon: TV1.docx mục 2.2.3
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s1-20
   phan: 1
@@ -2291,7 +2291,7 @@ slides:
   phu_luc: false
 - id: s4-22
   phan: 4
-  muc_nho: 5.2 Thu thập dữ liệu từ API
+  muc_nho: 5.3 Hướng mở rộng AI
   tieu_de: 'Hướng mở rộng: AI trong Power BI đã dùng, Copilot, khai phá'
   bo_cuc: bang
   y: Bảng
@@ -2932,12 +2932,12 @@ slides:
 - id: s3-40
   phan: 3
   muc_nho: 4.1.7 Publish và checklist
-  tieu_de: Demo trực tiếp trên link public, có video dự phòng
+  tieu_de: Demo trực tiếp trên dashboard đã publish
   bo_cuc: demo
-  y: Khoảng 2 phút; DB1 đến DB4 theo 09-ghi-chu-nguoi-noi.md
+  y: Khoảng 2 phút trên link và mã QR; DB1 đến DB4 theo 09-ghi-chu-nguoi-noi.md
   hinh: '-'
-  ket_luan: 'Link Publish to web và video dự phòng: [__] Phú'
-  ghi_chu: 'Link Publish to web và video dự phòng: [__] Phú'
+  ket_luan: ''
+  ghi_chu: 'Link Publish to web và mã QR nằm ở slide Publish và QR.'
   nguoi: Người 4
   cach: Demo
   giay: 120
@@ -4385,54 +4385,6 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 82)
   trang_thai: du
   phu_luc: true
-- id: pl-083
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB2 – DAX chính
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 83)
-  trang_thai: du
-  phu_luc: true
-- id: pl-084
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB3 – DAX chính
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 84)
-  trang_thai: du
-  phu_luc: true
-- id: pl-085
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB4 – DAX chính
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 85)
-  trang_thai: du
-  phu_luc: true
 - id: pl-086
   phan: 9
   muc_nho: Phụ lục
@@ -4607,22 +4559,6 @@ slides:
   giay: 0
   muc_bc: ''
   nguon: slides/sections/99-du-phong.tex (frame 96)
-  trang_thai: du
-  phu_luc: true
-- id: pl-097
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: DB1 – DAX chính
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 97)
   trang_thai: du
   phu_luc: true
 - id: pl-098

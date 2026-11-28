@@ -143,6 +143,7 @@ NUM.extend([
     ("PARETO_STATE", "7/27", "bang của khách tạo 80% GMV", "cửa sổ 01/2017–08/2018", "truy vấn olist_dw 28/11/2026 (scripts/p13b_pareto_bang.py)"),
     ("SP_STATE_SHARE", "38,3%", "GMV của bang SP", "cửa sổ", "như trên"),
     ("TOP3_STATE_SHARE", "63,4%", "GMV ba bang đầu (SP, RJ, MG)", "cửa sổ", "như trên"),
+    ('BF_GMV_MULT', '5,2', 'lần: GMV ngày 24/11/2017 so với GMV trung bình một ngày của 29 ngày còn lại trong tháng 11/2017', '11/2017 (đơn không Failed)', 'truy vấn olist_dw 28/11/2026: 152.653,74 / 29.352,01'),
 ])
 NUM_D = {c[0]: c for c in NUM}
 
@@ -222,13 +223,15 @@ LECH = [
     ("Điểm review theo mức trễ (biểu đồ Người 2)", "ảnh: khoảng 4,3 / 3,8 / 3,3 / 2,2 / 1,8; kho: 4,29 / 4,03 / 3,29 / 2,10 / 1,70", "biểu đồ cũ lấy trung bình của trung bình tháng", "chốt số kho; chụp lại ảnh sau khi Người 2 sửa"),
     ("Thẻ tooltip điểm trung bình", "ảnh Người 2: 3,08; đúng: 4,09", "trung bình đơn giản của 5 nhóm", "chốt 4,09; Người 2 sửa"),
     ("Số bảng, quan hệ, measure Power BI", "mô hình gốc 46 / 33 / 76; file tổng 47 / 35 / 99", "file tổng thêm DimState và 24 measure", "chốt số file tổng (MODEL_*)"),
-    ("Chủ điểm 5 (Seller) của Người 1", "TV1 có 6 chủ điểm; thiếu ảnh 3-2-6 cho chủ điểm 5", "chỉ thiếu hình", "Người 1 gửi hình"),
+    ("Chủ điểm 5 (Seller) của Người 1", "TV1 có 6 chủ điểm; khung chờ tên 3-2-6 chủ điểm 5 - seller.jpg", "chỉ thiếu hình", "Người 1 đã gửi attach/Nguoi 1/Chu diem 5.png (538 × 300 px, thấp hơn 250 ppi khi phóng); slide dùng file này"),
     ("Điểm đơn trễ và review tiêu cực (docx Người 2, mục 4)", "docx đọc từ ảnh DB2 cũ: Key Influencers 5,96×; điểm đơn trễ 2,27; review tiêu cực 14,6%; điểm theo mức trễ 4,3 / 3,8 / 3,3 / 2,2 / 1,8", "ảnh DB2 cũ, trước khi ghép file tổng", "chốt ×5,56 và 4,29 / 4,03 / 3,29 / 2,10 / 1,70; điểm đơn trễ theo EDA 1,70; Người 2 sửa docx"),
     ("Black Friday: gấp bao nhiêu lần (docx Người 2)", "gấp 7,2 lần trung bình toàn kỳ (163 đơn/ngày) và gấp 6,6 lần trung bình 23 ngày đầu tháng 11 (178 đơn/ngày)", "hai cơ sở so sánh khác nhau", "slide chọn một cơ sở: 6,6 lần so với 23 ngày đầu tháng 11, ghi rõ trên slide (BF_MULT)"),
     ("Excel ToolPak (docx Người 2, mục 3.1.5)", "docx: chưa có ảnh Excel thực chạy; thư mục ảnh có 3-1_toolpak_descriptive.png", "ảnh có thật", "đọc ảnh: 8 số (mean, median, std của price_total; mean, std của lead_days và review_score) khớp Python; slide ghi khớp"),
     ("Phạm vi thống kê giá và lead time (docx Người 2)", "bảng 3.1.2: giá trung bình 120,65, lead time 12,56 (theo dòng hàng); bảng ToolPak: giá đơn 138,22, lead time 12,43 (mẫu 5.000 đơn)", "khác grain và phạm vi", "slide ghi rõ phạm vi từng số; không trộn"),
     ("Bang MA giao trễ", "DB2.md mục 8: 17,4%; DB3 và so-lieu-chot: 17,5%", "khác phạm vi lọc (toàn bộ và cửa sổ)", "slide DB3 dùng 17,5% (MA_LATE); slide EDA không nêu số MA"),
     ("462 và 463 (docx Người 2)", "docx: deal chưa có seller trong OLTP 462/842; kho: 463 deal chốt chưa có đơn đầu", "hai đại lượng khác nhau", "giữ 462 (seller chỉ có trong CRM); thêm câu phân biệt với 463 trên slide funnel"),
+    ('Black Friday: 5,2× và 6,6× (slide DB1 và EDA)', 'slide DB1 ghi 5,2 lần ngày thường (GMV 152.654 BRL so với GMV TB 29 ngày còn lại của tháng 11/2017); EDA ghi 6,6 lần (số đơn 1.176 so với TB 23 ngày đầu tháng, 178 đơn/ngày)', 'khác đại lượng (GMV và số đơn) và khác cơ sở (29 ngày còn lại và 23 ngày đầu tháng); tính lại từ olist_dw: GMV 6,07× và đơn 6,68× so với 23 ngày đầu tháng; GMV 5,20× so với 29 ngày còn lại', 'mỗi slide ghi rõ cơ sở ngay trên slide: slide DB1 dùng BF_GMV_MULT (GMV, 29 ngày còn lại), slide EDA dùng BF_MULT (đơn, 23 ngày đầu tháng)'),
+    ('Review tiêu cực 14,6% (DB2) và 14,7% (toàn bộ)', 'slide DB2: 14,6% (cửa sổ 01/2017–08/2018, 98.899 review); số 14.575 review tiêu cực trong slide Phát hiện DB2 là toàn bộ dữ liệu (99.224 review, 14,69%)', 'khác phạm vi: truy vấn kho cho cửa sổ 14.479/98.899 = 14,64%; toàn bộ 14.575/99.224 = 14,69%', "14,6% khớp NEG_WINDOW (cửa sổ); slide Phát hiện ghi rõ 'toàn bộ dữ liệu' khi dùng 4.000/14.575"),
 ]
 
 # ----------------------------------------------------------------------------- slides
@@ -281,7 +284,7 @@ L|N1|2.2|the_chu_diem|Chủ điểm 1 – Bán hàng: GMV, đơn, AOV|3-2-6 ch�
 L|N1|2.2|the_chu_diem|Chủ điểm 2 – Xử lý đơn: thời gian từng chặng|3-2-6 chủ điểm 2 - xử lý đơn.jpg|TV1.docx mục 2.2.3|du|như trên|
 L|N1|2.2|the_chu_diem|Chủ điểm 3 – Thanh toán: cơ cấu, số kỳ trả góp|3-2-6 chủ điểm 3 - thanh toán.jpg|TV1.docx mục 2.2.3|du|như trên|
 L|N1|2.2|the_chu_diem|Chủ điểm 4 – Trải nghiệm khách: review, khách quay lại|3-2-6 chủ điểm 4 - trải nghiệm khách.jpg|TV1.docx mục 2.2.3|du|như trên|
-L|N1|2.2|the_chu_diem|Chủ điểm 5 – Seller: scorecard, GMV theo seller|3-2-6 chủ điểm 5 - seller.jpg|TV1.docx mục 2.2.3|thieu|như trên|Hình chủ điểm 5: [__] Người 1
+L|N1|2.2|the_chu_diem|Chủ điểm 5 – Seller: scorecard, GMV theo seller|attach/Nguoi 1/Chu diem 5.png|TV1.docx mục 2.2.3|du|như trên|
 L|N1|2.2|the_chu_diem|Chủ điểm 6 – Thu hút seller: funnel MQL đến seller|3-2-6 chủ điểm 6 - thu hút seller.jpg|TV1.docx mục 2.2.3|du|như trên|
 L|N1|2.2|bang|Nhu cầu theo người dùng: sáu nhóm, tần suất xem|-|TV1.docx mục 2.2.4|du|Vai trò, chỉ số, khía cạnh, tần suất|
 V|N1|2.2|mindmap|Cây yêu cầu phân tích: chủ điểm, câu hỏi, chiều|3-2-6 cây yêu cầu phân tích.jpg|TV1.docx mục 2.2.2|du|Mindmap|
@@ -441,9 +444,9 @@ L|P|6|cam_on|Cảm ơn quý thầy cô và các bạn đã lắng nghe|-|05-tong
 """)
 
 # rows appended later (parsed): demo
-DEMO = dict(cach="DEMO", nguoi="N4", muc_bc="4.1", bo_cuc="demo", tieu_de="Demo trực tiếp trên link public, có video dự phòng", hinh="-",
+DEMO = dict(cach="DEMO", nguoi="N4", muc_bc="4.1", bo_cuc="demo", tieu_de="Demo trực tiếp trên dashboard đã publish", hinh="-",
             nguon="slides-pptx/nop/Nguoi-4/08-publish-checklist.md", trang_thai="thieu", y="Khoảng 2 phút; DB1 đến DB4 theo 09-ghi-chu-nguoi-noi.md",
-            ket_luan="Link Publish to web và video dự phòng: [__] Phú", giay=120)
+            ket_luan="", giay=120)
 
 # ----------------------------------------------------------------------------- parsing helpers
 
@@ -553,7 +556,7 @@ def build_slides():
         s = add(3, d["muc"], d["cach"], d["nguoi"], d["mbc"], d["bo"], d["tieu"], d["hinh"], d["nguon"], d["tt"], d["y"], d["kl"])
         s["ghi_chu"] = d["ghi"]
     add(3, MUC3["08"], "DEMO", "N4", "4.1.7", "demo", DEMO["tieu_de"], "-", DEMO["nguon"], "thieu", DEMO["y"], DEMO["ket_luan"], extra=dict(giay=120))
-    slides[-1]["ghi_chu"] = "Link Publish to web và video dự phòng: [__] Phú"
+    slides[-1]["ghi_chu"] = "Link Publish to web và mã QR nằm ở slide Publish và QR."
 
     # phan 5 additions: bài học (P14) placed before 'Hạn chế'
     bh_rows = []
@@ -803,6 +806,9 @@ def build_ghep(slides, app, miss):
     return "\n".join(L_)
 
 
+P13C_DROP = ['pl-083', 'pl-084', 'pl-085', 'pl-097']
+
+
 def apply_p13b(slides):
     """P13b: statuses after merging Nguoi 2 text and writing the self-made slides."""
     done = {"s2-10", "s2-48", "s2-49", "s2-50", "s2-61", "s4-02", "s4-03", "s4-04", "s4-15", "s1-30", "s5-01"}
@@ -813,6 +819,8 @@ def apply_p13b(slides):
             s["trang_thai"] = "du"
         if s["id"] == "s2-10":
             s["ket_luan"] = ""
+        if s["id"] == "s4-22":
+            s["muc_nho"] = "5.3 Hướng mở rộng AI"
         if s["id"] == "s2-61":
             s["tieu_de"] = "Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây"
 
@@ -823,6 +831,7 @@ def main():
     ch = apply_adjust(slides)
     apply_kl(slides)
     apply_p13b(slides)
+    app = [s for s in app if s["id"] not in P13C_DROP]  # P13c: empty duplicates of the main DAX slides
     print("da ha muc:", ch)
     miss = resolve_images(slides)
     bad = check_codes(slides)
