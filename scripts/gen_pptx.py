@@ -12,7 +12,7 @@ from pathlib import Path
 
 import openpyxl
 import yaml
-from PIL import Image, ImageFont
+from PIL import Image, ImageChops, ImageFont
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -354,6 +354,35 @@ def want_name(tok):
     return Path(tok).name
 
 
+def trim_white(p):
+    """Crop the near-white border of a picture (kept in _cache) so the content, not the margin, fills the box. Returns the path to use."""
+    try:
+        im = Image.open(p)
+        if im.mode in ("RGBA", "LA", "P"):
+            rgba = im.convert("RGBA")
+            bgim = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+            bgim.alpha_composite(rgba)
+            rgb_ = bgim.convert("RGB")
+        else:
+            rgb_ = im.convert("RGB")
+        diff = ImageChops.difference(rgb_, Image.new("RGB", rgb_.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 14 else 0)
+        box = diff.getbbox()
+        if not box:
+            return p
+        w, h = rgb_.size
+        mx, my = int(w * 0.012) + 2, int(h * 0.012) + 2
+        box = (max(0, box[0] - mx), max(0, box[1] - my), min(w, box[2] + mx), min(h, box[3] + my))
+        if (box[2] - box[0]) > w * 0.94 and (box[3] - box[1]) > h * 0.94:
+            return p
+        CACHE.mkdir(exist_ok=True)
+        q_ = CACHE / ("trim_" + re.sub(r"[^A-Za-z0-9_.-]", "_", p.stem)[:50] + "_%d.png" % int(p.stat().st_mtime))
+        if not q_.exists():
+            rgb_.crop(box).save(q_, optimize=True)
+        return q_
+    except Exception:
+        return p
+
+
 def put_image(sl, tok, bx, by, bw, bh, sid, place_name=None):
     """Fit image into the box; draw a waiting frame if file is missing. Returns (x,y,w,h) used."""
     p = find_image(tok)
@@ -369,6 +398,8 @@ def put_image(sl, tok, bx, by, bw, bh, sid, place_name=None):
         s.text_frame.paragraphs[2].runs[0].font.size = Pt(14)
         IMG_REPORT.append(dict(id=sid, file=nm, status="cho"))
         return bx, by, bw, bh
+    p0 = p
+    p = trim_white(p)
     im = Image.open(p)
     iw, ih = im.size
     sc = min(bw / (iw / 100), bh / (ih / 100))  # inches per 100 px
@@ -387,8 +418,8 @@ def put_image(sl, tok, bx, by, bw, bh, sid, place_name=None):
         ppi = 300
     x, y = bx + (bw - w) / 2, by + (bh - h) / 2
     pic = sl.shapes.add_picture(str(src), Inches(x), Inches(y), Inches(w), Inches(h))
-    pic.name = "Ảnh " + p.name
-    IMG_REPORT.append(dict(id=sid, file=p.name, status="co", ppi=round(ppi), px=[iw, ih], in_w=round(w, 2)))
+    pic.name = "Ảnh " + p0.name
+    IMG_REPORT.append(dict(id=sid, file=p0.name, status="co", ppi=round(ppi), px=[iw, ih], in_w=round(w, 2)))
     return x, y, w, h
 
 
@@ -461,8 +492,8 @@ def frame(deck, s, c, layout, has_kl, kind="noi_dung"):
     """Create slide with common placeholders (muc, tieu_de, phan, ket_luan). Returns (slide, names)."""
     sid = s["id"]
     title = R(c.get("tieu_de", s["tieu_de"]), sid)
-    if s.get("_cont"):
-        title = cont_title(title)
+    if s.get("_parts", 1) > 1 and not re.search(r"\(\d+/\d+\)\s*$", title):
+        title = "%s (%d/%d)" % (title, s["_k"] + 1, s["_parts"])
     sl, names = deck.new(layout, dict(s=s, title=title))
     fill_ph(names.get("muc"), s["muc_nho"] if not s["phu_luc"] else s["muc_nho"])
     fill_ph(names.get("tieu_de"), title)
@@ -476,7 +507,7 @@ def frame(deck, s, c, layout, has_kl, kind="noi_dung"):
 
 
 def add_source_and_notes(deck, sl, s, c, y=6.78):
-    src = short_nguon(s.get("nguon", ""))
+    src = R(c.get("nguon_hien_thi", ""), s["id"])   # only a real data/document source for the audience, never an internal file name
     if src and not s["phu_luc"]:
         add_text(sl, 0.6, y, 11.0, 0.24, "Nguồn: " + src, pt=11, color=GREY, name="Nguồn")
     notes = []
@@ -488,6 +519,8 @@ def add_source_and_notes(deck, sl, s, c, y=6.78):
         notes.append(R(s["ghi_chu"], s["id"]))
     if s.get("y") and not s["phu_luc"]:
         notes.append("Ý chính: " + R(s["y"], s["id"]))
+    if s.get("nguon"):
+        notes.append("Nguồn nội bộ: " + short_nguon(s["nguon"]))
     notes.append("Người nói: %s · mức %s · %s giây" % (s["nguoi"], s["cach"], s["giay"]))
     sl.notes_slide.notes_text_frame.text = "\n".join(notes)
 
@@ -550,9 +583,14 @@ def r_chuyen_phan(deck, s, c):
     sl, n = deck.new("CHUYEN_PHAN", dict(s=s, title=s["tieu_de"]))
     t = R(c.get("tieu_de", s["tieu_de"]), s["id"])
     head, _, rest = t.partition(":")
+    head = head.strip()
+    pt = 40
+    while pt > 28 and fnt(pt, True).getlength(head) / 720 > 5.8:
+        pt -= 2
     fill_ph(n["so_phan"], "PHẦN %d" % s["phan"] if s["phan"] else "MỞ ĐẦU")
-    fill_ph(n["tieu_de"], head.strip())
-    fill_ph(n["noi_dung"], (rest.strip() or R(s["y"], s["id"])).capitalize() if rest else R(s["y"], s["id"]))
+    fill_ph(n["tieu_de"], head, pt=pt)
+    sub = rest.strip() or R(s["y"], s["id"])
+    fill_ph(n["noi_dung"], "→ " + sub if sub else "")
     sl.notes_slide.notes_text_frame.text = "Người nói: %s · %s giây" % (s["nguoi"], s["giay"])
     return sl
 
@@ -615,6 +653,7 @@ def r_text(deck, s, c, bullets, tail_kl=True):
     for k, ch in enumerate(chunks):
         sx = dict(s)
         sx["_cont"] = k > 0
+        sx["_parts"], sx["_k"] = len(chunks), k
         sl, n = frame(deck, sx, c, lay, has_kl)
         drop_ph(n, "noi_dung")
         bullets_block(sl, x, y + 0.1, w, h, ch)
@@ -629,34 +668,53 @@ def right_panel(sl, x, y, w, h, items, pt=18):
     return box
 
 
-def r_image(deck, s, c, toks, right=None, bullets=None):
+DENSE = ("kien_truc", "erd", "erd_mapping", "so_do", "heatmap", "chieu_khai_niem", "pipeline", "bpmn", "mindmap", "hinh", "anh_cong_cu")
+
+
+def img_mode(s, text):
+    """Picture layout from the amount of text: full width (dense diagram or at most one short sentence), light (text about 31%), heavy (about 36%)."""
+    if not text:
+        return "full"
+    total = sum(len(x) for x in text)
+    if s["bo_cuc"] in DENSE:
+        return "full"
+    if len(text) <= 1 and total <= 110:
+        return "full"
+    if len(text) <= 3 and total <= 240:
+        return "light"
+    return "heavy"
+
+
+def r_image(deck, s, c, toks, right=None, mode="full"):
     has_kl = bool(c.get("ket_luan_final"))
-    if right or bullets:
+    if right:
         sl, n = frame(deck, s, c, "HAI_COT_KL" if has_kl else "NOI_DUNG", has_kl)
         drop_ph(n, "cot_trai", "noi_dung")
-        txt = right or bullets
         H = 4.35 if has_kl else 5.0
-        right_panel(sl, 0.6, 1.65, 4.75, H + (0 if has_kl else 0.0), txt, 18)
-        ix, iy, iw, ih = 5.6, 1.65, 7.133, H - 0.35
-        used = []
+        tw = 3.75 if mode == "light" else 4.4
+        right_panel(sl, 0.6, 1.65, tw, H, right, 18)
+        ix = 0.6 + tw + 0.25
+        iw, ih, iy = 12.733 - ix, H, 1.65
         if len(toks) >= 2:
             half = (iw - 0.2) / 2
-            for j, t in enumerate(toks[:2]):
-                put_image(sl, t, ix + j * (half + 0.2), iy, half, ih, s["id"])
+            for j, t_ in enumerate(toks[:2]):
+                put_image(sl, t_, ix + j * (half + 0.2), iy, half, ih, s["id"])
         elif toks:
             put_image(sl, toks[0], ix, iy, iw, ih, s["id"])
-        add_text(sl, 5.6, 1.65 + ih + 0.03, 7.133, 0.3, fig_caption(s, c), 11, color=GREY, italic=True, name="Chú thích hình")
     else:
         lay = "HINH_KL" if has_kl else "HINH"
         sl, n = frame(deck, s, c, lay, has_kl, "hinh")
-        bx, by, bw, bh = area(has_kl, "hinh")
+        bx, by, bw, bh = 0.6, 1.55, 12.133, (4.5 if has_kl else 5.15)
         if len(toks) >= 2:
             half = (bw - 0.2) / 2
-            for j, t in enumerate(toks[:2]):
-                put_image(sl, t, bx + j * (half + 0.2), by, half, bh, s["id"])
+            for j, t_ in enumerate(toks[:2]):
+                put_image(sl, t_, bx + j * (half + 0.2), by, half, bh, s["id"])
         elif toks:
             put_image(sl, toks[0], bx, by, bw, bh, s["id"])
-        fill_ph(n.get("chu_thich"), fig_caption(s, c))
+        if c.get("caption"):
+            fill_ph(n.get("chu_thich"), c["caption"])
+        else:
+            drop_ph(n, "chu_thich")
     add_source_and_notes(deck, sl, s, c)
     return [sl]
 
@@ -688,15 +746,30 @@ def r_table(deck, s, c, t, img_tok=None):
     rows = [[R(x, s["id"]) for x in r] for r in t["rows"]]
     lay = "PHU_LUC" if s["phu_luc"] else ("NOI_DUNG_KL" if has_kl else "NOI_DUNG")
     x, y, w, h = area(has_kl and not s["phu_luc"])
+    pt = 14
     ws = col_widths(head, rows, w, 14)
     chunks = split_rows(head, rows, ws, 14, h - 0.15)
+    if len(chunks) == 1:
+        for cand in (18, 16):
+            ws_ = col_widths(head, rows, w, cand)
+            if len(split_rows(head, rows, ws_, cand, h - 0.3)) == 1 and sum(row_heights(head, rows, ws_, cand)[1]) + row_heights(head, rows, ws_, cand)[0] <= h - 0.35:
+                pt = cand
+                break
+    else:
+        relaxed = split_rows(head, rows, ws, 14, h + (0.15 if has_kl else 0.45) - 0.15)
+        if len(relaxed) < len(chunks):
+            chunks = relaxed
+        elif len(chunks[-1]) <= 2 and len(chunks) == 2:
+            half = (len(rows) + 1) // 2
+            chunks = [rows[:half], rows[half:]]
     out = []
     for k, ch in enumerate(chunks):
         sx = dict(s)
         sx["_cont"] = k > 0
+        sx["_parts"], sx["_k"] = len(chunks), k
         sl, n = frame(deck, sx, c, lay, has_kl)
         drop_ph(n, "noi_dung")
-        draw_table(sl, x, y + 0.05, w, head, ch, 14, hl_first_col=True, center_cols=(1, 2, 3, 4) if c.get("cols_center") else (), sid=s["id"])
+        draw_table(sl, x, y + 0.05, w, head, ch, pt, hl_first_col=True, center_cols=(1, 2, 3, 4) if c.get("cols_center") else (), sid=s["id"])
         add_source_and_notes(deck, sl, s, c)
         out.append(sl)
     return out
@@ -756,7 +829,7 @@ def r_steps_boxes(deck, s, c, steps, toks=None):
     k = len(steps)
     gap = 0.45
     w = (12.133 - gap * (k - 1)) / k
-    y0, bh = (1.95, 3.1)
+    y0, bh = (1.85, 3.8 if not has_kl else 3.6)
     if toks:
         put_image(sl, toks[0], 0.6, 1.65, 12.133, 2.35, s["id"])
         y0, bh = (4.1, 1.95 if has_kl else 2.5)
@@ -829,7 +902,6 @@ def r_story(deck, s, c, circles, find, toks):
     for ci in circles:
         n_ = {"①": 1, "②": 2, "③": 3, "④": 4}.get(ci["n"], ci["n"])
         circle_num(sl, x0 + w0 * ci["x"] / 100, y0 + h0 * ci["y"] / 100, n_, 0.42, "D64545" if False else "6F55A8", 14)
-    add_text(sl, 0.6, 1.65 + ih + 0.03, 7.0, 0.3, fig_caption(s, c), 11, color=GREY, italic=True, name="Chú thích hình")
     yy = 1.65
     avail = 4.35 if has_kl else 4.9
     texts = [fit(R(f["y"], s["id"]), 4.3, 18, 99, s["id"]) for f in find]
@@ -1028,6 +1100,74 @@ def r_qr(deck, s, c, bullets, toks):
     return [sl]
 
 
+def card_box(sl, x, y, w, h, head, lines, head_fill="6F55A8", pt=16, num=None):
+    add_box(sl, x, y, w, h, fill="F4F0FB", line="E2D9F3")
+    hb = add_box(sl, x, y, w, 0.62, fill=head_fill, shape=MSO_SHAPE.RECTANGLE)
+    box_text(hb, head, 16, True, "FFFFFF")
+    if num is not None:
+        circle_num(sl, x + 0.3, y + 0.31, num, 0.4, "F2C46D", 14)
+        sl.shapes[-1].text_frame.paragraphs[0].runs[0].font.color.rgb = rgb("3A2C5E")
+    body = add_box(sl, x + 0.04, y + 0.7, w - 0.08, h - 0.74, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE)
+    need = sum(text_h("•  " + ln, w - 0.4, pt) + 5 / 72 for ln in lines)
+    if need > h - 0.8:
+        OVERFLOWS.append("thẻ '%s' cần %.2f in > %.2f in" % (head, need, h - 0.8))
+    box_text(body, ["•  " + ln for ln in lines], pt, False, C["chu"], PP_ALIGN.LEFT, MSO_ANCHOR.TOP)
+    for p in body.text_frame.paragraphs:
+        p.space_after = Pt(5)
+
+
+def r_kien_truc_shape(deck, s, c):
+    """Architecture drawn with shapes: columns source -> staging -> ODS -> warehouse -> data mart -> dashboard, each with its components and counts."""
+    has_kl = bool(c.get("ket_luan_final"))
+    sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
+    drop_ph(n, "noi_dung")
+    cols = c["cols"]
+    k = len(cols)
+    gap = 0.28
+    w = (12.133 - gap * (k - 1)) / k
+    fills = ["8A94A6", "A894D6", "8E78C4", "6F55A8", "F28E2B", "2E9E6B"]
+    h = 3.6
+    for i, cd in enumerate(cols):
+        x = 0.6 + i * (w + gap)
+        add_box(sl, x, 1.7, w, h, fill="F4F0FB", line="E2D9F3")
+        hb = add_box(sl, x, 1.7, w, 0.55, fill=fills[i % len(fills)], shape=MSO_SHAPE.RECTANGLE)
+        box_text(hb, R(cd["t"], s["id"]), 16, True, "FFFFFF")
+        big = add_box(sl, x + 0.04, 2.3, w - 0.08, 0.7, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE)
+        box_text(big, R(cd["big"], s["id"]), 24, True, C["chu_dam"])
+        body = add_box(sl, x + 0.04, 3.05, w - 0.08, h - 1.4, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE)
+        box_text(body, [R(it, s["id"]) for it in cd["items"]], 16, False, C["chu"], PP_ALIGN.CENTER, MSO_ANCHOR.TOP)
+        for p in body.text_frame.paragraphs:
+            p.space_after = Pt(6)
+        if i < k - 1:
+            arrow(sl, x + w + 0.03, 2.0, x + w + gap - 0.03, 2.0)
+    strip = add_box(sl, 0.6, 5.45, 12.133, 0.6, fill="FDF0DA", line="F2C46D")
+    box_text(strip, R(c.get("strip", ""), s["id"]), 14, False, C["chu_dam"])
+    add_source_and_notes(deck, sl, s, c)
+    return [sl]
+
+
+def r_pipeline5(deck, s, c):
+    """Five cards (extract, staging, ODS, build DW + mart, validate), each with 3-5 bullets that carry the final numbers."""
+    has_kl = bool(c.get("ket_luan_final"))
+    sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
+    drop_ph(n, "noi_dung")
+    cards = c["pipeline"]
+    k = len(cards)
+    gap = 0.25
+    w = (12.133 - gap * (k - 1)) / k
+    for i, cd in enumerate(cards):
+        x = 0.6 + i * (w + gap)
+        card_box(sl, x, 1.7, w, 4.3 if has_kl else 4.9, "%d) %s" % (i + 1, R(cd["t"], s["id"])), [R(it, s["id"]) for it in cd["items"]], fills_pipe(i))
+        if i < k - 1:
+            arrow(sl, x + w + 0.02, 2.0, x + w + gap - 0.02, 2.0)
+    add_source_and_notes(deck, sl, s, c)
+    return [sl]
+
+
+def fills_pipe(i):
+    return ["8A94A6", "A894D6", "8E78C4", "6F55A8", "2E9E6B"][i % 5]
+
+
 # ------------------------------------------------------------------ dispatcher
 def render(deck, s, c):
     sid, bc = s["id"], s["bo_cuc"]
@@ -1069,6 +1209,10 @@ def render(deck, s, c):
         return [r_chuyen_phan(deck, s, c)]
     if bc == "cam_on":
         return [r_cam_on(deck, s, c)]
+    if bc == "kien_truc_shape":
+        return r_kien_truc_shape(deck, s, c)
+    if bc == "pipeline_5the":
+        return r_pipeline5(deck, s, c)
     if lay == "cay_kpi" or bc == "cay_kpi":
         return r_kpi_tree(deck, s, c)
     if bc == "so_do_khoi" and sid == "s1-07":
@@ -1093,7 +1237,7 @@ def render(deck, s, c):
     if bc == "qr_link":
         return r_qr(deck, s, c, bullets, toks)
     if c.get("steps"):
-        if bc in ("bai_hoc_dong_danh_so", "bai_hoc") or len(c["steps"]) <= 3 and not toks and bc not in ("buoc_danh_so", "hop_code_dax", "di_sau_2"):
+        if bc in ("bai_hoc_dong_danh_so", "bai_hoc", "vi_du") or len(c["steps"]) <= 3 and not toks and bc not in ("buoc_danh_so", "hop_code_dax", "di_sau_2"):
             return r_steps_rows(deck, s, c, c["steps"])
         return r_steps_boxes(deck, s, c, c["steps"], [t for t in toks] or None)
     if c.get("tables"):
@@ -1105,7 +1249,21 @@ def render(deck, s, c):
     if c.get("table"):
         return r_table(deck, s, c, c["table"])
     if toks:
-        return r_image(deck, s, c, toks, right=right or bullets or None, bullets=None)
+        text = right or bullets or []
+        mode = img_mode(s, text)
+        if mode != "full":
+            pth = find_image(toks[0])
+            if pth is not None:
+                iw_, ih_ = Image.open(trim_white(pth)).size
+                if iw_ / ih_ >= 2.4:
+                    mode = "full"
+        if mode == "full" and text:
+            if not c.get("ket_luan_final") and len(text) == 1 and len(text[0]) <= 95:
+                c["ket_luan_final"] = text[0]
+            else:
+                c["notes"] = (c.get("notes", "") + " Ý giải thích: " + " | ".join(text)).strip()
+            text = []
+        return r_image(deck, s, c, toks, right=text or None, mode=mode)
     if bullets or right:
         return r_text(deck, s, c, bullets or right)
     # fallback: y as a single bullet list

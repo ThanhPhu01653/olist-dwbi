@@ -204,6 +204,7 @@ s1-38:
   - 608 ngày (01/2017–08/2018) chiếm 99,6% số đơn
   - Trung bình 163 đơn/ngày; đỉnh {BF_ORDERS} đơn ngày 24/11/2017
   - Lô hằng ngày bằng thủ tục PostgreSQL là đủ; CDC và Kafka chỉ khi cần gần thời gian thực
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s1-46:
   notes: 'Data taxonomy của 11 bảng nguồn. Tiêu đề đầy đủ trước khi rút gọn: Cây phân loại dữ liệu chia 11 bảng thành 4 nhóm: chủ, giao dịch, tương tác, tham chiếu Ý đã chuyển khỏi slide: Phân loại thêm
     theo kiểu dữ liệu, độ nhạy cảm (định danh, vị trí) và tính biến động. Tiêu đề trước đây: Cây phân loại chia 11 bảng thành 4 nhóm: chủ, giao dịch, tương tác, tham chiếu'
@@ -293,6 +294,7 @@ s2-04:
       - 462 / 842 (54,9%)
       - Vẫn tạo dim_seller
   bo_hinh: true
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-06:
   notes: 'Vì vậy dùng trung vị và Spearman khi cần. Tiêu đề trước đây: Phân bố giá, phí vận chuyển và lead time đều lệch phải'
   ket_luan: Trung vị mô tả giao dịch điển hình tốt hơn trung bình
@@ -300,6 +302,7 @@ s2-06:
   - Giá, phí vận chuyển, lead time lệch phải, đuôi dài
   - Giá trung bình 120,65 BRL, trung vị 74,99
   - Lead time trung bình 12,56 ngày, trung vị 10,22, lớn nhất 209,63
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-07:
   notes: 'Bộ lọc InWindow trong Power BI cố định cửa sổ này cho DB1–DB4. Tiêu đề trước đây: Phạm vi: dữ liệu 01/2017–08/2018 chiếm 99,6% số đơn nên được dùng cho xu hướng'
   ket_luan: Dashboard dùng cửa sổ 01/2017–08/2018
@@ -307,6 +310,7 @@ s2-07:
   - 608 ngày trong khung 01/2017–08/2018, chiếm 99,6% số đơn
   - Tăng rõ trong 2017, đi ngang từ đầu 2018
   - 2016 thưa (329 đơn); 09/2018 chỉ 16 đơn, 10/2018 chỉ 4 đơn
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-11:
   table:
     head:
@@ -353,7 +357,7 @@ s2-11:
       - 0,51
   notes: Từ điển nguồn gồm 71 cột, 22 cột có NULL, 7 cột có tỷ lệ rỗng trên 5%.
   ket_luan: Biến tiền và thời gian lệch phải mạnh; review lệch trái, trung vị 5
-  tieu_de: 'Thống kê đặc trưng (Python): giá lệch phải, review lệch trái'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-12:
   notes: Mẫu 5.000 đơn trong eda_sample.xlsx, sheet du_lieu. Ảnh Excel do Người 2 gửi (3-1_toolpak_descriptive.png), đã đọc và so từng số với bảng python_doi_chieu.
   ket_luan: Excel ToolPak khớp Python ở cả tám chỉ số đối chiếu
@@ -373,6 +377,7 @@ s2-12:
     - - 'review_score: mean / std'
       - 4,1452 / 1,2920
       - 4,15 / 1,29
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-14:
   table:
     head:
@@ -397,6 +402,7 @@ s2-14:
     hàng, kỳ vọng của khách. (5) Vì sao bỏ cặp tiền hàng và tổng thanh toán: tổng thanh toán là tiền hàng cộng phí vận chuyển nên ρ = 0,99 là do định nghĩa, không phải phát hiện; tương tự ngày vận chuyển
     với lead time (0,89). Hai cặp này được đánh dấu hoặc bỏ khỏi ma trận Spearman ở slide dự phòng. Kết quả: handoff/2026-11-25-P12c-tuong-quan.md.'
   ket_luan: Dùng Spearman, không dùng Pearson; hệ số không chứng minh nhân quả
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-15:
   notes: 'Tương quan Spearman 0,63 với phí và 0,54 với lead time; đó là tương quan, không phải nhân quả. Tiêu đề đầy đủ trước khi rút gọn: Khoảng cách tăng từ dưới 100 km lên trên 1.000 km làm phí vận chuyển
     gấp 2,7 lần và lead time gấp 2,9 lần Bấm để chuyển giữa hai biểu đồ (phí vận chuyển, lead time). Ý đã chuyển khỏi slide: Phí 11,75 → 31,65 BRL; lead time 6,5 → 19,0 ngày; trễ 4,5% → 10,3%. Tiêu đề trước
@@ -406,6 +412,7 @@ s2-15:
   - 'Khoảng cách – phí vận chuyển: Spearman {RHO_DIST_FREIGHT}'
   - 'Khoảng cách – lead time: Spearman {RHO_DIST_LEAD}'
   - 'Giá – phí vận chuyển: Spearman 0,43'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-17:
   notes: 'Địa lý quyết định trải nghiệm giao hàng. Tiêu đề trước đây: Trễ tập trung ở Bắc và Đông Bắc: Nordeste trễ 12,8%, Norte lead time 22,6 ngày'
   ket_luan: Giao trễ tập trung ở Nordeste và Norte
@@ -413,6 +420,7 @@ s2-17:
   - 'Nordeste trễ nhiều nhất: 12,8%; Sudeste 6,1%'
   - 'Norte có lead time dài nhất: 22,6 ngày so với 10,7 ngày ở Sudeste'
   - Bang MA trễ cao hơn mặt bằng chung
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-18:
   bullets:
   - V đọc theo độ mạnh; * là p < 0,05
@@ -427,6 +435,7 @@ s2-18:
   - 'Cờ giao trễ – nhóm review: V = {V_LATE_REV}, liên hệ nổi bật nhất'
   - 'Trạng thái – nhóm review: 0,221; vùng khách – vùng seller: 0,072'
   - V và η không có dấu, không chứng minh nhân quả
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-19:
   bullets:
   - 380 là số seller có đơn ở mọi trạng thái; kho chỉ tính đơn không bị huỷ nên có 379 seller (45,0%)
@@ -438,6 +447,7 @@ s2-19:
   - 8.000 MQL → 842 deal chốt → 379 seller có đơn
   - 462 là số deal có seller chỉ xuất hiện trong CRM, không có trong OLTP (462/842, 54,9%)
   - '463 là số deal đã chốt nhưng chưa có đơn đầu: hai đại lượng khác nhau'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-20:
   bullets:
   - F = (0, 1 - (R)/(S+R))
@@ -450,11 +460,11 @@ s2-20:
   - 'Số đơn/ngày: xu hướng 0,734, mùa vụ tuần 0,223'
   - 'Số đơn/tháng (20 tháng): xu hướng 0,948, mùa vụ 0,800'
   - Chỉ 20 tháng dữ liệu nên không kết luận mùa vụ theo năm
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-24:
-  bullets:
-  - Giám sát etl_log gồm 6 bảng + 3 view, 2.637 dòng (phần lõi, chụp 14/11; không tính phần API của chương 5); điều phối cả pipeline bằng một lệnh Python.
   notes: 'Kiến trúc theo lớp (không vẽ luồng); luồng ở data flow và sơ đồ job. Tiêu đề đầy đủ trước khi rút gọn: Kiến trúc theo lớp: sáu tầng từ nguồn đến BI, mỗi tầng có thành phần, công nghệ, số dòng
-    Tiêu đề trước đây: Kiến trúc sáu tầng từ nguồn đến BI, mỗi tầng có thành phần, công nghệ, số dòng'
+    Tiêu đề trước đây: Kiến trúc sáu tầng từ nguồn đến BI, mỗi tầng có thành phần, công nghệ, số dòng Ghi chú: giám sát etl_log gồm 6 bảng + 3 view, 2.637 dòng (phần lõi, chụp 14/11; không tính phần API
+    của chương 5).'
   ket_luan: PostgreSQL, Python, Power BI, GitHub; mỗi lớp ghi số bảng và số dòng.
 s2-25:
   table:
@@ -485,9 +495,34 @@ s2-25:
   ket_luan: mỗi lớp có một việc và một cách kiểm tra riêng.
 s2-28:
   notes: 'Lời nói: mỗi bước ghi một dòng vào etl_log.job_run; lỗi thì dừng và đánh dấu failed.'
-  ket_luan: ''
-  bullets:
-  - 'Thứ tự: extract → ODS → dim → fact → mart → tests → snapshot → export.'
+  ket_luan: Mỗi bước ghi một dòng vào etl_log.job_run; lỗi thì dừng và đánh dấu failed
+  table:
+    head:
+    - Bước
+    - Nội dung
+    - Công cụ
+    rows:
+    - - Extract
+      - chỉ lấy dòng chưa có ở staging (đơn theo watermark thời gian)
+      - Python + SQL
+    - - ODS
+      - làm sạch, chuẩn hoá, gắn cờ dq_flags, loại kèm lý do
+      - thủ tục PL/pgSQL
+    - - Dimension
+      - nạp 10 dimension, SCD2 cho khách
+      - PL/pgSQL, window function
+    - - Fact
+      - nạp 6 fact; khoảng thời gian âm thành NULL
+      - PL/pgSQL
+    - - Mart
+      - '{MART_VIEWS} view, 4 materialized view'
+      - SQL
+    - - Kiểm thử
+      - '{TESTS_DW} phép kiểm thử ghi vào dq_check'
+      - SQL + Python
+    - - Snapshot và export
+      - fact_seller_monthly; xuất CSV cho Power BI
+      - Python
 s2-32:
   bullets:
   - 112.095 dòng hàng có khoảng cách
@@ -914,11 +949,6 @@ s2-52:
 s2-53:
   notes: 'Mô hình vật lý tổng thể. Tiêu đề trước đây: Data model vật lý sinh từ cơ sở dữ liệu: mọi bảng dw với cột, kiểu, PK và FK'
   ket_luan: 16 bảng, fact và dimension khác màu; mô hình vật lý tổng thể của cả kho.
-s2-55:
-  notes: 'Lời nói: tiền lưu kiểu numeric(12,2); khoá đặt tên <tên>_key; khoá ngày dạng yyyymmdd. Khoá chính của fact theo đúng grain (fact\_order\_item: order\_id + order\_item\_id). Hình tiêu biểu trên
-    slide: fact_order_item. Năm hình còn lại cùng thư mục: fact_order_fulfillment, fact_payment, fact_review, fact_lead_funnel, fact_seller_monthly; mở nếu được hỏi.'
-  ket_luan: mọi khoá ngoại NOT NULL, trỏ về dòng Unknown −1 khi thiếu.
-  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_item.png
 s2-56:
   table:
     head:
@@ -954,29 +984,6 @@ s2-56:
   notes: 'Tổng 459.784 dòng fact (99.441 + 112.650 + 103.886 + 99.224 + 8.000 + 36.583). Tiêu đề trước đây: Sáu fact thuộc đủ ba loại của Kimball'
   ket_luan: 3 transaction, 2 accumulating snapshot, 1 periodic snapshot; tổng 459.784 dòng fact.
 s2-57:
-  table:
-    head:
-    - Mart
-    - View chính
-    - Câu hỏi
-    - Dashboard
-    rows:
-    - - mart_sales
-      - v_sales_daily, v_sales_state_month, v_category_pareto
-      - GMV theo ngày, bang, danh mục; Pareto
-      - DB1
-    - - mart_fulfillment
-      - v_fulfillment_order, v_fulfillment_state_month, v_shipping_distance
-      - lead time, trễ, trạng thái đơn, khoảng cách
-      - DB2
-    - - mart_cx
-      - v_review_vs_delay, v_payment_mix_month
-      - review theo mức trễ; cơ cấu thanh toán
-      - DB2
-    - - mart_acquisition
-      - v_funnel_by_origin_month
-      - chuyển đổi MQL theo kênh
-      - DB4
   notes: 'Data mart. Tiêu đề trước đây: Bốn data mart, mỗi mart gồm fact, dimension và 3–4 câu hỏi phân tích'
   ket_luan: 4 mart, 17 view, trong đó 4 materialized view; mọi view được kiểm thử khớp fact.
 s2-59:
@@ -1065,7 +1072,6 @@ s4-07:
     chuỗi. Mốc cắt: nạp ban đầu gồm mọi bản ghi đến 31/12/2017; phần phát lại bắt đầu 01/01/2018. Debezium giao ít nhất một lần (at-least-once) nên Silver phải chịu được sự kiện trùng. Mỗi bảng là một topic
     Kafka olist.<schema>.<bảng>. Tiêu đề trước đây: CDC: Debezium chụp snapshot 1.273.620 dòng rồi bắt từng thay đổi từ log'
   ket_luan: ''
-  tieu_de: 'Lakehouse: CDC bằng Debezium, {LAKE_SNAPSHOT} dòng snapshot'
 s4-08:
   table:
     head:
@@ -1113,22 +1119,34 @@ s4-10:
     sai và ngoại lệ: slide dự phòng chương 5. Tiêu đề trước đây: Đối soát Gold với kho: 16/16 bảng khớp, GMV bằng nhau đến từng xu'
   ket_luan: 'Cùng câu SQL trên hai hệ thống: 16/16 bảng khớp, 2 zip lệch tên (có giải thích)'
 s4-11:
-  bullets:
-  - 'Nguyên nhân: Spark tính lại dữ liệu đã cache sau khi xoá đơn chờ cũ'
-  - 'Sửa: localCheckpoint() thay cho persist()'
   notes: 'Số liệu: docs/LAKEHOUSE.md mục 3.7. Bronze vẫn đủ (1.276.620 sự kiện = tổng offset Kafka) nhưng Silver chỉ có 24.765 đơn. Đơn có thể đến trước khách hàng vài lô nên được giữ ở bảng orders_rejected
     để thử lại; sau khi xoá orphan cũ, Spark tính lại DataFrame đã cache và mất đúng phần orphan đang chờ. localCheckpoint() cắt lineage với bảng. Hai lần chạy đầu cùng sai; log từng lô chỉ cho thấy tổng
     đơn hợp lệ cộng orphan bằng số sự kiện mới, không phải lỗi. Đây là lý do phép so Silver với nguồn là bắt buộc. Tiêu đề trước đây: Lỗi 1: Silver chỉ có 24.765 trên 45.971 đơn, log không báo gì'
   ket_luan: 'Bài học: phải đối soát với nguồn, log chạy xong không có nghĩa là đúng'
-  tieu_de: 'Bài học: Silver thiếu {SILVER_MISSING} đơn mà log không báo'
+  steps:
+  - t: Triệu chứng
+    d: Silver thiếu {SILVER_MISSING} đơn so với kho; log từng lô không báo lỗi
+  - t: Nguyên nhân
+    d: Spark tính lại dữ liệu đã cache sau khi xoá đơn chờ cũ, mất phần đơn đến trước khách
+  - t: Cách sửa
+    d: localCheckpoint() thay cho persist(); đối soát với nguồn sau mỗi lần chạy
 s4-12:
   bullets:
-  - silver.orders có 31 snapshot; đọc lại bản đầu có 307 đơn, bản mới nhất 99.441
-  - Đọc phiên bản cũ mất 0,11 đến 0,16 giây
+  - FOR VERSION AS OF và FOR TIMESTAMP AS OF đọc đúng phiên bản
+  - Thêm và bớt cột chỉ đổi metadata
   notes: 'handoff/2026-11-19-P10-timetravel.md, lakehouse/scripts/time_travel.py. Mọi thay đổi dữ liệu làm trên bản sao ops.orders_tt; silver.orders không bị đụng. FOR VERSION AS OF và FOR TIMESTAMP AS
     OF đọc đúng phiên bản. Có thêm truy vấn đơn ở trạng thái nào lúc T trên order_status_history; thêm và bớt cột chỉ đổi metadata (Iceberg theo dõi cột bằng ID). Tiêu đề trước đây: Time travel: rollback
     một thao tác sửa nhầm trong 0,09 giây'
   ket_luan: Rollback chỉ đổi con trỏ metadata, không chép dữ liệu
+  cards:
+  - so: '31'
+    nhan: snapshot của silver.orders
+  - so: '307'
+    nhan: đơn ở bản đầu tiên
+  - so: '99.441'
+    nhan: đơn ở bản mới nhất
+  - so: 0,11–0,16 s
+    nhan: đọc một phiên bản cũ
 s4-13:
   notes: 'Ảnh Phú chụp: figures/5-1_superset_db1.png (đã cắt: 5-1_superset_db1_tc.png). Bốn biểu đồ: thẻ GMV tổng, GMV theo tháng (01/2017–08/2018), GMV theo bang, GMV theo 10 danh mục cao nhất; dựng bằng
     lakehouse/scripts/superset_setup.py. Mọi truy vấn đi qua Trino bằng user bi_viewer, chỉ SELECT được iceberg.gold (test: lakehouse/tests/test_bi_viewer.py). Thẻ GMV 13.494.400,74 BRL bằng kho chương
@@ -1178,6 +1196,7 @@ s4-16:
   notes: 'Bài toán: dữ liệu Olist chỉ có nội bộ và tĩnh. Năm câu hỏi này cần dữ liệu công khai thật của Brazil qua API; trình bày theo kiến trúc, triển khai, kết quả. Bảng chi tiết bốn nguồn (mã bảng, mã
     chuỗi, tần suất): slide dự phòng chương 5. Tiêu đề trước đây: Năm câu hỏi mà bán hàng một mình không trả lời được cần dữ liệu công khai'
   ket_luan: Bốn nguồn API công khai trả lời cả năm câu; mưa là nguồn tuỳ chọn
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s4-17:
   table:
     head:
@@ -1209,6 +1228,7 @@ s4-17:
   notes: 'Tổng 6.190 cặp (bang, thành phố) và 19.177 zip; số cặp theo tầng 3.124, 2.334, 9, 8 và 715 không khớp; số đơn 51.955, 45.693, 36, 13 và 502. Phần không khớp phần lớn là quận, huyện không phải
     đô thị. Đây là kết quả chính của việc tích hợp. Ngưỡng fuzzy 95 và biểu đồ tỉ lệ khớp: slide dự phòng chương 5. Tiêu đề trước đây: Bốn tầng ghép đô thị gán 96,3% số zip và 99,5% GMV'
   ket_luan: Hai tầng đầu đã gán 96,1% zip; phần chưa khớp phần lớn là quận, huyện
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s4-18:
   bullets:
   - 'fact_state_year: 27 bang × 3 năm; GMV = 13.494.400,74'
@@ -1224,15 +1244,18 @@ s4-18:
     D8. Cột mới thêm cuối bảng, cập nhật bằng UPDATE. Test mới nằm trong sql/90_tests/050_api_tests.sql: tỷ giá đủ 1.827 ngày, IPCA đủ 60 tháng trùng IBGE (chênh 0,000), fact_state_year khớp GMV, số đơn
     98.199 và dân số Brazil 2017 = 207.660.929; pytest 18 test chạy offline. Chi tiết: slide dự phòng chương 5. Tiêu đề trước đây: Kho được làm giàu không đổi khoá; phép kiểm thử tăng từ 136 lên 156'
   ket_luan: ''
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s4-19:
   notes: 'Dân số là ước tính IBGE 2017, GMV theo bang của khách. 2017: RJ 53,90; SP 48,58; DF 43,95; thấp nhất AM 2,58. MA tụt từ hạng 15 xuống 24; PA 13 sang 22; TO lên 23 sang 12. Cả nước 29,42 BRL trên
     1.000 dân năm 2017 và 35,21 năm 2018. Distrito Federal: hạng 9 theo GMV, hạng 3 theo đầu người. Maranhão tụt từ hạng 15 xuống 24. Spearman giữa hai thứ hạng: 0,78. Số dưới mã bang trên hình là hạng
     theo GMV. Hình chỉ vẽ 10 bang cao nhất và 5 bang thấp nhất; đủ 27 bang ở slide dự phòng chương 5. Tiêu đề trước đây: Theo đầu người, Rio de Janeiro dẫn đầu: 53,90 BRL trên 1.000 dân'
   ket_luan: RJ 53,90 dẫn đầu; DF hạng 9 theo GMV lên hạng 3; MA tụt từ hạng 15 xuống 24
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s4-20:
   notes: 'Lạm phát IPCA 08/2017 sang 08/2018: 4,2%. Tỷ giá bình quân gia quyền theo GMV: 3,17 (01/2017) sang 3,84 (08/2018). GMV thực = GMV chia chỉ số IPCA, giá 01/2016. Mức tăng lớn chủ yếu do dữ liệu
     2017 còn đang lớn dần. Tiêu đề trước đây: GMV tháng 1–8 tăng 138,3% danh nghĩa, 130,9% theo giá thực, 116,7% theo USD'
   ket_luan: Lạm phát và tỷ giá làm giảm mức tăng 7,4 và 21,6 điểm phần trăm
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s4-21:
   notes: 'Khung: dashboard D8 (P9). Khi có ảnh: thay bằng AnhChup và thêm KetLuan. Tiêu đề trước đây: Dashboard D8 Thị trường Brazil dựng từ dữ liệu API thu thập thực tế'
   ket_luan: ''
@@ -1245,7 +1268,7 @@ s4-22:
     rows:
     - - Key Influencers (DB2)
       - 'đã dùng: yếu tố đi kèm review tiêu cực'
-      - dùng trên Desktop; Publish to web không hỗ trợ, bản publish thay bằng cột tỷ lệ tiêu cực theo mức trễ
+      - Desktop; bản publish thay bằng biểu đồ cột
     - - Forecast (DB1)
       - 'đã dùng: GMV 3 tháng tới'
       - giữ
@@ -1253,14 +1276,14 @@ s4-22:
       - cần Fabric trả phí; sinh viên không có
       - chỉ nêu hướng
     - - Khai phá dữ liệu
-      - RFM là mart v_customer_rfm trong kho, chưa có trên trang DB2
+      - RFM là mart v_customer_rfm trong kho
       - k-means; luật kết hợp
   notes: 'Chỉ nêu tính năng có trong thiết kế dashboard (huong-dan/dashboards/DB1.md, DB2.md): Key Influencers (DB2 trang 3, Analyze Review type = Tiêu cực) và Forecast 3 điểm, tin cậy 95% (DB1). DB1 đến
     DB4 không có Decomposition tree hay Anomaly detection. Copilot cần Fabric F2 trở lên hoặc Premium P. Số đơn có từ 2 danh mục (nêu thêm khi được hỏi; luật kết hợp chỉ là hướng, chưa tính): truy vấn dw.fact_order_item
     nối dw.dim_product (category_name_en), 786 trên 98.666 đơn có hàng. Copilot cần capacity Fabric trả phí theo tài liệu Microsoft; nhóm không dùng. Khung chờ ảnh Key Influencers: Người 2 chụp. Tài liệu
-    Copilot: microsoft.com/power-bi/create-reports/copilot-introduction.'
+    Copilot: microsoft.com/power-bi/create-reports/copilot-introduction. Key Influencers dùng trên Desktop; Publish to web không hỗ trợ nên bản publish thay bằng biểu đồ cột tỷ lệ tiêu cực theo mức trễ.
+    RFM là mart v_customer_rfm trong kho, chưa có trên trang DB2 của file tổng.'
   ket_luan: Hai tính năng AI đã dùng; Copilot và khai phá là hướng tiếp
-  tieu_de: 'Hướng mở rộng AI: đã dùng, Copilot, khai phá'
 s3-01:
   table:
     head:
@@ -1290,85 +1313,6 @@ s3-01:
     hỏi mở đầu: DB1 GMV tăng hay giảm so với tháng trước và cùng kỳ năm trước; DB2 ngày hứa giao và ngày giao thực tế chênh nhau bao nhiêu; DB3 seller và khách xa nhau bao nhiêu, ảnh hưởng freight và lead
     time ra sao; DB4 bao nhiêu phần trăm MQL được chốt theo từng kênh. Bốn trang Tình huống riêng từng dashboard nằm ở dự phòng. Bấm để chuyển giữa bảng và khung chờ.'
   ket_luan: Bốn dashboard, bốn nhóm người dùng, bốn loại câu hỏi
-s3-39:
-  bullets:
-  - Số đơn 12.3K, tiền 13.5M, phần trăm một chữ số thập phân
-  - Màu đỏ chỉ để cảnh báo; theme không còn đỏ trong màu dữ liệu
-  - Dự báo ở DB1 (chuỗi 20 tháng nên chỉ để thấy hướng đi); Key Influencers ở DB2
-  - Drill-through và tooltip ở trang ẩn; ma trận checklist ở huong-dan/dashboards/README.md
-  notes: 'Checklist rút từ nhận xét mẫu của barem. Tiêu đề đầy đủ trước khi rút gọn: Checklist chung: dự báo ở DB1, Key Influencers ở DB2, OLAP và drill-through ở DB3, DB4 Tiêu đề trước đây: Checklist:
-    dự báo ở DB1, Key Influencers ở DB2, OLAP và drill-through ở DB3, DB4'
-  ket_luan: ''
-  table:
-    head:
-    - Mục checklist
-    - DB1
-    - DB2
-    - DB3
-    - DB4
-    rows:
-    - - Icon minh hoạ
-      - ✓
-      - ✓
-      - ✓
-      - ✓
-    - - Định dạng số có nghĩa (13,5M; 98,2K; 93,2%)
-      - ◐
-      - ◐
-      - ◐
-      - ◐
-    - - Màu đỏ chỉ để cảnh báo
-      - ✓
-      - ◐
-      - ✓
-      - ◐
-    - - Định dạng có điều kiện bằng DAX (measure Color)
-      - ✓
-      - ◐
-      - ✓
-      - ✓
-    - - Slicer phân cấp
-      - ✓
-      - ✓
-      - ✓
-      - ✓
-    - - OLAP drill-down / roll-up
-      - ✓
-      - ✓
-      - ✓
-      - ☐
-    - - Drill-through
-      - –
-      - –
-      - ✓
-      - ✓
-    - - Tooltip
-      - ✓
-      - ✓
-      - ✓
-      - ◐
-    - - Chuỗi thời gian có dự báo
-      - ✓
-      - –
-      - –
-      - –
-    - - Key Influencers
-      - –
-      - ✓
-      - –
-      - –
-    - - Số liệu khớp bảng giá trị kỳ vọng (mục 9)
-      - ☐
-      - ☐
-      - ☐
-      - ☐
-    - - Publish web và mã QR
-      - ☐
-      - ☐
-      - ☐
-      - ☐
-  cols_center: true
-  tieu_de: 'Checklist dashboard: dự báo, Key Influencers, drill-through'
 s5-07:
   table:
     head:
@@ -1406,14 +1350,19 @@ pl-001:
       - 15,07
     - - promised_days
       - '21'
+    - - delay_days
+      - -6 (giao sớm 6 ngày)
+    - - order_value
+      - 43,00
+    - - freight_total
+      - 45,30
+    - - payment_total
+      - 88,30
+  ket_luan: Đơn đi qua nhiều mốc; một dòng, cập nhật theo mốc; lead time tính sẵn
   notes: 'B01 - dự phòng cho câu hỏi: Vì sao _order_fulfillment là accumulating snapshot? (3). Xem huong-dan/04-cau-hoi-van-dap.md. Tiêu đề đầy đủ trước khi rút gọn: Vì sao fact95order95fulfillment là accumulating
     snapshot? (3) Bấm để chuyển giữa 2 phần của bảng. Ý đã chuyển khỏi slide: Đơn đi qua nhiều mốc; một dòng, cập nhật theo mốc; lead time tính sẵn (approval 10,3 giờ, handling 2,9 ngày, transit 9,3 ngày);
     Slide chính liên quan: S63.'
-  ket_luan: Đơn đi qua nhiều mốc; một dòng, cập nhật theo mốc; lead time tính sẵn
 pl-002:
-  bullets:
-  - PostgreSQL không có khối đa chiều, dữ liệu nhỏ, kho luôn tươi, Power BI là lớp ngữ nghĩa
-  - 'Slide chính liên quan: S11, S87'
   table:
     head:
     - Tiêu chí
@@ -1441,12 +1390,9 @@ pl-002:
       - –
       - ✓ ROLAP
       - –
+  ket_luan: PostgreSQL không có khối đa chiều, dữ liệu nhỏ, kho luôn tươi, Power BI là lớp ngữ nghĩa
   notes: 'B02 - dự phòng cho câu hỏi: Vì sao chọn ROLAP mà không MOLAP? (25). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
 pl-003:
-  bullets:
-  - Mỗi lần zip đổi mở phiên bản mới; 96.096 khách → 96.339 dòng; fact tra theo ngày mua
-  - 'Slide chính liên quan: S59, S75'
   table:
     head:
     - customer_key
@@ -1474,54 +1420,71 @@ pl-003:
       - '9999-12-31'
       - có
       - '2'
+  ket_luan: Mỗi lần zip đổi mở phiên bản mới; 96.096 khách → 96.339 dòng; fact tra theo ngày mua
   notes: 'B03 - dự phòng cho câu hỏi: SCD2 hoạt động thế nào? (6). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
 pl-004:
+  hinh: figures/3-4-3_before_after_geolocation.png
   bullets:
   - Lọc khung Brazil (loại 42), trung vị toạ độ, mode thành phố, 19.015 zip; zip chỉ có toạ độ ngoài khung vẫn có dòng
-  - 'Slide chính liên quan: S40, S72'
   notes: 'B04 - dự phòng cho câu hỏi: Xử lý 1 triệu dòng geolocation ra sao? (20). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
 pl-005:
+  hinh: figures/3-3-1_delay_vs_review.png
   bullets:
   - Trễ chỉ 6,8% đơn nhưng tạo 27,4% review tiêu cực; điểm 4,29 → 1,70; ngày dự kiến quá rộng
-  - 'Slide chính liên quan: S45, S98'
   notes: 'B05 - dự phòng cho câu hỏi: Vì sao đúng hạn 93,2% mà review đơn trễ vẫn tệ? (33). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
 pl-006:
+  hinh: figures/3-5-1_benchmark.png
   bullets:
   - Dữ liệu nhỏ; giá trị là truy vấn đơn giản, KPI nhất quán; tốc độ từ materialized view và index
-  - 'Slide chính liên quan: S88'
   notes: 'B06 - dự phòng cho câu hỏi: Vì sao star schema chỉ nhanh hơn OLTP 1,0–1,6 lần mà vẫn đáng dùng? (30). Xem huong-dan/04-cau-hoi-van-dap.md. Tiêu đề trước đây: Vì sao star schema chỉ nhanh hơn OLTP
     1,0–1,6 lần mà vẫn đáng dùng? (30)'
-  ket_luan: ''
 pl-007:
   bullets:
-  - 'So với nạp full: 16/16 bảng khớp số dòng, tổng tiền, checksum; chạy lại một đợt cho 0 dòng mới'
-  - 'Slide chính liên quan: S80'
+  - 'Nạp full toàn bộ nguồn vào một database riêng rồi so với database sau 11 đợt bằng checksum nội dung trên khoá tự nhiên: 16/16 bảng dim/fact khớp số dòng, tổng tiền và nội dung.'
+  - Ngoài ra chạy lại một đợt đã chạy cho 0 dòng chèn, 0 cập nhật (idempotent).
   notes: 'B07 - dự phòng cho câu hỏi: Làm sao biết nạp tăng dần đúng? (13). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
+  cards:
+  - so: 16/16
+    nhan: bảng dim và fact khớp sau 11 đợt
+  - so: 0 / 0
+    nhan: dòng chèn / cập nhật khi chạy lại một đợt
 pl-008:
   bullets:
-  - 'GMV loại đơn Failed: 13.494.400,74 so với 13.591.643,70'
-  - 'Slide chính liên quan: S26, S30'
+  - GMV = Σ price của đơn không thuộc nhóm Failed (canceled, unavailable) = 13.494.400,74; tổng giá hàng mọi đơn = 13.591.643,70; chênh 97.242,96 là hàng của 1.234 đơn Failed.
+  - Dùng GMV làm KPI vì đơn hủy không tạo doanh thu.
   notes: 'B08 - dự phòng cho câu hỏi: GMV khác tổng giá hàng thế nào? (23). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
+  cards:
+  - so: 13.494.400,74
+    nhan: 'GMV: đơn không thuộc nhóm Failed'
+  - so: 13.591.643,70
+    nhan: tổng giá hàng của mọi đơn
+  - so: 97.242,96
+    nhan: 'chênh lệch: hàng của 1.234 đơn Failed'
 pl-009:
   bullets:
-  - Loại kèm lý do, thử lại ở đợt sau; mới chứng minh bằng test
-  - 'Slide chính liên quan: S81'
+  - 'Dòng con thiếu dòng cha bị loại kèm lý do orphan: ở rejected_rows, nhưng được thử lại ở các đợt sau khi cha đã tới và biến mất khỏi danh sách loại.'
+  - 'Thành thật: cơ chế này mới được chứng minh bằng kịch bản test (etl.test_orphan_retry, 3/3 đạt); trong 11 đợt thật không có dòng mồ côi nào vì nguồn luôn nạp cha trước.'
   notes: 'B09 - dự phòng cho câu hỏi: Dòng mồ côi được xử lý ra sao? (15). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
+  cards:
+  - so: 3/3
+    nhan: kịch bản test thử lại dòng mồ côi đạt
+  - so: '0'
+    nhan: dòng mồ côi trong 11 đợt thật
 pl-010:
   bullets:
-  - 'Hứa 24,4, thực tế 12,6: sớm 11,8 ngày; 91,9% đơn giao sớm'
-  - 'Slide chính liên quan: S27, S98'
+  - 'Olist hứa trung bình 24,4 ngày nhưng giao thực tế 12,6 ngày: giao sớm hơn lời hứa 11,8 ngày; 91,9% đơn giao sớm hơn dự kiến.'
+  - Ngày dự kiến quá rộng nên "đúng hạn" dễ đạt; vì vậy dashboard DB2 thêm KPI so sánh số ngày hứa với số ngày thực tế.
   notes: 'B10 - dự phòng cho câu hỏi: Ngày hứa giao so với thực tế cho thấy điều gì? (34). Xem huong-dan/04-cau-hoi-van-dap.md.'
-  ket_luan: ''
+  cards:
+  - so: 24,4
+    nhan: ngày hứa giao trung bình
+  - so: 12,6
+    nhan: ngày giao thực tế
+  - so: 11,8
+    nhan: ngày giao sớm hơn lời hứa
+  - so: 91,9%
+    nhan: đơn giao sớm hơn dự kiến
 pl-011:
-  bullets:
-  - 'Nhóm chọn hướng Kimball: bus matrix, conformed dimension'
   table:
     head:
     - Tiêu chí
@@ -1540,17 +1503,15 @@ pl-011:
     - - Nhóm chọn
       - ✓ (bus matrix, dim_seller dùng chung)
       - –
+  ket_luan: 'Nhóm chọn hướng Kimball: bus matrix, conformed dimension'
   notes: 'Vì bài toán có hai quy trình nghiệp vụ dùng chung chiều seller và ngày, cách Kimball phù hợp và nhanh ra kết quả. Tiêu đề trước đây: Kimball xây từ các data mart có chiều dùng chung, Inmon xây
     kho 3NF rồi mới tách mart'
-  ket_luan: ''
 pl-012:
+  hinh: figures/3-3-4_erd_dw.png
   bullets:
   - 'Grain của dự án: 1 dòng hàng, 1 đơn, 1 lần thanh toán, 1 review, 1 MQL, 1 seller × tháng'
   notes: 'Grain mịn nhất cho phép cộng lên mọi cấp; ví dụ GMV tính từ grain dòng hàng. Tiêu đề trước đây: Mô hình chiều gồm fact, dimension và grain: chọn grain trước, mọi thứ còn lại theo sau'
-  ket_luan: ''
 pl-013:
-  bullets:
-  - Transaction · periodic snapshot · accumulating snapshot; SCD1 (ghi đè) và SCD2 (giữ lịch sử)
   table:
     head:
     - Loại
@@ -1569,17 +1530,14 @@ pl-013:
     - - SCD1 / SCD2
       - ghi đè / giữ lịch sử
       - dim_seller / dim_customer
+  ket_luan: Transaction · periodic snapshot · accumulating snapshot; SCD1 (ghi đè) và SCD2 (giữ lịch sử)
   notes: Dự án có đủ cả ba loại fact và dùng SCD2 cho khách, SCD1 cho seller.
-  ket_luan: ''
-  tieu_de: Ba loại fact và hai kiểu SCD đủ cho bài toán
 pl-014:
+  hinh: figures/3-4-1_pipeline.png
   bullets:
   - Extract → làm sạch ở ODS → nạp chiều và fact; full và incremental
   notes: 'Nguyên tắc của nhóm là không xóa âm thầm: dòng lỗi được gắn cờ hoặc ghi vào bảng loại kèm lý do. Tiêu đề trước đây: ETL biến dữ liệu nguồn bẩn thành dữ liệu đáng tin qua staging và ODS'
-  ket_luan: ''
 pl-015:
-  bullets:
-  - Roll-up, drill-down, slice, dice, pivot
   table:
     head:
     - Thao tác
@@ -1597,16 +1555,13 @@ pl-015:
       - năm 2017
     - - Dice
       - WHERE nhiều chiều
-      - Sudeste × Home \
-      - Furniture × Q4
+      - Sudeste × Home & Furniture × Q4
     - - Pivot
       - FILTER
       - vùng × năm
+  ket_luan: Roll-up, drill-down, slice, dice, pivot
   notes: Mỗi thao tác là một câu SQL ngắn; phần 5 sẽ cho kết quả thật.
-  ket_luan: ''
 pl-016:
-  bullets:
-  - 'Lý do: PostgreSQL không có khối đa chiều, dữ liệu 112.650 dòng hàng trả lời dưới 1 giây, kho luôn cập nhật sau mỗi lần nạp'
   table:
     head:
     - Tiêu chí
@@ -1634,14 +1589,8 @@ pl-016:
       - –
       - ✓ ROLAP
       - –
-  notes: 'Đổi lại, truy vấn nặng được tăng tốc bằng materialized view; phần hiệu năng sẽ cho thấy lợi ích. Tiêu đề trước đây: MOLAP tính sẵn khối đa chiều, ROLAP tính lúc truy vấn, HOLAP kết hợp: nhóm chọn
-    ROLAP'
-  ket_luan: ''
-pl-017:
-  bullets:
-  - 'Power BI: nạp CSV, quan hệ, measure DAX, dashboard'
-  notes: 'Mọi KPI được định nghĩa một lần bằng DAX và đối chiếu với giá trị tính bằng SQL. Tiêu đề trước đây: BI đưa kho dữ liệu đến người ra quyết định qua mô hình ngữ nghĩa, KPI và dashboard'
-  ket_luan: ''
+  notes: 'Lý do: PostgreSQL không có khối đa chiều, dữ liệu 112.650 dòng hàng trả lời dưới 1 giây, kho luôn cập nhật sau mỗi lần nạp Đổi lại, truy vấn nặng được tăng tốc bằng materialized view; phần hiệu
+    năng sẽ cho thấy lợi ích. Tiêu đề trước đây: MOLAP tính sẵn khối đa chiều, ROLAP tính lúc truy vấn, HOLAP kết hợp: nhóm chọn ROLAP'
 pl-018:
   bullets:
   - 'docker compose –profile lite up -d: mỗi dịch vụ có healthcheck và giới hạn bộ nhớ riêng'
@@ -1650,8 +1599,6 @@ pl-018:
   - check_health.py kiểm tra từng dịch vụ bằng truy vấn thật, không chỉ trạng thái container
   notes: lakehouse/docker-compose.yml. Catalog dùng apache/iceberg-rest-fixture cộng driver postgresql-42.7.4. Bản MinIO 2025.7.23 không có giao diện web nên ghim bản 2025.4.22 (đã kiểm tra dữ liệu cũ đọc
     được nguyên vẹn).
-  ket_luan: ''
-  tieu_de: 'Hạ tầng: bảy container có healthcheck, Iceberg REST'
 pl-019:
   table:
     head:
@@ -1666,13 +1613,14 @@ pl-019:
       - có bucket lakehouse; HTTP 200
     - - Spark 3.5.6, Trino 477
       - chạy được truy vấn thử
-  notes: 'Bảng lấy từ python lakehouse/scripts/check_health.py. Ảnh Phú chụp: figures/5-1_minio_console.png (đã cắt: 5-1_minio_console_tc.png).'
+  hinh: figures/5-1_minio_console_tc.png
+  layout: anh_tren_bang
   ket_luan: 7/7 dịch vụ khoẻ trong giới hạn 4 GB RAM của WSL
-  tieu_de: 'Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn'
+  notes: 'Bảng lấy từ python lakehouse/scripts/check_health.py. Ảnh Phú chụp: figures/5-1_minio_console.png (đã cắt: 5-1_minio_console_tc.png).'
 pl-020:
-  notes: 'Ảnh Phú chụp: figures/5-1_minio_iceberg.png (đã cắt). Tệp *.metadata.json là nền tảng của time travel. Bronze = Kafka được kiểm bằng pytest.'
+  hinh: figures/5-1_minio_iceberg_tc.png
   ket_luan: 'silver/customers: thư mục data (Parquet) và metadata (mỗi lần ghi một tệp)'
-  tieu_de: 'Bảng Iceberg: tệp Parquet cộng metadata JSON trên MinIO'
+  notes: 'Ảnh Phú chụp: figures/5-1_minio_iceberg.png (đã cắt). Tệp *.metadata.json là nền tảng của time travel. Bronze = Kafka được kiểm bằng pytest.'
 pl-021:
   table:
     head:
@@ -1692,26 +1640,28 @@ pl-021:
     - - Tổng trong Kafka và Bronze
       - 1.720.555
       - '99.441'
+  ket_luan: Nhịp phát 468,5 sự kiện/giây; năng lực xử lý khoảng 2.100 sự kiện/giây
   notes: 'docs/LAKEHOUSE.md mục 3.8. Lịch phát lại gồm 446.935 sự kiện cho 54.011 đơn mới (160.791 UPDATE trạng thái), áp thành hai lần; 3.000 sự kiện đầu bị bỏ qua ở lần chạy tính giờ vì đã áp dụng (không
     đổi dòng nào nên Debezium không phát gì). Số cũ 471,7 chia cả phần bỏ qua; số đúng 443.935 / 947,5 giây = 468,5. Nhịp phát do script quyết định; năng lực xử lý đo ở lần nạp bù (13 lô, 1.276.620 sự kiện,
     khoảng 10 phút). Danh sách sự kiện sinh chỉ từ CSV, UPDATE không đưa đơn về trạng thái trước nên chạy lại an toàn. Tiêu đề trước đây: Phát lại 11 tháng: 443.935 sự kiện của lần chạy tính giờ, 468,5
     sự kiện/giây'
-  ket_luan: Nhịp phát 468,5 sự kiện/giây; năng lực xử lý khoảng 2.100 sự kiện/giây
 pl-022:
+  hinh: figures/5-1_spark_ui_streaming_tc.png, figures/5-1_spark_ui_jobs_tc.png
+  ket_luan: 41 lô đã xong; Input Rows 20.000 ở hai lô (cập nhật và hoàn nguyên)
   notes: Ảnh Phú chụp từ Spark UI http://127.0.0.1:4040 khi luồng chạy liên tục (figures/5-1_spark_ui_streaming.png và 5-1_spark_ui_jobs.png, đã cắt). Spark ghi cảnh báo lô bị chậm (78 giây trên trigger
     30 giây) khi dồn việc.
-  ket_luan: 41 lô đã xong; Input Rows 20.000 ở hai lô (cập nhật và hoàn nguyên)
 pl-023:
-  notes: 'Ảnh Phú chụp (nửa cuối đầu ra dbt test): figures/5-1_dbt_test_2.png, đã cắt. Chạy lại trong bộ pytest bằng tham số –run-slow.'
+  hinh: figures/5-1_dbt_test_tc.png
   ket_luan: 'PASS=71 WARN=0 ERROR=0: không phép nào lỗi hay bị bỏ qua'
+  notes: 'Ảnh Phú chụp (nửa cuối đầu ra dbt test): figures/5-1_dbt_test_2.png, đã cắt. Chạy lại trong bộ pytest bằng tham số –run-slow.'
 pl-024:
-  notes: Hình vẽ bằng lakehouse/scripts/gen_lineage.py từ dbt/target/manifest.json. Fact nối tới dim_date qua depends_on vì khoá ngày tính từ mốc thời gian, không join.
+  hinh: figures/5-1_dbt_lineage.png
   ket_luan: 77 cạnh phụ thuộc; 71/71 phép kiểm thử dbt đạt
-  tieu_de: 'Lineage bốn tầng: 18 nguồn, 10 dimension, 6 fact, 4 mart'
+  notes: Hình vẽ bằng lakehouse/scripts/gen_lineage.py từ dbt/target/manifest.json. Fact nối tới dim_date qua depends_on vì khoá ngày tính từ mốc thời gian, không join.
 pl-025:
-  notes: 'Bản đầy đủ 27 bang của biểu đồ ở slide GMV trên 1.000 dân (dân số là ước tính IBGE 2017). Spearman giữa hai thứ hạng: 0,78.'
+  hinh: figures/5-2_gmv_dau_nguoi_theo_bang_full_sl.png
   ket_luan: Số dưới mã bang là hạng theo GMV; DF hạng 9 theo GMV, hạng 3 theo đầu người
-  tieu_de: 'Đủ 27 bang: GMV/1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)'
+  notes: 'Bản đầy đủ 27 bang của biểu đồ ở slide GMV trên 1.000 dân (dân số là ước tính IBGE 2017). Spearman giữa hai thứ hạng: 0,78.'
 pl-026:
   bullets:
   - 'late_rate, avg_review_score: làm tròn 4 chữ số thập phân ở cả hai phía'
@@ -1720,7 +1670,6 @@ pl-026:
   - PostgreSQL chọn theo thứ tự collation của locale, Spark theo thứ tự mã ký tự
   notes: docs/LAKEHOUSE.md mục 3.9. Mọi chỗ khác là bằng nhau tuyệt đối. Mọi cột khác của hai zip này và mọi zip còn lại đều khớp. Chương 3 không đổi nên không thể sao chép collation Windows của PostgreSQL
     vào Spark.
-  ket_luan: ''
 pl-027:
   table:
     head:
@@ -1733,9 +1682,8 @@ pl-027:
       - ≈ 2.100
     - - 'Dồn việc: 20.000 UPDATE trong một giao dịch'
       - '241'
-  notes: 'handoff/2026-11-19-P10-latency.md. Dồn việc 20.000 UPDATE: Silver thấy đủ sau 82,9 giây (đã gồm chu kỳ chờ trigger); Spark báo lô bị chậm 78 giây trên trigger 30 giây.'
   ket_luan: Nạp bù nhanh vì phần lớn là geolocation chỉ ghi Bronze; MERGE ghi lại tệp
-  tieu_de: 'Thông lượng: nạp bù 2.100 sự kiện/giây, MERGE chỉ 241'
+  notes: 'handoff/2026-11-19-P10-latency.md. Dồn việc 20.000 UPDATE: Silver thấy đủ sau 82,9 giây (đã gồm chu kỳ chờ trigger); Spark báo lô bị chậm 78 giây trên trigger 30 giây.'
 pl-028:
   table:
     head:
@@ -1754,9 +1702,8 @@ pl-028:
       - '183'
     - - PostgreSQL, Iceberg REST
       - 169 / 152
-  notes: docker stats lấy mẫu mỗi 30 giây khi phát lại liên tục (46 mẫu). docs/LAKEHOUSE.md mục 3.8.
   ket_luan: Tổng các đỉnh khoảng 3,6 GB; Spark chạm giới hạn nhưng không bị kill
-  tieu_de: 'RAM đỉnh khi chạy liên tục: Spark 1.534 trên 1.536 MiB'
+  notes: docker stats lấy mẫu mỗi 30 giây khi phát lại liên tục (46 mẫu). docs/LAKEHOUSE.md mục 3.8.
 pl-029:
   bullets:
   - 'pytest nhanh (18 phép): Silver = nguồn cho 10 bảng, 6 bảng loại rỗng, Bronze = offset Kafka'
@@ -1765,8 +1712,6 @@ pl-029:
   - Phép so Silver với nguồn sẽ báo ngay loại lỗi ở Lỗi 1
   notes: lakehouse/tests. Phép nhanh gồm Silver địa lý = ODS của kho. Lần chạy gộp đầu tiên báo một phép Gold hỏng vì biểu thức đọc kết quả dbt của chính bộ kiểm thử (đã sửa); chạy lại hai phép Gold riêng
     đều đạt.
-  ket_luan: ''
-  tieu_de: 'Kiểm thử ba lớp: 18 pytest, 71 dbt, đối soát 16 bảng'
 pl-030:
   table:
     head:
@@ -1789,10 +1734,10 @@ pl-030:
     - - Open-Meteo
       - mưa ngày, 27 thủ phủ
       - geocoding + archive
+  ket_luan: Chuỗi 433 của Banco Central trùng IBGE 1737 ở cả 60/60 tháng
   notes: 'Mỗi endpoint được gọi thử thật trước khi viết mã. Tần suất đề xuất: IBGE khi đổi, SIDRA hằng năm, Banco Central hằng ngày và hằng tháng, BrasilAPI hằng năm, Open-Meteo hằng tuần (CC BY 4.0). SIDRA:
     bảng 6579 (biến 9324), 5938 (biến 37). BCB không có trang mô tả cho chuỗi 433 nên được xác nhận bằng cách so với biến IPCA của IBGE. Tiêu đề trước đây: Bốn nguồn API công khai, mã bảng và mã chuỗi đối
     chiếu với chính API'
-  ket_luan: Chuỗi 433 của Banco Central trùng IBGE 1737 ở cả 60/60 tháng
 pl-031:
   bullets:
   - 'Lỗi mạng, HTTP 429 và 5xx: chờ 1,5 → 3 → 6 → 12 giây giữa các lần thử'
@@ -1801,7 +1746,6 @@ pl-031:
   - 'pytest: thử lại có backoff, lỗi 404 không thử lại, chạy lại không nhân đôi'
   notes: Collector trong api_ingest/collect.py và http.py; có timeout, giữ khoảng cách giữa các lời gọi và dùng User-Agent chung (không dùng email cá nhân). Pytest chạy offline bằng session giả; kiểm thử
     watermark.
-  ket_luan: ''
 pl-032:
   table:
     head:
@@ -1826,9 +1770,9 @@ pl-032:
       - '69'
       - '48.016'
       - 4,66
+  ket_luan: Mỗi lời gọi có URL, thời điểm, HTTP, số bản ghi, byte và sha256 trong manifest
   notes: 'Số liệu lấy từ manifest.json của landing zone. Banco Central 2 lời gọi 1.336 bản ghi 0,05 MB; BrasilAPI 5 lời gọi 65 bản ghi 0,01 MB (gộp thành một dòng cho gọn); thời gian gọi tổng 60,0 giây.
     Tiêu đề trước đây: Landing zone giữ JSON nguyên văn: 69 lời gọi, 48.016 bản ghi, không lỗi'
-  ket_luan: Mỗi lời gọi có URL, thời điểm, HTTP, số bản ghi, byte và sha256 trong manifest
 pl-033:
   table:
     head:
@@ -1851,9 +1795,8 @@ pl-033:
     - - holiday, weather_daily
       - 65 / 29.592
       - 64 ngày lễ; mưa ngày 27 thủ phủ
-  notes: Bảng staging thuộc schema api (stg_api_*). Tỷ giá điền cho ngày nghỉ; IPCA nối chỉ số, tháng đầu = 100.
   ket_luan: Dòng không dùng được ghi vào etl_log.rejected_rows, không bỏ âm thầm
-  tieu_de: Staging giữ giá trị API; ODS ép kiểu, ghi dòng bị loại
+  notes: Bảng staging thuộc schema api (stg_api_*). Tỷ giá điền cho ngày nghỉ; IPCA nối chỉ số, tháng đầu = 100.
 pl-034:
   bullets:
   - sao thome das letras → São Tomé das Letras (97,4)
@@ -1862,19 +1805,20 @@ pl-034:
   - Chỉ nhận khi ứng viên thứ hai thấp hơn ≥ 10 điểm
   notes: 'Ngưỡng chọn bằng cách đọc các ứng viên. Trả lời câu hỏi fuzzy có ghép sai không: ở ngưỡng 95 đã kiểm tay các cặp được nhận. Tiêu đề trước đây: Ngưỡng fuzzy 95: từ 95 trở lên mọi cặp đúng, 90–94
     đã có ghép sai'
-  ket_luan: ''
 pl-035:
-  notes: Biểu đồ vẽ lại cho máy chiếu bằng python scripts/p9_results.py –slide (cùng số liệu; trục bắt đầu từ 40% để thấy tầng 1).
+  hinh: figures/5-2_ty_le_khop_theo_tang_sl.png
   ket_luan: Tầng 2 (unaccent, chuẩn hoá) đưa zip từ 47,0% lên 96,1%
-  tieu_de: 'Ghép luỹ kế: zip lên 96,3%, GMV lên 99,5% sau bốn tầng'
+  notes: Biểu đồ vẽ lại cho máy chiếu bằng python scripts/p9_results.py –slide (cùng số liệu; trục bắt đầu từ 40% để thấy tầng 1).
 pl-036:
+  hinh: figures/5-2_ngay_le_va_don_sl.png
+  ket_luan: 'Ngày thường có lễ: 124,7 đơn; không lễ: 172,9 đơn'
   notes: 'BrasilAPI 64 ngày lễ; thư viện holidays 45 ngày; 19 ngày chỉ có ở BrasilAPI (Carnaval, Phục sinh, Corpus Christi). Ngày lễ 01/2017–08/2018, bỏ Black Friday. Tiêu đề trước đây: Thư viện ngày lễ
     thiếu 19 ngày so với BrasilAPI; ngày có lễ ít hơn 27,9% đơn'
-  ket_luan: 'Ngày thường có lễ: 124,7 đơn; không lễ: 172,9 đơn'
 pl-037:
+  hinh: figures/5-2_mua_va_giao_tre_sl.png
+  ket_luan: Liên hệ thống kê; mưa đo ở thủ phủ bang, không ở nơi khách ở
   notes: 'Mưa ngày giao tại thủ phủ bang của khách. Nguồn tuỳ chọn Open-Meteo (CC BY 4.0; ghi nguồn Weather data by Open-Meteo.com). Tiêu đề trước đây: (Tuỳ chọn) Giao trễ tăng từ 5,45% lúc không mưa lên
     9,55% khi mưa từ 20 mm'
-  ket_luan: Liên hệ thống kê; mưa đo ở thủ phủ bang, không ở nơi khách ở
 pl-038:
   bullets:
   - Tỷ giá có đủ 1.827 ngày; IPCA đủ 60 tháng, trùng chỉ số IBGE (chênh 0,000)
@@ -1882,119 +1826,34 @@ pl-038:
   - fact_state_year khớp GMV, số đơn 98.199 và dân số Brazil 2017 = 207.660.929
   - Tổng số phép của pipeline tăng từ 136 lên 156
   notes: Test mới nằm trong sql/90_tests/050_api_tests.sql; khi chưa nạp API các phép này đạt trống. pytest chạy offline.
-  ket_luan: ''
-pl-039:
-  bullets:
-  - GiST chỉ mục không gian; haversine sai số tối đa 0,5%
-  notes: 'Nhóm không cài PostGIS nên chọn giải pháp thuần SQL. Tiêu đề đầy đủ trước khi rút gọn: Haversine thuần đủ cho khoảng cách điểm–điểm; PostGIS cần khi truy vấn bán kính hoặc đa giác Tiêu đề trước
-    đây: Haversine đủ cho khoảng cách điểm–điểm; PostGIS khi cần bán kính hoặc đa giác'
-  ket_luan: ''
 pl-040:
+  hinh: figures/3-2-4_erd_oltp.png
+  ket_luan: Hai hệ thống chỉ gặp nhau ở _id
   notes: 'Giá trị của kho là tích hợp để trả lời câu hỏi xuyên quy trình. Tiêu đề đầy đủ trước khi rút gọn: Bài toán: hiểu hiệu suất đơn hàng và hiệu quả thu hút seller từ hai hệ thống rời nhau Tiêu đề
     trước đây: Bài toán: hiểu hiệu suất đơn hàng và thu hút seller từ hai hệ thống rời nhau'
-  ket_luan: Hai hệ thống chỉ gặp nhau ở _id
 pl-041:
-  notes: 'Chiều seller là "chiếc cầu" nối hai quy trình. Tiêu đề trước đây: Kho phục vụ hai quy trình nghiệp vụ: xử lý đơn và thu hút seller'
+  hinh: figures/3-3-4_constellation.png
   ket_luan: Chung chiều seller và ngày
+  notes: 'Chiều seller là "chiếc cầu" nối hai quy trình. Tiêu đề trước đây: Kho phục vụ hai quy trình nghiệp vụ: xử lý đơn và thu hút seller'
 pl-042:
-  notes: 'BPMN nháp; [nhóm vẽ lại bằng draw.io]. Tiêu đề trước đây: Đơn hàng đi qua bốn mốc thời gian và có thể bị hủy hoặc không khả dụng'
+  hinh: figures/3-2-1_bpmn_don_hang.png
   ket_luan: Đặt → duyệt → bàn giao vận chuyển → giao → đánh giá; 1.234 đơn Failed (1,24%)
-pl-043:
-  bullets:
-  - GMV 13,49 triệu BRL; AOV 137,42 BRL
-  ket_luan: ''
-pl-044:
-  bullets:
-  - Đúng hạn 93,2% nhưng hứa 24,4 ngày, thực tế 12,6 ngày
-  ket_luan: ''
-pl-045:
-  notes: 'Đây là phát hiện trung tâm của DB2 (trang trải nghiệm khách). Tiêu đề trước đây: Trải nghiệm khách: giao trễ là yếu tố kéo điểm review xuống mạnh nhất'
-  ket_luan: Điểm 4,29 khi giao sớm, 1,70 khi trễ trên 7 ngày
-pl-046:
-  notes: 'Luôn nêu cỡ mẫu vì nhiều kênh chỉ có vài chục seller. Tiêu đề đầy đủ trước khi rút gọn: Thu hút seller: câu hỏi là kênh nào chuyển đổi tốt và seller từ funnel bán ra sao Tiêu đề trước đây: Thu
-    hút seller: kênh nào chuyển đổi tốt và seller từ funnel bán ra sao'
-  ket_luan: Tỷ lệ chốt theo kênh từ 2,7% đến 16,7%
-pl-047:
-  notes: 'GMV 13,49 triệu BRL, phí vận chuyển 2,24 triệu BRL. Tiêu đề đầy đủ trước khi rút gọn: Giá trị đề xuất: một hợp đồng, nhiều sàn; dữ liệu cho thấy phí vận chuyển bằng 16,6% giá hàng Tiêu đề trước
-    đây: Giá trị đề xuất: một hợp đồng, nhiều sàn; phí vận chuyển bằng 16,6% giá hàng'
-  ket_luan: Giá trị cho seller và cho người mua; chi phí chính là vận chuyển và hậu cần
-pl-048:
-  bullets:
-  - 1.000.163 dòng geolocation
-  ket_luan: ''
-pl-049:
-  notes: 'Dữ liệu Kaggle là ảnh tĩnh nên nhóm mô phỏng cập nhật. Tiêu đề trước đây: Luồng dữ liệu và tần suất cập nhật: nạp ban đầu 45.430 đơn rồi 11 đợt hằng tháng'
-  ket_luan: Tổng 286.144 bản ghi mới qua 11 đợt
-pl-050:
-  notes: 'ERD nháp tô màu và gạch chân cột dùng sang OLAP. Tiêu đề đầy đủ trước khi rút gọn: ERD tô màu theo nhóm dữ liệu: 65 trong 71 cột nguồn được gạch chân vì đi sang OLAP Ý đã chuyển khỏi slide: 6
-    cột không dùng: geolocation.id, 3 thuộc tính sản phẩm, 2 thuộc tính khai báo của deal. Tiêu đề trước đây: ERD tô màu theo nhóm: 65 trong 71 cột nguồn được gạch chân vì đi sang OLAP'
-  ket_luan: Gạch chân suy ra từ bảng mapping nguồn → ODS → kho
-pl-051:
-  notes: 'Mục trong checklist của thầy. Nội dung khối: Loại lỗi và tỷ lệ ô rỗng; toạ độ trùng và tên thành phố lệch dấu. Ý đã chuyển khỏi slide: Loại lỗi và tỷ lệ ô rỗng; Toạ độ trùng và tên thành phố lệch
-    dấu.'
-  ket_luan: Dữ liệu có lỗi nào cần xử lý trước khi nạp kho?
-pl-052:
-  notes: 'Mục trong checklist của thầy. Nội dung khối: Histogram giá, phí vận chuyển, lead time; phân bố theo thời gian; Pareto theo danh mục và theo seller. Ý đã chuyển khỏi slide: Histogram giá, phí vận
-    chuyển, lead time; Phân bố theo thời gian; Pareto theo danh mục và theo seller.'
-  ket_luan: Giá, phí vận chuyển và thời gian phân bố ra sao?
-pl-053:
-  notes: 'Mục trong checklist của thầy. Nội dung khối: Mean, median, độ lệch, nhọn; đối chiếu Python với Excel ToolPak; ngoại lai IQR và Isolation Forest. Ý đã chuyển khỏi slide: Mean, median, độ lệch,
-    nhọn; Đối chiếu Python với Excel ToolPak; Ngoại lai: IQR và Isolation Forest.'
-  ket_luan: Mean và median của các biến chênh nhau bao nhiêu?
-pl-054:
-  notes: 'Mục trong checklist của thầy. Nội dung khối: Fact với fact: khoảng cách, phí, lead time; dimension với fact: giao trễ, review, vùng; dimension với dimension: Cramér''s V; funnel và bán hàng. Ý
-    đã chuyển khỏi slide: Fact với fact: khoảng cách, phí vận chuyển, lead time; Dimension với fact: giao trễ, review, vùng; Dimension với dimension: Cramér''s V; Funnel và bán hàng.'
-  ket_luan: Biến nào đi cùng giao trễ và phí vận chuyển?
-pl-055:
-  notes: 'Mục trong checklist của thầy. Nội dung khối: STL theo ngày và theo tháng; đỉnh Black Friday. Ý đã chuyển khỏi slide: STL theo ngày và theo tháng; Đỉnh Black Friday.'
-  ket_luan: Số đơn có xu hướng và mùa vụ không?
-pl-056:
-  notes: 'Quyết định lọc thời gian đưa vào Power BI. Tiêu đề trước đây: Dữ liệu đơn dùng được là 01/2017–08/2018, hai đầu rất thưa Phạm vi dữ liệu dùng cho xu hướng: 01/2017–08/2018 chiếm 99,6% số đơn.
-    Bộ lọc InWindow trong Power BI cố định cửa sổ này cho DB1–DB4.'
-  ket_luan: 2016 chỉ 329 đơn; 09–10/2018 chỉ 20 đơn
-pl-057:
-  notes: 'Khác với danh mục, rủi ro tập trung vào seller thấp. Tiêu đề trước đây: Seller thì phân tán hơn: 540 seller tạo 80% GMV, 5 seller lớn nhất chỉ 7,7%'
-  ket_luan: Doanh thu không phụ thuộc vài seller
+  notes: 'BPMN nháp; [nhóm vẽ lại bằng draw.io]. Tiêu đề trước đây: Đơn hàng đi qua bốn mốc thời gian và có thể bị hủy hoặc không khả dụng'
 pl-058:
-  notes: Phân rã STL số đơn theo tháng (chu kỳ 12 tháng); số lấy từ handoff/2026-11-14-P8-eda.md.
+  hinh: figures/3-1_stl_monthly.png
   ket_luan: 'Theo tháng: xu hướng 0,948, mùa vụ 0,800 nhưng chỉ có 20 điểm'
-pl-059:
-  notes: 'Ô rỗng của ngày giao đa phần là đơn chưa giao hoặc bị hủy. Tiêu đề trước đây: Tỷ lệ ô rỗng cho thấy cột nào cần điền unknown'
-  ket_luan: Cột review và ngày giao có nhiều ô rỗng hợp lệ
-pl-060:
-  notes: 'Giải pháp: lọc khung Brazil, lấy trung vị toạ độ và mode tên thành phố theo zip. Tiêu đề đầy đủ trước khi rút gọn: Bảng toạ độ bẩn nhất: 93,5% mã bưu chính có nhiều toạ độ, 26,2% dòng trùng hoàn
-    toàn Tiêu đề trước đây: Toạ độ bẩn nhất: 93,5% mã bưu chính nhiều toạ độ, 26,2% dòng trùng hoàn toàn'
-  ket_luan: 7,3% tên thành phố lệch dấu; 42 điểm ngoài lãnh thổ Brazil
-pl-061:
-  notes: 'Mỗi lớp có một việc và một cách kiểm tra riêng. Tiêu đề trước đây: Kiến trúc sáu lớp từ hai hệ thống nguồn đến bốn dashboard'
-  ket_luan: oltp/crm → staging → ODS → kho → data mart → Power BI; etl_log giám sát
-pl-062:
-  bullets:
-  - Chỗ nào hỏng biết ngay lớp nào
-  ket_luan: ''
-pl-063:
-  notes: 'MQL và deal không dùng watermark ngày vì deal có thể đến trước MQL. Tiêu đề trước đây: Extract chỉ lấy dòng chưa có: đơn theo watermark, bảng nhỏ theo khoá'
-  ket_luan: Chế độ full 52 giây; incremental khoảng 22 giây
-pl-064:
-  bullets:
-  - lag(zip) so với đơn trước; _from = ngày mua
-  ket_luan: ''
-pl-065:
-  bullets:
-  - 1.359 đơn có _days âm (bàn giao trước khi duyệt) được đặt NULL và đếm
-  ket_luan: ''
-pl-066:
-  bullets:
-  - Kịch bản deal b91cf88… trên bản sao trong giao dịch rồi hoàn tác
-  ket_luan: ''
+  notes: Phân rã STL số đơn theo tháng (chu kỳ 12 tháng); số lấy từ handoff/2026-11-14-P8-eda.md.
 pl-067:
-  notes: 'Hai hình cùng một slide. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: sản phẩm và seller được chuẩn hóa tên cột và thành phố'
+  hinh: figures/3-4-3_before_after_products.png, figures/3-4-3_before_after_sellers.png
   ket_luan: _lenght → _length; thành phố bỏ dấu, chữ thường
+  notes: 'Hai hình cùng một slide. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: sản phẩm và seller được chuẩn hóa tên cột và thành phố'
 pl-068:
-  notes: 'Không đoán giá trị, chỉ đánh dấu. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: MQL và deal có giá trị trống thành unknown'
+  hinh: figures/3-4-3_before_after_mql.png, figures/3-4-3_before_after_closed_deals.png
   ket_luan: origin rỗng → unknown; doanh thu khai báo 0 gắn cờ
+  notes: 'Không đoán giá trị, chỉ đánh dấu. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: MQL và deal có giá trị trống thành unknown'
 pl-069:
-  table:
+  tables:
+  - title: ''
     head:
     - Đợt
     - Đến tháng
@@ -2032,28 +1891,85 @@ pl-069:
       - '32.035'
       - '32.035'
       - '0'
+    - - '7'
+      - 2018-07
+      - '32.489'
+      - '32.489'
+      - '0'
+    - - '8'
+      - 2018-08
+      - '33.490'
+      - '33.490'
+      - '0'
+    - - '9'
+      - 2018-09
+      - '87'
+      - '87'
+      - '0'
+    - - '10'
+      - 2018-10
+      - '37'
+      - '37'
+      - '0'
+    - - '11'
+      - 2018-11
+      - '6'
+      - '6'
+      - '0'
+  - title: ''
+    head:
+    - Đợt
+    - DW chèn / cập nhật
+    - Giây
+    rows:
+    - - '1'
+      - 40.535 / 216
+      - 21,9
+    - - '2'
+      - 37.817 / 251
+      - 24,0
+    - - '3'
+      - 40.668 / 312
+      - 22,8
+    - - '4'
+      - 39.700 / 486
+      - 24,6
+    - - '5'
+      - 39.402 / 446
+      - 24,8
+    - - '6'
+      - 34.594 / 467
+      - 25,5
+    - - '7'
+      - 35.245 / 431
+      - 25,6
+    - - '8'
+      - 36.399 / 365
+      - 27,6
+    - - '9'
+      - 3.195 / 23
+      - 21,9
+    - - '10'
+      - 54 / 21
+      - 21,5
+    - - '11'
+      - 18 / 6
+      - 21,3
+  ket_luan: ''
   notes: 'Đợt 1–8 mang 99,95% bản ghi mới; ba đợt cuối mang nốt 20 đơn và 50 deal. Bấm để chuyển giữa 6 phần của bảng. Tiêu đề trước đây: Mỗi đợt chạy 20–26 giây, trong đó kiểm thử chiếm hơn một nửa'
-  ket_luan: 'Bảng 11 đợt: bản ghi mới, thời gian'
-pl-070:
-  bullets:
-  - Số liệu mỗi đợt từ _metrics
-  ket_luan: ''
 pl-072:
+  cards:
+  - so: 11 đợt
+    nhan: nạp tăng dần, mỗi đợt 21–28 giây
+  - so: '42'
+    nhan: 'dòng bị loại: toạ độ ngoài Brazil'
+  - so: '0'
+    nhan: dòng mồ côi còn lại
   bullets:
-  - Dòng bị loại duy nhất là 42 điểm toạ độ ngoài Brazil; không có dòng mồ côi
   - 'Funnel lấp đầy dần: MQL 2.002 → 8.000, deal 3 → 842, seller có đơn 0 → 379'
-  ket_luan: ''
-pl-074:
-  bullets:
-  - _lead_profile gom 7 thuộc tính thành 503 tổ hợp; _date đóng 5 vai ở fulfillment
-  ket_luan: ''
-pl-075:
-  bullets:
-  - Mọi lỗi tra khoá được ghi _load_issue
-  ket_luan: ''
-pl-076:
-  notes: 'Mô hình logic. Tiêu đề trước đây: Data model logic: sáu quy trình nối với mười dimension và các cấp phân cấp'
-  ket_luan: Fact cam, dimension xanh; không ghi kiểu dữ liệu
+  ket_luan: Dòng bị loại duy nhất là 42 điểm toạ độ ngoài Brazil
+  notes: 'Số liệu giám sát lấy từ etl_log. Tiêu đề đầy đủ trước khi rút gọn: Giám sát ETL: 11 đợt tăng dần 21–28 giây, 136 test đạt 100%, chỉ 42 dòng bị loại Ý đã chuyển khỏi slide: Bảng số dòng qua từng
+    lớp, dòng bị loại, thời gian và test đạt từng đợt ở báo cáo mục 3.3 (trước đây là một dashboard). Tiêu đề trước đây: Giám sát ETL: 11 đợt 21–28 giây, 136 test đạt 100%, chỉ 42 dòng bị loại'
 pl-081:
   table:
     head:
@@ -2073,12 +1989,8 @@ pl-081:
     - - mart_acquisition
       - 3 (scorecard, theo kênh materialized)
       - DB4
-  notes: 'Mart được làm mới tự động ở bước mart của pipeline. Tiêu đề trước đây: Bốn data mart gồm 17 view, trong đó 4 là materialized view làm mới trong 2 giây'
   ket_luan: Sales, fulfillment, cx, acquisition
-pl-082:
-  bullets:
-  - 'Khác MOLAP: không phải xử lý lại khối khi nạp dữ liệu'
-  ket_luan: ''
+  notes: 'Mart được làm mới tự động ở bước mart của pipeline. Tiêu đề trước đây: Bốn data mart gồm 17 view, trong đó 4 là materialized view làm mới trong 2 giây'
 pl-086:
   table:
     head:
@@ -2091,9 +2003,9 @@ pl-086:
       - hằng tuần, hằng tháng
     - - Câu hỏi chính
       - doanh thu có tăng không; giao hàng và khách hàng ra sao
+  ket_luan: GMV tăng hay giảm so với tháng trước và cùng kỳ năm trước?
   notes: 'Ai dùng và câu hỏi của DB1 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB1.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: ban
     điều hành và quản lý kinh doanh, xem hằng tuần và hằng tháng; Câu hỏi: GMV tăng trưởng MoM, YoY và quy luật 80/20.'
-  ket_luan: GMV tăng hay giảm so với tháng trước và cùng kỳ năm trước?
 pl-087:
   table:
     head:
@@ -2106,9 +2018,9 @@ pl-087:
       - hằng ngày đến hằng tuần (vận hành); hằng tuần (chăm sóc khách)
     - - Câu hỏi chính
       - chặng nào chậm; vì sao review thấp
+  ket_luan: Ngày hứa giao và ngày giao thực tế chênh nhau bao nhiêu?
   notes: 'Ai dùng và câu hỏi của DB2 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB2.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
     hành và logistics (hằng ngày đến hằng tuần), chăm sóc khách hàng; Câu hỏi: hứa so với thực tế chênh bao nhiêu, giao trễ có kéo điểm review xuống không.'
-  ket_luan: Ngày hứa giao và ngày giao thực tế chênh nhau bao nhiêu?
 pl-088:
   table:
     head:
@@ -2121,9 +2033,9 @@ pl-088:
       - hằng ngày đến hằng tuần (vận hành); hằng tháng (kinh doanh)
     - - Câu hỏi chính
       - phí vận chuyển chiếm bao nhiêu phần trăm giá hàng theo vùng
+  ket_luan: Seller và khách xa nhau bao nhiêu, ảnh hưởng freight và lead time ra sao?
   notes: 'Ai dùng và câu hỏi của DB3 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB3.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
     hành và logistics; Câu hỏi: địa lý quyết định trải nghiệm giao hàng và phí vận chuyển ra sao.'
-  ket_luan: Seller và khách xa nhau bao nhiêu, ảnh hưởng freight và lead time ra sao?
 pl-089:
   table:
     head:
@@ -2136,13 +2048,9 @@ pl-089:
       - hằng tuần, hằng tháng
     - - Câu hỏi chính
       - kênh nào chuyển đổi tốt; seller từ funnel bán ra sao
+  ket_luan: Bao nhiêu phần trăm MQL được chốt, theo từng kênh?
   notes: 'Ai dùng và câu hỏi của DB4 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB4.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: quản
     lý seller và đội sales; Câu hỏi: kênh nào chuyển đổi tốt và seller từ funnel bán ra sao.'
-  ket_luan: Bao nhiêu phần trăm MQL được chốt, theo từng kênh?
-pl-090:
-  bullets:
-  - powerbi/theme.json; ngưỡng cảnh báo on-time 90%/95%
-  ket_luan: ''
 pl-091:
   table:
     head:
@@ -2168,9 +2076,9 @@ pl-091:
     - - Tổng (= số dòng Bronze)
       - 1.273.620
       - 1.720.555
+  ket_luan: 'Không mất, không trùng sự kiện: Kafka = Bronze = 1.720.555'
   notes: 'Offset đọc bằng kafka-get-offsets trong container; kiểm thử tự động tests/test_silver_equals_source.py::test_bronze_equals_kafka. Bảng đầy đủ 11 topic và cách tách 3.000 sự kiện chạy thử khỏi
     lần chạy tính giờ: slide dự phòng chương 5. Tiêu đề trước đây: Kafka giữ đủ 1.720.555 sự kiện, bằng đúng số dòng Bronze'
-  ket_luan: 'Không mất, không trùng sự kiện: Kafka = Bronze = 1.720.555'
 pl-092:
   bullets:
   - 'Bronze: Spark ghi nguyên văn từng sự kiện vào bảng Iceberg chỉ-thêm'
@@ -2187,29 +2095,36 @@ pl-092:
     nhớ. Dữ liệu API đi đường khác: tệp JSON lên s3://lakehouse/landing/, Spark tạo bốn bảng bronze.api_* (73 dòng, chạy lại thêm 0 dòng). Silver áp quy tắc của sql/30_ods/020_ods_procs.sql; silver.order_status_history
     là SCD2 theo trạng thái. Silver địa lý 19.015 zip (42 điểm bị loại, có ghi lý do); Silver API cùng bốn tầng ghép đô thị trùng từng số với P9. SCD2 địa chỉ khách: 96.338 phiên bản, khớp dim_customer
     của kho. Tiêu đề trước đây: Bronze giữ nguyên văn sự kiện, Silver áp quy tắc ODS bằng MERGE'
-  ket_luan: ''
 pl-094:
+  cards:
+  - so: '40.950'
+    nhan: 'review có bình luận ở Gold trước khi sửa (kho: 40.968)'
+  - so: '40.968'
+    nhan: sau khi sửa, bằng kho
   bullets:
   - trim() của Trino bỏ cả xuống dòng và tab, của PostgreSQL chỉ bỏ dấu cách
   - 'Sửa: model chỉ bỏ dấu cách hai đầu (regexp_replace)'
+  ket_luan: 'Cùng câu hỏi, hai engine, khác ngữ nghĩa nhỏ: chỉ so từng giá trị mới thấy'
   notes: 'Lỗi do Gold, không phải kho. fact_review lệch ở hai cột: has_comment_message (40.950 so với 40.968) và comment_length (tổng 2.800.913 so với 2.804.417); 18 review chỉ có ký tự xuống dòng bị tính
     là không có bình luận. Hai lỗi nhỏ khác là do cách so sánh (số chữ số 0 cuối, làm tròn số thực), đã sửa phép so. docs/LAKEHOUSE.md mục 3.9. Tiêu đề trước đây: Lỗi 2: trim() của Trino khác PostgreSQL,
     18 review bị tính nhầm'
-  ket_luan: 'Cùng câu hỏi, hai engine, khác ngữ nghĩa nhỏ: chỉ so từng giá trị mới thấy'
 pl-095:
+  hinh: figures/5-1_latency_sl.png
+  ket_luan: '6 lần đo: 10,9 đến 37,8 giây; Debezium chỉ mất dưới 1 giây'
   notes: 'handoff/2026-11-19-P10-latency.md; script lakehouse/scripts/latency_probe.py (hình vẽ lại bằng scripts/p11_figures.py từ chính 6 lần đo, không đo lại). Trung bình: PostgreSQL sang Kafka 0,5 giây,
     Kafka sang Bronze 12,1 giây (gồm chờ trigger 30 giây kế tiếp), Bronze sang Silver 10,0 giây; nguồn đến Silver 22,6 giây (10,9 đến 37,8); nguồn đến đọc được qua Trino 29,9 giây (19,8 đến 42,9). Mỗi lần
     thử đổi một cột của một đơn rồi hoàn nguyên, Silver trở lại bằng nguồn. Thông lượng và RAM: slide dự phòng chương 5. Tiêu đề trước đây: Độ trễ nguồn đến Silver trung bình 22,6 giây, chủ yếu là chờ micro-batch'
-  ket_luan: '6 lần đo: 10,9 đến 37,8 giây; Debezium chỉ mất dưới 1 giây'
 pl-096:
+  hinh: figures/5-2_kien_truc_api_sl.png
+  ket_luan: Dựng lại toàn bộ (rebuild) dùng landing zone, không cần mạng
   notes: 'Sơ đồ rút gọn cho máy chiếu; sơ đồ chi tiết (cho báo cáo): figures/5-2_kien_truc_api.png. Lỗi gọi API ghi vào etl_log; các cột mới của kho giữ NULL và bốn dashboard DB1–DB4 không đổi số. Collector
     thử lại tối đa 5 lần, landing zone 69 lời gọi, 4,66 MB, 48.016 bản ghi: slide dự phòng chương 5. Tiêu đề trước đây: Kiến trúc API: lỗi gọi API không làm hỏng pipeline chính'
-  ket_luan: Dựng lại toàn bộ (rebuild) dùng landing zone, không cần mạng
 pl-098:
+  hinh: figures/3-1_spearman_slide.png
+  ket_luan: Vận chuyển – lead time 0,89 do định nghĩa; tiền hàng – thanh toán 0,99 đã bỏ
   notes: 'Ma trận Spearman 8 biến của đơn đã giao, nửa dưới tam giác. Hai cặp tương quan do định nghĩa trong ma trận 12 biến cũ: tiền hàng – tổng thanh toán 0,99 (thanh toán = tiền hàng + phí vận chuyển,
     nên chỉ giữ tiền hàng) và ngày vận chuyển – lead time 0,89 (ngày vận chuyển là một phần của lead time, ô được đánh dấu †). Các cặp còn lại là phát hiện: phí – cân nặng 0,49, trễ – review -0,18, lead
     time – review -0,23. Nguồn: scripts/eda/p12c_categorical.py.'
-  ket_luan: Vận chuyển – lead time 0,89 do định nghĩa; tiền hàng – thanh toán 0,99 đã bỏ
 pl-099:
   table:
     head:
@@ -2262,13 +2177,14 @@ pl-099:
       - 0,046
       - 0,002
       - 0,005
-  notes: '* là p tính bằng Monte Carlo (2.000 lần hoán vị) vì hơn 20% ô kỳ vọng nhỏ hơn 5; giá trị nhỏ nhất có thể là khoảng 0,0005. U (hàng | cột): biến đầu của cặp là biến cần đoán. Bảng đủ 21 cặp ở handoff/2026-11-25-P12c-tuong-quan.md.'
   ket_luan: '19/21 cặp có p < 0,05 nhưng chỉ 3 cặp có V từ 0,1: đọc độ mạnh, không đọc p'
+  notes: '* là p tính bằng Monte Carlo (2.000 lần hoán vị) vì hơn 20% ô kỳ vọng nhỏ hơn 5; giá trị nhỏ nhất có thể là khoảng 0,0005. U (hàng | cột): biến đầu của cặp là biến cần đoán. Bảng đủ 21 cặp ở handoff/2026-11-25-P12c-tuong-quan.md.'
 pl-100:
+  hinh: figures/3-1_mca.png
+  ket_luan: Hai trục giải thích 31,5%; giao trễ và review tiêu cực cùng phía trục 2
   notes: Phân tích tương ứng nhiều biến (MCA) trên bốn biến, tính bằng SVD trên ma trận chỉ báo của 99.441 đơn (không dùng gói prince). Trục 1 giải thích 19,8%, trục 2 giải thích 11,7% quán tính; quán tính
     thô của MCA thấp là bình thường vì ma trận chỉ báo nhiều chiều, nên chỉ đọc vị trí tương đối, không kết luận hơn. Trục 1 tách đơn chưa giao, hủy, đang xử lý khỏi đơn đã giao; trục 2 đặt giao trễ gần
     review tiêu cực, cùng chiều với V = 0,40 và odds ratio 16. Giá trị thiếu giữ thành nhóm riêng (chưa giao, chưa có review).
-  ket_luan: Hai trục giải thích 31,5%; giao trễ và review tiêu cực cùng phía trục 2
 s2-26:
   bullets:
   - PostgreSQL 18 giữ cả 5 lớp và etl_log; logic ETL viết bằng thủ tục PL/pgSQL.
@@ -2332,11 +2248,21 @@ s2-30:
   - 'Sáu giai đoạn: extract; seed và ODS; dimension và fact; mart; kiểm thử; xuất CSV.'
   - Lô đầu nạp 1.273.620 dòng vào staging, 42 dòng bị loại. Số dòng trên hình lấy từ etl_log.job_run.
   - 'Kiểm thử: 136 phép của pipeline đạt 100%, cộng 6 phép đối chiếu với khám phá dữ liệu. Ghi "136 phép" trên slide cho thống nhất với hình.'
-  ket_luan: ''
+  ket_luan: Sáu giai đoạn; {TESTS_DW} phép kiểm thử của pipeline đạt 100%
 s2-31:
-  bullets:
-  - 'Đơn 19c36691… của khách ở Belo Horizonte (MG), 3 dòng hàng, trả boleto 88,30 BRL:'
   ket_luan: cùng một đơn, mỗi lớp thêm một việc và truy vết được từ nguồn đến dashboard.
+  steps:
+  - t: Staging
+    d: 'Đơn 19c36691…: 1 dòng stg_orders, delivered, mua 24/10/2017 14:33, lô nạp 2'
+  - t: ODS
+    d: zip '31930' (char 5), thành phố 'belo horizonte'; không có cờ lỗi
+  - t: Chiều
+    d: Khách 570eb70f… có 2 phiên bản SCD2; đơn trỏ về phiên bản 15081 (zip 31930)
+  - t: Fact
+    d: fact_order_item 3 dòng (43,00 BRL, phí 45,30 BRL); fulfillment giao sau 15,1 ngày
+  - t: Power BI
+    d: đơn góp 43,00 BRL vào GMV của bang MG, vùng Sudeste
+  notes: 'Khách ở Belo Horizonte (MG), 3 dòng hàng, trả boleto 88,30 BRL. Nguồn: dải Ví dụ của hình 3-3_etl_jobs.png.'
 s2-34:
   bullets:
   - 'Trước (staging): zip 01006 có 9 điểm, lat từ −23,55070 đến −23,54910.'
@@ -2439,21 +2365,6 @@ s2-40:
     đợt, qua khoá tự nhiên (khoá thay thế khác nhau giữa hai cách nạp). Giới hạn: đơn vào kho với trạng thái cuối, vì dữ liệu Kaggle chỉ có trạng thái cuối.'
   ket_luan: checksum nội dung trên khoá tự nhiên, 16/16 bảng khớp nạp full.
 s2-45:
-  table:
-    head:
-    - Chiều
-    - Phân cấp và số giá trị phân biệt
-    rows:
-    - - dim_date
-      - 5 năm → 20 quý → 60 tháng → 1.827 ngày
-    - - dim_geography
-      - 5 vùng → 27 bang → 6.190 cặp (bang, thành phố) → 19.177 zip
-    - - dim_customer
-      - 'chỉ đếm nơi khách thật sự ở: 5 vùng → 27 bang → 4.310 cặp (bang, thành phố) → 14.994 zip → 96.096 khách thật (96.338 phiên bản SCD2)'
-    - - dim_seller
-      - 6 vùng (gồm vùng Unknown cho seller chỉ có trong CRM) → 23 bang → 636 thành phố → 3.557 seller
-    - - dim_product
-      - 13 nhóm ngành → 74 danh mục → 32.951 sản phẩm
   notes: 'Lời nói: phân cấp là cơ sở của roll-up và drill-down; DB3 dùng đúng phân cấp Vùng → Bang → Thành phố. Số trong bảng không tính dòng Unknown nên nhỏ hơn số dòng ở Slide 16 một đơn vị.'
   ket_luan: mũi tên là drill-down; số trong ô là số giá trị phân biệt của cấp.
 s2-46:
@@ -2462,7 +2373,6 @@ s2-46:
   - 303 tên thành phố trùng giữa các bang, nên drill-down theo tên thành phố đơn thuần sẽ cộng nhầm hai nơi khác nhau.
   - Mỗi danh mục thuộc đúng một nhóm ngành, mỗi origin thuộc đúng một nhóm kênh (0 vi phạm, có kiểm thử).
   ket_luan: cấp dưới phải mang theo cấp trên thì phân cấp mới đúng.
-  tieu_de: 'Chiều khái niệm: phân cấp và số giá trị mỗi cấp'
 s2-54:
   bullets:
   - 'Bốn nhóm: bán hàng (6 bảng), sản phẩm, seller và địa lý (4), marketing (2), bảng tham chiếu từ seed (6).'
@@ -2520,7 +2430,6 @@ s2-58:
   ket_luan: GMV 2017 là 6,11 triệu BRL, 2018 là 7,34 triệu; quý 4/2017 đạt 2,41 triệu; riêng ngày Black Friday 24/11/2017 đạt 152.654 BRL, cao gấp 5,2 lần GMV trung bình các ngày còn lại của tháng 11/2017.
 s2-60:
   ket_luan: lọc một seller nhanh gấp 9 lần nhờ index; materialized view dưới 1 ms so với khoảng 170–770 ms của view thường.
-  tieu_de: 'Hiệu năng: star nhanh hơn OLTP {BENCH_STAR}, tra cứu {BENCH_LOOKUP}'
   notes: ' Lời nói (không phóng đại): lợi ích chính của mô hình chiều là truy vấn đơn giản và số liệu nhất quán; tốc độ lớn đến từ materialized view và index chứ không từ bản thân star schema.'
 s1-02:
   table:
@@ -2550,6 +2459,7 @@ s1-02:
     - - Thời gian
       - 09/2016 – 10/2018
       - dashboard dùng cửa sổ 01/2017 – 08/2018
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s1-05:
   table:
     head:
@@ -2999,6 +2909,7 @@ s1-35:
   - 'OLTP bán hàng: 9 bảng, 1.550.922 dòng; CRM marketing: 2 bảng, 8.842 dòng'
   - 'Hai nguồn gặp nhau ở seller_id: từ thu hút seller đến bán hàng'
   notes: Bảng geolocation có 1.000.163 dòng nhưng chỉ 19.015 mã bưu chính; cần chú ý khi chuẩn hoá và nối dữ liệu.
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s1-47:
   right:
   - orders, order_items, order_payments
@@ -3079,8 +2990,8 @@ s2-03:
   - 'NULL có nghĩa: review thiếu tiêu đề 88,3%, thiếu nội dung 58,7%'
   - 'NULL là lỗi: 8 đơn delivered thiếu ngày giao'
   - Không loại dữ liệu thiếu đồng loạt; quy tắc dựa vào vai trò nghiệp vụ
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-05:
-  tieu_de: 'Lỗi định dạng và lỗi logic: số dòng và cách xử lý'
   table:
     head:
     - Lỗi
@@ -3106,35 +3017,39 @@ s2-05:
       - '4'
       - Gắn cờ; cỡ hàng Unknown
   ket_luan: 'Không bỏ dữ liệu âm thầm: mỗi dòng xử lý đều có lý do'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-08:
   right:
   - 18/74 danh mục (24,3%) tạo 80% GMV trong 13,49 triệu BRL
   - health_beauty dẫn đầu với 9,3%
   - Năm danh mục đầu chiếm 39,8%
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-09:
   right:
   - '{PARETO_SELLER} seller có đơn hợp lệ (17,7%) tạo 80% GMV'
   - Năm seller lớn nhất chỉ chiếm 7,7%
   - Doanh thu không phụ thuộc một seller
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-13:
   right:
   - IQR đánh dấu 45.568 lượt, Isolation Forest 26.212 lượt (200 cây, contamination 0,05)
   - 12.134 dòng phí vận chuyển ngoại lai; 4.899 đơn lead time ngoại lai, 76,9% giao trễ
   - Giữ ngoại lai hợp lệ; chỉ gắn cờ lỗi vật lý (4 sản phẩm nặng 0 g)
   ket_luan: 'Ngoại lai phản ánh giao chậm hoặc hàng nặng thật: giữ, không xoá'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-16:
   right:
   - 'Điểm theo mức trễ: 4,29 (giao sớm) · 4,03 (đúng ngày) · 3,29 (trễ 1–3) · 2,10 (trễ 4–7) · 1,70 (trên 7 ngày)'
   - 'Spearman: ngày trễ – review −0,176; lead time – review −0,235'
   - 'η² của review theo cờ giao trễ = 0,154: 15,4% phương sai'
-  tieu_de: 'Tương quan dim–fact: trễ kéo review từ {REVIEW_EARLY} xuống {REVIEW_L7}'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-21:
   right:
   - '24/11/2017: {BF_ORDERS} đơn, gấp {BF_MULT} lần trung bình 23 ngày đầu tháng 11 (178 đơn/ngày)'
   - GMV một ngày 152.654 BRL
   - Giờ cao điểm 16h; thứ Hai nhiều đơn nhất, thứ Bảy ít nhất
   notes: 'Cơ sở so sánh: trung bình 23 ngày đầu tháng 11/2017 (178 đơn/ngày). Nếu so với trung bình toàn kỳ (163 đơn/ngày) thì gấp 7,2 lần.'
-  tieu_de: 'Mùa vụ: đỉnh Black Friday {BF_DAY} BRL một ngày'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s2-22:
   table:
     head:
@@ -3155,7 +3070,6 @@ s2-22:
       - Không kết luận mùa vụ năm; dự báo chỉ chỉ hướng
   ket_luan: Sáu quyết định thiết kế đi thẳng vào ODS, dimension và fact
 s2-10:
-  tieu_de: 'Pareto bang của khách: {PARETO_STATE} bang tạo 80% GMV'
   hinh: figures/slide/3-3-1_pareto_bang_khach.png
   right:
   - '{PARETO_STATE} bang tạo 80% GMV (tích lũy 81,5%): SP, RJ, MG, RS, PR, SC, BA'
@@ -3164,6 +3078,7 @@ s2-10:
   ket_luan: Doanh thu tập trung vào bảy bang, riêng SP chiếm {SP_STATE_SHARE}
   notes: 'Pareto thứ ba tính từ kho olist_dw ngày 28/11/2026: sum(price) của dw.fact_order_item, bỏ nhóm trạng thái Failed, purchase_date_key từ 20170101 đến 20180831, nối dim_customer và dim_geography
     lấy state_code. Mã: scripts/p13b_pareto_bang.py.'
+  nguon_hien_thi: Olist (Kaggle), phân tích trên olist_full
 s0-04:
   bullets:
   - 'Mục tiêu tổng quát: xây kho dữ liệu chủ đề Quản lý đơn hàng trên bộ Olist, chạy được từ đầu đến cuối và phục vụ phân tích bằng dashboard'
@@ -3178,7 +3093,6 @@ s0-04:
     nhan: Lakehouse và dữ liệu API
   - so: '5'
     nhan: Số liệu đối chiếu được
-  tieu_de: 'Mục tiêu: kho chạy được, 4 dashboard, 1 chủ đề mở rộng'
 s0-05:
   cards:
   - so: '{SRC_ROWS}'
@@ -3190,7 +3104,6 @@ s0-05:
   - so: '4'
     nhan: dashboard Power BI (và D8)
   ket_luan: Số của kho dùng toàn bộ dữ liệu
-  tieu_de: '{SRC_ROWS} dòng nguồn → {FACT_N} fact, {MART_VIEWS} view mart, 4 dashboard'
 s1-30:
   layout: cay_kpi
 s5-01:
@@ -3321,7 +3234,6 @@ s2-50:
   ket_luan: Sáu fact, mỗi fact một grain rõ, không nhân đôi doanh thu
 s2-61:
   notes: Thời gian lô đầu và các đợt tăng dần lấy từ handoff/2026-11-19-etl-loi-va-api.md và bảng đợt của replay_increments.
-  tieu_de: 'Dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây'
   hinh: figures/slide/3-5-3_thoi_gian_dung_lai.png
   ket_luan: Tổng {REBUILD_SEC} giây không gọi API; 11 đợt tăng dần chiếm 298,9 giây
 s4-02:
@@ -3403,7 +3315,7 @@ s4-15:
     - - Staging api
       - nạp bản ghi có mã lô, rồi ODS và ghép đô thị
   ket_luan: Dữ liệu ngoài vào kho qua landing zone, staging, ODS như dữ liệu nguồn
-  tieu_de: 'Lý thuyết: thu thập dữ liệu qua API và landing zone'
+  nguon_hien_thi: IBGE, Banco Central do Brasil, BrasilAPI, Open-Meteo
 s3-08:
   circles:
   - n: ①
@@ -3435,7 +3347,7 @@ s3-08:
     nhan: '"Mục tiêu giao hàng đúng hạn 95%" (gauge)'
     y: Đúng hạn 93,2%, dưới mục tiêu 95%; 11/2017 còn 87,6%, 03/2018 còn 81,0%
     y_full: 'Đúng hạn 93,2%, dưới mục tiêu 95%; riêng 11/2017 còn 87,6% (10/2017: 95,8%), 03/2018 còn 81,0%'
-  tieu_de: 'DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt'
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-10:
   find:
   - nhan: Đỉnh Black Friday
@@ -3455,11 +3367,11 @@ s3-10:
   - 'Chuẩn bị tồn kho và vận chuyển trước Black Friday: một ngày gấp {BF_GMV_MULT} lần GMV TB các ngày còn lại của tháng.'
   - Tập trung vào 18 danh mục tạo 80% GMV khi phân bổ ngân sách và tồn kho.
   - Theo dõi On-time rate so với mục tiêu 95% theo tháng, đặc biệt các tháng tải cao.
-  tieu_de: 'DB1 – Phát hiện và quyết định: Black Friday, Sudeste'
   decision_full:
   - Chuẩn bị tồn kho và vận chuyển trước Black Friday (ngày cao điểm gấp 5,2 lần ngày thường).
   - Tập trung vào 18 danh mục tạo 80% GMV khi phân bổ ngân sách và tồn kho.
   - Theo dõi On-time rate so với mục tiêu 95% theo tháng, đặc biệt các tháng tải cao.
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-11:
   code: "GMV =\nCALCULATE (\n    SUM ( fact_order_item[price] ),\n    KEEPFILTERS ( dim_order_status[status_group] <> \"Failed\" )\n)\n\nGMV last month = CALCULATE ( [GMV], DATEADD ( dim_date[full_date],\
     \ -1, MONTH ) )\nGMV MoM % = DIVIDE ( [GMV] - [GMV last month], [GMV last month] )\n\nColor On-time rate =\nSWITCH ( TRUE (), ISBLANK ( [On-time rate] ), \"#8A94A6\",\n    [On-time rate] < 0.90, \"\
@@ -3499,7 +3411,7 @@ s3-13:
     nhan: Key Influencers (review tiêu cực)
     y: 'Giao trễ đứng đầu: khi tình trạng giao trễ = 1, khả năng review tiêu cực tăng 5,56 lần'
     y_full: 'Giao trễ đứng đầu: khi Tình trạng giao trễ = 1, khả năng review tiêu cực tăng 5,56 lần (hạng 1; các hạng sau ở bảng bên dưới) [gia-tri-doc-tay.md; bản cũ trong ảnh Người 2 là 5,38 lần]'
-  tieu_de: 'DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày'
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-15:
   find:
   - nhan: Lời hứa quá rộng
@@ -3520,6 +3432,7 @@ s3-15:
   - Đặt ngày hứa giao sát thực tế hơn và thêm KPI "hứa so với thực tế" (đã có trên dashboard).
   - Ưu tiên xử lý đơn có nguy cơ trễ, vì điểm review rơi từ 4,29 xuống 1,70 khi trễ trên 7 ngày.
   - Giảm trễ ở tháng tải cao và ở Nordeste (trễ 12,8%).
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-16:
   code: "Promised vs actual (days) =\nAVERAGEX (\n    FILTER ( fact_order_fulfillment,\n        fact_order_fulfillment[is_delivered] = 1\n            && NOT ISBLANK ( fact_order_fulfillment[lead_days] )\n\
     \            && NOT ISBLANK ( fact_order_fulfillment[promised_days] ) ),\n    fact_order_fulfillment[promised_days] - fact_order_fulfillment[lead_days]\n)\n\nAvg review - late delivery =\nCALCULATE\
@@ -3559,7 +3472,7 @@ s3-19:
   - n: ④
     nhan: '"Tỷ lệ phí theo cỡ hàng" (cột ngang)'
     y: 'Hàng nhỏ chịu tỷ lệ phí cao nhất: cỡ S 20,2% giá hàng, cỡ L 14,4%'
-  tieu_de: 'DB3 – Câu chuyện: Norte, Nordeste chịu phí 22–23%'
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-21:
   find:
   - nhan: Doanh số tập trung
@@ -3579,11 +3492,11 @@ s3-21:
   - Ưu tiên giao hàng và đàm phán phí ở Norte, Nordeste, bắt đầu từ MA (phí 26,2%) và RR (27,8%).
   - 'Cân nhắc đưa seller (hoặc kho) gần các bang xa: seller Norte chỉ tạo 5.939 BRL GMV, khách Norte mua 332.614 BRL.'
   - Với hàng cỡ S, xem lại cách tính phí hoặc gom đơn để giảm tỷ lệ phí.
-  tieu_de: 'DB3 – Phát hiện và quyết định: Norte, Nordeste, hàng nhỏ'
   decision_full:
   - Ưu tiên cải thiện giao hàng và đàm phán phí ở Norte và Nordeste; bắt đầu từ MA (phí 26,2%, giao 21,5 ngày) và RR (27,8%).
   - 'Cân nhắc đưa seller (hoặc kho) gần các bang xa hơn: seller Norte chỉ tạo 5.939 BRL GMV trong khi khách Norte mua 332.614 BRL.'
   - Với hàng cỡ S, xem lại cách tính phí hoặc gom đơn để giảm tỷ lệ phí.
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-22:
   code: "GMV by seller state =\nCALCULATE ( [GMV],\n    USERELATIONSHIP ( fact_order_item[seller_geography_key], dim_geography[geography_key] ) )\n\nFreight ratio = DIVIDE ( [Freight], [GMV] )\n\nColor\
     \ Freight ratio =\nSWITCH ( TRUE (), ISBLANK ( [Freight ratio] ), \"#8A94A6\",\n    [Freight ratio] > 0.25, \"#D64545\", [Freight ratio] > 0.18, \"#E0A100\", \"#2E9E6B\" )"
@@ -3623,7 +3536,7 @@ s3-24:
     nhan: '"GMV mỗi seller có đơn theo kênh" (cột; tooltip hiện số seller và cờ mẫu nhỏ)'
     y: 'GMV/seller: Unknown 2.526 BRL (85 seller), Organic 1.613; Email và Other là mẫu nhỏ'
     y_full: Unknown 2.526 BRL/seller (85 seller), Organic 1.613 (153), Paid 1.492 (103), Social 1.401 (31); Email 6 seller và Other 2 seller là mẫu nhỏ
-  tieu_de: 'DB4 – Câu chuyện: 8.000 MQL, 842 deal, 379 seller có đơn'
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-26:
   find:
   - nhan: Chuyển đổi
@@ -3650,6 +3563,7 @@ s3-26:
   - Đánh giá kênh kèm cỡ mẫu và ngoại lệ, không chỉ theo tỷ lệ hoặc GMV/seller trung bình.
   - Hỗ trợ 463 deal đã chốt nhưng chưa bán gì (rút ngắn 51,9 ngày từ chốt đến đơn đầu).
   - Theo dõi seller GMV cao nhưng hay trễ (ví dụ 7d13fca1…, trễ 11,5%); 50 trong 380 seller từ funnel có tỷ lệ trễ trên 10% (nhiều seller chỉ vài đơn).
+  nguon_hien_thi: kho olist_dw, 01/2017–08/2018
 s3-27:
   code: 'MQL to won rate = DIVIDE ( [Won deals], [MQLs] )
 
@@ -3666,7 +3580,6 @@ s3-27:
   - 'MQL to won rate: deal chốt chia số MQL (10,5% toàn funnel)'
   - 'Seller late rate: đơn trễ chia đơn đã giao của seller (6,7% toàn sàn)'
   - 'Small sample warning: cảnh báo khi dưới 30 seller; có trong mô hình, chưa gắn vào trang nào của file tổng'
-  tieu_de: 'DB4 – DAX chính: tỷ lệ chốt, seller trễ, cảnh báo mẫu nhỏ'
   notes: 'Bản đầy đủ: MQL to won rate: deal đã chốt chia số MQL (10,5% toàn funnel); là measure nền của thanh theo kênh và của Color MQL to won rate. | Seller late rate: tổng đơn trễ chia tổng đơn đã giao
     của seller trong fact_seller_monthly (6,7% toàn sàn); gắn Color Seller late rate vào thẻ ở trang chi tiết. | Small sample warning: hiện cảnh báo khi dưới 30 seller. Có trong mô hình nhưng chưa gắn vào
     trang nào của file tổng (đã kiểm lại trên PBIP semi_final); trang hiện dùng cờ small_sample của v_seller_by_channel qua tooltip. Nhi sẽ gắn thẻ này vào trang Chi tiết seller (xem mục 7).'
@@ -3753,7 +3666,6 @@ s3-06:
   - Mỗi fact có một quan hệ ngày hoạt động (ngày mua)
   - Các quan hệ không hoạt động (ngày giao, ngày chốt, hạn giao) bật bằng USERELATIONSHIP
   - 10 quan hệ không hoạt động chính là các ngày thứ hai, nên không có đường đi mơ hồ
-  tieu_de: 'Mô hình: ngày giao, ngày chốt dùng USERELATIONSHIP'
 s3-28:
   layout: anh_tren_bang
   table:
@@ -3776,7 +3688,6 @@ s3-29:
       - 'Chỉ vùng Nordeste: GMV 1,53 triệu BRL (11,4% sàn), phí 21,7%'
     - - Dice (cắt nhiều chiều)
       - 'Nordeste với hàng cỡ S: 27,0% giá hàng (391.455 BRL GMV, 3.852 đơn), so với 13,3% của Sudeste với hàng cỡ L (2,37 triệu BRL GMV)'
-  tieu_de: 'OLAP – Slice và dice: theo vùng, rồi vùng và cỡ hàng'
 s3-32:
   steps:
   - t: '1'
@@ -3880,7 +3791,6 @@ s3-37:
     d: Mở app.powerbi.com → File → Embed report → Publish to web → Create embed code
   - t: '4'
     d: Mở link trong Edge → ⋯ → Share → Create QR code, lưu ảnh QR
-  tieu_de: 'Publish to web: bốn bước ra một liên kết công khai'
   notes: 'Tài liệu measure: powerbi/measures.md. Ảnh QR lưu thành figures/4_qr_dashboard.png. Bước 3 đầy đủ: Embed report → Publish to web (public) → xác nhận cảnh báo → Create embed code → sao chép link.'
 s1-40:
   tables:
@@ -4189,7 +4099,7 @@ s1-36:
       - '7'
       - 13,78
   ket_luan: Bốn bảng giao dịch quanh đơn hàng
-  tieu_de: 'Quy mô chi tiết (1/2): đơn, dòng hàng, thanh toán, review'
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s1-37:
   table:
     head:
@@ -4231,8 +4141,8 @@ s1-37:
       - ''
       - 121,18
   ket_luan: Bảng toạ độ chiếm 64% số dòng nhưng chỉ có 19.015 mã bưu chính
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s1-39:
-  tieu_de: Tần suất phát sinh theo bảng và cách nạp đề xuất
   table:
     head:
     - Bảng
@@ -4278,11 +4188,21 @@ s1-39:
       - Batch
   ket_luan: geolocation nạp theo quý, category_translation khi có thay đổi; còn lại hằng ngày
   notes: Tần suất ước lượng từ dữ liệu lịch sử (docx Người 2, mục 2.4.2); không phải lịch vận hành thực tế.
+  nguon_hien_thi: 'Olist (Kaggle): bộ Brazilian E-Commerce và Marketing Funnel'
 s2-27:
   bullets:
-  - Chép nguyên dữ liệu nguồn vào các bảng stg_* và gắn mã lô nạp
-  - 'Không làm sạch ở tầng này: giữ nguyên để đối soát với nguồn'
-  - 'Đối soát số dòng: nguồn 1.559.764 = staging 1.559.764 = ODS 1.559.722 cộng 42 dòng bị loại'
+  - Chép nguyên dữ liệu nguồn vào các bảng stg_*, gắn mã lô nạp
+  - Không làm sạch ở tầng này, giữ nguyên để đối soát với nguồn
+  cards:
+  - so: '{SRC_ROWS}'
+    nhan: dòng ở nguồn
+  - so: '{SRC_ROWS}'
+    nhan: dòng ở staging
+  - so: 1.559.722
+    nhan: dòng vào ODS
+  - so: '42'
+    nhan: dòng bị loại, có lý do
+  ket_luan: Nguồn = staging = ODS + dòng bị loại
 s2-35:
   right:
   - 610 sản phẩm không có danh mục (1,9%) → gán unknown
@@ -4344,7 +4264,6 @@ s3-03:
   bullets:
   - Một mô hình sao dùng chung cho bốn dashboard và trang D8
   - 'Mô hình gốc: 46 bảng, 33 quan hệ, 76 measure; file tổng thêm DimState và 24 measure'
-  tieu_de: 'Mô hình Power BI: một mô hình sao cho 4 dashboard'
 s3-38:
   bullets:
   - 'Link Publish to web: [__ Phú]'
@@ -4352,10 +4271,17 @@ s3-38:
   - 'Khung chờ: figures/4_qr_dashboard.png'
   hinh: figures/4_qr_dashboard.png
 s3-40:
-  bullets:
-  - Khoảng 2 phút trên link công khai và mã QR
-  - 'Thứ tự: DB1 → DB2 → DB3 → DB4, mỗi dashboard một thao tác lọc hoặc drill-through'
-  notes: Link Publish to web và mã QR nằm ở slide Publish và QR.
+  bullets: []
+  notes: Demo khoảng 2 phút trên link công khai và mã QR; link và QR nằm ở slide Link dashboard.
+  steps:
+  - t: DB1
+    d: Doanh số theo tháng, drill Vùng → Bang
+  - t: DB2
+    d: Key Influencers và điểm review theo mức trễ
+  - t: DB3
+    d: Drill-through vào bang MA
+  - t: DB4
+    d: Lọc theo kênh, drill-through vào seller
 s5-08:
   bullets:
   - Hỏi đáp
@@ -4369,7 +4295,6 @@ s5-02:
     d: Hứa 24,4 ngày, giao 12,6 ngày nên đúng hạn 93,2% dễ đạt; điểm review rơi từ 4,29 xuống 1,70. Thêm KPI hứa so với thực tế.
   notes: 'Ba bài học này cùng một ý: con số chỉ có nghĩa khi biết nó đo cái gì. GMV có hai cách đo, lệch gần 0,1 triệu BRL; điểm review từng sai 0,08 vì tính cả đơn chưa giao. Nhóm chọn một định nghĩa,
     ghi cạnh con số và sửa ở tầng kho.'
-  tieu_de: 'Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa'
 s5-03:
   steps:
   - t: Đối soát với nguồn
@@ -4419,7 +4344,368 @@ s5-06:
     - - Mở rộng
       - lakehouse (Debezium, Kafka, Spark, Iceberg, dbt, Trino) và dữ liệu API công khai (IBGE, Banco Central, BrasilAPI, Open-Meteo)
   notes: 'Năm mảng này khớp năm phần của bài: nghiệp vụ và dữ liệu, thiết kế kho, ETL, BI, mở rộng. Mỗi mảng có một sản phẩm chạy được trong repo, không chỉ là lý thuyết.'
-s0-02:
-  tieu_de: Thành viên nhóm 19
-s3-14:
-  tieu_de: 'DB2 – Key Influencers: giao trễ đứng đầu yếu tố tiêu cực'
+s0-02: {}
+s3-14: {}
+s2-55:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_item.png
+  notes: ' Hình tiêu biểu trên slide: fact_order_item. Năm hình còn lại cùng thư mục: fact_order_fulfillment, fact_payment, fact_review, fact_lead_funnel, fact_seller_monthly; mở nếu được hỏi.'
+pl-017:
+  bullets:
+  - 'Power BI: nạp CSV, quan hệ, measure DAX, dashboard'
+  notes: 'Mọi KPI được định nghĩa một lần bằng DAX và đối chiếu với giá trị tính bằng SQL. Tiêu đề trước đây: BI đưa kho dữ liệu đến người ra quyết định qua mô hình ngữ nghĩa, KPI và dashboard'
+pl-039:
+  bullets:
+  - GiST chỉ mục không gian; haversine sai số tối đa 0,5%
+  notes: 'Nhóm không cài PostGIS nên chọn giải pháp thuần SQL. Tiêu đề đầy đủ trước khi rút gọn: Haversine thuần đủ cho khoảng cách điểm–điểm; PostGIS cần khi truy vấn bán kính hoặc đa giác Tiêu đề trước
+    đây: Haversine đủ cho khoảng cách điểm–điểm; PostGIS khi cần bán kính hoặc đa giác'
+pl-043:
+  bullets:
+  - GMV 13,49 triệu BRL; AOV 137,42 BRL
+  notes: 'GMV không tính đơn hủy để phản ánh doanh thu thật. Tiêu đề trước đây: Bán hàng: GMV cần tăng trưởng MoM, YoY và quy luật 80/20'
+pl-044:
+  bullets:
+  - Đúng hạn 93,2% nhưng hứa 24,4 ngày, thực tế 12,6 ngày
+  notes: 'Vì ngày dự kiến rất rộng nên nhóm thêm KPI ngày hứa so với ngày giao thực tế. Tiêu đề đầy đủ trước khi rút gọn: Xử lý đơn: không chỉ hỏi "đúng hạn không" mà hỏi "hứa so với thực tế chênh bao nhiêu"
+    Tiêu đề trước đây: Xử lý đơn: hỏi "hứa so với thực tế chênh bao nhiêu" thay vì "đúng hạn không"'
+pl-045:
+  hinh: figures/3-3-1_delay_vs_review.png
+  ket_luan: Điểm 4,29 khi giao sớm, 1,70 khi trễ trên 7 ngày
+  notes: 'Đây là phát hiện trung tâm của DB2 (trang trải nghiệm khách). Tiêu đề trước đây: Trải nghiệm khách: giao trễ là yếu tố kéo điểm review xuống mạnh nhất'
+pl-046:
+  hinh: figures/3-3-1_funnel_win_rate_by_origin.png
+  ket_luan: Tỷ lệ chốt theo kênh từ 2,7% đến 16,7%
+  notes: 'Luôn nêu cỡ mẫu vì nhiều kênh chỉ có vài chục seller. Tiêu đề đầy đủ trước khi rút gọn: Thu hút seller: câu hỏi là kênh nào chuyển đổi tốt và seller từ funnel bán ra sao Tiêu đề trước đây: Thu
+    hút seller: kênh nào chuyển đổi tốt và seller từ funnel bán ra sao'
+pl-047:
+  hinh: figures/3-2-3_business_model_canvas.png
+  ket_luan: Giá trị cho seller và cho người mua; chi phí chính là vận chuyển và hậu cần
+  notes: 'GMV 13,49 triệu BRL, phí vận chuyển 2,24 triệu BRL. Tiêu đề đầy đủ trước khi rút gọn: Giá trị đề xuất: một hợp đồng, nhiều sàn; dữ liệu cho thấy phí vận chuyển bằng 16,6% giá hàng Tiêu đề trước
+    đây: Giá trị đề xuất: một hợp đồng, nhiều sàn; phí vận chuyển bằng 16,6% giá hàng'
+pl-048:
+  bullets:
+  - 1.000.163 dòng geolocation
+  notes: 'Đây là bảng cần xử lý nhiều nhất ở ODS. Tiêu đề trước đây: Bảng toạ độ chiếm 64% số dòng nhưng chỉ đại diện 19.015 mã bưu chính'
+pl-049:
+  hinh: figures/3-4-1_pipeline.png
+  ket_luan: Tổng 286.144 bản ghi mới qua 11 đợt
+  notes: 'Dữ liệu Kaggle là ảnh tĩnh nên nhóm mô phỏng cập nhật. Tiêu đề trước đây: Luồng dữ liệu và tần suất cập nhật: nạp ban đầu 45.430 đơn rồi 11 đợt hằng tháng'
+pl-050:
+  hinh: figures/2-5_erd_oltp_gach_chan.png
+  ket_luan: Gạch chân suy ra từ bảng mapping nguồn → ODS → kho
+  notes: 'ERD nháp tô màu và gạch chân cột dùng sang OLAP. Tiêu đề đầy đủ trước khi rút gọn: ERD tô màu theo nhóm dữ liệu: 65 trong 71 cột nguồn được gạch chân vì đi sang OLAP Ý đã chuyển khỏi slide: 6
+    cột không dùng: geolocation.id, 3 thuộc tính sản phẩm, 2 thuộc tính khai báo của deal. Tiêu đề trước đây: ERD tô màu theo nhóm: 65 trong 71 cột nguồn được gạch chân vì đi sang OLAP'
+pl-051:
+  ket_luan: Dữ liệu có lỗi nào cần xử lý trước khi nạp kho?
+  notes: 'Mục trong checklist của thầy. Nội dung khối: Loại lỗi và tỷ lệ ô rỗng; toạ độ trùng và tên thành phố lệch dấu. Ý đã chuyển khỏi slide: Loại lỗi và tỷ lệ ô rỗng; Toạ độ trùng và tên thành phố lệch
+    dấu.'
+pl-052:
+  ket_luan: Giá, phí vận chuyển và thời gian phân bố ra sao?
+  notes: 'Mục trong checklist của thầy. Nội dung khối: Histogram giá, phí vận chuyển, lead time; phân bố theo thời gian; Pareto theo danh mục và theo seller. Ý đã chuyển khỏi slide: Histogram giá, phí vận
+    chuyển, lead time; Phân bố theo thời gian; Pareto theo danh mục và theo seller.'
+pl-053:
+  ket_luan: Mean và median của các biến chênh nhau bao nhiêu?
+  notes: 'Mục trong checklist của thầy. Nội dung khối: Mean, median, độ lệch, nhọn; đối chiếu Python với Excel ToolPak; ngoại lai IQR và Isolation Forest. Ý đã chuyển khỏi slide: Mean, median, độ lệch,
+    nhọn; Đối chiếu Python với Excel ToolPak; Ngoại lai: IQR và Isolation Forest.'
+pl-054:
+  ket_luan: Biến nào đi cùng giao trễ và phí vận chuyển?
+  notes: 'Mục trong checklist của thầy. Nội dung khối: Fact với fact: khoảng cách, phí, lead time; dimension với fact: giao trễ, review, vùng; dimension với dimension: Cramér''s V; funnel và bán hàng. Ý
+    đã chuyển khỏi slide: Fact với fact: khoảng cách, phí vận chuyển, lead time; Dimension với fact: giao trễ, review, vùng; Dimension với dimension: Cramér''s V; Funnel và bán hàng.'
+pl-055:
+  ket_luan: Số đơn có xu hướng và mùa vụ không?
+  notes: 'Mục trong checklist của thầy. Nội dung khối: STL theo ngày và theo tháng; đỉnh Black Friday. Ý đã chuyển khỏi slide: STL theo ngày và theo tháng; Đỉnh Black Friday.'
+pl-056:
+  hinh: figures/3-3-1_orders_per_month.png
+  ket_luan: 2016 chỉ 329 đơn; 09–10/2018 chỉ 20 đơn
+  notes: 'Quyết định lọc thời gian đưa vào Power BI. Tiêu đề trước đây: Dữ liệu đơn dùng được là 01/2017–08/2018, hai đầu rất thưa Phạm vi dữ liệu dùng cho xu hướng: 01/2017–08/2018 chiếm 99,6% số đơn.
+    Bộ lọc InWindow trong Power BI cố định cửa sổ này cho DB1–DB4.'
+pl-057:
+  hinh: figures/3-3-1_pareto_seller.png
+  ket_luan: Doanh thu không phụ thuộc vài seller
+  notes: 'Khác với danh mục, rủi ro tập trung vào seller thấp. Tiêu đề trước đây: Seller thì phân tán hơn: 540 seller tạo 80% GMV, 5 seller lớn nhất chỉ 7,7%'
+pl-059:
+  hinh: figures/3-3-1_null_heatmap.png
+  ket_luan: Cột review và ngày giao có nhiều ô rỗng hợp lệ
+  notes: 'Ô rỗng của ngày giao đa phần là đơn chưa giao hoặc bị hủy. Tiêu đề trước đây: Tỷ lệ ô rỗng cho thấy cột nào cần điền unknown'
+pl-060:
+  hinh: figures/3-4-3_before_after_geolocation.png
+  ket_luan: 7,3% tên thành phố lệch dấu; 42 điểm ngoài lãnh thổ Brazil
+  notes: 'Giải pháp: lọc khung Brazil, lấy trung vị toạ độ và mode tên thành phố theo zip. Tiêu đề đầy đủ trước khi rút gọn: Bảng toạ độ bẩn nhất: 93,5% mã bưu chính có nhiều toạ độ, 26,2% dòng trùng hoàn
+    toàn Tiêu đề trước đây: Toạ độ bẩn nhất: 93,5% mã bưu chính nhiều toạ độ, 26,2% dòng trùng hoàn toàn'
+pl-061:
+  hinh: figures/3-4-1_pipeline.png
+  ket_luan: oltp/crm → staging → ODS → kho → data mart → Power BI; etl_log giám sát
+  notes: 'Mỗi lớp có một việc và một cách kiểm tra riêng. Tiêu đề trước đây: Kiến trúc sáu lớp từ hai hệ thống nguồn đến bốn dashboard'
+pl-062:
+  bullets:
+  - Chỗ nào hỏng biết ngay lớp nào
+  notes: 'Không phải lấy lại dữ liệu từ nguồn khi ODS lỗi. Tiêu đề trước đây: Tách lớp giúp đối soát: staging = ODS + dòng bị loại cho mọi bảng'
+pl-063:
+  hinh: figures/3-4-1_pipeline.png
+  ket_luan: Chế độ full 52 giây; incremental khoảng 22 giây
+  notes: 'MQL và deal không dùng watermark ngày vì deal có thể đến trước MQL. Tiêu đề trước đây: Extract chỉ lấy dòng chưa có: đơn theo watermark, bảng nhỏ theo khoá'
+pl-064:
+  bullets:
+  - lag(zip) so với đơn trước; _from = ngày mua
+  notes: 'Khoá thay thế cũ không đổi khi chạy lại. Tiêu đề trước đây: SCD2 được nạp bằng window function: mỗi lần zip đổi mở một phiên bản mới'
+pl-065:
+  bullets:
+  - 1.359 đơn có _days âm (bàn giao trước khi duyệt) được đặt NULL và đếm
+  notes: 'Tra không thấy thì dùng -1 và ghi nhận. Tiêu đề trước đây: Nạp fact: tra khoá theo phiên bản có hiệu lực, khoảng thời gian âm thành NULL'
+pl-066:
+  bullets:
+  - Kịch bản deal b91cf88… trên bản sao trong giao dịch rồi hoàn tác
+  notes: 'Trong 11 đợt thật không có dòng mồ côi nào; nhóm nói thẳng điều này. Tiêu đề đầy đủ trước khi rút gọn: Dòng mồ côi được thử lại ở đợt sau, nhưng cơ chế mới được chứng minh bằng kiểm thử Tiêu đề
+    trước đây: Dòng mồ côi được thử lại ở đợt sau; cơ chế mới được chứng minh bằng kiểm thử'
+pl-070:
+  bullets:
+  - Số liệu mỗi đợt từ _metrics
+  notes: 'Đây là điểm trình bày của nạp tăng dần. Tiêu đề trước đây: Funnel lấp đầy dần: MQL 2.002 → 8.000, deal 3 → 842, seller có đơn 0 → 379'
+pl-071:
+  bullets:
+  - _run, _rows, _check, _metrics
+  notes: 'Giám sát hệ thống nay là bảng ở mục 3.3 (không còn dashboard). Tiêu đề trước đây: Nhật ký etl95log cho biết mỗi lô chạy gì, mất bao lâu, loại bao nhiêu dòng'
+pl-073:
+  bullets:
+  - 462 seller chỉ có trong CRM vẫn có dòng, địa chỉ Unknown
+  notes: '_sale_date được điền sau khi nạp fact. Tiêu đề trước đây: dim95seller là chiều dùng chung: nối bán hàng với funnel qua seller95id'
+pl-074:
+  bullets:
+  - _lead_profile gom 7 thuộc tính thành 503 tổ hợp; _date đóng 5 vai ở fulfillment
+  notes: 'Trong Power BI, vai trò ngày dùng quan hệ không hoạt động và USERELATIONSHIP. Tiêu đề trước đây: Chiều rác và role-playing giúp fact gọn mà vẫn đủ thông tin'
+pl-075:
+  bullets:
+  - Mọi lỗi tra khoá được ghi _load_issue
+  notes: 'Nhờ đó ETL không làm rơi dòng khi chiều thiếu. Tiêu đề trước đây: Dòng Unknown -1 và khoá thay thế bảo đảm fact không bao giờ có khoá rỗng'
+pl-076:
+  hinh: figures/3-5_data_model_logic.png
+  ket_luan: Fact cam, dimension xanh; không ghi kiểu dữ liệu
+  notes: 'Mô hình logic. Tiêu đề trước đây: Data model logic: sáu quy trình nối với mười dimension và các cấp phân cấp'
+pl-077:
+  hinh: figures/3-3-4_erd_dw.png
+  ket_luan: Ví dụ _order_item nối 6 chiều với 2 vai địa lý
+  notes: 'Địa lý có hai vai: khách và seller. Tiêu đề trước đây: Data model logic: mỗi fact nối đúng các chiều theo bus matrix'
+pl-078:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_fulfillment.png
+  notes: 'Nếu dùng transaction fact phải ghép nhiều dòng mới tính được lead time. Tiêu đề đầy đủ trước khi rút gọn: fact95order95fulfillment là accumulating snapshot: một đơn một dòng, cập nhật theo mốc
+    Bấm để chuyển giữa 2 phần của bảng. Tiêu đề trước đây: fact_order_fulfillment: accumulating snapshot, một đơn một dòng'
+pl-079:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_lead_funnel.png
+  notes: 'Cũng là accumulating snapshot, 8.000 dòng. Tiêu đề đầy đủ trước khi rút gọn: fact95lead95funnel ghi lại hành trình MQL: ba mốc ngày và hai khoảng thời gian Tiêu đề trước đây: fact_lead_funnel
+    ghi hành trình MQL: ba mốc ngày và hai khoảng thời gian'
+pl-080:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_seller_monthly.png
+  notes: 'Tháng không có đơn vẫn có dòng với orders = 0. Tiêu đề trước đây: fact95seller95monthly lưu dày đặc 36.583 dòng để thấy seller ngừng bán'
+pl-082:
+  bullets:
+  - 'Khác MOLAP: không phải xử lý lại khối khi nạp dữ liệu'
+  notes: 'Đây là lý do lựa chọn đã nêu ở phần 1. Tiêu đề trước đây: Chọn ROLAP vì dữ liệu nhỏ, kho luôn tươi và Power BI làm lớp ngữ nghĩa'
+pl-083:
+  notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
+pl-084:
+  notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
+pl-085:
+  notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
+pl-090:
+  bullets:
+  - powerbi/theme.json; ngưỡng cảnh báo on-time 90%/95%
+  notes: 'Cùng một quy ước màu trên mọi dashboard. Tiêu đề trước đây: Chủ đề màu thống nhất: xanh là tốt, vàng cần chú ý, đỏ là xấu'
+pl-093:
+  hinh: figures/5-1_dbt_lineage_fact_tc.png
+  notes: '71/71 phép kiểm thử dbt đạt, gồm 3 phép riêng về tiền, số dòng và SCD2. Ảnh Phú chụp từ dbt docs (figures/5-1_dbt_lineage_fact.png, đã cắt: 5-1_dbt_lineage_fact_tc.png): 13 nguồn Silver, 5 dimension
+    nối tới fact_order_item. Ảnh chụp trước khi thêm depends_on nên chưa vẽ dim_date; fact nối tới dim_date qua khoá ngày tính từ mốc thời gian, không join. Hình bốn tầng đầy đủ (18 nguồn Silver, 10 dimension,
+    6 fact, 4 mart) ở slide dự phòng chương 5. Ảnh dbt test: slide dự phòng chương 5. Tiêu đề trước đây: Lineage của fact_order_item: 13 nguồn Silver qua 5 dimension'
+pl-097:
+  notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
+pl-102:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_item.png
+  notes: ''
+pl-103:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_payment.png
+  notes: ''
+pl-104:
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_review.png
+  notes: ''
+pl-101:
+  table:
+    head:
+    - Mục checklist
+    - DB1
+    - DB2
+    - DB3
+    - DB4
+    rows:
+    - - Icon minh hoạ
+      - ✓
+      - ✓
+      - ✓
+      - ✓
+    - - Định dạng số có nghĩa (13,5M; 98,2K; 93,2%)
+      - ◐
+      - ◐
+      - ◐
+      - ◐
+    - - Màu đỏ chỉ để cảnh báo
+      - ✓
+      - ◐
+      - ✓
+      - ◐
+    - - Định dạng có điều kiện bằng DAX (measure Color)
+      - ✓
+      - ◐
+      - ✓
+      - ✓
+    - - Slicer phân cấp
+      - ✓
+      - ✓
+      - ✓
+      - ✓
+    - - OLAP drill-down / roll-up
+      - ✓
+      - ✓
+      - ✓
+      - ☐
+    - - Drill-through
+      - –
+      - –
+      - ✓
+      - ✓
+    - - Tooltip
+      - ✓
+      - ✓
+      - ✓
+      - ◐
+    - - Chuỗi thời gian có dự báo
+      - ✓
+      - –
+      - –
+      - –
+    - - Key Influencers
+      - –
+      - ✓
+      - –
+      - –
+    - - Số liệu khớp bảng giá trị kỳ vọng (mục 9)
+      - ☐
+      - ☐
+      - ☐
+      - ☐
+    - - Publish web và mã QR
+      - ☐
+      - ☐
+      - ☐
+      - ☐
+  cols_center: true
+s2-24a:
+  cols:
+  - t: Nguồn
+    big: 11 bảng
+    items:
+    - 'oltp: 9 bảng'
+    - 'crm: 2 bảng'
+    - '{SRC_ROWS} dòng'
+  - t: Staging
+    big: stg_*
+    items:
+    - bản sao thô
+    - gắn mã lô nạp
+    - không làm sạch
+  - t: ODS
+    big: 18 bảng
+    items:
+    - 678.183 dòng
+    - làm sạch, cờ dq_flags
+    - 42 dòng bị loại
+  - t: Data Warehouse
+    big: 10 + 6
+    items:
+    - 10 dimension
+    - 6 fact
+    - '{TESTS_DW} phép kiểm thử'
+  - t: Data mart
+    big: 4 mart
+    items:
+    - '{MART_VIEWS} view'
+    - 4 materialized view
+    - khớp với fact
+  - t: Dashboard
+    big: 4 BI
+    items:
+    - Power BI
+    - 45 file CSV
+    - DB1 đến DB4
+  strip: PostgreSQL · Python · Power BI · GitHub. Một lệnh python -m etl.run_pipeline chạy cả luồng; etl_log giám sát từng bước (6 bảng, 3 view).
+  ket_luan: Sáu lớp, mỗi lớp một việc và một cách kiểm tra riêng
+  notes: 'Số chốt: 11 bảng nguồn, {SRC_ROWS} dòng; ODS 18 bảng 678.183 dòng; 10 dimension, 6 fact; {MART_VIEWS} view mart; {TESTS_DW} phép kiểm thử; 45 file CSV cho Power BI (37 lõi + 8 của API).'
+s2-27a:
+  pipeline:
+  - t: Extract
+    items:
+    - 'Nạp nguồn đến 31/12/2017: 45.430 đơn'
+    - Mỗi đợt chỉ lấy dòng chưa có (watermark)
+    - 11 đợt tăng dần, 286.144 bản ghi mới
+  - t: Staging
+    items:
+    - Chép nguyên vào stg_*
+    - Gắn mã lô nạp
+    - Nguồn {SRC_ROWS} = staging {SRC_ROWS}
+  - t: ODS
+    items:
+    - 18 bảng, 678.183 dòng
+    - Chuẩn hoá zip, tên thành phố
+    - Cờ dq_flags; 42 dòng bị loại kèm lý do
+  - t: Build DW + mart
+    items:
+    - 10 dimension, SCD2 cho khách
+    - 6 fact
+    - '{MART_VIEWS} view mart, 4 materialized'
+    - Dựng lại từ đầu {REBUILD_SEC} giây
+  - t: Validate
+    items:
+    - '{TESTS_DW} phép kiểm thử, ghi dq_check'
+    - Đối soát số dòng và checksum
+    - 16/16 bảng khớp
+    - Mỗi bước ghi etl_log.job_run
+  ket_luan: Một lệnh Python chạy năm bước; mỗi bước đều có số để đối soát
+  notes: 'Thứ tự trong pipeline: extract, ODS, dimension, fact, mart, kiểm thử, snapshot, export.'
+s2-52a:
+  ket_luan: Mỗi fact trỏ tới dimension bằng khoá thay thế; dòng Unknown −1 giữ khoá không rỗng
+pl-106:
+  table:
+    head:
+    - Chiều
+    - Phân cấp và số giá trị phân biệt
+    rows:
+    - - dim_date
+      - 5 năm → 20 quý → 60 tháng → 1.827 ngày
+    - - dim_geography
+      - 5 vùng → 27 bang → 6.190 cặp (bang, thành phố) → 19.177 zip
+    - - dim_customer
+      - 'chỉ đếm nơi khách thật sự ở: 5 vùng → 27 bang → 4.310 cặp (bang, thành phố) → 14.994 zip → 96.096 khách thật (96.338 phiên bản SCD2)'
+    - - dim_seller
+      - 6 vùng (gồm vùng Unknown cho seller chỉ có trong CRM) → 23 bang → 636 thành phố → 3.557 seller
+    - - dim_product
+      - 13 nhóm ngành → 74 danh mục → 32.951 sản phẩm
+pl-105:
+  table:
+    head:
+    - Mart
+    - View chính
+    - Câu hỏi
+    - Dashboard
+    rows:
+    - - mart_sales
+      - v_sales_daily, v_sales_state_month, v_category_pareto
+      - GMV theo ngày, bang, danh mục; Pareto
+      - DB1
+    - - mart_fulfillment
+      - v_fulfillment_order, v_fulfillment_state_month, v_shipping_distance
+      - lead time, trễ, trạng thái đơn, khoảng cách
+      - DB2
+    - - mart_cx
+      - v_review_vs_delay, v_payment_mix_month
+      - review theo mức trễ; cơ cấu thanh toán
+      - DB2
+    - - mart_acquisition
+      - v_funnel_by_origin_month
+      - chuyển đổi MQL theo kênh
+      - DB4

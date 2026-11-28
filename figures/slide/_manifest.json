@@ -85,15 +85,15 @@
  },
  "2-4_tan_suat_cap_nhat.png": {
   "dpi": 300,
-  "h_in": 1.903,
-  "kind": "full_ket",
+  "h_in": 4.197,
+  "kind": "pptx_full",
   "min_pt": 9.3,
   "px": [
-   1780,
-   571
+   3642,
+   1259
   ],
-  "script": "scripts/eda/source_profile.py",
-  "w_in": 5.933
+  "script": "scripts/p13d_bieu_do.py",
+  "w_in": 12.14
  },
  "2-5_data_flow_oltp_olap.png": {
   "dpi": 300,
@@ -325,15 +325,15 @@
  },
  "3-3-1_orders_per_month.png": {
   "dpi": 300,
-  "h_in": 2.39,
-  "kind": "full_ket",
-  "min_pt": 9.3,
+  "h_in": 4.04,
+  "kind": "pptx_full",
+  "min_pt": 11.0,
   "px": [
-   1738,
-   717
+   3642,
+   1212
   ],
-  "script": "scripts/eda/distributions.py",
-  "w_in": 5.793
+  "script": "scripts/p13d_bieu_do.py",
+  "w_in": 12.14
  },
  "3-3-1_pareto_bang_khach.png": {
   "dpi": 300,

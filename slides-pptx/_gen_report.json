@@ -1,5 +1,5 @@
 {
- "total": 296,
+ "total": 267,
  "unresolved": [],
  "images": [
   {
@@ -17,342 +17,342 @@
    "id": "s1-08",
    "file": "3-2-1 BPMN quy trình xử lý đơn.jpg",
    "status": "co",
-   "ppi": 209,
+   "ppi": 191,
    "px": [
     2048,
     858
    ],
-   "in_w": 9.79
+   "in_w": 10.74
   },
   {
    "id": "s1-10",
    "file": "3-2-2 BPMN quy trình thu hút seller.jpg",
    "status": "co",
-   "ppi": 238,
+   "ppi": 217,
    "px": [
     2040,
     975
    ],
-   "in_w": 8.58
+   "in_w": 9.42
   },
   {
    "id": "s1-13",
    "file": "3-2-5 Cây nghiệp vụ.jpg",
    "status": "co",
-   "ppi": 194,
+   "ppi": 176,
    "px": [
     2040,
     794
    ],
-   "in_w": 10.53
+   "in_w": 11.56
   },
   {
    "id": "s1-15",
    "file": "3-2-6 chủ điểm 1 - Bán hàng.jpg",
    "status": "co",
-   "ppi": 168,
+   "ppi": 160,
    "px": [
     1200,
     718
    ],
-   "in_w": 7.13
+   "in_w": 7.48
   },
   {
    "id": "s1-16",
    "file": "3-2-6 chủ điểm 2 - xử lý đơn.jpg",
    "status": "co",
-   "ppi": 168,
+   "ppi": 160,
    "px": [
     1200,
     767
    ],
-   "in_w": 7.13
+   "in_w": 7.48
   },
   {
    "id": "s1-17",
    "file": "3-2-6 chủ điểm 3 - thanh toán.jpg",
    "status": "co",
-   "ppi": 168,
+   "ppi": 95,
    "px": [
-    1200,
-    424
+    1152,
+    387
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s1-18",
    "file": "3-2-6 chủ điểm 4 - trải nghiệm khách.jpg",
    "status": "co",
-   "ppi": 168,
+   "ppi": 160,
    "px": [
     1200,
     718
    ],
-   "in_w": 7.13
+   "in_w": 7.48
   },
   {
    "id": "s1-19",
    "file": "Chu diem 5.png",
    "status": "co",
-   "ppi": 75,
+   "ppi": 72,
    "px": [
     538,
     300
    ],
-   "in_w": 7.13
+   "in_w": 7.48
   },
   {
    "id": "s1-20",
    "file": "3-2-6 chủ điểm 6 - thu hút seller.jpg",
    "status": "co",
-   "ppi": 168,
+   "ppi": 160,
    "px": [
     1200,
     620
    ],
-   "in_w": 7.13
+   "in_w": 7.48
   },
   {
    "id": "s1-22",
    "file": "3-2-6 cây yêu cầu phân tích.jpg",
    "status": "co",
-   "ppi": 300,
+   "ppi": 304,
    "px": [
     2040,
     1369
    ],
-   "in_w": 6.11
+   "in_w": 6.71
   },
   {
    "id": "s1-31",
    "file": "2-3_cay_phan_tich_DB1.png",
    "status": "co",
-   "ppi": 237,
+   "ppi": 142,
    "px": [
     1693,
     731
    ],
-   "in_w": 7.13
+   "in_w": 11.93
   },
   {
    "id": "s1-32",
    "file": "2-3_cay_phan_tich_DB2.png",
    "status": "co",
-   "ppi": 231,
+   "ppi": 141,
    "px": [
     1648,
     726
    ],
-   "in_w": 7.13
+   "in_w": 11.69
   },
   {
    "id": "s1-33",
    "file": "2-3_cay_phan_tich_DB3.png",
    "status": "co",
-   "ppi": 235,
+   "ppi": 142,
    "px": [
     1675,
     732
    ],
-   "in_w": 7.13
+   "in_w": 11.78
   },
   {
    "id": "s1-34",
    "file": "2-3_cay_phan_tich_DB4.png",
    "status": "co",
-   "ppi": 250,
+   "ppi": 147,
    "px": [
     1786,
     731
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s1-38",
    "file": "2-4_tan_suat_cap_nhat.png",
    "status": "co",
-   "ppi": 250,
+   "ppi": 300,
    "px": [
-    1780,
-    571
+    3642,
+    1259
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s1-46",
    "file": "2-4_data_taxonomy.png",
    "status": "co",
-   "ppi": 216,
+   "ppi": 137,
    "px": [
     1543,
     615
    ],
-   "in_w": 7.13
+   "in_w": 11.29
   },
   {
    "id": "s1-47",
    "file": "2-4_data_giaodich.png",
    "status": "co",
-   "ppi": 155,
+   "ppi": 136,
    "px": [
     1107,
     481
    ],
-   "in_w": 7.13
+   "in_w": 8.13
   },
   {
    "id": "s1-48",
    "file": "2-4_data_master.png",
    "status": "co",
-   "ppi": 140,
+   "ppi": 123,
    "px": [
     998,
     487
    ],
-   "in_w": 7.13
+   "in_w": 8.13
   },
   {
    "id": "s1-49",
    "file": "2-4_data_thamchieu.png",
    "status": "co",
-   "ppi": 125,
+   "ppi": 109,
    "px": [
     889,
     401
    ],
-   "in_w": 7.13
+   "in_w": 8.13
   },
   {
    "id": "s1-50",
    "file": "2-4_data_tuongtac.png",
    "status": "co",
-   "ppi": 159,
+   "ppi": 139,
    "px": [
     1131,
     509
    ],
-   "in_w": 7.13
+   "in_w": 8.13
   },
   {
    "id": "s1-51",
    "file": "2-4_data_flow_hien_trang.png",
    "status": "co",
-   "ppi": 240,
+   "ppi": 187,
    "px": [
     1711,
     842
    ],
-   "in_w": 7.13
+   "in_w": 9.14
   },
   {
    "id": "s1-52",
    "file": "2-4_data_flow_de_xuat.png",
    "status": "co",
-   "ppi": 113,
+   "ppi": 103,
    "px": [
     828,
     462
    ],
-   "in_w": 7.35
+   "in_w": 8.06
   },
   {
    "id": "s1-53",
    "file": "3-2-4_erd_oltp.png",
    "status": "co",
-   "ppi": 242,
+   "ppi": 160,
    "px": [
     1724,
     719
    ],
-   "in_w": 7.13
+   "in_w": 10.79
   },
   {
    "id": "s1-54",
    "file": "2-5_erd_oltp_gach_chan.png",
    "status": "co",
-   "ppi": 292,
+   "ppi": 260,
    "px": [
     1924,
     1170
    ],
-   "in_w": 6.58
+   "in_w": 7.4
   },
   {
    "id": "s1-55",
    "file": "2-5_data-flow-oltp-olap 0.png",
    "status": "co",
-   "ppi": 208,
+   "ppi": 185,
    "px": [
     682,
     832
    ],
-   "in_w": 3.28
+   "in_w": 3.69
   },
   {
    "id": "s2-03",
    "file": "3-3-1_null_heatmap.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 261,
    "px": [
     3166,
     1240
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-06",
    "file": "3-3-1_distributions_numeric.png",
    "status": "co",
-   "ppi": 248,
+   "ppi": 146,
    "px": [
     1766,
     608
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-07",
    "file": "3-3-1_orders_per_month.png",
    "status": "co",
-   "ppi": 244,
+   "ppi": 300,
    "px": [
-    1738,
-    717
+    3642,
+    1212
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-08",
    "file": "3-3-1_pareto_category.png",
    "status": "co",
-   "ppi": 245,
+   "ppi": 144,
    "px": [
     1748,
     700
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-09",
    "file": "3-3-1_pareto_seller.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 314,
    "px": [
     2554,
     1099
    ],
-   "in_w": 7.13
+   "in_w": 8.13
   },
   {
    "id": "s2-10",
    "file": "3-3-1_pareto_bang_khach.png",
    "status": "co",
-   "ppi": 317,
+   "ppi": 291,
    "px": [
     2140,
     1266
    ],
-   "in_w": 6.76
+   "in_w": 7.35
   },
   {
    "id": "s2-12",
@@ -369,166 +369,188 @@
    "id": "s2-13",
    "file": "3-1_outliers_boxplot.png",
    "status": "co",
-   "ppi": 171,
+   "ppi": 157,
    "px": [
     1129,
     685
    ],
-   "in_w": 6.59
+   "in_w": 7.17
   },
   {
    "id": "s2-15",
    "file": "3-5-2_distance_vs_freight.png",
    "status": "co",
-   "ppi": 250,
+   "ppi": 162,
    "px": [
     1783,
     731
    ],
-   "in_w": 7.13
+   "in_w": 10.98
   },
   {
    "id": "s2-16",
    "file": "3-3-1_delay_vs_review.png",
    "status": "co",
-   "ppi": 239,
+   "ppi": 141,
    "px": [
     1708,
     699
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-17",
    "file": "3-3-1_late_rate_by_state.png",
    "status": "co",
-   "ppi": 248,
+   "ppi": 161,
    "px": [
     1770,
     725
    ],
-   "in_w": 7.13
+   "in_w": 10.99
   },
   {
    "id": "s2-18",
    "file": "3-1_cramer_v_heatmap_p.png",
    "status": "co",
-   "ppi": 181,
+   "ppi": 161,
    "px": [
     1088,
     724
    ],
-   "in_w": 6.01
+   "in_w": 6.76
   },
   {
    "id": "s2-19",
    "file": "3-3-1_funnel_seller_overlap.png",
    "status": "co",
-   "ppi": 183,
+   "ppi": 157,
    "px": [
-    1144,
-    730
+    1143,
+    682
    ],
-   "in_w": 6.27
+   "in_w": 7.29
   },
   {
    "id": "s2-20",
    "file": "3-1_stl_daily.png",
    "status": "co",
-   "ppi": 180,
+   "ppi": 165,
    "px": [
     1145,
     718
    ],
-   "in_w": 6.38
+   "in_w": 6.94
   },
   {
    "id": "s2-21",
    "file": "3-1_black_friday.png",
    "status": "co",
-   "ppi": 244,
+   "ppi": 144,
    "px": [
     1742,
     716
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-24",
    "file": "3-2_kien_truc_cac_lop.png",
    "status": "co",
-   "ppi": 313,
+   "ppi": 255,
    "px": [
     2230,
     1147
    ],
-   "in_w": 7.13
+   "in_w": 8.75
   },
   {
    "id": "s2-26",
    "file": "3-2_cong_nghe.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 234,
    "px": [
     2582,
     1052
    ],
-   "in_w": 7.13
+   "in_w": 11.04
   },
   {
    "id": "s2-30",
    "file": "3-3_etl_jobs.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 258,
    "px": [
     2447,
     1161
    ],
-   "in_w": 7.13
+   "in_w": 9.48
   },
   {
    "id": "s2-34",
    "file": "3-4-3_before_after_geolocation.png",
    "status": "co",
-   "ppi": 271,
+   "ppi": 159,
    "px": [
     1935,
-    911
+    673
    ],
-   "in_w": 7.13
+   "in_w": 12.13
   },
   {
    "id": "s2-35",
    "file": "3-4-3_before_after_products.png",
    "status": "co",
-   "ppi": 298,
+   "ppi": 246,
    "px": [
     1997,
-    1193
+    1068
    ],
-   "in_w": 6.7
+   "in_w": 8.13
+  },
+  {
+   "id": "s2-45",
+   "file": "3-4_he_thong_chieu.png",
+   "status": "co",
+   "ppi": 251,
+   "px": [
+    2285,
+    1128
+   ],
+   "in_w": 9.12
   },
   {
    "id": "s2-46",
    "file": "3-4_phan_cap.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 234,
    "px": [
     2582,
     1052
    ],
-   "in_w": 7.13
+   "in_w": 11.04
   },
   {
    "id": "s2-52",
    "file": "3-3-4_constellation_a.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 234,
    "px": [
     2582,
     1052
    ],
-   "in_w": 7.13
+   "in_w": 11.04
+  },
+  {
+   "id": "s2-52a",
+   "file": "3-5_data_model_logic.png",
+   "status": "co",
+   "ppi": 300,
+   "px": [
+    2625,
+    1350
+   ],
+   "in_w": 8.75
   },
   {
    "id": "s2-53",
@@ -539,51 +561,51 @@
     2335,
     1644
    ],
-   "in_w": 5.82
+   "in_w": 6.39
   },
   {
    "id": "s2-54",
    "file": "3-5_data_model_ods.png",
    "status": "co",
-   "ppi": 300,
+   "ppi": 297,
    "px": [
     3216,
     1336
    ],
-   "in_w": 7.13
+   "in_w": 10.83
   },
   {
-   "id": "s2-55",
-   "file": "3-3-4_erd_dw_fact_order_item.png",
+   "id": "s2-57",
+   "file": "3-5_data_mart.png",
    "status": "co",
-   "ppi": 175,
+   "ppi": 300,
    "px": [
-    1724,
-    719
+    2700,
+    1695
    ],
-   "in_w": 9.83
+   "in_w": 7.17
   },
   {
    "id": "s2-60",
    "file": "3-5-1_benchmark.png",
    "status": "co",
-   "ppi": 173,
+   "ppi": 158,
    "px": [
     1748,
     710
    ],
-   "in_w": 10.09
+   "in_w": 11.08
   },
   {
    "id": "s2-61",
    "file": "3-5-3_thoi_gian_dung_lai.png",
    "status": "co",
-   "ppi": 301,
+   "ppi": 295,
    "px": [
     3585,
     1233
    ],
-   "in_w": 11.92
+   "in_w": 12.13
   },
   {
    "id": "s3-07",
@@ -699,23 +721,23 @@
    "id": "s4-05",
    "file": "5-1_kien_truc_lakehouse_sl.png",
    "status": "co",
-   "ppi": 175,
+   "ppi": 145,
    "px": [
     1735,
-    719
+    653
    ],
-   "in_w": 9.89
+   "in_w": 11.96
   },
   {
    "id": "s4-10",
    "file": "5-1_reconcile_tc.png",
    "status": "co",
-   "ppi": 134,
+   "ppi": 122,
    "px": [
     1376,
     550
    ],
-   "in_w": 10.26
+   "in_w": 11.26
   },
   {
    "id": "s4-13",
@@ -732,28 +754,402 @@
    "id": "s4-19",
    "file": "5-2_gmv_dau_nguoi_theo_bang_sl.png",
    "status": "co",
-   "ppi": 174,
+   "ppi": 159,
    "px": [
     1703,
     715
    ],
-   "in_w": 9.77
+   "in_w": 10.72
   },
   {
    "id": "s4-20",
    "file": "5-2_danh_nghia_so_voi_thuc_sl.png",
    "status": "co",
-   "ppi": 174,
+   "ppi": 159,
    "px": [
     1768,
     715
    ],
-   "in_w": 10.14
+   "in_w": 11.13
   },
   {
    "id": "s4-21",
    "file": "4_D8_mot_trang.png",
    "status": "cho"
+  },
+  {
+   "id": "pl-004",
+   "file": "3-4-3_before_after_geolocation.png",
+   "status": "co",
+   "ppi": 159,
+   "px": [
+    1935,
+    673
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-005",
+   "file": "3-3-1_delay_vs_review.png",
+   "status": "co",
+   "ppi": 223,
+   "px": [
+    2285,
+    1002
+   ],
+   "in_w": 10.26
+  },
+  {
+   "id": "pl-006",
+   "file": "3-5-1_benchmark.png",
+   "status": "co",
+   "ppi": 247,
+   "px": [
+    3000,
+    920
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-012",
+   "file": "3-3-4_erd_dw.png",
+   "status": "co",
+   "ppi": 260,
+   "px": [
+    1904,
+    1170
+   ],
+   "in_w": 7.32
+  },
+  {
+   "id": "pl-014",
+   "file": "3-4-1_pipeline.png",
+   "status": "co",
+   "ppi": 301,
+   "px": [
+    2400,
+    1353
+   ],
+   "in_w": 7.98
+  },
+  {
+   "id": "pl-019",
+   "file": "5-1_minio_console_tc.png",
+   "status": "co",
+   "ppi": 198,
+   "px": [
+    1000,
+    455
+   ],
+   "in_w": 5.05
+  },
+  {
+   "id": "pl-020",
+   "file": "5-1_minio_iceberg_tc.png",
+   "status": "co",
+   "ppi": 107,
+   "px": [
+    1300,
+    377
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-022",
+   "file": "5-1_spark_ui_streaming_tc.png",
+   "status": "co",
+   "ppi": 200,
+   "px": [
+    1192,
+    648
+   ],
+   "in_w": 5.97
+  },
+  {
+   "id": "pl-022",
+   "file": "5-1_spark_ui_jobs_tc.png",
+   "status": "co",
+   "ppi": 318,
+   "px": [
+    1900,
+    920
+   ],
+   "in_w": 5.97
+  },
+  {
+   "id": "pl-023",
+   "file": "5-1_dbt_test_tc.png",
+   "status": "co",
+   "ppi": 111,
+   "px": [
+    1250,
+    500
+   ],
+   "in_w": 11.25
+  },
+  {
+   "id": "pl-024",
+   "file": "5-1_dbt_lineage.png",
+   "status": "co",
+   "ppi": 234,
+   "px": [
+    2038,
+    1051
+   ],
+   "in_w": 8.73
+  },
+  {
+   "id": "pl-025",
+   "file": "5-2_gmv_dau_nguoi_theo_bang_full_sl.png",
+   "status": "co",
+   "ppi": 194,
+   "px": [
+    2356,
+    789
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-035",
+   "file": "5-2_ty_le_khop_theo_tang_sl.png",
+   "status": "co",
+   "ppi": 212,
+   "px": [
+    2390,
+    953
+   ],
+   "in_w": 11.29
+  },
+  {
+   "id": "pl-036",
+   "file": "5-2_ngay_le_va_don_sl.png",
+   "status": "co",
+   "ppi": 197,
+   "px": [
+    2392,
+    861
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-037",
+   "file": "5-2_mua_va_giao_tre_sl.png",
+   "status": "co",
+   "ppi": 195,
+   "px": [
+    2360,
+    788
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-040",
+   "file": "3-2-4_erd_oltp.png",
+   "status": "co",
+   "ppi": 224,
+   "px": [
+    1904,
+    1010
+   ],
+   "in_w": 8.48
+  },
+  {
+   "id": "pl-041",
+   "file": "3-3-4_constellation.png",
+   "status": "co",
+   "ppi": 300,
+   "px": [
+    2400,
+    3871
+   ],
+   "in_w": 2.79
+  },
+  {
+   "id": "pl-042",
+   "file": "3-2-1_bpmn_don_hang.png",
+   "status": "co",
+   "ppi": 167,
+   "px": [
+    1904,
+    752
+   ],
+   "in_w": 11.39
+  },
+  {
+   "id": "pl-058",
+   "file": "3-1_stl_monthly.png",
+   "status": "co",
+   "ppi": 316,
+   "px": [
+    1792,
+    1421
+   ],
+   "in_w": 5.67
+  },
+  {
+   "id": "pl-067",
+   "file": "3-4-3_before_after_products.png",
+   "status": "co",
+   "ppi": 300,
+   "px": [
+    1997,
+    1068
+   ],
+   "in_w": 5.97
+  },
+  {
+   "id": "pl-067",
+   "file": "3-4-3_before_after_sellers.png",
+   "status": "co",
+   "ppi": 237,
+   "px": [
+    1368,
+    1068
+   ],
+   "in_w": 5.76
+  },
+  {
+   "id": "pl-068",
+   "file": "3-4-3_before_after_mql.png",
+   "status": "co",
+   "ppi": 245,
+   "px": [
+    1461,
+    1068
+   ],
+   "in_w": 5.97
+  },
+  {
+   "id": "pl-068",
+   "file": "3-4-3_before_after_closed_deals.png",
+   "status": "co",
+   "ppi": 300,
+   "px": [
+    2644,
+    783
+   ],
+   "in_w": 5.97
+  },
+  {
+   "id": "pl-078",
+   "file": "3-3-4_erd_dw_fact_order_fulfillment.png",
+   "status": "co",
+   "ppi": 141,
+   "px": [
+    1713,
+    541
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-079",
+   "file": "3-3-4_erd_dw_fact_lead_funnel.png",
+   "status": "co",
+   "ppi": 141,
+   "px": [
+    1713,
+    649
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-080",
+   "file": "3-3-4_erd_dw_fact_seller_monthly.png",
+   "status": "co",
+   "ppi": 141,
+   "px": [
+    1713,
+    492
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-102",
+   "file": "3-3-4_erd_dw_fact_order_item.png",
+   "status": "co",
+   "ppi": 142,
+   "px": [
+    1724,
+    719
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-103",
+   "file": "3-3-4_erd_dw_fact_payment.png",
+   "status": "co",
+   "ppi": 141,
+   "px": [
+    1713,
+    502
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-104",
+   "file": "3-3-4_erd_dw_fact_review.png",
+   "status": "co",
+   "ppi": 141,
+   "px": [
+    1713,
+    492
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-093",
+   "file": "5-1_dbt_lineage_fact_tc.png",
+   "status": "co",
+   "ppi": 177,
+   "px": [
+    1300,
+    913
+   ],
+   "in_w": 7.33
+  },
+  {
+   "id": "pl-095",
+   "file": "5-1_latency_sl.png",
+   "status": "co",
+   "ppi": 208,
+   "px": [
+    2386,
+    938
+   ],
+   "in_w": 11.45
+  },
+  {
+   "id": "pl-096",
+   "file": "5-2_kien_truc_api_sl.png",
+   "status": "co",
+   "ppi": 165,
+   "px": [
+    2006,
+    459
+   ],
+   "in_w": 12.13
+  },
+  {
+   "id": "pl-098",
+   "file": "3-1_spearman_slide.png",
+   "status": "co",
+   "ppi": 302,
+   "px": [
+    1379,
+    1357
+   ],
+   "in_w": 4.57
+  },
+  {
+   "id": "pl-100",
+   "file": "3-1_mca.png",
+   "status": "co",
+   "ppi": 263,
+   "px": [
+    1490,
+    1185
+   ],
+   "in_w": 5.66
   }
  ],
  "slides": [
@@ -773,7 +1169,7 @@
   {
    "n": 2,
    "id": "s0-02",
-   "title": "Thành viên nhóm 19",
+   "title": "Thành viên nhóm",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -786,7 +1182,7 @@
   {
    "n": 3,
    "id": "s0-03",
-   "title": "Bài trình bày đi qua năm phần, từ khảo sát đến tổng kết",
+   "title": "Nội dung trình bày",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -799,7 +1195,7 @@
   {
    "n": 4,
    "id": "s0-04",
-   "title": "Mục tiêu: kho chạy được, 4 dashboard, 1 chủ đề mở rộng",
+   "title": "Mục tiêu đề tài",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -812,7 +1208,7 @@
   {
    "n": 5,
    "id": "s0-05",
-   "title": "1.559.764 dòng nguồn → 6 fact, 17 view mart, 4 dashboard",
+   "title": "Tổng quan hệ thống",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -825,7 +1221,7 @@
   {
    "n": 6,
    "id": "s1-01",
-   "title": "Khảo sát: nghiệp vụ, yêu cầu, dữ liệu nguồn, ERD",
+   "title": "Khảo sát",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -838,7 +1234,7 @@
   {
    "n": 7,
    "id": "s1-02",
-   "title": "Olist và phạm vi dữ liệu: hai hệ thống nguồn, 11 bảng",
+   "title": "Giới thiệu Olist",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -851,7 +1247,7 @@
   {
    "n": 8,
    "id": "s1-03",
-   "title": "Mô hình kinh doanh: Canvas hai phía",
+   "title": "Business Model Canvas",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Nói kỹ",
@@ -864,7 +1260,7 @@
   {
    "n": 9,
    "id": "s1-04",
-   "title": "Liên kết mô hình kinh doanh với dashboard",
+   "title": "Liên kết BMC với dashboard",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -876,21 +1272,8 @@
   },
   {
    "n": 10,
-   "id": "s1-04",
-   "title": "Liên kết mô hình kinh doanh với dashboard (tiếp)",
-   "phan": 1,
-   "nguoi": "Người 1",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": true,
-   "trang_thai": "du",
-   "bo_cuc": "bang"
-  },
-  {
-   "n": 11,
    "id": "s1-05",
-   "title": "Hiện trạng: dữ liệu rời hai nguồn, báo cáo thủ công",
+   "title": "Hệ thống hiện tại và hạn chế",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -901,9 +1284,9 @@
    "bo_cuc": "bang_2cot"
   },
   {
-   "n": 12,
+   "n": 11,
    "id": "s1-06",
-   "title": "Hệ thống mới: tám yêu cầu cải tiến",
+   "title": "Yêu cầu hệ thống mới",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -914,9 +1297,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 13,
+   "n": 12,
    "id": "s1-07",
-   "title": "Quy trình nghiệp vụ: Olist nối seller nhỏ với sàn lớn",
+   "title": "Quy trình nghiệp vụ tổng quát",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -927,9 +1310,9 @@
    "bo_cuc": "so_do_khoi"
   },
   {
-   "n": 14,
+   "n": 13,
    "id": "s1-08",
-   "title": "BPMN xử lý đơn hàng: bảy điểm thu thập dữ liệu",
+   "title": "BPMN 1 – Xử lý đơn hàng",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Nói kỹ",
@@ -940,9 +1323,9 @@
    "bo_cuc": "bpmn"
   },
   {
-   "n": 15,
+   "n": 14,
    "id": "s1-09",
-   "title": "Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KPI",
+   "title": "Mô tả quy trình xử lý đơn (1/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -953,9 +1336,9 @@
    "bo_cuc": "bang_mo_ta_quy_trinh"
   },
   {
-   "n": 16,
+   "n": 15,
    "id": "s1-09",
-   "title": "Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KPI (tiếp)",
+   "title": "Mô tả quy trình xử lý đơn (2/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -966,9 +1349,9 @@
    "bo_cuc": "bang_mo_ta_quy_trinh"
   },
   {
-   "n": 17,
+   "n": 16,
    "id": "s1-10",
-   "title": "BPMN thu hút seller: từ MQL đến seller có đơn",
+   "title": "BPMN 2 – Thu hút seller",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -979,9 +1362,9 @@
    "bo_cuc": "bpmn"
   },
   {
-   "n": 18,
+   "n": 17,
    "id": "s1-11",
-   "title": "Mô tả quy trình thu hút seller: bước, dữ liệu sinh ra, KPI",
+   "title": "Mô tả quy trình thu hút seller",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -992,9 +1375,9 @@
    "bo_cuc": "bang_mo_ta_quy_trinh"
   },
   {
-   "n": 19,
+   "n": 18,
    "id": "s1-12",
-   "title": "Điểm phân tích trên quy trình: A1 đến A10",
+   "title": "Điểm phân tích trên quy trình (1/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1005,9 +1388,9 @@
    "bo_cuc": "bang_diem_phan_tich"
   },
   {
-   "n": 20,
+   "n": 19,
    "id": "s1-12",
-   "title": "Điểm phân tích trên quy trình: A1 đến A10 (tiếp)",
+   "title": "Điểm phân tích trên quy trình (2/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1018,9 +1401,9 @@
    "bo_cuc": "bang_diem_phan_tich"
   },
   {
-   "n": 21,
+   "n": 20,
    "id": "s1-13",
-   "title": "Cây nghiệp vụ: năm nhóm hoạt động",
+   "title": "Cây nghiệp vụ",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Nói kỹ",
@@ -1031,9 +1414,9 @@
    "bo_cuc": "hinh"
   },
   {
-   "n": 22,
+   "n": 21,
    "id": "s1-14",
-   "title": "Yêu cầu phân tích: sáu chủ điểm, chỉ số, khía cạnh",
+   "title": "Phân tích chủ điểm",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Vừa",
@@ -1044,9 +1427,22 @@
    "bo_cuc": "bang_chu_diem"
   },
   {
-   "n": 23,
+   "n": 22,
    "id": "s1-15",
-   "title": "Chủ điểm 1 – Bán hàng: GMV, đơn, AOV",
+   "title": "Chủ điểm 1 – Bán hàng",
+   "phan": 1,
+   "nguoi": "Người 1",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "the_chu_diem"
+  },
+  {
+   "n": 23,
+   "id": "s1-16",
+   "title": "Chủ điểm 2 – Xử lý đơn",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1058,8 +1454,8 @@
   },
   {
    "n": 24,
-   "id": "s1-16",
-   "title": "Chủ điểm 2 – Xử lý đơn: thời gian từng chặng",
+   "id": "s1-17",
+   "title": "Chủ điểm 3 – Thanh toán",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1071,8 +1467,8 @@
   },
   {
    "n": 25,
-   "id": "s1-17",
-   "title": "Chủ điểm 3 – Thanh toán: cơ cấu, số kỳ trả góp",
+   "id": "s1-18",
+   "title": "Chủ điểm 4 – Trải nghiệm khách",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1084,8 +1480,8 @@
   },
   {
    "n": 26,
-   "id": "s1-18",
-   "title": "Chủ điểm 4 – Trải nghiệm khách: review, khách quay lại",
+   "id": "s1-19",
+   "title": "Chủ điểm 5 – Seller",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1097,8 +1493,8 @@
   },
   {
    "n": 27,
-   "id": "s1-19",
-   "title": "Chủ điểm 5 – Seller: scorecard, GMV theo seller",
+   "id": "s1-20",
+   "title": "Chủ điểm 6 – Thu hút seller",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1110,21 +1506,8 @@
   },
   {
    "n": 28,
-   "id": "s1-20",
-   "title": "Chủ điểm 6 – Thu hút seller: funnel MQL đến seller",
-   "phan": 1,
-   "nguoi": "Người 1",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "the_chu_diem"
-  },
-  {
-   "n": 29,
    "id": "s1-21",
-   "title": "Nhu cầu theo người dùng: sáu nhóm, tần suất xem",
+   "title": "Nhu cầu theo người dùng",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1135,9 +1518,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 30,
+   "n": 29,
    "id": "s1-22",
-   "title": "Cây yêu cầu phân tích: chủ điểm, câu hỏi, chiều",
+   "title": "Cây yêu cầu phân tích",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1148,9 +1531,9 @@
    "bo_cuc": "mindmap"
   },
   {
-   "n": 31,
+   "n": 30,
    "id": "s1-23",
-   "title": "Yêu cầu phi chức năng: hiệu năng, nhất quán, bảo mật",
+   "title": "Yêu cầu phi chức năng",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1161,9 +1544,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 32,
+   "n": 31,
    "id": "s1-24",
-   "title": "Giới hạn dữ liệu: KPI có hai con số",
+   "title": "Giới hạn dữ liệu (1/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Vừa",
@@ -1174,9 +1557,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 33,
+   "n": 32,
    "id": "s1-24",
-   "title": "Giới hạn dữ liệu: KPI có hai con số (tiếp)",
+   "title": "Giới hạn dữ liệu (2/2)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Vừa",
@@ -1187,9 +1570,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 34,
+   "n": 33,
    "id": "s1-25",
-   "title": "Bảng KPI: 19 chỉ số, mỗi chỉ số một định nghĩa DAX",
+   "title": "Bảng KPI",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1200,9 +1583,22 @@
    "bo_cuc": "bang_kpi_nhom_mau"
   },
   {
-   "n": 35,
+   "n": 34,
    "id": "s1-26",
-   "title": "KPI bán hàng: công thức, giá trị, dashboard",
+   "title": "Bảng KPI – Bán hàng",
+   "phan": 1,
+   "nguoi": "Người 1",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bang"
+  },
+  {
+   "n": 35,
+   "id": "s1-27",
+   "title": "Bảng KPI – Xử lý đơn",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1214,8 +1610,8 @@
   },
   {
    "n": 36,
-   "id": "s1-27",
-   "title": "KPI xử lý đơn: công thức, giá trị, dashboard",
+   "id": "s1-28",
+   "title": "Bảng KPI – Thanh toán và trải nghiệm",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1227,8 +1623,8 @@
   },
   {
    "n": 37,
-   "id": "s1-28",
-   "title": "KPI thanh toán và trải nghiệm khách",
+   "id": "s1-29",
+   "title": "Bảng KPI – Seller và thu hút",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1240,21 +1636,8 @@
   },
   {
    "n": 38,
-   "id": "s1-29",
-   "title": "KPI seller và thu hút seller",
-   "phan": 1,
-   "nguoi": "Người 1",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bang"
-  },
-  {
-   "n": 39,
    "id": "s1-30",
-   "title": "Cây KPI: từ GMV đến thành phần và khía cạnh",
+   "title": "Cây KPI",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1265,9 +1648,22 @@
    "bo_cuc": "cay_kpi"
   },
   {
-   "n": 40,
+   "n": 39,
    "id": "s1-31",
-   "title": "Cây phân tích DB1: quy mô, ngành, thị trường, vận hành",
+   "title": "Cây phân tích DB1",
+   "phan": 1,
+   "nguoi": "Người 1",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "hinh"
+  },
+  {
+   "n": 40,
+   "id": "s1-32",
+   "title": "Cây phân tích DB2",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1279,8 +1675,8 @@
   },
   {
    "n": 41,
-   "id": "s1-32",
-   "title": "Cây phân tích DB2: chặng, đúng hạn, review, thanh toán",
+   "id": "s1-33",
+   "title": "Cây phân tích DB3",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1292,8 +1688,8 @@
   },
   {
    "n": 42,
-   "id": "s1-33",
-   "title": "Cây phân tích DB3: địa lý, phí, khoảng cách",
+   "id": "s1-34",
+   "title": "Cây phân tích DB4",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1305,21 +1701,8 @@
   },
   {
    "n": 43,
-   "id": "s1-34",
-   "title": "Cây phân tích DB4: funnel, kênh, seller",
-   "phan": 1,
-   "nguoi": "Người 1",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "hinh"
-  },
-  {
-   "n": 44,
    "id": "s1-35",
-   "title": "Quy mô dữ liệu: 11 bảng, 121 MB, 1.559.764 dòng",
+   "title": "Quy mô dữ liệu tổng quan",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1330,9 +1713,22 @@
    "bo_cuc": "the_so"
   },
   {
-   "n": 45,
+   "n": 44,
    "id": "s1-36",
-   "title": "Quy mô chi tiết (1/2): đơn, dòng hàng, thanh toán, review",
+   "title": "Quy mô chi tiết (1/2)",
+   "phan": 1,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bang"
+  },
+  {
+   "n": 45,
+   "id": "s1-37",
+   "title": "Quy mô chi tiết (2/2)",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1344,21 +1740,8 @@
   },
   {
    "n": 46,
-   "id": "s1-37",
-   "title": "Quy mô chi tiết (2/2): khách, seller, sản phẩm, toạ độ, CRM",
-   "phan": 1,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bang"
-  },
-  {
-   "n": 47,
    "id": "s1-38",
-   "title": "Tần suất cập nhật: lô hằng ngày là đủ",
+   "title": "Tần suất cập nhật dữ liệu",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1369,9 +1752,9 @@
    "bo_cuc": "bieu_do"
   },
   {
-   "n": 48,
+   "n": 47,
    "id": "s1-39",
-   "title": "Tần suất phát sinh theo bảng và cách nạp đề xuất",
+   "title": "Tần suất phát sinh theo bảng",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1382,9 +1765,22 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 49,
+   "n": 48,
    "id": "s1-40",
-   "title": "Trường dữ liệu (1/6): đơn hàng",
+   "title": "Bảng orders",
+   "phan": 1,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bang_truong"
+  },
+  {
+   "n": 49,
+   "id": "s1-41",
+   "title": "Bảng order_items và order_payments",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1396,8 +1792,8 @@
   },
   {
    "n": 50,
-   "id": "s1-41",
-   "title": "Trường dữ liệu (2/6): dòng hàng và thanh toán",
+   "id": "s1-42",
+   "title": "Bảng customers và sellers",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1409,8 +1805,8 @@
   },
   {
    "n": 51,
-   "id": "s1-42",
-   "title": "Trường dữ liệu (3/6): khách và seller",
+   "id": "s1-43",
+   "title": "Bảng products và order_reviews",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1422,8 +1818,8 @@
   },
   {
    "n": 52,
-   "id": "s1-43",
-   "title": "Trường dữ liệu (4/6): sản phẩm và review",
+   "id": "s1-44",
+   "title": "Bảng geolocation và category_translation",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1435,8 +1831,8 @@
   },
   {
    "n": 53,
-   "id": "s1-44",
-   "title": "Trường dữ liệu (5/6): toạ độ theo mã bưu chính",
+   "id": "s1-45",
+   "title": "Bảng mql và closed_deals",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1448,21 +1844,8 @@
   },
   {
    "n": 54,
-   "id": "s1-45",
-   "title": "Trường dữ liệu (6/6): CRM, MQL và deal đã chốt",
-   "phan": 1,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bang_truong"
-  },
-  {
-   "n": 55,
    "id": "s1-46",
-   "title": "Data taxonomy: 11 bảng chia 4 nhóm",
+   "title": "Cây phân loại dữ liệu",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1473,9 +1856,22 @@
    "bo_cuc": "cay_taxonomy"
   },
   {
-   "n": 56,
+   "n": 55,
    "id": "s1-47",
-   "title": "Taxonomy: nhóm giao dịch",
+   "title": "Nhánh giao dịch",
+   "phan": 1,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "nhanh_taxonomy"
+  },
+  {
+   "n": 56,
+   "id": "s1-48",
+   "title": "Nhánh master",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1487,8 +1883,8 @@
   },
   {
    "n": 57,
-   "id": "s1-48",
-   "title": "Taxonomy: nhóm master",
+   "id": "s1-49",
+   "title": "Nhánh tham chiếu",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1500,8 +1896,8 @@
   },
   {
    "n": 58,
-   "id": "s1-49",
-   "title": "Taxonomy: nhóm tham chiếu",
+   "id": "s1-50",
+   "title": "Nhánh tương tác",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1513,21 +1909,8 @@
   },
   {
    "n": 59,
-   "id": "s1-50",
-   "title": "Taxonomy: nhóm tương tác",
-   "phan": 1,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "nhanh_taxonomy"
-  },
-  {
-   "n": 60,
    "id": "s1-51",
-   "title": "Data flow hiện trạng: hai nguồn tách rời",
+   "title": "Data flow hiện trạng",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1538,9 +1921,9 @@
    "bo_cuc": "so_do"
   },
   {
-   "n": 61,
+   "n": 60,
    "id": "s1-52",
-   "title": "Data flow đề xuất: từ nguồn đến BI",
+   "title": "Data flow đề xuất",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Nói kỹ",
@@ -1551,9 +1934,9 @@
    "bo_cuc": "so_do"
   },
   {
-   "n": 62,
+   "n": 61,
    "id": "s1-53",
-   "title": "ERD OLTP: chín bảng nối quanh đơn hàng",
+   "title": "ERD OLTP tổng thể",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Nói kỹ",
@@ -1564,9 +1947,9 @@
    "bo_cuc": "erd"
   },
   {
-   "n": 63,
+   "n": 62,
    "id": "s1-54",
-   "title": "ERD OLTP: cột gạch chân đi sang kho",
+   "title": "ERD OLTP và cột đi sang kho",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1577,9 +1960,9 @@
    "bo_cuc": "erd_mapping"
   },
   {
-   "n": 64,
+   "n": 63,
    "id": "s1-55",
-   "title": "OLTP sang OLAP: bảng nguồn nuôi dimension và fact",
+   "title": "Nguồn nuôi dimension và fact",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1590,9 +1973,9 @@
    "bo_cuc": "so_do"
   },
   {
-   "n": 65,
+   "n": 64,
    "id": "s1-56",
-   "title": "Bảng quan hệ khoá: cha, con, khoá, bản số",
+   "title": "Bảng quan hệ khoá",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1603,9 +1986,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 66,
+   "n": 65,
    "id": "s2-01",
-   "title": "Phân tích và thiết kế: khám phá dữ liệu, kiến trúc, ETL, mô hình",
+   "title": "Phân tích và thiết kế",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1616,9 +1999,9 @@
    "bo_cuc": "chuyen_phan"
   },
   {
-   "n": 67,
+   "n": 66,
    "id": "s2-02",
-   "title": "Khám phá dữ liệu: năm khối phân tích",
+   "title": "Nội dung khám phá dữ liệu",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1629,9 +2012,9 @@
    "bo_cuc": "muc_luc_nho"
   },
   {
-   "n": 68,
+   "n": 67,
    "id": "s2-03",
-   "title": "Chất lượng dữ liệu: bản đồ nhiệt ô rỗng theo bảng và cột",
+   "title": "Bản đồ nhiệt giá trị thiếu",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1642,9 +2025,22 @@
    "bo_cuc": "heatmap"
   },
   {
-   "n": 69,
+   "n": 68,
    "id": "s2-04",
-   "title": "Chất lượng dữ liệu: 45 loại lỗi cần xử lý ở ODS",
+   "title": "Bảng lỗi dữ liệu",
+   "phan": 2,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bang"
+  },
+  {
+   "n": 69,
+   "id": "s2-05",
+   "title": "Lỗi định dạng và lỗi logic",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1656,8 +2052,8 @@
   },
   {
    "n": 70,
-   "id": "s2-05",
-   "title": "Lỗi định dạng và lỗi logic: số dòng và cách xử lý",
+   "id": "s2-06",
+   "title": "Phân bố giá, phí và lead time",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1665,12 +2061,12 @@
    "phu_luc": false,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "bang"
+   "bo_cuc": "bieu_do_nhan_xet"
   },
   {
    "n": 71,
-   "id": "s2-06",
-   "title": "Phân bố: giá, phí vận chuyển, lead time lệch phải",
+   "id": "s2-07",
+   "title": "Phân bố đơn hàng theo thời gian",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1682,21 +2078,8 @@
   },
   {
    "n": 72,
-   "id": "s2-07",
-   "title": "Phân bố theo thời gian: 99,6% số đơn trong 01/2017–08/2018",
-   "phan": 2,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bieu_do_nhan_xet"
-  },
-  {
-   "n": 73,
    "id": "s2-08",
-   "title": "Pareto danh mục: 18/74 tạo 80% GMV",
+   "title": "Pareto danh mục",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Nói kỹ",
@@ -1707,9 +2090,22 @@
    "bo_cuc": "bieu_do_nhan_xet"
   },
   {
-   "n": 74,
+   "n": 73,
    "id": "s2-09",
-   "title": "Pareto seller: 540 seller tạo 80% GMV",
+   "title": "Pareto seller",
+   "phan": 2,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bieu_do_nhan_xet"
+  },
+  {
+   "n": 74,
+   "id": "s2-10",
+   "title": "Pareto bang của khách",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1721,21 +2117,8 @@
   },
   {
    "n": 75,
-   "id": "s2-10",
-   "title": "Pareto bang của khách: 7/27 bang tạo 80% GMV",
-   "phan": 2,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bieu_do_nhan_xet"
-  },
-  {
-   "n": 76,
    "id": "s2-11",
-   "title": "Thống kê đặc trưng (Python): giá lệch phải, review lệch trái",
+   "title": "Thống kê đặc trưng (Python)",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1746,9 +2129,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 77,
+   "n": 76,
    "id": "s2-12",
-   "title": "Thống kê đặc trưng bằng Excel ToolPak: đối chiếu Python",
+   "title": "Thống kê bằng Excel ToolPak",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1759,9 +2142,9 @@
    "bo_cuc": "anh_cong_cu"
   },
   {
-   "n": 78,
+   "n": 77,
    "id": "s2-13",
-   "title": "Ngoại lai: IQR và Isolation Forest",
+   "title": "Giá trị ngoại lai",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1772,9 +2155,9 @@
    "bo_cuc": "bieu_do_nhan_xet"
   },
   {
-   "n": 79,
+   "n": 78,
    "id": "s2-14",
-   "title": "Tương quan: chọn phương pháp theo loại biến",
+   "title": "Chọn phương pháp tương quan",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1785,9 +2168,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 80,
+   "n": 79,
    "id": "s2-15",
-   "title": "Tương quan fact–fact: khoảng cách, phí, lead time",
+   "title": "Tương quan fact–fact",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1798,9 +2181,9 @@
    "bo_cuc": "bieu_do_nhan_xet"
   },
   {
-   "n": 81,
+   "n": 80,
    "id": "s2-16",
-   "title": "Tương quan dim–fact: trễ kéo review từ 4,29 xuống 1,70",
+   "title": "Tương quan dim–fact (1/2)",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1811,9 +2194,9 @@
    "bo_cuc": "bieu_do_nhan_xet"
   },
   {
-   "n": 82,
+   "n": 81,
    "id": "s2-17",
-   "title": "Tương quan dim–fact: vùng và tỷ lệ trễ",
+   "title": "Tương quan dim–fact (2/2)",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1824,9 +2207,9 @@
    "bo_cuc": "bieu_do_nhan_xet"
   },
   {
-   "n": 83,
+   "n": 82,
    "id": "s2-18",
-   "title": "Tương quan dim–dim: Cramér's V 0,40, Theil's U có chiều",
+   "title": "Tương quan dim–dim",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1837,9 +2220,22 @@
    "bo_cuc": "heatmap"
   },
   {
-   "n": 84,
+   "n": 83,
    "id": "s2-19",
-   "title": "Tương quan: funnel và bán hàng giao nhau một phần",
+   "title": "Tương quan funnel và bán hàng",
+   "phan": 2,
+   "nguoi": "Người 2",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "bieu_do_nhan_xet"
+  },
+  {
+   "n": 84,
+   "id": "s2-20",
+   "title": "Phân rã STL",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1851,8 +2247,8 @@
   },
   {
    "n": 85,
-   "id": "s2-20",
-   "title": "Khuynh hướng và mùa vụ: STL số đơn theo ngày",
+   "id": "s2-21",
+   "title": "Mùa vụ và Black Friday",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1864,21 +2260,8 @@
   },
   {
    "n": 86,
-   "id": "s2-21",
-   "title": "Mùa vụ: đỉnh Black Friday 152.654 BRL một ngày",
-   "phan": 2,
-   "nguoi": "Người 2",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bieu_do_nhan_xet"
-  },
-  {
-   "n": 87,
    "id": "s2-22",
-   "title": "Kết luận khám phá: sáu quyết định thiết kế",
+   "title": "Kết luận khám phá dữ liệu",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Nói kỹ",
@@ -1889,9 +2272,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 88,
-   "id": "s2-23",
-   "title": "Kiến trúc, ETL, dimension và mô hình dữ liệu",
+   "n": 87,
+   "id": "s2-24a",
+   "title": "Kiến trúc Data Warehouse",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1899,12 +2282,12 @@
    "phu_luc": false,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "chuyen_phan"
+   "bo_cuc": "kien_truc_shape"
   },
   {
-   "n": 89,
+   "n": 88,
    "id": "s2-24",
-   "title": "Kiến trúc: sáu tầng, thành phần, công nghệ, số dòng",
+   "title": "Kiến trúc kho dữ liệu",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -1915,9 +2298,9 @@
    "bo_cuc": "kien_truc"
   },
   {
-   "n": 90,
+   "n": 89,
    "id": "s2-25",
-   "title": "Kiến trúc: vai trò từng lớp",
+   "title": "Vai trò từng lớp",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1928,9 +2311,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 91,
+   "n": 90,
    "id": "s2-26",
-   "title": "Kiến trúc: bốn công nghệ, chạy trên một laptop",
+   "title": "Công nghệ từng tầng",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -1941,9 +2324,9 @@
    "bo_cuc": "bang_cong_nghe"
   },
   {
-   "n": 92,
+   "n": 91,
    "id": "s2-27",
-   "title": "Tầng staging: giữ nguyên dữ liệu gốc, gắn mã lô",
+   "title": "Tầng staging",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1954,9 +2337,22 @@
    "bo_cuc": "so_do"
   },
   {
+   "n": 92,
+   "id": "s2-27a",
+   "title": "Data pipeline",
+   "phan": 2,
+   "nguoi": "Người 3",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "pipeline_5the"
+  },
+  {
    "n": 93,
    "id": "s2-28",
-   "title": "Tóm tắt ETL: một lệnh chạy các bước và ghi nhật ký",
+   "title": "Tổng hợp hoạt động ETL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1969,7 +2365,7 @@
   {
    "n": 94,
    "id": "s2-29",
-   "title": "ODS làm sạch 18 bảng, 678.183 dòng; lỗi xử lý ba cách",
+   "title": "Làm sạch ở tầng ODS (1/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1982,7 +2378,7 @@
   {
    "n": 95,
    "id": "s2-29",
-   "title": "ODS làm sạch 18 bảng, 678.183 dòng; lỗi xử lý ba (tiếp)",
+   "title": "Làm sạch ở tầng ODS (2/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -1995,7 +2391,7 @@
   {
    "n": 96,
    "id": "s2-30",
-   "title": "ETL jobs: sáu giai đoạn, 136 phép kiểm thử đạt",
+   "title": "Sơ đồ job ETL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -2008,7 +2404,7 @@
   {
    "n": 97,
    "id": "s2-31",
-   "title": "Ví dụ: một đơn đi qua các lớp",
+   "title": "Một đơn hàng qua các lớp",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2021,7 +2417,7 @@
   {
    "n": 98,
    "id": "s2-32",
-   "title": "ETL jobs: làm giàu khoảng cách haversine",
+   "title": "Khoảng cách haversine",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2034,7 +2430,7 @@
   {
    "n": 99,
    "id": "s2-33",
-   "title": "Before – after: bảng đơn hàng",
+   "title": "Before – After: orders",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2047,7 +2443,7 @@
   {
    "n": 100,
    "id": "s2-34",
-   "title": "Before – after: 1.000.163 điểm toạ độ thành 19.010 zip",
+   "title": "Before – After: geolocation",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2060,7 +2456,7 @@
   {
    "n": 101,
    "id": "s2-35",
-   "title": "Before – after: sản phẩm, seller, MQL và deal",
+   "title": "Before – After: sản phẩm, seller, MQL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2073,7 +2469,7 @@
   {
    "n": 102,
    "id": "s2-36",
-   "title": "OLTP sang OLAP: bảng nguồn và bảng đích",
+   "title": "Chuyển đổi OLTP sang OLAP (1/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2086,7 +2482,7 @@
   {
    "n": 103,
    "id": "s2-36",
-   "title": "OLTP sang OLAP: bảng nguồn và bảng đích (tiếp)",
+   "title": "Chuyển đổi OLTP sang OLAP (2/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2099,7 +2495,7 @@
   {
    "n": 104,
    "id": "s2-37",
-   "title": "OLTP sang OLAP: mỗi bảng đích lấy từ đâu",
+   "title": "Mapping bảng nguồn → bảng đích (1/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2112,7 +2508,7 @@
   {
    "n": 105,
    "id": "s2-37",
-   "title": "OLTP sang OLAP: mỗi bảng đích lấy từ đâu (tiếp)",
+   "title": "Mapping bảng nguồn → bảng đích (2/2)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2125,7 +2521,7 @@
   {
    "n": 106,
    "id": "s2-38",
-   "title": "Đa dạng công cụ ETL: SQL, Python, Power Query",
+   "title": "Công cụ ETL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2138,7 +2534,7 @@
   {
    "n": 107,
    "id": "s2-39",
-   "title": "Đối soát số dòng: nguồn = staging = ODS + loại",
+   "title": "Số dòng trước và sau ETL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2151,7 +2547,7 @@
   {
    "n": 108,
    "id": "s2-40",
-   "title": "Nạp tăng dần: 11 đợt, 286.144 bản ghi mới, trùng nạp đầy đủ",
+   "title": "Nạp tăng dần",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2164,7 +2560,7 @@
   {
    "n": 109,
    "id": "s2-41",
-   "title": "Kiểm thử ETL: 136 phép đạt, cộng 6 phép đối chiếu",
+   "title": "Kiểm thử ETL",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2177,7 +2573,7 @@
   {
    "n": 110,
    "id": "s2-42",
-   "title": "Dựng lại từ đầu: 396,0 giây, kết quả giống hệt",
+   "title": "Thời gian dựng lại",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2190,7 +2586,7 @@
   {
    "n": 111,
    "id": "s2-43",
-   "title": "Số dòng mỗi dimension: từ 6 đến 96.339",
+   "title": "Số dòng từng dimension",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2203,7 +2599,7 @@
   {
    "n": 112,
    "id": "s2-44",
-   "title": "Nhóm dimension: sáu nhóm theo vai trò",
+   "title": "Nhóm dimension",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2216,7 +2612,7 @@
   {
    "n": 113,
    "id": "s2-45",
-   "title": "Hệ thống chiều khái niệm: 10 chiều trên một hình",
+   "title": "Hệ thống chiều khái niệm",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -2229,7 +2625,7 @@
   {
    "n": 114,
    "id": "s2-46",
-   "title": "Chiều khái niệm: phân cấp và số giá trị mỗi cấp",
+   "title": "Phân cấp của chiều",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2242,7 +2638,7 @@
   {
    "n": 115,
    "id": "s2-47",
-   "title": "Dimension: SCD2 địa chỉ khách, 96.339 dòng",
+   "title": "SCD2 địa chỉ khách",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2255,7 +2651,7 @@
   {
    "n": 116,
    "id": "s2-48",
-   "title": "Thuộc tính dẫn xuất và quy tắc: nhóm do nhóm tạo",
+   "title": "Thuộc tính dẫn xuất và quy tắc",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2268,7 +2664,7 @@
   {
    "n": 117,
    "id": "s2-49",
-   "title": "dim_date: 1.828 ngày, cách sinh và thuộc tính",
+   "title": "Xây dựng dim_date",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2281,7 +2677,7 @@
   {
    "n": 118,
    "id": "s2-50",
-   "title": "Lựa chọn fact: các fact có thể có và lý do chọn sáu fact",
+   "title": "Lựa chọn fact",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2294,7 +2690,7 @@
   {
    "n": 119,
    "id": "s2-51",
-   "title": "Data model logic: bus matrix sáu fact",
+   "title": "Bus matrix",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -2307,7 +2703,7 @@
   {
    "n": 120,
    "id": "s2-52",
-   "title": "Data model logic: constellation bốn mart",
+   "title": "Constellation bốn mart",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2319,21 +2715,8 @@
   },
   {
    "n": 121,
-   "id": "s2-53",
-   "title": "Data model vật lý: sinh từ cơ sở dữ liệu",
-   "phan": 2,
-   "nguoi": "Người 3",
-   "cach": "Vừa",
-   "giay": 12,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "erd"
-  },
-  {
-   "n": 122,
-   "id": "s2-54",
-   "title": "Mô hình lớp ODS: 18 bảng",
+   "id": "s2-52a",
+   "title": "Mô hình logic",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2344,9 +2727,22 @@
    "bo_cuc": "erd"
   },
   {
+   "n": 122,
+   "id": "s2-53",
+   "title": "Mô hình vật lý",
+   "phan": 2,
+   "nguoi": "Người 3",
+   "cach": "Vừa",
+   "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "erd"
+  },
+  {
    "n": 123,
-   "id": "s2-55",
-   "title": "Data model vật lý: khoá chính, khoá ngoại, index từng fact",
+   "id": "s2-54",
+   "title": "Mô hình lớp ODS",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2359,7 +2755,7 @@
   {
    "n": 124,
    "id": "s2-56",
-   "title": "Data model: ba loại fact của Kimball",
+   "title": "Ba loại fact",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2372,7 +2768,7 @@
   {
    "n": 125,
    "id": "s2-57",
-   "title": "Data mart: mỗi mart một nhóm câu hỏi",
+   "title": "Data mart",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2385,7 +2781,7 @@
   {
    "n": 126,
    "id": "s2-58",
-   "title": "OLAP: roll-up và drill-down trên GMV theo quý",
+   "title": "OLAP – Truy vấn roll-up, drill-down",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2398,7 +2794,7 @@
   {
    "n": 127,
    "id": "s2-59",
-   "title": "OLAP: slice, dice và pivot",
+   "title": "OLAP – Slice, dice và pivot",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2411,7 +2807,7 @@
   {
    "n": 128,
    "id": "s2-60",
-   "title": "Hiệu năng: star nhanh hơn OLTP 1,0–1,6×, tra cứu 7,8×",
+   "title": "Hiệu năng truy vấn",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -2424,7 +2820,7 @@
   {
    "n": 129,
    "id": "s2-61",
-   "title": "Dựng lại theo bước: lô đầu 15,7 giây, tổng 396,0 giây",
+   "title": "Thời gian dựng lại theo bước",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2436,8 +2832,21 @@
   },
   {
    "n": 130,
+   "id": "s3-00",
+   "title": "Xây dựng hệ thống",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "chuyen_phan"
+  },
+  {
+   "n": 131,
    "id": "s3-01",
-   "title": "Dashboard: bốn dashboard cho bốn loại phân tích",
+   "title": "Tổng quan bộ dashboard",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -2448,9 +2857,9 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 131,
+   "n": 132,
    "id": "s3-02",
-   "title": "Thống kê bộ dashboard: 11 trang, 82 visual dữ liệu, 17 slicer",
+   "title": "Thống kê bộ dashboard",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2461,9 +2870,9 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 132,
+   "n": 133,
    "id": "s3-03",
-   "title": "Mô hình Power BI: một mô hình sao cho 4 dashboard",
+   "title": "Mô hình Power BI",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2474,9 +2883,9 @@
    "bo_cuc": "anh_model_view"
   },
   {
-   "n": 133,
+   "n": 134,
    "id": "s3-04",
-   "title": "Nguyên tắc thiết kế: một khuôn trang cho mọi dashboard",
+   "title": "Nguyên tắc thiết kế",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2487,9 +2896,9 @@
    "bo_cuc": "so_do_khuon_trang"
   },
   {
-   "n": 134,
+   "n": 135,
    "id": "s3-05",
-   "title": "Nguyên tắc thiết kế: màu, định dạng số, bộ lọc thời gian",
+   "title": "Màu và định dạng số",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2500,9 +2909,9 @@
    "bo_cuc": "the_so"
   },
   {
-   "n": 135,
+   "n": 136,
    "id": "s3-06",
-   "title": "Mô hình: ngày giao, ngày chốt dùng USERELATIONSHIP",
+   "title": "Quan hệ ngày trong mô hình",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2511,89 +2920,24 @@
    "cont": false,
    "trang_thai": "du",
    "bo_cuc": "hop_code_dax"
-  },
-  {
-   "n": 136,
-   "id": "s3-07",
-   "title": "DB1 – Dashboard: tổng quan doanh thu 01/2017–08/2018",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Nói kỹ",
-   "giay": 30,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "cho_anh",
-   "bo_cuc": "anh_dashboard"
   },
   {
    "n": 137,
-   "id": "s3-08",
-   "title": "DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt",
+   "id": "s3-07",
+   "title": "DB1 – Tổng quan doanh thu",
    "phan": 3,
    "nguoi": "Người 4",
-   "cach": "Vừa",
-   "giay": 12,
+   "cach": "Nói kỹ",
+   "giay": 30,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "cho_anh",
-   "bo_cuc": "cau_chuyen_dashboard"
+   "bo_cuc": "anh_dashboard"
   },
   {
    "n": 138,
-   "id": "s3-09",
-   "title": "DB1 – Trang Sản phẩm: 18 trong 74 danh mục tạo 80% GMV",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Nói kỹ",
-   "giay": 30,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "cho_anh",
-   "bo_cuc": "anh_dashboard"
-  },
-  {
-   "n": 139,
-   "id": "s3-10",
-   "title": "DB1 – Phát hiện và quyết định: Black Friday, Sudeste",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Vừa",
-   "giay": 12,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phat_hien_khuyen_nghi"
-  },
-  {
-   "n": 140,
-   "id": "s3-11",
-   "title": "DB1 – DAX chính: GMV, tăng trưởng MoM, màu cảnh báo",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "hop_code_dax"
-  },
-  {
-   "n": 141,
-   "id": "s3-12",
-   "title": "DB2 – Dashboard: giao hàng và trải nghiệm khách",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Nói kỹ",
-   "giay": 30,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "cho_anh",
-   "bo_cuc": "anh_dashboard"
-  },
-  {
-   "n": 142,
-   "id": "s3-13",
-   "title": "DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày",
+   "id": "s3-08",
+   "title": "DB1 – Câu chuyện",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2604,9 +2948,9 @@
    "bo_cuc": "cau_chuyen_dashboard"
   },
   {
-   "n": 143,
-   "id": "s3-14",
-   "title": "DB2 – Key Influencers: giao trễ đứng đầu yếu tố tiêu cực",
+   "n": 139,
+   "id": "s3-09",
+   "title": "DB1 – Trang Sản phẩm",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -2617,9 +2961,9 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 144,
-   "id": "s3-15",
-   "title": "DB2 – Phát hiện và quyết định: giảm trễ ở tháng tải cao",
+   "n": 140,
+   "id": "s3-10",
+   "title": "DB1 – Phát hiện và khuyến nghị",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2630,9 +2974,9 @@
    "bo_cuc": "phat_hien_khuyen_nghi"
   },
   {
-   "n": 145,
-   "id": "s3-16",
-   "title": "DB2 – DAX chính: hứa so với thực tế, review khi trễ",
+   "n": 141,
+   "id": "s3-11",
+   "title": "DB1 – DAX chính",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2643,26 +2987,78 @@
    "bo_cuc": "hop_code_dax"
   },
   {
-   "n": 146,
-   "id": "s3-17",
-   "title": "DB2 – Tooltip: số review tiêu cực theo tháng của nhóm trễ",
+   "n": 142,
+   "id": "s3-12",
+   "title": "DB2 – Giao hàng và trải nghiệm",
    "phan": 3,
    "nguoi": "Người 4",
-   "cach": "Lướt",
-   "giay": 4,
+   "cach": "Nói kỹ",
+   "giay": 30,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "cho_anh",
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 147,
-   "id": "s3-18",
-   "title": "DB3 – Dashboard: địa lý và phí vận chuyển 01/2017–08/2018",
+   "n": 143,
+   "id": "s3-13",
+   "title": "DB2 – Câu chuyện",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Vừa",
+   "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "cho_anh",
+   "bo_cuc": "cau_chuyen_dashboard"
+  },
+  {
+   "n": 144,
+   "id": "s3-14",
+   "title": "DB2 – Key Influencers",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
    "giay": 30,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "cho_anh",
+   "bo_cuc": "anh_dashboard"
+  },
+  {
+   "n": 145,
+   "id": "s3-15",
+   "title": "DB2 – Phát hiện và khuyến nghị",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Vừa",
+   "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "phat_hien_khuyen_nghi"
+  },
+  {
+   "n": 146,
+   "id": "s3-16",
+   "title": "DB2 – DAX chính",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "hop_code_dax"
+  },
+  {
+   "n": 147,
+   "id": "s3-17",
+   "title": "DB2 – Tooltip",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 4,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "cho_anh",
@@ -2670,73 +3066,21 @@
   },
   {
    "n": 148,
-   "id": "s3-19",
-   "title": "DB3 – Câu chuyện: Norte, Nordeste chịu phí 22–23%",
+   "id": "s3-18",
+   "title": "DB3 – Địa lý và phí vận chuyển",
    "phan": 3,
    "nguoi": "Người 4",
-   "cach": "Vừa",
-   "giay": 12,
+   "cach": "Nói kỹ",
+   "giay": 30,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "cho_anh",
-   "bo_cuc": "cau_chuyen_dashboard"
+   "bo_cuc": "anh_dashboard"
   },
   {
    "n": 149,
-   "id": "s3-20",
-   "title": "DB3 – Drill-through: bang MA phí 26,2%, giao 21,5 ngày",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Nói kỹ",
-   "giay": 30,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "cho_anh",
-   "bo_cuc": "anh_dashboard"
-  },
-  {
-   "n": 150,
-   "id": "s3-21",
-   "title": "DB3 – Phát hiện và quyết định: Norte, Nordeste, hàng nhỏ",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Vừa",
-   "giay": 12,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phat_hien_khuyen_nghi"
-  },
-  {
-   "n": 151,
-   "id": "s3-22",
-   "title": "DB3 – DAX chính: GMV theo bang seller, phí / giá hàng, màu",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "hop_code_dax"
-  },
-  {
-   "n": 152,
-   "id": "s3-23",
-   "title": "DB4 – Dashboard: funnel thu hút và hiệu quả seller",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Nói kỹ",
-   "giay": 30,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "cho_anh",
-   "bo_cuc": "anh_dashboard"
-  },
-  {
-   "n": 153,
-   "id": "s3-24",
-   "title": "DB4 – Câu chuyện: 8.000 MQL, 842 deal, 379 seller có đơn",
+   "id": "s3-19",
+   "title": "DB3 – Câu chuyện",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2747,9 +3091,9 @@
    "bo_cuc": "cau_chuyen_dashboard"
   },
   {
-   "n": 154,
-   "id": "s3-25",
-   "title": "DB4 – Drill-through: seller GMV cao nhưng trễ 11,5%",
+   "n": 150,
+   "id": "s3-20",
+   "title": "DB3 – Drill-through",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -2760,9 +3104,9 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 155,
-   "id": "s3-26",
-   "title": "DB4 – Phát hiện và quyết định: đánh giá kênh kèm cỡ mẫu",
+   "n": 151,
+   "id": "s3-21",
+   "title": "DB3 – Phát hiện và khuyến nghị",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2773,9 +3117,9 @@
    "bo_cuc": "phat_hien_khuyen_nghi"
   },
   {
-   "n": 156,
-   "id": "s3-27",
-   "title": "DB4 – DAX chính: tỷ lệ chốt, seller trễ, cảnh báo mẫu nhỏ",
+   "n": 152,
+   "id": "s3-22",
+   "title": "DB3 – DAX chính",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2786,9 +3130,9 @@
    "bo_cuc": "hop_code_dax"
   },
   {
-   "n": 157,
-   "id": "s3-28",
-   "title": "OLAP – Roll-up và drill-down: Vùng → Bang → Thành phố",
+   "n": 153,
+   "id": "s3-23",
+   "title": "DB4 – Thu hút và hiệu quả seller",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -2799,13 +3143,65 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 158,
-   "id": "s3-29",
-   "title": "OLAP – Slice và dice: theo vùng, rồi vùng và cỡ hàng",
+   "n": 154,
+   "id": "s3-24",
+   "title": "DB4 – Câu chuyện",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
    "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "cho_anh",
+   "bo_cuc": "cau_chuyen_dashboard"
+  },
+  {
+   "n": 155,
+   "id": "s3-25",
+   "title": "DB4 – Drill-through",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Nói kỹ",
+   "giay": 30,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "cho_anh",
+   "bo_cuc": "anh_dashboard"
+  },
+  {
+   "n": 156,
+   "id": "s3-26",
+   "title": "DB4 – Phát hiện và khuyến nghị",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Vừa",
+   "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "phat_hien_khuyen_nghi"
+  },
+  {
+   "n": 157,
+   "id": "s3-27",
+   "title": "DB4 – DAX chính",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "hop_code_dax"
+  },
+  {
+   "n": 158,
+   "id": "s3-28",
+   "title": "OLAP – Roll-up và drill-down",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Nói kỹ",
+   "giay": 30,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "cho_anh",
@@ -2813,8 +3209,21 @@
   },
   {
    "n": 159,
+   "id": "s3-29",
+   "title": "OLAP – Slice và dice",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Vừa",
+   "giay": 12,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "cho_anh",
+   "bo_cuc": "anh_dashboard"
+  },
+  {
+   "n": 160,
    "id": "s3-30",
-   "title": "Đi sâu (1/4) – Phát hiện bất thường: MA phí 26,2% giá hàng",
+   "title": "Đi sâu – Phát hiện bất thường",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2825,9 +3234,9 @@
    "bo_cuc": "phat_hien_khuyen_nghi"
   },
   {
-   "n": 160,
+   "n": 161,
    "id": "s3-31",
-   "title": "Đi sâu (2/4) – Lọc bằng slicer về vùng Nordeste",
+   "title": "Đi sâu – Lọc bằng slicer",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2838,9 +3247,9 @@
    "bo_cuc": "di_sau_2"
   },
   {
-   "n": 161,
+   "n": 162,
    "id": "s3-32",
-   "title": "Đi sâu (3/4) – Drill-through vào MA, thiết lập 3 bước",
+   "title": "Đi sâu – Drill-through",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2851,9 +3260,9 @@
    "bo_cuc": "anh_dashboard"
   },
   {
-   "n": 162,
+   "n": 163,
    "id": "s3-33",
-   "title": "Đi sâu (4/4) – Phát hiện, nguyên nhân, hành động cho MA",
+   "title": "Đi sâu – Nguyên nhân và hành động",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2864,22 +3273,9 @@
    "bo_cuc": "phat_hien_khuyen_nghi"
   },
   {
-   "n": 163,
-   "id": "s3-34",
-   "title": "DAX cảnh báo: 7 measure màu, đỏ chỉ khi vượt ngưỡng",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "hop_code_dax"
-  },
-  {
    "n": 164,
-   "id": "s3-35",
-   "title": "DAX cảnh báo: gắn màu vào visual bằng fx trong 4 bước",
+   "id": "s3-34",
+   "title": "DAX cảnh báo",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2891,8 +3287,21 @@
   },
   {
    "n": 165,
+   "id": "s3-35",
+   "title": "DAX cảnh báo – Gắn màu vào visual",
+   "phan": 3,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 4,
+   "phu_luc": false,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "hop_code_dax"
+  },
+  {
+   "n": 166,
    "id": "s3-36",
-   "title": "Thư viện measure: 99 measure, 7 nhóm chủ đề",
+   "title": "Thư viện measure",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2903,9 +3312,9 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 166,
+   "n": 167,
    "id": "s3-37",
-   "title": "Publish to web: bốn bước ra một liên kết công khai",
+   "title": "Publish dashboard lên web",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2916,9 +3325,9 @@
    "bo_cuc": "buoc_danh_so"
   },
   {
-   "n": 167,
+   "n": 168,
    "id": "s3-38",
-   "title": "Publish và QR: quét để xem 4 dashboard công khai",
+   "title": "Link dashboard",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2929,22 +3338,9 @@
    "bo_cuc": "qr_link"
   },
   {
-   "n": 168,
-   "id": "s3-39",
-   "title": "Checklist dashboard: dự báo, Key Influencers, drill-through",
-   "phan": 3,
-   "nguoi": "Người 4",
-   "cach": "Lướt",
-   "giay": 4,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "anh_dashboard"
-  },
-  {
    "n": 169,
    "id": "s3-40",
-   "title": "Demo trực tiếp trên dashboard đã publish",
+   "title": "Demo dashboard",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Demo",
@@ -2957,7 +3353,7 @@
   {
    "n": 170,
    "id": "s4-01",
-   "title": "Chủ đề mở rộng: lakehouse và thu thập dữ liệu từ API",
+   "title": "Chủ đề mở rộng",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -2970,7 +3366,7 @@
   {
    "n": 171,
    "id": "s4-02",
-   "title": "Lý thuyết: từ kho dữ liệu đến data lake và lakehouse",
+   "title": "Từ kho dữ liệu đến lakehouse",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -2983,7 +3379,7 @@
   {
    "n": 172,
    "id": "s4-03",
-   "title": "Lý thuyết: Parquet, Iceberg và kiến trúc Bronze, Silver, Gold",
+   "title": "Parquet, Iceberg và Medallion",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -2996,7 +3392,7 @@
   {
    "n": 173,
    "id": "s4-04",
-   "title": "So sánh kho PostgreSQL và lakehouse theo sáu tiêu chí",
+   "title": "So sánh kho và lakehouse",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3009,7 +3405,7 @@
   {
    "n": 174,
    "id": "s4-05",
-   "title": "Data lakehouse: kiến trúc CDC, Bronze, Silver, Gold",
+   "title": "Kiến trúc lakehouse",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3022,7 +3418,7 @@
   {
    "n": 175,
    "id": "s4-06",
-   "title": "Data lakehouse: bảy dịch vụ trong 4 GB RAM",
+   "title": "Hạ tầng lakehouse",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3035,7 +3431,7 @@
   {
    "n": 176,
    "id": "s4-07",
-   "title": "Lakehouse: CDC bằng Debezium, 1.273.620 dòng snapshot",
+   "title": "CDC bằng Debezium",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3048,7 +3444,7 @@
   {
    "n": 177,
    "id": "s4-08",
-   "title": "Data lakehouse: Silver bằng nguồn ở 10/10 bảng",
+   "title": "Tầng Silver",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3061,7 +3457,7 @@
   {
    "n": 178,
    "id": "s4-09",
-   "title": "Data lakehouse: Gold bằng dbt, 20 model trong 70 giây",
+   "title": "Tầng Gold bằng dbt",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3074,7 +3470,7 @@
   {
    "n": 179,
    "id": "s4-10",
-   "title": "Data lakehouse: đối soát Gold với kho, 16/16 bảng",
+   "title": "Đối soát Gold với kho",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3087,7 +3483,7 @@
   {
    "n": 180,
    "id": "s4-11",
-   "title": "Bài học: Silver thiếu 21.206 đơn mà log không báo",
+   "title": "Bài học Silver thiếu đơn",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3100,7 +3496,7 @@
   {
    "n": 181,
    "id": "s4-12",
-   "title": "Data lakehouse: time travel và rollback",
+   "title": "Time travel và rollback",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3113,7 +3509,7 @@
   {
    "n": 182,
    "id": "s4-13",
-   "title": "Data lakehouse: DB1 trên Superset",
+   "title": "DB1 trên Superset",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3126,7 +3522,7 @@
   {
    "n": 183,
    "id": "s4-14",
-   "title": "Data lakehouse: tổng kết, cùng số liệu với kho",
+   "title": "Tổng kết lakehouse",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3139,7 +3535,7 @@
   {
    "n": 184,
    "id": "s4-15",
-   "title": "Lý thuyết: thu thập dữ liệu qua API và landing zone",
+   "title": "Thu thập dữ liệu qua API",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3152,7 +3548,7 @@
   {
    "n": 185,
    "id": "s4-16",
-   "title": "Thu thập dữ liệu qua API: năm câu hỏi cần dữ liệu ngoài",
+   "title": "Câu hỏi cần dữ liệu ngoài",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3165,7 +3561,7 @@
   {
    "n": 186,
    "id": "s4-17",
-   "title": "Thu thập dữ liệu qua API: ghép đô thị bốn tầng",
+   "title": "Ghép đô thị bốn tầng",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3178,7 +3574,7 @@
   {
    "n": 187,
    "id": "s4-18",
-   "title": "Thu thập dữ liệu qua API: làm giàu kho, 162 phép kiểm thử",
+   "title": "Làm giàu kho bằng API",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3191,7 +3587,7 @@
   {
    "n": 188,
    "id": "s4-19",
-   "title": "Phân tích dữ liệu API: GMV trên 1.000 dân theo bang",
+   "title": "GMV theo dân số của bang",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3204,7 +3600,7 @@
   {
    "n": 189,
    "id": "s4-20",
-   "title": "Phân tích dữ liệu API: GMV danh nghĩa, thực và USD",
+   "title": "GMV danh nghĩa, thực và USD",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3217,7 +3613,7 @@
   {
    "n": 190,
    "id": "s4-21",
-   "title": "Dashboard D8: thị trường Brazil từ dữ liệu API",
+   "title": "Dashboard D8 – Thị trường Brazil",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Nói kỹ",
@@ -3230,7 +3626,7 @@
   {
    "n": 191,
    "id": "s4-22",
-   "title": "Hướng mở rộng AI: đã dùng, Copilot, khai phá",
+   "title": "Hướng mở rộng AI",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3242,34 +3638,34 @@
   },
   {
    "n": 192,
-   "id": "s5-01",
-   "title": "Đối chiếu với yêu cầu của thầy: đủ các mục trong barem",
+   "id": "s5-00",
+   "title": "Tổng kết",
    "phan": 5,
    "nguoi": "Phú",
-   "cach": "Nói kỹ",
-   "giay": 30,
+   "cach": "Lướt",
+   "giay": 4,
    "phu_luc": false,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "bang_doi_chieu"
+   "bo_cuc": "chuyen_phan"
   },
   {
    "n": 193,
-   "id": "s5-01",
-   "title": "Đối chiếu với yêu cầu của thầy (tiếp)",
+   "id": "s5-02",
+   "title": "Bài học 1 – Chỉ số",
    "phan": 5,
-   "nguoi": "Phú",
-   "cach": "Nói kỹ",
-   "giay": 4,
+   "nguoi": "Người 4",
+   "cach": "Vừa",
+   "giay": 12,
    "phu_luc": false,
-   "cont": true,
+   "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "bang_doi_chieu"
+   "bo_cuc": "bai_hoc_dong_danh_so"
   },
   {
    "n": 194,
-   "id": "s5-02",
-   "title": "Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa",
+   "id": "s5-03",
+   "title": "Bài học 2 – Dữ liệu và ETL",
    "phan": 5,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -3281,21 +3677,8 @@
   },
   {
    "n": 195,
-   "id": "s5-03",
-   "title": "Bài học 2/3 – Dữ liệu và ETL: đối soát, dựng lại được mới tin",
-   "phan": 5,
-   "nguoi": "Người 4",
-   "cach": "Vừa",
-   "giay": 12,
-   "phu_luc": false,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "bai_hoc_dong_danh_so"
-  },
-  {
-   "n": 196,
    "id": "s5-04",
-   "title": "Bài học 3/3 – Công cụ: ghép dashboard sai ở chỗ khó thấy",
+   "title": "Bài học 3 – Công cụ",
    "phan": 5,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -3306,9 +3689,9 @@
    "bo_cuc": "bai_hoc_dong_danh_so"
   },
   {
-   "n": 197,
+   "n": 196,
    "id": "s5-05",
-   "title": "Kết quả đạt được: kho chạy, bốn dashboard, 99 measure",
+   "title": "Kết quả đạt được",
    "phan": 5,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -3319,9 +3702,9 @@
    "bo_cuc": "the_so_ket_qua"
   },
   {
-   "n": 198,
+   "n": 197,
    "id": "s5-06",
-   "title": "Kiến thức nền tảng thu được: năm mảng",
+   "title": "Kiến thức nền tảng",
    "phan": 5,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -3332,7 +3715,7 @@
    "bo_cuc": "nam_mang_kien_thuc"
   },
   {
-   "n": 199,
+   "n": 198,
    "id": "s5-07",
    "title": "Hạn chế và hướng phát triển",
    "phan": 5,
@@ -3345,7 +3728,7 @@
    "bo_cuc": "bang"
   },
   {
-   "n": 200,
+   "n": 199,
    "id": "s5-08",
    "title": "Cảm ơn quý thầy cô và các bạn đã lắng nghe",
    "phan": 5,
@@ -3358,9 +3741,22 @@
    "bo_cuc": "cam_on"
   },
   {
-   "n": 201,
+   "n": 200,
    "id": "pl-001",
-   "title": "Fact: vì sao fulfillment là accumulating snapshot (3)",
+   "title": "Fulfillment: accumulating snapshot",
+   "phan": 9,
+   "nguoi": "Người 3",
+   "cach": "Lướt",
+   "giay": 0,
+   "phu_luc": true,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "phu_luc"
+  },
+  {
+   "n": 201,
+   "id": "pl-002",
+   "title": "ROLAP so với MOLAP",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3372,8 +3768,8 @@
   },
   {
    "n": 202,
-   "id": "pl-002",
-   "title": "Vì sao chọn ROLAP mà không MOLAP? (25)",
+   "id": "pl-003",
+   "title": "SCD2 trong dim_customer",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3385,8 +3781,8 @@
   },
   {
    "n": 203,
-   "id": "pl-003",
-   "title": "SCD2 hoạt động thế nào? (6)",
+   "id": "pl-004",
+   "title": "Xử lý bảng geolocation",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3398,21 +3794,8 @@
   },
   {
    "n": 204,
-   "id": "pl-004",
-   "title": "Xử lý 1 triệu dòng geolocation ra sao? (20)",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 205,
    "id": "pl-005",
-   "title": "Vì sao đúng hạn 93,2% mà review đơn trễ vẫn tệ? (33)",
+   "title": "Đúng hạn và điểm review",
    "phan": 9,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -3423,9 +3806,22 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 206,
+   "n": 205,
    "id": "pl-006",
-   "title": "Hiệu năng: star schema chỉ nhanh hơn OLTP 1,0–1,6 lần (30)",
+   "title": "Hiệu năng star schema",
+   "phan": 9,
+   "nguoi": "Người 3",
+   "cach": "Lướt",
+   "giay": 0,
+   "phu_luc": true,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "phu_luc"
+  },
+  {
+   "n": 206,
+   "id": "pl-007",
+   "title": "Kiểm chứng nạp tăng dần",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3437,8 +3833,8 @@
   },
   {
    "n": 207,
-   "id": "pl-007",
-   "title": "Làm sao biết nạp tăng dần đúng? (13)",
+   "id": "pl-008",
+   "title": "GMV và tổng giá hàng",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3450,8 +3846,8 @@
   },
   {
    "n": 208,
-   "id": "pl-008",
-   "title": "GMV khác tổng giá hàng thế nào? (23)",
+   "id": "pl-009",
+   "title": "Xử lý dòng mồ côi",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3463,21 +3859,8 @@
   },
   {
    "n": 209,
-   "id": "pl-009",
-   "title": "Dòng mồ côi được xử lý ra sao? (15)",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 210,
    "id": "pl-010",
-   "title": "Ngày hứa giao so với thực tế cho thấy điều gì? (34)",
+   "title": "Ngày hứa giao và thực tế",
    "phan": 9,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -3488,9 +3871,22 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 211,
+   "n": 210,
    "id": "pl-011",
-   "title": "Kimball và Inmon: bottom-up so với top-down",
+   "title": "Kimball và Inmon",
+   "phan": 9,
+   "nguoi": "Người 3",
+   "cach": "Lướt",
+   "giay": 0,
+   "phu_luc": true,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "phu_luc"
+  },
+  {
+   "n": 211,
+   "id": "pl-012",
+   "title": "Mô hình chiều và grain",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3502,8 +3898,8 @@
   },
   {
    "n": 212,
-   "id": "pl-012",
-   "title": "Mô hình chiều: chọn grain trước",
+   "id": "pl-013",
+   "title": "Ba loại fact, hai kiểu SCD",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3515,8 +3911,8 @@
   },
   {
    "n": 213,
-   "id": "pl-013",
-   "title": "Ba loại fact và hai kiểu SCD đủ cho bài toán",
+   "id": "pl-014",
+   "title": "ETL qua tầng ODS",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3528,8 +3924,8 @@
   },
   {
    "n": 214,
-   "id": "pl-014",
-   "title": "ETL: nguồn bẩn thành dữ liệu tin cậy qua ODS",
+   "id": "pl-015",
+   "title": "Năm thao tác OLAP",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3541,8 +3937,8 @@
   },
   {
    "n": 215,
-   "id": "pl-015",
-   "title": "Năm thao tác OLAP đều quy về SQL trên lược đồ sao",
+   "id": "pl-016",
+   "title": "MOLAP, ROLAP, HOLAP",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3554,10 +3950,10 @@
   },
   {
    "n": 216,
-   "id": "pl-016",
-   "title": "MOLAP, ROLAP, HOLAP: nhóm chọn ROLAP",
+   "id": "pl-018",
+   "title": "Container và healthcheck",
    "phan": 9,
-   "nguoi": "Người 3",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3567,10 +3963,10 @@
   },
   {
    "n": 217,
-   "id": "pl-017",
-   "title": "BI: từ kho đến người ra quyết định",
+   "id": "pl-019",
+   "title": "Minh chứng hạ tầng",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3580,8 +3976,8 @@
   },
   {
    "n": 218,
-   "id": "pl-018",
-   "title": "Hạ tầng: bảy container có healthcheck, Iceberg REST",
+   "id": "pl-020",
+   "title": "Bảng Iceberg trên MinIO",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3593,8 +3989,8 @@
   },
   {
    "n": 219,
-   "id": "pl-019",
-   "title": "Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn",
+   "id": "pl-021",
+   "title": "Phát lại sự kiện",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3606,8 +4002,8 @@
   },
   {
    "n": 220,
-   "id": "pl-020",
-   "title": "Bảng Iceberg: tệp Parquet cộng metadata JSON trên MinIO",
+   "id": "pl-022",
+   "title": "Spark UI",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3619,8 +4015,8 @@
   },
   {
    "n": 221,
-   "id": "pl-021",
-   "title": "Phát lại 11 tháng: 443.935 sự kiện, 468,5 sự kiện/giây",
+   "id": "pl-023",
+   "title": "dbt test",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3632,8 +4028,8 @@
   },
   {
    "n": 222,
-   "id": "pl-022",
-   "title": "Spark UI ghi lại hai lô dồn việc 20.000 dòng và 448 job",
+   "id": "pl-024",
+   "title": "Lineage bốn tầng",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3645,8 +4041,8 @@
   },
   {
    "n": 223,
-   "id": "pl-023",
-   "title": "dbt test: 71/71 phép kiểm thử đạt trong 20,38 giây",
+   "id": "pl-025",
+   "title": "GMV theo dân số các bang",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3658,8 +4054,8 @@
   },
   {
    "n": 224,
-   "id": "pl-024",
-   "title": "Lineage bốn tầng: 18 nguồn, 10 dimension, 6 fact, 4 mart",
+   "id": "pl-026",
+   "title": "Dung sai đối soát",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3671,8 +4067,8 @@
   },
   {
    "n": 225,
-   "id": "pl-025",
-   "title": "Đủ 27 bang: GMV/1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)",
+   "id": "pl-027",
+   "title": "Thông lượng nạp bù",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3684,8 +4080,8 @@
   },
   {
    "n": 226,
-   "id": "pl-026",
-   "title": "Dung sai: hai chỗ được nới và một ngoại lệ có giải thích",
+   "id": "pl-028",
+   "title": "RAM khi chạy liên tục",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3697,8 +4093,8 @@
   },
   {
    "n": 227,
-   "id": "pl-027",
-   "title": "Thông lượng: nạp bù 2.100 sự kiện/giây, MERGE chỉ 241",
+   "id": "pl-029",
+   "title": "Kiểm thử ba lớp",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3710,8 +4106,8 @@
   },
   {
    "n": 228,
-   "id": "pl-028",
-   "title": "RAM đỉnh khi chạy liên tục: Spark 1.534 trên 1.536 MiB",
+   "id": "pl-030",
+   "title": "Nguồn dữ liệu API",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3723,8 +4119,8 @@
   },
   {
    "n": 229,
-   "id": "pl-029",
-   "title": "Kiểm thử ba lớp: 18 pytest, 71 dbt, đối soát 16 bảng",
+   "id": "pl-031",
+   "title": "Collector thử lại",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3736,8 +4132,8 @@
   },
   {
    "n": 230,
-   "id": "pl-030",
-   "title": "Thu thập API: bốn nguồn, mã đối chiếu với chính API",
+   "id": "pl-032",
+   "title": "Landing zone của API",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3749,8 +4145,8 @@
   },
   {
    "n": 231,
-   "id": "pl-031",
-   "title": "Collector thử lại tối đa 5 lần, chờ tăng dần từ 1,5 đến 12 giây",
+   "id": "pl-033",
+   "title": "Staging và ODS của API",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3762,8 +4158,8 @@
   },
   {
    "n": 232,
-   "id": "pl-032",
-   "title": "Thu thập API: landing zone 69 lời gọi, 48.016 bản ghi",
+   "id": "pl-034",
+   "title": "Ngưỡng ghép fuzzy",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3775,8 +4171,8 @@
   },
   {
    "n": 233,
-   "id": "pl-033",
-   "title": "Staging giữ giá trị API; ODS ép kiểu, ghi dòng bị loại",
+   "id": "pl-035",
+   "title": "Tỉ lệ ghép luỹ kế",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3788,8 +4184,8 @@
   },
   {
    "n": 234,
-   "id": "pl-034",
-   "title": "Thu thập API: ngưỡng fuzzy 95, 90--94 đã ghép sai",
+   "id": "pl-036",
+   "title": "Ngày lễ và đơn hàng",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3801,8 +4197,8 @@
   },
   {
    "n": 235,
-   "id": "pl-035",
-   "title": "Ghép luỹ kế: zip lên 96,3%, GMV lên 99,5% sau bốn tầng",
+   "id": "pl-037",
+   "title": "Mưa và giao trễ",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3814,8 +4210,8 @@
   },
   {
    "n": 236,
-   "id": "pl-036",
-   "title": "Phân tích API: ngày lễ thiếu 19 ngày, ít hơn 27,9% đơn",
+   "id": "pl-038",
+   "title": "Kiểm thử mở rộng API",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3827,10 +4223,10 @@
   },
   {
    "n": 237,
-   "id": "pl-037",
-   "title": "Phân tích API (tuỳ chọn): mưa và giao trễ",
+   "id": "pl-040",
+   "title": "Hai hệ thống nguồn rời nhau",
    "phan": 9,
-   "nguoi": "Phú",
+   "nguoi": "Người 1",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3840,10 +4236,10 @@
   },
   {
    "n": 238,
-   "id": "pl-038",
-   "title": "20 phép kiểm thử SQL mới và 18 test pytest đều đạt",
+   "id": "pl-041",
+   "title": "Kho phục vụ hai quy trình",
    "phan": 9,
-   "nguoi": "Phú",
+   "nguoi": "Người 1",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3853,10 +4249,10 @@
   },
   {
    "n": 239,
-   "id": "pl-039",
-   "title": "Haversine và PostGIS: khi nào cần PostGIS",
+   "id": "pl-042",
+   "title": "BPMN xử lý đơn hàng",
    "phan": 9,
-   "nguoi": "Phú",
+   "nguoi": "Người 1",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3866,10 +4262,10 @@
   },
   {
    "n": 240,
-   "id": "pl-040",
-   "title": "Quy trình nghiệp vụ: hai hệ thống rời nhau",
+   "id": "pl-058",
+   "title": "Phân rã STL theo tháng",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 2",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3879,10 +4275,10 @@
   },
   {
    "n": 241,
-   "id": "pl-041",
-   "title": "Quy trình nghiệp vụ: kho phục vụ hai quy trình",
+   "id": "pl-067",
+   "title": "Before – After: products, sellers",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3892,10 +4288,10 @@
   },
   {
    "n": 242,
-   "id": "pl-042",
-   "title": "Quy trình nghiệp vụ: đơn hàng qua bốn mốc",
+   "id": "pl-068",
+   "title": "Before – After: mql, closed_deals",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3905,10 +4301,10 @@
   },
   {
    "n": 243,
-   "id": "pl-043",
-   "title": "Yêu cầu theo chủ điểm: bán hàng",
+   "id": "pl-069",
+   "title": "Nạp tăng dần theo đợt",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3918,10 +4314,10 @@
   },
   {
    "n": 244,
-   "id": "pl-044",
-   "title": "Yêu cầu theo chủ điểm: xử lý đơn",
+   "id": "pl-072",
+   "title": "Giám sát ETL",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3931,10 +4327,10 @@
   },
   {
    "n": 245,
-   "id": "pl-045",
-   "title": "Yêu cầu theo chủ điểm: trải nghiệm khách",
+   "id": "pl-078",
+   "title": "ERD fact_order_fulfillment",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3944,10 +4340,10 @@
   },
   {
    "n": 246,
-   "id": "pl-046",
-   "title": "Yêu cầu theo chủ điểm: thu hút seller",
+   "id": "pl-079",
+   "title": "ERD fact_lead_funnel",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3957,10 +4353,10 @@
   },
   {
    "n": 247,
-   "id": "pl-047",
-   "title": "Mô hình kinh doanh: giá trị đề xuất, phí vận chuyển 16,6%",
+   "id": "pl-080",
+   "title": "ERD fact_seller_monthly",
    "phan": 9,
-   "nguoi": "Người 1",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -3970,49 +4366,49 @@
   },
   {
    "n": 248,
-   "id": "pl-048",
-   "title": "Quy mô dữ liệu: bảng toạ độ chiếm 64% số dòng",
+   "id": "pl-102",
+   "title": "ERD fact_order_item",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "phu_luc"
+   "bo_cuc": "erd"
   },
   {
    "n": 249,
-   "id": "pl-049",
-   "title": "Tần suất cập nhật: nạp đầu 45.430 đơn, 11 đợt tháng",
+   "id": "pl-103",
+   "title": "ERD fact_payment",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "phu_luc"
+   "bo_cuc": "erd"
   },
   {
    "n": 250,
-   "id": "pl-050",
-   "title": "ERD OLTP: 65 trong 71 cột nguồn đi sang OLAP",
+   "id": "pl-104",
+   "title": "ERD fact_review",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "phu_luc"
+   "bo_cuc": "erd"
   },
   {
    "n": 251,
-   "id": "pl-051",
-   "title": "Chất lượng dữ liệu",
+   "id": "pl-081",
+   "title": "Data mart: các view",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4022,36 +4418,36 @@
   },
   {
    "n": 252,
-   "id": "pl-052",
-   "title": "Phân bố",
+   "id": "pl-105",
+   "title": "Data mart: câu hỏi và dashboard",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "phu_luc"
+   "bo_cuc": "bang"
   },
   {
    "n": 253,
-   "id": "pl-053",
-   "title": "Thống kê đặc trưng",
+   "id": "pl-106",
+   "title": "Bảng phân cấp của chiều",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Người 3",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
    "cont": false,
    "trang_thai": "du",
-   "bo_cuc": "phu_luc"
+   "bo_cuc": "bang"
   },
   {
    "n": 254,
-   "id": "pl-054",
-   "title": "Tương quan",
+   "id": "pl-086",
+   "title": "DB1 – Tình huống sử dụng",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4061,10 +4457,10 @@
   },
   {
    "n": 255,
-   "id": "pl-055",
-   "title": "Khuynh hướng và mùa vụ",
+   "id": "pl-087",
+   "title": "DB2 – Tình huống sử dụng",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4074,10 +4470,10 @@
   },
   {
    "n": 256,
-   "id": "pl-056",
-   "title": "Phân bố theo thời gian: hai đầu rất thưa",
+   "id": "pl-088",
+   "title": "DB3 – Tình huống sử dụng",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4087,10 +4483,10 @@
   },
   {
    "n": 257,
-   "id": "pl-057",
-   "title": "Phân bố: 540 seller tạo 80% GMV (Pareto)",
+   "id": "pl-089",
+   "title": "DB4 – Tình huống sử dụng",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4100,10 +4496,10 @@
   },
   {
    "n": 258,
-   "id": "pl-058",
-   "title": "Khuynh hướng và mùa vụ: STL theo tháng",
+   "id": "pl-091",
+   "title": "Lakehouse: Kafka và Bronze",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4113,10 +4509,10 @@
   },
   {
    "n": 259,
-   "id": "pl-059",
-   "title": "Chất lượng dữ liệu: tỷ lệ ô rỗng theo cột",
+   "id": "pl-092",
+   "title": "Lakehouse: Bronze và Silver",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4126,10 +4522,10 @@
   },
   {
    "n": 260,
-   "id": "pl-060",
-   "title": "Chất lượng dữ liệu: bảng toạ độ bẩn nhất",
+   "id": "pl-093",
+   "title": "Lineage fact_order_item",
    "phan": 9,
-   "nguoi": "Người 2",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4139,10 +4535,10 @@
   },
   {
    "n": 261,
-   "id": "pl-061",
-   "title": "Kiến trúc: luồng sáu lớp đến bốn dashboard",
+   "id": "pl-094",
+   "title": "Bài học lakehouse: trim()",
    "phan": 9,
-   "nguoi": "Người 3",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4152,10 +4548,10 @@
   },
   {
    "n": 262,
-   "id": "pl-062",
-   "title": "Kiến trúc: tách lớp giúp đối soát số dòng",
+   "id": "pl-095",
+   "title": "Độ trễ nguồn đến Silver",
    "phan": 9,
-   "nguoi": "Người 3",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4165,10 +4561,10 @@
   },
   {
    "n": 263,
-   "id": "pl-063",
-   "title": "Tóm tắt ETL: extract chỉ lấy dòng chưa có",
+   "id": "pl-096",
+   "title": "Kiến trúc API collector",
    "phan": 9,
-   "nguoi": "Người 3",
+   "nguoi": "Phú",
    "cach": "Lướt",
    "giay": 0,
    "phu_luc": true,
@@ -4178,398 +4574,8 @@
   },
   {
    "n": 264,
-   "id": "pl-064",
-   "title": "ETL jobs: SCD2 nạp bằng window function",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 265,
-   "id": "pl-065",
-   "title": "ETL jobs: nạp fact, khoảng thời gian âm thành NULL",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 266,
-   "id": "pl-066",
-   "title": "ETL jobs: dòng mồ côi được thử lại ở đợt sau",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 267,
-   "id": "pl-067",
-   "title": "Before – after: sản phẩm và seller",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 268,
-   "id": "pl-068",
-   "title": "Before – after: MQL và deal có giá trị trống",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 269,
-   "id": "pl-069",
-   "title": "Nạp tăng dần: mỗi đợt 20–26 giây, kiểm thử hơn một nửa",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 270,
-   "id": "pl-070",
-   "title": "Nạp tăng dần: funnel lấp đầy dần",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 271,
-   "id": "pl-071",
-   "title": "Nhật ký ETL: etl_log theo từng lô",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 272,
-   "id": "pl-072",
-   "title": "Giám sát ETL: 11 đợt 21--28 giây, 42 dòng bị loại",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 273,
-   "id": "pl-073",
-   "title": "Dimension: dim_seller dùng chung",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 274,
-   "id": "pl-074",
-   "title": "Dimension: chiều rác và role-playing",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 275,
-   "id": "pl-075",
-   "title": "Dimension: dòng Unknown -1 và khoá thay thế",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 276,
-   "id": "pl-076",
-   "title": "Data model logic: sáu quy trình, mười dimension",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 277,
-   "id": "pl-077",
-   "title": "Data model logic: fact_order_item nối sáu chiều",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 278,
-   "id": "pl-078",
-   "title": "Data model: fact_order_fulfillment",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 279,
-   "id": "pl-079",
-   "title": "Data model: fact_lead_funnel",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 280,
-   "id": "pl-080",
-   "title": "Data model: fact_seller_monthly, 36.583 dòng",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 281,
-   "id": "pl-081",
-   "title": "Data mart: 17 view, 4 materialized view",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 282,
-   "id": "pl-082",
-   "title": "OLAP: chọn ROLAP",
-   "phan": 9,
-   "nguoi": "Người 3",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 283,
-   "id": "pl-086",
-   "title": "DB1 – Tình huống: ban điều hành hỏi gì",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 284,
-   "id": "pl-087",
-   "title": "DB2 – Tình huống: vận hành và chăm sóc khách",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 285,
-   "id": "pl-088",
-   "title": "DB3 – Tình huống: địa lý và phí vận chuyển",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 286,
-   "id": "pl-089",
-   "title": "DB4 – Tình huống: thu hút và hiệu quả seller",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 287,
-   "id": "pl-090",
-   "title": "Nguyên tắc thiết kế: chủ đề màu",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 288,
-   "id": "pl-091",
-   "title": "Data lakehouse: Kafka = Bronze = 1.720.555 sự kiện",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 289,
-   "id": "pl-092",
-   "title": "Data lakehouse: Bronze và Silver bằng MERGE",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 290,
-   "id": "pl-093",
-   "title": "Data lakehouse: lineage của fact_order_item",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 291,
-   "id": "pl-094",
-   "title": "Bài học lakehouse: trim() của Trino khác PostgreSQL",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 292,
-   "id": "pl-095",
-   "title": "Data lakehouse: độ trễ nguồn đến Silver 22,6 giây",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 293,
-   "id": "pl-096",
-   "title": "Thu thập dữ liệu qua API: kiến trúc collector",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 294,
    "id": "pl-098",
-   "title": "Tương quan do định nghĩa: ma trận Spearman đã đánh dấu",
+   "title": "Tương quan Spearman",
    "phan": 9,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -4580,9 +4586,9 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 295,
+   "n": 265,
    "id": "pl-099",
-   "title": "Kiểm định χ²: bảy cặp biến phân loại mạnh nhất",
+   "title": "Kiểm định χ²",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -4593,9 +4599,9 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 296,
+   "n": 266,
    "id": "pl-100",
-   "title": "MCA: bản đồ giao trễ, review, vùng khách, trạng thái",
+   "title": "MCA",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -4604,6 +4610,19 @@
    "cont": false,
    "trang_thai": "du",
    "bo_cuc": "phu_luc"
+  },
+  {
+   "n": 267,
+   "id": "pl-101",
+   "title": "Checklist dashboard",
+   "phan": 9,
+   "nguoi": "Người 4",
+   "cach": "Lướt",
+   "giay": 0,
+   "phu_luc": true,
+   "cont": false,
+   "trang_thai": "du",
+   "bo_cuc": "anh_dashboard"
   }
  ]
 }

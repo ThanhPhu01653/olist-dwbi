@@ -84,6 +84,17 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
             add(warn, n, sid, "tiêu đề %.1f in, xuống 2 dòng (nội dung đã đẩy xuống 0,2 in): %s" % (tw, t))
         elif tw > TITLE_W:
             add(warn, n, sid, "tiêu đề %.1f in, sát biên 1 dòng: %s" % (tw, t))
+    # P13d: titles are short topic names (no question, no figures); no internal slides
+    if meta["bo_cuc"] not in ("bia", "cam_on", "chuyen_phan"):
+        if "?" in t:
+            add(err, n, sid, "tiêu đề là câu hỏi: " + t)
+        if re.search(r"barem|đối chiếu với yêu cầu|checklist kiểm tra|nguồn số liệu", t, re.I):
+            add(err, n, sid, "tiêu đề của slide nội bộ: " + t)
+        t_clean = re.sub(r"\(\d+/\d+\)", "", t)
+        if len(t) > 45:
+            add(warn, n, sid, "tiêu đề %d ký tự (>45): %s" % (len(t), t))
+        if re.search(r"\d{2,}|\d[.,]\d|%", t_clean) and not re.search(r"^(?:ERD|Bảng)\b", t_clean):
+            add(warn, n, sid, "tiêu đề có số liệu: " + t)
     vis = visible_text(sl)
     for m in re.finditer(r"[^\n]{0,30}…", vis):
         if not HASH_CUT.search(m.group(0)):
@@ -99,6 +110,33 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
         body = [sh for sh in sl.shapes if not sh.is_placeholder and not sh.name.startswith(("Nguồn", "Số trang"))]
         if not body:
             add(err, n, sid, "slide chỉ có tiêu đề, không có nội dung")
+        visual = [sh for sh in body if sh.shape_type == 13 or sh.has_chart or sh.has_table or sh.name.startswith("KHUNG")]
+        n_auto = sum(1 for sh in body if sh.shape_type == 1)
+        body_lines = sum(len(sh.text_frame.text.split("\n")) for sh in body if sh.has_text_frame and not sh.name.startswith(("Chú thích",)))
+        kl_text = ""
+        for p_ in sl.placeholders:
+            if p_.placeholder_format.idx == 113:
+                kl_text = p_.text_frame.text
+        if not visual and n_auto < 3 and body_lines + (1 if kl_text else 0) <= 3:
+            add(err, n, sid, "slide gần như trống: không hình, bảng, sơ đồ; thân %d dòng" % body_lines)
+        title_txt = re.sub(r"\s*\(\d+/\d+\)$", "", t).strip().lower()
+        for sh in body:
+            if sh.has_text_frame and sh.text_frame.text.strip().lower().rstrip(".") == title_txt:
+                add(err, n, sid, "thân slide trùng tiêu đề")
+        # picture share of the content area (0.6..12.73 x 1.55..6.15 in), grid of 0.1 in
+        pics = [sh for sh in body if sh.shape_type == 13]
+        if pics and not any(sh.has_table for sh in body):
+            cov, pic = set(), set()
+            for sh in body:
+                L_, T_, W_, H_ = sh.left / IN, sh.top / IN, sh.width / IN, sh.height / IN
+                cells = {(i, j) for i in range(int(L_ * 10), int((L_ + W_) * 10) + 1) for j in range(int(T_ * 10), int((T_ + H_) * 10) + 1)
+                         if 6 <= i < 127 and 15 <= j < 62}
+                cov |= cells
+                if sh.shape_type == 13:
+                    pic |= cells
+            tot = 121 * 47
+            if len(pic) / tot < 0.45 and 1 - len(cov) / tot > 0.25:
+                add(warn, n, sid, "ảnh chỉ chiếm %.0f%% vùng nội dung, còn %.0f%% trống" % (100 * len(pic) / tot, 100 * (1 - len(cov) / tot)))
     has_kl = sl.slide_layout.name.endswith("_KL") and any(p.placeholder_format.idx == 113 for p in sl.placeholders)
     for sh in sl.shapes:
         L, T, W, H = sh.left / IN, sh.top / IN, sh.width / IN, sh.height / IN
@@ -153,7 +191,7 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
                     if "AUTO_SHAPE" in str(st) and len(txt) <= 3:
                         continue
                     lim = 14 if nm_.startswith(SMALL_OK) or "KHUNG CHỜ" in nm_ else 18
-                    if pt < lim and not (pt == 14 and "AUTO_SHAPE" in str(st)):
+                    if pt < lim and not (pt in (14, 16) and "AUTO_SHAPE" in str(st)):
                         fonts_small[(round(pt), nm_[:20])] += 1
                         add(warn, n, sid, "chữ %.0f pt trong '%s' (<%d)" % (pt, nm_[:24], lim))
             # overflow estimate (textboxes only)
