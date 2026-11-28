@@ -1,5 +1,3 @@
-# Khung slide P13 (sinh bởi scripts/p13_khung.py). Con số viết dạng {MA}, giá trị ở so-lieu-chot.xlsx.
-# trang_thai: du / thieu / cho_nguoi_2 / cho_anh. Phụ lục (phu_luc: true) cách Lướt, không tính giờ.
 slides:
 - id: s0-01
   phan: 0
@@ -20,7 +18,7 @@ slides:
 - id: s0-02
   phan: 0
   muc_nho: Mở đầu
-  tieu_de: Thành viên và phân công
+  tieu_de: Thành viên nhóm
   bo_cuc: the_thanh_vien
   y: Năm thành viên (họ tên, MSSV từ template) và phần phụ trách theo vai
   hinh: '-'
@@ -33,10 +31,11 @@ slides:
   nguon: template giao_dien_mau slide 2; huong-dan/phan-viec/README.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Thành viên và phân công
 - id: s0-03
   phan: 0
   muc_nho: Mở đầu
-  tieu_de: Bài trình bày đi qua năm phần, từ khảo sát đến tổng kết
+  tieu_de: Nội dung trình bày
   bo_cuc: muc_luc_the
   y: Mục lục 5 thẻ đánh số
   hinh: '-'
@@ -49,10 +48,11 @@ slides:
   nguon: 00-mo-dau.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Bài trình bày đi qua năm phần, từ khảo sát đến tổng kết
 - id: s0-04
   phan: 0
   muc_nho: Mở đầu
-  tieu_de: 'Mục tiêu: kho chạy được, bốn dashboard, một chủ đề mở rộng'
+  tieu_de: Mục tiêu đề tài
   bo_cuc: muc_tieu
   y: Hộp mục tiêu tổng quát và 5 thẻ
   hinh: '-'
@@ -65,10 +65,11 @@ slides:
   nguon: 00-mo-dau.tex; attach/muctieu.jpg
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Mục tiêu: kho chạy được, bốn dashboard, một chủ đề mở rộng'
 - id: s0-05
   phan: 0
   muc_nho: Mở đầu
-  tieu_de: Từ {SRC_ROWS} dòng nguồn đến {FACT_N} fact, {MART_VIEWS} view mart và 4 dashboard
+  tieu_de: Tổng quan hệ thống
   bo_cuc: the_so
   y: Bốn thẻ số lớn
   hinh: '-'
@@ -81,12 +82,13 @@ slides:
   nguon: 00-mo-dau.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Từ {SRC_ROWS} dòng nguồn đến {FACT_N} fact, {MART_VIEWS} view mart và 4 dashboard
 - id: s1-01
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Khảo sát: nghiệp vụ, yêu cầu, dữ liệu nguồn, ERD'
+  tieu_de: Khảo sát
   bo_cuc: chuyen_phan
-  y: Trang chuyển phần
+  y: Nghiệp vụ, yêu cầu phân tích, dữ liệu nguồn, ERD
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
@@ -97,10 +99,11 @@ slides:
   nguon: 01a-nghiep-vu-yeu-cau.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Khảo sát: nghiệp vụ, yêu cầu, dữ liệu nguồn, ERD'
 - id: s1-02
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Olist và phạm vi dữ liệu: hai hệ thống nguồn, {SRC_TABLES} bảng'
+  tieu_de: Giới thiệu Olist
   bo_cuc: gioi_thieu
   y: Nguồn, cách thu thập, dữ liệu công khai
   hinh: '-'
@@ -113,10 +116,11 @@ slides:
   nguon: TV1.docx mục 2.1.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Olist và phạm vi dữ liệu: hai hệ thống nguồn, {SRC_TABLES} bảng'
 - id: s1-03
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Mô hình kinh doanh: Canvas hai phía'
+  tieu_de: Business Model Canvas
   bo_cuc: hinh_chu_thich
   y: Hình BMC 9 khối, nhãn DB1–DB4 theo khối
   hinh: attach/Nguoi 1/3-2-3 BMC.jpg
@@ -129,10 +133,11 @@ slides:
   nguon: TV1.docx mục 2.1.2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Mô hình kinh doanh: Canvas hai phía'
 - id: s1-04
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: Liên kết mô hình kinh doanh với dashboard
+  tieu_de: Liên kết BMC với dashboard
   bo_cuc: bang
   y: Mỗi khối Canvas gắn câu hỏi, chỉ số, dashboard
   hinh: '-'
@@ -145,10 +150,11 @@ slides:
   nguon: 01a; TV1.docx mục 2.1.2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Liên kết mô hình kinh doanh với dashboard
 - id: s1-05
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Hiện trạng: dữ liệu rời hai nguồn, báo cáo thủ công'
+  tieu_de: Hệ thống hiện tại và hạn chế
   bo_cuc: bang_2cot
   y: Bảng hạn chế
   hinh: '-'
@@ -161,10 +167,11 @@ slides:
   nguon: TV1.docx mục 2.1.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Hiện trạng: dữ liệu rời hai nguồn, báo cáo thủ công'
 - id: s1-06
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Hệ thống mới: tám yêu cầu cải tiến'
+  tieu_de: Yêu cầu hệ thống mới
   bo_cuc: bang
   y: Tích hợp, lịch sử, KPI, dashboard, hiệu năng, publish
   hinh: '-'
@@ -177,10 +184,11 @@ slides:
   nguon: TV1.docx mục 2.1.4; 01a
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Hệ thống mới: tám yêu cầu cải tiến'
 - id: s1-07
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Quy trình nghiệp vụ: Olist nối seller nhỏ với sàn lớn'
+  tieu_de: Quy trình nghiệp vụ tổng quát
   bo_cuc: so_do_khoi
   y: Sơ đồ hai quy trình và quan hệ
   hinh: '-'
@@ -193,10 +201,11 @@ slides:
   nguon: 01a-nghiep-vu-yeu-cau.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Quy trình nghiệp vụ: Olist nối seller nhỏ với sàn lớn'
 - id: s1-08
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'BPMN xử lý đơn hàng: bảy điểm thu thập dữ liệu'
+  tieu_de: BPMN 1 – Xử lý đơn hàng
   bo_cuc: bpmn
   y: BPMN có ô A1–A6 ở dải hệ thống BI
   hinh: attach/Nguoi 1/3-2-1 BPMN quy trình xử lý đơn.jpg
@@ -209,10 +218,11 @@ slides:
   nguon: TV1.docx mục 2.1.5a
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'BPMN xử lý đơn hàng: bảy điểm thu thập dữ liệu'
 - id: s1-09
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KPI'
+  tieu_de: Mô tả quy trình xử lý đơn
   bo_cuc: bang_mo_ta_quy_trinh
   y: Bảng 3 cột
   hinh: '-'
@@ -225,10 +235,11 @@ slides:
   nguon: TV1.docx mục 2.1.5a
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KPI'
 - id: s1-10
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'BPMN thu hút seller: từ MQL đến seller có đơn'
+  tieu_de: BPMN 2 – Thu hút seller
   bo_cuc: bpmn
   y: BPMN
   hinh: attach/Nguoi 1/3-2-2 BPMN quy trình thu hút seller.jpg
@@ -241,10 +252,11 @@ slides:
   nguon: TV1.docx mục 2.1.5b
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'BPMN thu hút seller: từ MQL đến seller có đơn'
 - id: s1-11
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Mô tả quy trình thu hút seller: bước, dữ liệu sinh ra, KPI'
+  tieu_de: Mô tả quy trình thu hút seller
   bo_cuc: bang_mo_ta_quy_trinh
   y: Bảng 3 cột
   hinh: '-'
@@ -257,10 +269,11 @@ slides:
   nguon: TV1.docx mục 2.1.5b
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Mô tả quy trình thu hút seller: bước, dữ liệu sinh ra, KPI'
 - id: s1-12
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Điểm phân tích trên quy trình: A1 đến A10'
+  tieu_de: Điểm phân tích trên quy trình
   bo_cuc: bang_diem_phan_tich
   y: 'Bảng điểm phân tích: bước, dashboard, chỉ số'
   hinh: '-'
@@ -273,10 +286,11 @@ slides:
   nguon: TV1.docx mục 2.1.6
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Điểm phân tích trên quy trình: A1 đến A10'
 - id: s1-13
   phan: 1
   muc_nho: 2.1 Nghiệp vụ
-  tieu_de: 'Cây nghiệp vụ: năm nhóm hoạt động'
+  tieu_de: Cây nghiệp vụ
   bo_cuc: hinh
   y: Cây có mã điểm phân tích và dashboard
   hinh: attach/Nguoi 1/3-2-5 Cây nghiệp vụ.jpg
@@ -289,10 +303,11 @@ slides:
   nguon: TV1.docx mục 2.1.7
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây nghiệp vụ: năm nhóm hoạt động'
 - id: s1-14
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Yêu cầu phân tích: sáu chủ điểm, chỉ số, khía cạnh'
+  tieu_de: Phân tích chủ điểm
   bo_cuc: bang_chu_diem
   y: Bảng chủ điểm 3 cột
   hinh: '-'
@@ -305,10 +320,11 @@ slides:
   nguon: TV1.docx mục 2.2.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Yêu cầu phân tích: sáu chủ điểm, chỉ số, khía cạnh'
 - id: s1-15
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 1 – Bán hàng: GMV, đơn, AOV'
+  tieu_de: Chủ điểm 1 – Bán hàng
   bo_cuc: the_chu_diem
   y: Câu hỏi, chỉ số, khía cạnh, người dùng
   hinh: attach/Nguoi 1/3-2-6 chủ điểm 1 - Bán hàng.jpg
@@ -321,10 +337,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 1 – Bán hàng: GMV, đơn, AOV'
 - id: s1-16
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 2 – Xử lý đơn: thời gian từng chặng'
+  tieu_de: Chủ điểm 2 – Xử lý đơn
   bo_cuc: the_chu_diem
   y: như trên
   hinh: attach/Nguoi 1/3-2-6 chủ điểm 2 - xử lý đơn.jpg
@@ -337,10 +354,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 2 – Xử lý đơn: thời gian từng chặng'
 - id: s1-17
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 3 – Thanh toán: cơ cấu, số kỳ trả góp'
+  tieu_de: Chủ điểm 3 – Thanh toán
   bo_cuc: the_chu_diem
   y: như trên
   hinh: attach/Nguoi 1/3-2-6 chủ điểm 3 - thanh toán.jpg
@@ -353,10 +371,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 3 – Thanh toán: cơ cấu, số kỳ trả góp'
 - id: s1-18
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 4 – Trải nghiệm khách: review, khách quay lại'
+  tieu_de: Chủ điểm 4 – Trải nghiệm khách
   bo_cuc: the_chu_diem
   y: như trên
   hinh: attach/Nguoi 1/3-2-6 chủ điểm 4 - trải nghiệm khách.jpg
@@ -369,10 +388,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 4 – Trải nghiệm khách: review, khách quay lại'
 - id: s1-19
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 5 – Seller: scorecard, GMV theo seller'
+  tieu_de: Chủ điểm 5 – Seller
   bo_cuc: the_chu_diem
   y: như trên
   hinh: attach/Nguoi 1/Chu diem 5.png
@@ -385,10 +405,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 5 – Seller: scorecard, GMV theo seller'
 - id: s1-20
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Chủ điểm 6 – Thu hút seller: funnel MQL đến seller'
+  tieu_de: Chủ điểm 6 – Thu hút seller
   bo_cuc: the_chu_diem
   y: như trên
   hinh: attach/Nguoi 1/3-2-6 chủ điểm 6 - thu hút seller.jpg
@@ -401,10 +422,11 @@ slides:
   nguon: TV1.docx mục 2.2.3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ điểm 6 – Thu hút seller: funnel MQL đến seller'
 - id: s1-21
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Nhu cầu theo người dùng: sáu nhóm, tần suất xem'
+  tieu_de: Nhu cầu theo người dùng
   bo_cuc: bang
   y: Vai trò, chỉ số, khía cạnh, tần suất
   hinh: '-'
@@ -417,10 +439,11 @@ slides:
   nguon: TV1.docx mục 2.2.4
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Nhu cầu theo người dùng: sáu nhóm, tần suất xem'
 - id: s1-22
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Cây yêu cầu phân tích: chủ điểm, câu hỏi, chiều'
+  tieu_de: Cây yêu cầu phân tích
   bo_cuc: mindmap
   y: Mindmap
   hinh: attach/Nguoi 1/3-2-6 cây yêu cầu phân tích.jpg
@@ -433,10 +456,11 @@ slides:
   nguon: TV1.docx mục 2.2.2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây yêu cầu phân tích: chủ điểm, câu hỏi, chiều'
 - id: s1-23
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Yêu cầu phi chức năng: hiệu năng, nhất quán, bảo mật'
+  tieu_de: Yêu cầu phi chức năng
   bo_cuc: bang
   y: Bảng
   hinh: '-'
@@ -449,10 +473,11 @@ slides:
   nguon: TV1.docx mục 2.2.5
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Yêu cầu phi chức năng: hiệu năng, nhất quán, bảo mật'
 - id: s1-24
   phan: 1
   muc_nho: 2.2 Yêu cầu phân tích
-  tieu_de: 'Giới hạn dữ liệu: KPI có hai con số'
+  tieu_de: Giới hạn dữ liệu
   bo_cuc: bang
   y: GMV {GMV_TOTAL} so với {GMV_ALLPRICE} BRL; 380 so với 379 seller
   hinh: '-'
@@ -465,10 +490,11 @@ slides:
   nguon: TV1.docx mục 2.2.6; huong-dan/05-nghiep-vu-nhap.md mục 13
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Giới hạn dữ liệu: KPI có hai con số'
 - id: s1-25
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Bảng KPI: 19 chỉ số, mỗi chỉ số một định nghĩa DAX'
+  tieu_de: Bảng KPI
   bo_cuc: bang_kpi_nhom_mau
   y: Cột nhóm KPI tô màu, mã KPI ngắn
   hinh: '-'
@@ -481,10 +507,11 @@ slides:
   nguon: TV1.docx mục 2.3.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Bảng KPI: 19 chỉ số, mỗi chỉ số một định nghĩa DAX'
 - id: s1-26
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'KPI bán hàng: công thức, giá trị, dashboard'
+  tieu_de: Bảng KPI – Bán hàng
   bo_cuc: bang
   y: GMV, Orders, Items, AOV, Freight ratio, MoM, YoY
   hinh: '-'
@@ -497,10 +524,11 @@ slides:
   nguon: TV1.docx mục 2.3.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'KPI bán hàng: công thức, giá trị, dashboard'
 - id: s1-27
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'KPI xử lý đơn: công thức, giá trị, dashboard'
+  tieu_de: Bảng KPI – Xử lý đơn
   bo_cuc: bang
   y: On-time rate, Late rate, thời gian từng chặng
   hinh: '-'
@@ -513,10 +541,11 @@ slides:
   nguon: TV1.docx mục 2.3.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'KPI xử lý đơn: công thức, giá trị, dashboard'
 - id: s1-28
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: KPI thanh toán và trải nghiệm khách
+  tieu_de: Bảng KPI – Thanh toán và trải nghiệm
   bo_cuc: bang
   y: Avg review, % negative, Repeat customer rate
   hinh: '-'
@@ -529,10 +558,11 @@ slides:
   nguon: TV1.docx mục 2.3.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: KPI thanh toán và trải nghiệm khách
 - id: s1-29
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: KPI seller và thu hút seller
+  tieu_de: Bảng KPI – Seller và thu hút
   bo_cuc: bang
   y: MQLs, Won deals, MQL to won rate, Seller late rate
   hinh: '-'
@@ -545,10 +575,11 @@ slides:
   nguon: TV1.docx mục 2.3.1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: KPI seller và thu hút seller
 - id: s1-30
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Cây KPI: từ GMV đến thành phần và khía cạnh'
+  tieu_de: Cây KPI
   bo_cuc: cay_kpi
   y: Sơ đồ khối cây KPI vẽ bằng shape
   hinh: '-'
@@ -561,10 +592,11 @@ slides:
   nguon: tự làm từ repo (powerbi/measures.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây KPI: từ GMV đến thành phần và khía cạnh'
 - id: s1-31
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Cây phân tích DB1: quy mô, ngành, thị trường, vận hành'
+  tieu_de: Cây phân tích DB1
   bo_cuc: hinh
   y: Cây phân tích
   hinh: figures/slide/2-3_cay_phan_tich_DB1.png
@@ -577,10 +609,11 @@ slides:
   nguon: TV1.docx mục 2.3.2; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây phân tích DB1: quy mô, ngành, thị trường, vận hành'
 - id: s1-32
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Cây phân tích DB2: chặng, đúng hạn, review, thanh toán'
+  tieu_de: Cây phân tích DB2
   bo_cuc: hinh
   y: Cây phân tích
   hinh: figures/slide/2-3_cay_phan_tich_DB2.png
@@ -593,10 +626,11 @@ slides:
   nguon: TV1.docx mục 2.3.2; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây phân tích DB2: chặng, đúng hạn, review, thanh toán'
 - id: s1-33
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Cây phân tích DB3: địa lý, phí, khoảng cách'
+  tieu_de: Cây phân tích DB3
   bo_cuc: hinh
   y: Cây phân tích
   hinh: figures/slide/2-3_cay_phan_tich_DB3.png
@@ -609,10 +643,11 @@ slides:
   nguon: TV1.docx mục 2.3.2; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây phân tích DB3: địa lý, phí, khoảng cách'
 - id: s1-34
   phan: 1
   muc_nho: 2.3 KPI
-  tieu_de: 'Cây phân tích DB4: funnel, kênh, seller'
+  tieu_de: Cây phân tích DB4
   bo_cuc: hinh
   y: Cây phân tích
   hinh: figures/slide/2-3_cay_phan_tich_DB4.png
@@ -625,10 +660,11 @@ slides:
   nguon: TV1.docx mục 2.3.2; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Cây phân tích DB4: funnel, kênh, seller'
 - id: s1-35
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Quy mô dữ liệu: {SRC_TABLES} bảng, {SRC_MB} MB, {SRC_ROWS} dòng'
+  tieu_de: Quy mô dữ liệu tổng quan
   bo_cuc: the_so
   y: Bốn thẻ số lớn; giới thiệu bộ Olist và Marketing Funnel
   hinh: '-'
@@ -641,10 +677,11 @@ slides:
   nguon: 01b-du-lieu-nguon-erd.tex; handoff P0
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Quy mô dữ liệu: {SRC_TABLES} bảng, {SRC_MB} MB, {SRC_ROWS} dòng'
 - id: s1-36
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Quy mô chi tiết (1/2): đơn hàng, dòng hàng, thanh toán, review'
+  tieu_de: Quy mô chi tiết (1/2)
   bo_cuc: bang
   y: Dung lượng, số dòng, số cột từng bảng
   hinh: '-'
@@ -657,10 +694,11 @@ slides:
   nguon: tự làm từ repo (handoff/stats.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Quy mô chi tiết (1/2): đơn hàng, dòng hàng, thanh toán, review'
 - id: s1-37
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Quy mô chi tiết (2/2): khách, seller, sản phẩm, toạ độ, CRM'
+  tieu_de: Quy mô chi tiết (2/2)
   bo_cuc: bang
   y: như trên
   hinh: '-'
@@ -673,10 +711,11 @@ slides:
   nguon: tự làm từ repo (handoff/stats.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Quy mô chi tiết (2/2): khách, seller, sản phẩm, toạ độ, CRM'
 - id: s1-38
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Tần suất cập nhật: lô hằng ngày là đủ'
+  tieu_de: Tần suất cập nhật dữ liệu
   bo_cuc: bieu_do
   y: Số bản ghi theo tháng
   hinh: figures/slide/2-4_tan_suat_cap_nhat.png
@@ -689,10 +728,11 @@ slides:
   nguon: 01b; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tần suất cập nhật: lô hằng ngày là đủ'
 - id: s1-39
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: Dung lượng cập nhật mới theo tháng và chu kỳ nạp đề xuất
+  tieu_de: Tần suất phát sinh theo bảng
   bo_cuc: bang
   y: MB phát sinh mỗi tháng
   hinh: '-'
@@ -705,10 +745,11 @@ slides:
   nguon: tự làm từ repo (handoff P5)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Dung lượng cập nhật mới theo tháng và chu kỳ nạp đề xuất
 - id: s1-40
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (1/6): đơn hàng'
+  tieu_de: Bảng orders
   bo_cuc: bang_truong
   y: Cột chính và ý nghĩa tiếng Việt
   hinh: '-'
@@ -721,10 +762,11 @@ slides:
   nguon: tự làm từ repo (docs/DW_DESIGN.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (1/6): đơn hàng'
 - id: s1-41
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (2/6): dòng hàng và thanh toán'
+  tieu_de: Bảng order_items và order_payments
   bo_cuc: bang_truong
   y: như trên
   hinh: '-'
@@ -737,10 +779,11 @@ slides:
   nguon: tự làm từ repo
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (2/6): dòng hàng và thanh toán'
 - id: s1-42
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (3/6): khách và seller'
+  tieu_de: Bảng customers và sellers
   bo_cuc: bang_truong
   y: như trên
   hinh: '-'
@@ -753,10 +796,11 @@ slides:
   nguon: tự làm từ repo
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (3/6): khách và seller'
 - id: s1-43
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (4/6): sản phẩm và review'
+  tieu_de: Bảng products và order_reviews
   bo_cuc: bang_truong
   y: như trên
   hinh: '-'
@@ -769,10 +813,11 @@ slides:
   nguon: tự làm từ repo
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (4/6): sản phẩm và review'
 - id: s1-44
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (5/6): toạ độ theo mã bưu chính'
+  tieu_de: Bảng geolocation và category_translation
   bo_cuc: bang_truong
   y: như trên
   hinh: '-'
@@ -785,10 +830,11 @@ slides:
   nguon: tự làm từ repo
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (5/6): toạ độ theo mã bưu chính'
 - id: s1-45
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Trường dữ liệu (6/6): CRM, MQL và deal đã chốt'
+  tieu_de: Bảng mql và closed_deals
   bo_cuc: bang_truong
   y: như trên
   hinh: '-'
@@ -801,10 +847,11 @@ slides:
   nguon: tự làm từ repo
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Trường dữ liệu (6/6): CRM, MQL và deal đã chốt'
 - id: s1-46
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Data taxonomy: {SRC_TABLES} bảng chia 4 nhóm'
+  tieu_de: Cây phân loại dữ liệu
   bo_cuc: cay_taxonomy
   y: Cây phân loại dữ liệu; ví dụ mỗi nhánh
   hinh: attach/Nguoi 2/ảnh/2-4_data_taxonomy.png
@@ -817,10 +864,11 @@ slides:
   nguon: 01b; attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data taxonomy: {SRC_TABLES} bảng chia 4 nhóm'
 - id: s1-47
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Taxonomy: nhóm giao dịch'
+  tieu_de: Nhánh giao dịch
   bo_cuc: nhanh_taxonomy
   y: Bảng và thuộc tính trong nhánh
   hinh: attach/Nguoi 2/ảnh/2-4_data_giaodich.png
@@ -833,10 +881,11 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Taxonomy: nhóm giao dịch'
 - id: s1-48
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Taxonomy: nhóm master'
+  tieu_de: Nhánh master
   bo_cuc: nhanh_taxonomy
   y: như trên
   hinh: attach/Nguoi 2/ảnh/2-4_data_master.png
@@ -849,10 +898,11 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Taxonomy: nhóm master'
 - id: s1-49
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Taxonomy: nhóm tham chiếu'
+  tieu_de: Nhánh tham chiếu
   bo_cuc: nhanh_taxonomy
   y: như trên
   hinh: attach/Nguoi 2/ảnh/2-4_data_thamchieu.png
@@ -865,10 +915,11 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Taxonomy: nhóm tham chiếu'
 - id: s1-50
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Taxonomy: nhóm tương tác'
+  tieu_de: Nhánh tương tác
   bo_cuc: nhanh_taxonomy
   y: như trên
   hinh: attach/Nguoi 2/ảnh/2-4_data_tuongtac.png
@@ -881,10 +932,11 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Taxonomy: nhóm tương tác'
 - id: s1-51
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Data flow hiện trạng: hai nguồn tách rời'
+  tieu_de: Data flow hiện trạng
   bo_cuc: so_do
   y: Mũi tên ghi thông tin, không chỉ hành động
   hinh: attach/Nguoi 2/ảnh/2-4_data_flow_hien_trang.png
@@ -897,10 +949,11 @@ slides:
   nguon: 01b; attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data flow hiện trạng: hai nguồn tách rời'
 - id: s1-52
   phan: 1
   muc_nho: 2.4 Dữ liệu nguồn
-  tieu_de: 'Data flow đề xuất: từ nguồn đến BI'
+  tieu_de: Data flow đề xuất
   bo_cuc: so_do
   y: Hệ thống nguồn, staging, DW, mart, BI; tần suất, công cụ
   hinh: attach/Nguoi 2/ảnh/2-4_data_flow_de_xuat.png
@@ -913,10 +966,11 @@ slides:
   nguon: 01b; attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data flow đề xuất: từ nguồn đến BI'
 - id: s1-53
   phan: 1
   muc_nho: 2.5 ERD OLTP
-  tieu_de: 'ERD OLTP: chín bảng nối quanh đơn hàng'
+  tieu_de: ERD OLTP tổng thể
   bo_cuc: erd
   y: ERD tổng thể
   hinh: figures/slide/3-2-4_erd_oltp.png
@@ -929,10 +983,11 @@ slides:
   nguon: 01b; figures/
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'ERD OLTP: chín bảng nối quanh đơn hàng'
 - id: s1-54
   phan: 1
   muc_nho: 2.5 ERD OLTP
-  tieu_de: 'ERD OLTP: cột gạch chân đi sang kho'
+  tieu_de: ERD OLTP và cột đi sang kho
   bo_cuc: erd_mapping
   y: Gạch chân trường, ghi chú đích fact/dim
   hinh: attach/Nguoi 2/ảnh/2-5_erd_oltp_gach_chan.png
@@ -945,10 +1000,11 @@ slides:
   nguon: 01b; attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'ERD OLTP: cột gạch chân đi sang kho'
 - id: s1-55
   phan: 1
   muc_nho: 2.5 ERD OLTP
-  tieu_de: 'OLTP sang OLAP: bảng nguồn nuôi dimension và fact'
+  tieu_de: Nguồn nuôi dimension và fact
   bo_cuc: so_do
   y: Sơ đồ tổng thể
   hinh: attach/Nguoi 2/ảnh/2-5_data-flow-oltp-olap 0.png
@@ -961,10 +1017,11 @@ slides:
   nguon: 01b; attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'OLTP sang OLAP: bảng nguồn nuôi dimension và fact'
 - id: s1-56
   phan: 1
   muc_nho: 2.5 ERD OLTP
-  tieu_de: 'Bảng quan hệ khoá: cha, con, khoá, bản số'
+  tieu_de: Bảng quan hệ khoá
   bo_cuc: bang
   y: Bảng quan hệ
   hinh: attach/Nguoi 2/ảnh/Bảng quan hệ ERD.png
@@ -977,12 +1034,13 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Bảng quan hệ khoá: cha, con, khoá, bản số'
 - id: s2-01
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Phân tích và thiết kế: khám phá dữ liệu, kiến trúc, ETL, mô hình'
+  tieu_de: Phân tích và thiết kế
   bo_cuc: chuyen_phan
-  y: Trang chuyển phần
+  y: Khám phá dữ liệu, kiến trúc, ETL, OLTP → OLAP, chiều
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
@@ -993,10 +1051,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Phân tích và thiết kế: khám phá dữ liệu, kiến trúc, ETL, mô hình'
 - id: s2-02
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Khám phá dữ liệu: năm khối phân tích'
+  tieu_de: Nội dung khám phá dữ liệu
   bo_cuc: muc_luc_nho
   y: Chất lượng, phân bố, đặc trưng, tương quan, mùa vụ
   hinh: '-'
@@ -1009,10 +1068,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Khám phá dữ liệu: năm khối phân tích'
 - id: s2-03
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Chất lượng dữ liệu: bản đồ nhiệt ô rỗng theo bảng và cột'
+  tieu_de: Bản đồ nhiệt giá trị thiếu
   bo_cuc: heatmap
   y: NULL có nghĩa và NULL là lỗi
   hinh: figures/3-3-1_null_heatmap.png
@@ -1025,10 +1085,11 @@ slides:
   nguon: handoff/data-quality.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chất lượng dữ liệu: bản đồ nhiệt ô rỗng theo bảng và cột'
 - id: s2-04
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Chất lượng dữ liệu: 45 loại lỗi cần xử lý ở ODS'
+  tieu_de: Bảng lỗi dữ liệu
   bo_cuc: bang
   y: 'Bảng lỗi: bảng, cột, vấn đề, số dòng, cách xử lý'
   hinh: figures/slide/3-3-1_data_quality.png
@@ -1041,10 +1102,11 @@ slides:
   nguon: 02a-kham-pha.tex; handoff/data-quality.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chất lượng dữ liệu: 45 loại lỗi cần xử lý ở ODS'
 - id: s2-05
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Lỗi định dạng và lỗi logic: ví dụ trước và sau'
+  tieu_de: Lỗi định dạng và lỗi logic
   bo_cuc: bang
   y: Khoảng trắng, mã mất số 0, ngày âm
   hinh: '-'
@@ -1057,10 +1119,11 @@ slides:
   nguon: handoff/data-quality.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Lỗi định dạng và lỗi logic: ví dụ trước và sau'
 - id: s2-06
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Phân bố: giá, phí vận chuyển, lead time lệch phải'
+  tieu_de: Phân bố giá, phí và lead time
   bo_cuc: bieu_do_nhan_xet
   y: Histogram, nhận xét
   hinh: figures/slide/3-3-1_distributions_numeric.png
@@ -1073,10 +1136,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Phân bố: giá, phí vận chuyển, lead time lệch phải'
 - id: s2-07
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Phân bố theo thời gian: 99,6% số đơn trong 01/2017–08/2018'
+  tieu_de: Phân bố đơn hàng theo thời gian
   bo_cuc: bieu_do_nhan_xet
   y: Cột theo tháng
   hinh: figures/slide/3-3-1_orders_per_month.png
@@ -1089,10 +1153,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Phân bố theo thời gian: 99,6% số đơn trong 01/2017–08/2018'
 - id: s2-08
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Pareto danh mục: {PARETO_CAT} tạo 80% GMV'
+  tieu_de: Pareto danh mục
   bo_cuc: bieu_do_nhan_xet
   y: Biểu đồ Pareto
   hinh: figures/slide/3-3-1_pareto_category.png
@@ -1105,10 +1170,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Pareto danh mục: {PARETO_CAT} tạo 80% GMV'
 - id: s2-09
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Pareto seller: 540 seller tạo 80% GMV'
+  tieu_de: Pareto seller
   bo_cuc: bieu_do_nhan_xet
   y: Pareto thứ hai
   hinh: figures/3-3-1_pareto_seller.png
@@ -1121,10 +1187,11 @@ slides:
   nguon: 99-du-phong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Pareto seller: 540 seller tạo 80% GMV'
 - id: s2-10
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Pareto thứ ba: nhóm bang hoặc khách tạo 80% GMV'
+  tieu_de: Pareto bang của khách
   bo_cuc: bieu_do_nhan_xet
   y: Pareto thứ ba cho đủ yêu cầu từ ba trở lên
   hinh: '-'
@@ -1137,10 +1204,11 @@ slides:
   nguon: tự làm từ kho
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Pareto thứ ba: nhóm bang hoặc khách tạo 80% GMV'
 - id: s2-11
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Thống kê đặc trưng (Python): mean, median, độ lệch, độ nhọn'
+  tieu_de: Thống kê đặc trưng (Python)
   bo_cuc: bang
   y: Bảng
   hinh: '-'
@@ -1153,10 +1221,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thống kê đặc trưng (Python): mean, median, độ lệch, độ nhọn'
 - id: s2-12
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Thống kê đặc trưng bằng Excel ToolPak: đối chiếu Python'
+  tieu_de: Thống kê bằng Excel ToolPak
   bo_cuc: anh_cong_cu
   y: Ảnh Excel
   hinh: attach/Nguoi 2/ảnh/3-1_toolpak_descriptive.png
@@ -1169,10 +1238,11 @@ slides:
   nguon: attach/Nguoi 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thống kê đặc trưng bằng Excel ToolPak: đối chiếu Python'
 - id: s2-13
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Ngoại lai: IQR và Isolation Forest'
+  tieu_de: Giá trị ngoại lai
   bo_cuc: bieu_do_nhan_xet
   y: Boxplot
   hinh: figures/slide/3-1_outliers_boxplot.png
@@ -1185,10 +1255,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Ngoại lai: IQR và Isolation Forest'
 - id: s2-14
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan: chọn phương pháp theo loại biến'
+  tieu_de: Chọn phương pháp tương quan
   bo_cuc: bang
   y: 'Bảng 3 dòng: số–số Spearman, phân loại–phân loại χ², V, U'
   hinh: '-'
@@ -1201,10 +1272,11 @@ slides:
   nguon: 02a-kham-pha.tex; handoff P12c
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan: chọn phương pháp theo loại biến'
 - id: s2-15
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan fact–fact: khoảng cách, phí, lead time'
+  tieu_de: Tương quan fact–fact
   bo_cuc: bieu_do_nhan_xet
   y: Scatter
   hinh: figures/slide/3-5-2_distance_vs_freight.png
@@ -1217,10 +1289,11 @@ slides:
   nguon: 02a-kham-pha.tex; handoff/geo-distance.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan fact–fact: khoảng cách, phí, lead time'
 - id: s2-16
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan dim–fact: giao trễ kéo điểm review từ {REVIEW_EARLY} xuống {REVIEW_L7}'
+  tieu_de: Tương quan dim–fact (1/2)
   bo_cuc: bieu_do_nhan_xet
   y: Cột điểm theo mức trễ
   hinh: figures/slide/3-3-1_delay_vs_review.png
@@ -1233,10 +1306,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan dim–fact: giao trễ kéo điểm review từ {REVIEW_EARLY} xuống {REVIEW_L7}'
 - id: s2-17
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan dim–fact: vùng và tỷ lệ trễ'
+  tieu_de: Tương quan dim–fact (2/2)
   bo_cuc: bieu_do_nhan_xet
   y: Cột theo bang
   hinh: figures/slide/3-3-1_late_rate_by_state.png
@@ -1249,10 +1323,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan dim–fact: vùng và tỷ lệ trễ'
 - id: s2-18
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan dim–dim: Cramér''s V 0,40, Theil''s U có chiều'
+  tieu_de: Tương quan dim–dim
   bo_cuc: heatmap
   y: Heatmap kèm dấu *
   hinh: figures/slide/3-1_cramer_v_heatmap_p.png
@@ -1265,10 +1340,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan dim–dim: Cramér''s V 0,40, Theil''s U có chiều'
 - id: s2-19
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Tương quan: funnel và bán hàng giao nhau một phần'
+  tieu_de: Tương quan funnel và bán hàng
   bo_cuc: bieu_do_nhan_xet
   y: Venn
   hinh: figures/slide/3-3-1_funnel_seller_overlap.png
@@ -1281,10 +1357,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tương quan: funnel và bán hàng giao nhau một phần'
 - id: s2-20
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Khuynh hướng và mùa vụ: STL số đơn theo ngày'
+  tieu_de: Phân rã STL
   bo_cuc: bieu_do_nhan_xet
   y: Phân rã STL (R hoặc Python)
   hinh: figures/slide/3-1_stl_daily.png
@@ -1297,10 +1374,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Khuynh hướng và mùa vụ: STL số đơn theo ngày'
 - id: s2-21
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Khuynh hướng và mùa vụ: đỉnh Black Friday {BF_DAY} BRL một ngày'
+  tieu_de: Mùa vụ và Black Friday
   bo_cuc: bieu_do_nhan_xet
   y: Biểu đồ ngày
   hinh: figures/slide/3-1_black_friday.png
@@ -1313,10 +1391,11 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Khuynh hướng và mùa vụ: đỉnh Black Friday {BF_DAY} BRL một ngày'
 - id: s2-22
   phan: 2
   muc_nho: 3.1 Khám phá dữ liệu
-  tieu_de: 'Kết luận khám phá: sáu quyết định thiết kế'
+  tieu_de: Kết luận khám phá dữ liệu
   bo_cuc: bang
   y: 'Bảng: lỗi cần xử lý, chiều làm slicer, định hướng ETL'
   hinh: '-'
@@ -1329,26 +1408,27 @@ slides:
   nguon: 02a-kham-pha.tex
   trang_thai: du
   phu_luc: false
-- id: s2-23
+  tieu_de_goc: 'Kết luận khám phá: sáu quyết định thiết kế'
+- id: s2-24a
   phan: 2
   muc_nho: 3.2 Kiến trúc
-  tieu_de: Kiến trúc, ETL, dimension và mô hình dữ liệu
-  bo_cuc: chuyen_phan
-  y: Trang chuyển phần
+  tieu_de: Kiến trúc Data Warehouse
+  bo_cuc: kien_truc_shape
+  y: ''
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
   nguoi: Người 3
   cach: Lướt
   giay: 4
-  muc_bc: '3.2'
-  nguon: 02b-kien-truc-etl-model.tex
+  muc_bc: ''
+  nguon: vẽ bằng shape theo số chốt
   trang_thai: du
   phu_luc: false
 - id: s2-24
   phan: 2
   muc_nho: 3.2 Kiến trúc
-  tieu_de: 'Kiến trúc: sáu tầng, thành phần, công nghệ, số dòng'
+  tieu_de: Kiến trúc kho dữ liệu
   bo_cuc: kien_truc
   y: Hình kiến trúc có logo công nghệ và tên fact, dim, mart, dashboard
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-2_kien_truc_cac_lop.png
@@ -1361,10 +1441,11 @@ slides:
   nguon: N3 slide 1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kiến trúc: sáu tầng, thành phần, công nghệ, số dòng'
 - id: s2-25
   phan: 2
   muc_nho: 3.2 Kiến trúc
-  tieu_de: 'Kiến trúc: vai trò từng lớp'
+  tieu_de: Vai trò từng lớp
   bo_cuc: bang
   y: Bảng lớp, vai trò, số dòng
   hinh: '-'
@@ -1377,10 +1458,11 @@ slides:
   nguon: N3 slide 2
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kiến trúc: vai trò từng lớp'
 - id: s2-26
   phan: 2
   muc_nho: 3.2 Kiến trúc
-  tieu_de: 'Kiến trúc: bốn công nghệ, chạy trên một laptop'
+  tieu_de: Công nghệ từng tầng
   bo_cuc: bang_cong_nghe
   y: Tầng, công cụ, lý do chọn; logo
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-2_cong_nghe.png
@@ -1393,10 +1475,11 @@ slides:
   nguon: N3 slide 3
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kiến trúc: bốn công nghệ, chạy trên một laptop'
 - id: s2-27
   phan: 2
   muc_nho: 3.2 Kiến trúc
-  tieu_de: 'Tầng staging: giữ nguyên dữ liệu gốc, gắn mã lô'
+  tieu_de: Tầng staging
   bo_cuc: so_do
   y: Danh sách bảng staging
   hinh: '-'
@@ -1409,10 +1492,27 @@ slides:
   nguon: tự làm từ repo (handoff/2026-11-14-P8-layers.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tầng staging: giữ nguyên dữ liệu gốc, gắn mã lô'
+- id: s2-27a
+  phan: 2
+  muc_nho: 3.3 ETL
+  tieu_de: Data pipeline
+  bo_cuc: pipeline_5the
+  y: ''
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 4
+  muc_bc: ''
+  nguon: vẽ bằng shape theo số chốt
+  trang_thai: du
+  phu_luc: false
 - id: s2-28
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Tóm tắt ETL: một lệnh chạy các bước và ghi nhật ký'
+  tieu_de: Tổng hợp hoạt động ETL
   bo_cuc: bang
   y: Bảng bước, nội dung, công cụ
   hinh: '-'
@@ -1425,10 +1525,11 @@ slides:
   nguon: N3 slide 4
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Tóm tắt ETL: một lệnh chạy các bước và ghi nhật ký'
 - id: s2-29
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: ODS làm sạch 18 bảng, {ODS_ROWS} dòng; lỗi xử lý ba cách
+  tieu_de: Làm sạch ở tầng ODS
   bo_cuc: bang
   y: Bảng quy tắc biến đổi
   hinh: '-'
@@ -1441,10 +1542,11 @@ slides:
   nguon: N3 slide 5
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: ODS làm sạch 18 bảng, {ODS_ROWS} dòng; lỗi xử lý ba cách
 - id: s2-30
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'ETL jobs: sáu giai đoạn, {TESTS_DW} phép kiểm thử đạt'
+  tieu_de: Sơ đồ job ETL
   bo_cuc: pipeline
   y: 'Pipeline: staging, ODS, dim, fact, mart, kiểm thử'
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3_etl_jobs.png
@@ -1457,10 +1559,11 @@ slides:
   nguon: N3 slide 6
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'ETL jobs: sáu giai đoạn, {TESTS_DW} phép kiểm thử đạt'
 - id: s2-31
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Ví dụ: một đơn đi qua các lớp'
+  tieu_de: Một đơn hàng qua các lớp
   bo_cuc: vi_du
   y: Một đơn từ nguồn đến fact
   hinh: '-'
@@ -1473,10 +1576,11 @@ slides:
   nguon: N3 slide 6b
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Ví dụ: một đơn đi qua các lớp'
 - id: s2-32
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'ETL jobs: làm giàu khoảng cách haversine'
+  tieu_de: Khoảng cách haversine
   bo_cuc: bang
   y: Công thức haversine bằng SQL
   hinh: '-'
@@ -1489,10 +1593,11 @@ slides:
   nguon: N3 slide 7
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'ETL jobs: làm giàu khoảng cách haversine'
 - id: s2-33
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Before – after: bảng đơn hàng'
+  tieu_de: 'Before – After: orders'
   bo_cuc: before_after
   y: Ảnh trước và sau có shape khoanh
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3_before_after_don_hang.png
@@ -1505,10 +1610,11 @@ slides:
   nguon: N3 slide 8
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Before – after: bảng đơn hàng'
 - id: s2-34
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Before – after: 1.000.163 điểm toạ độ thành {DIM_GEO_COORD} zip'
+  tieu_de: 'Before – After: geolocation'
   bo_cuc: before_after
   y: Ảnh trước và sau
   hinh: figures/3-4-3_before_after_geolocation.png
@@ -1521,10 +1627,11 @@ slides:
   nguon: N3 slide 9
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Before – after: 1.000.163 điểm toạ độ thành {DIM_GEO_COORD} zip'
 - id: s2-35
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Before – after: sản phẩm, seller, MQL và deal'
+  tieu_de: 'Before – After: sản phẩm, seller, MQL'
   bo_cuc: before_after
   y: Bốn bảng before–after (cần ít nhất 4 bảng)
   hinh: figures/3-4-3_before_after_products.png
@@ -1537,10 +1644,11 @@ slides:
   nguon: 02b; 99-du-phong
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Before – after: sản phẩm, seller, MQL và deal'
 - id: s2-36
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'OLTP sang OLAP: bảng nguồn và bảng đích'
+  tieu_de: Chuyển đổi OLTP sang OLAP
   bo_cuc: so_do
   y: Sơ đồ tổng thể
   hinh: figures/slide/2-5_data_flow_oltp_olap.png
@@ -1553,10 +1661,11 @@ slides:
   nguon: N3 slide 10
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'OLTP sang OLAP: bảng nguồn và bảng đích'
 - id: s2-37
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'OLTP sang OLAP: mỗi bảng đích lấy từ đâu'
+  tieu_de: Mapping bảng nguồn → bảng đích
   bo_cuc: bang_mapping
   y: Bảng mapping 2 cột
   hinh: '-'
@@ -1569,10 +1678,11 @@ slides:
   nguon: N3 slide 10b; docs/mapping.csv
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'OLTP sang OLAP: mỗi bảng đích lấy từ đâu'
 - id: s2-38
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Đa dạng công cụ ETL: SQL, Python, Power Query'
+  tieu_de: Công cụ ETL
   bo_cuc: bang
   y: Ba công cụ, ảnh Applied Steps
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3_power_query_before_after.png
@@ -1585,10 +1695,11 @@ slides:
   nguon: N3 slide 11
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Đa dạng công cụ ETL: SQL, Python, Power Query'
 - id: s2-39
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Đối soát số dòng: nguồn = staging = ODS + loại'
+  tieu_de: Số dòng trước và sau ETL
   bo_cuc: bang
   y: Bảng theo bảng
   hinh: '-'
@@ -1601,10 +1712,11 @@ slides:
   nguon: N3 slide 12
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Đối soát số dòng: nguồn = staging = ODS + loại'
 - id: s2-40
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Nạp tăng dần: {INCR_BATCHES} đợt, {INCR_NEW} bản ghi mới, trùng nạp đầy đủ'
+  tieu_de: Nạp tăng dần
   bo_cuc: bieu_do
   y: Bảng các đợt; 16/16 bảng khớp
   hinh: '-'
@@ -1617,10 +1729,11 @@ slides:
   nguon: N3 slide 13
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Nạp tăng dần: {INCR_BATCHES} đợt, {INCR_NEW} bản ghi mới, trùng nạp đầy đủ'
 - id: s2-41
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Kiểm thử ETL: {TESTS_DW} phép đạt, cộng 6 phép đối chiếu'
+  tieu_de: Kiểm thử ETL
   bo_cuc: bang
   y: Bảng nhóm test
   hinh: '-'
@@ -1633,10 +1746,11 @@ slides:
   nguon: N3 slide 14
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kiểm thử ETL: {TESTS_DW} phép đạt, cộng 6 phép đối chiếu'
 - id: s2-42
   phan: 2
   muc_nho: 3.3 ETL
-  tieu_de: 'Dựng lại từ đầu: {REBUILD_SEC} giây, kết quả giống hệt'
+  tieu_de: Thời gian dựng lại
   bo_cuc: bang
   y: Bảng các bước
   hinh: '-'
@@ -1649,10 +1763,11 @@ slides:
   nguon: N3 slide 15
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Dựng lại từ đầu: {REBUILD_SEC} giây, kết quả giống hệt'
 - id: s2-43
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Số dòng mỗi dimension: từ 6 đến 96.339'
+  tieu_de: Số dòng từng dimension
   bo_cuc: bang
   y: Bảng 10 dim
   hinh: '-'
@@ -1665,10 +1780,11 @@ slides:
   nguon: N3 slide 16
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Số dòng mỗi dimension: từ 6 đến 96.339'
 - id: s2-44
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Nhóm dimension: sáu nhóm theo vai trò'
+  tieu_de: Nhóm dimension
   bo_cuc: bang
   y: Bảng nhóm
   hinh: '-'
@@ -1681,10 +1797,11 @@ slides:
   nguon: N3 slide 17
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Nhóm dimension: sáu nhóm theo vai trò'
 - id: s2-45
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Hệ thống chiều khái niệm: 10 chiều trên một hình'
+  tieu_de: Hệ thống chiều khái niệm
   bo_cuc: chieu_khai_niem
   y: Hình tổng có phân cấp
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4_he_thong_chieu.png
@@ -1697,10 +1814,11 @@ slides:
   nguon: N3 slide 18
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Hệ thống chiều khái niệm: 10 chiều trên một hình'
 - id: s2-46
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Chiều khái niệm: phân cấp mang theo cấp trên, số giá trị mỗi cấp'
+  tieu_de: Phân cấp của chiều
   bo_cuc: bang
   y: Số giá trị từng cấp
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4_phan_cap.png
@@ -1713,10 +1831,11 @@ slides:
   nguon: N3 slide 19
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chiều khái niệm: phân cấp mang theo cấp trên, số giá trị mỗi cấp'
 - id: s2-47
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Dimension: SCD2 địa chỉ khách, 96.339 dòng'
+  tieu_de: SCD2 địa chỉ khách
   bo_cuc: bang
   y: Ví dụ khách đổi zip
   hinh: '-'
@@ -1729,10 +1848,11 @@ slides:
   nguon: N3 slide 20
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Dimension: SCD2 địa chỉ khách, 96.339 dòng'
 - id: s2-48
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'Thuộc tính dẫn xuất và quy tắc: nhóm do nhóm tạo'
+  tieu_de: Thuộc tính dẫn xuất và quy tắc
   bo_cuc: bang
   y: Nguồn, quy tắc, ví dụ
   hinh: '-'
@@ -1745,10 +1865,11 @@ slides:
   nguon: tự làm từ repo (docs/DW_DESIGN.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thuộc tính dẫn xuất và quy tắc: nhóm do nhóm tạo'
 - id: s2-49
   phan: 2
   muc_nho: 3.4 Dimension
-  tieu_de: 'dim_date: {DIM_DATE} ngày, cách sinh và thuộc tính'
+  tieu_de: Xây dựng dim_date
   bo_cuc: bang
   y: Bảng thuộc tính và code
   hinh: '-'
@@ -1761,10 +1882,11 @@ slides:
   nguon: tự làm từ repo (sql/40_dw)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'dim_date: {DIM_DATE} ngày, cách sinh và thuộc tính'
 - id: s2-50
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Lựa chọn fact: các fact có thể có và lý do chọn sáu fact'
+  tieu_de: Lựa chọn fact
   bo_cuc: bang
   y: Bảng lựa chọn
   hinh: '-'
@@ -1777,10 +1899,11 @@ slides:
   nguon: tự làm từ repo (docs/DW_DESIGN.md)
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Lựa chọn fact: các fact có thể có và lý do chọn sáu fact'
 - id: s2-51
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data model logic: bus matrix sáu fact'
+  tieu_de: Bus matrix
   bo_cuc: bus_matrix
   y: Fact một màu, dim một màu, shape nhóm vùng
   hinh: figures/slide/3-3-4_constellation_sl.png
@@ -1793,10 +1916,11 @@ slides:
   nguon: N3 slide 21
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data model logic: bus matrix sáu fact'
 - id: s2-52
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data model logic: constellation bốn mart'
+  tieu_de: Constellation bốn mart
   bo_cuc: erd
   y: Sơ đồ
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_constellation_a.png
@@ -1809,10 +1933,27 @@ slides:
   nguon: N3 slide 22
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data model logic: constellation bốn mart'
+- id: s2-52a
+  phan: 2
+  muc_nho: 3.5 Data model OLAP
+  tieu_de: Mô hình logic
+  bo_cuc: erd
+  y: ''
+  hinh: figures/3-5_data_model_logic.png
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 4
+  muc_bc: ''
+  nguon: ''
+  trang_thai: du
+  phu_luc: false
 - id: s2-53
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data model vật lý: sinh từ cơ sở dữ liệu'
+  tieu_de: Mô hình vật lý
   bo_cuc: erd
   y: ERD vật lý
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-5_data_model_vat_ly.png
@@ -1825,10 +1966,11 @@ slides:
   nguon: N3 slide 23
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data model vật lý: sinh từ cơ sở dữ liệu'
 - id: s2-54
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Mô hình lớp ODS: 18 bảng'
+  tieu_de: Mô hình lớp ODS
   bo_cuc: erd
   y: Sơ đồ
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-5_data_model_ods.png
@@ -1841,26 +1983,11 @@ slides:
   nguon: N3 slide 23b
   trang_thai: du
   phu_luc: false
-- id: s2-55
-  phan: 2
-  muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data model vật lý: khoá chính, khoá ngoại, index từng fact'
-  bo_cuc: erd
-  y: Một hình mỗi fact
-  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_item.png
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 4
-  muc_bc: '3.5'
-  nguon: N3 slide 24
-  trang_thai: du
-  phu_luc: false
+  tieu_de_goc: 'Mô hình lớp ODS: 18 bảng'
 - id: s2-56
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data model: ba loại fact của Kimball'
+  tieu_de: Ba loại fact
   bo_cuc: bang
   y: Bảng 3 loại
   hinh: '-'
@@ -1873,10 +2000,11 @@ slides:
   nguon: N3 slide 25
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data model: ba loại fact của Kimball'
 - id: s2-57
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Data mart: mỗi mart một nhóm câu hỏi'
+  tieu_de: Data mart
   bo_cuc: bang
   y: Sơ đồ
   hinh: figures/3-5_data_mart.png
@@ -1889,10 +2017,11 @@ slides:
   nguon: N3 slide 26
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data mart: mỗi mart một nhóm câu hỏi'
 - id: s2-58
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'OLAP: roll-up và drill-down trên GMV theo quý'
+  tieu_de: OLAP – Truy vấn roll-up, drill-down
   bo_cuc: bang_so_lieu
   y: Bảng roll-up
   hinh: '-'
@@ -1905,10 +2034,11 @@ slides:
   nguon: N3 slide 27
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'OLAP: roll-up và drill-down trên GMV theo quý'
 - id: s2-59
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'OLAP: slice, dice và pivot'
+  tieu_de: OLAP – Slice, dice và pivot
   bo_cuc: bang_so_lieu
   y: Bảng pivot
   hinh: '-'
@@ -1921,10 +2051,11 @@ slides:
   nguon: N3 slide 28
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'OLAP: slice, dice và pivot'
 - id: s2-60
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Hiệu năng: star schema nhanh hơn OLTP {BENCH_STAR}, tra cứu {BENCH_LOOKUP}'
+  tieu_de: Hiệu năng truy vấn
   bo_cuc: bieu_do
   y: Biểu đồ cột 5 truy vấn
   hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-5-1_benchmark.png
@@ -1937,10 +2068,11 @@ slides:
   nguon: N3 slide 29; handoff/benchmark.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Hiệu năng: star schema nhanh hơn OLTP {BENCH_STAR}, tra cứu {BENCH_LOOKUP}'
 - id: s2-61
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây'
+  tieu_de: Thời gian dựng lại theo bước
   bo_cuc: bieu_do
   y: Biểu đồ cột thời gian nạp
   hinh: '-'
@@ -1953,12 +2085,13 @@ slides:
   nguon: handoff/2026-11-19-etl-loi-va-api.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây'
 - id: s4-01
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Chủ đề mở rộng: lakehouse và thu thập dữ liệu từ API'
+  tieu_de: Chủ đề mở rộng
   bo_cuc: chuyen_phan
-  y: 'Thuộc danh sách của thầy: giải pháp lưu trữ, thu thập dữ liệu'
+  y: Lakehouse, thu thập dữ liệu qua API, dashboard D8
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
@@ -1969,10 +2102,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Chủ đề mở rộng: lakehouse và thu thập dữ liệu từ API'
 - id: s4-02
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Lý thuyết: từ kho dữ liệu đến data lake và lakehouse'
+  tieu_de: Từ kho dữ liệu đến lakehouse
   bo_cuc: ly_thuyet
   y: DW, data lake, lakehouse
   hinh: '-'
@@ -1985,10 +2119,11 @@ slides:
   nguon: handoff/2026-11-19-P10-lakehouse.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Lý thuyết: từ kho dữ liệu đến data lake và lakehouse'
 - id: s4-03
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Lý thuyết: Parquet, Iceberg và kiến trúc Bronze, Silver, Gold'
+  tieu_de: Parquet, Iceberg và Medallion
   bo_cuc: ly_thuyet
   y: Định dạng, bảng, tầng
   hinh: '-'
@@ -2001,10 +2136,11 @@ slides:
   nguon: handoff/2026-11-19-P10-lakehouse.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Lý thuyết: Parquet, Iceberg và kiến trúc Bronze, Silver, Gold'
 - id: s4-04
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: So sánh kho PostgreSQL và lakehouse theo sáu tiêu chí
+  tieu_de: So sánh kho và lakehouse
   bo_cuc: bang_so_sanh
   y: Bảng từ 6 tiêu chí
   hinh: '-'
@@ -2017,10 +2153,11 @@ slides:
   nguon: handoff P10
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: So sánh kho PostgreSQL và lakehouse theo sáu tiêu chí
 - id: s4-05
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: kiến trúc CDC, Bronze, Silver, Gold'
+  tieu_de: Kiến trúc lakehouse
   bo_cuc: kien_truc
   y: Sơ đồ khối
   hinh: figures/slide/5-1_kien_truc_lakehouse_sl.png
@@ -2033,10 +2170,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: kiến trúc CDC, Bronze, Silver, Gold'
 - id: s4-06
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: bảy dịch vụ trong 4 GB RAM'
+  tieu_de: Hạ tầng lakehouse
   bo_cuc: bang
   y: Bảng dịch vụ
   hinh: figures/5-1_minio_console_tc.png
@@ -2049,10 +2187,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: bảy dịch vụ trong 4 GB RAM'
 - id: s4-07
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: CDC bằng Debezium, {LAKE_SNAPSHOT} dòng snapshot'
+  tieu_de: CDC bằng Debezium
   bo_cuc: bang
   y: Bảng
   hinh: '-'
@@ -2065,10 +2204,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: CDC bằng Debezium, {LAKE_SNAPSHOT} dòng snapshot'
 - id: s4-08
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: Silver bằng nguồn ở 10/10 bảng'
+  tieu_de: Tầng Silver
   bo_cuc: bang
   y: Bảng đối soát
   hinh: '-'
@@ -2081,10 +2221,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: Silver bằng nguồn ở 10/10 bảng'
 - id: s4-09
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: Gold bằng dbt, 20 model trong 70 giây'
+  tieu_de: Tầng Gold bằng dbt
   bo_cuc: bang
   y: Lineage
   hinh: figures/5-1_dbt_lineage_fact_tc.png
@@ -2097,10 +2238,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: Gold bằng dbt, 20 model trong 70 giây'
 - id: s4-10
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: đối soát Gold với kho, {LAKE_RECON} bảng'
+  tieu_de: Đối soát Gold với kho
   bo_cuc: bieu_do
   y: Bảng đối soát
   hinh: figures/5-1_reconcile_tc.png
@@ -2113,10 +2255,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: đối soát Gold với kho, {LAKE_RECON} bảng'
 - id: s4-11
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Bài học lakehouse: Silver thiếu {SILVER_MISSING} đơn mà log không báo'
+  tieu_de: Bài học Silver thiếu đơn
   bo_cuc: bai_hoc
   y: Vấn đề, số, cách xử lý
   hinh: '-'
@@ -2129,10 +2272,11 @@ slides:
   nguon: 04-mo-rong.tex; bai-hoc B1
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Bài học lakehouse: Silver thiếu {SILVER_MISSING} đơn mà log không báo'
 - id: s4-12
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: time travel và rollback'
+  tieu_de: Time travel và rollback
   bo_cuc: bang
   y: Bảng thử nghiệm
   hinh: '-'
@@ -2145,10 +2289,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: time travel và rollback'
 - id: s4-13
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: DB1 trên Superset'
+  tieu_de: DB1 trên Superset
   bo_cuc: anh_chup
   y: Ảnh chụp
   hinh: figures/5-1_superset_db1_tc.png
@@ -2161,10 +2306,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: DB1 trên Superset'
 - id: s4-14
   phan: 4
   muc_nho: 5.1 Data lakehouse
-  tieu_de: 'Data lakehouse: tổng kết, cùng số liệu với kho'
+  tieu_de: Tổng kết lakehouse
   bo_cuc: bang_so_sanh
   y: Đánh giá, khi nào nên dùng
   hinh: '-'
@@ -2177,10 +2323,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Data lakehouse: tổng kết, cùng số liệu với kho'
 - id: s4-15
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Lý thuyết: thu thập dữ liệu qua API công khai và landing zone'
+  tieu_de: Thu thập dữ liệu qua API
   bo_cuc: ly_thuyet
   y: REST, thử lại, landing zone, staging
   hinh: '-'
@@ -2193,10 +2340,11 @@ slides:
   nguon: handoff/2026-11-18-P9-api.md
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Lý thuyết: thu thập dữ liệu qua API công khai và landing zone'
 - id: s4-16
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Thu thập dữ liệu qua API: năm câu hỏi cần dữ liệu ngoài'
+  tieu_de: Câu hỏi cần dữ liệu ngoài
   bo_cuc: bang
   y: 'Bốn nguồn: IBGE, Banco Central, BrasilAPI, Open-Meteo'
   hinh: figures/5-2_kien_truc_api_sl.png
@@ -2209,10 +2357,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thu thập dữ liệu qua API: năm câu hỏi cần dữ liệu ngoài'
 - id: s4-17
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Thu thập dữ liệu qua API: ghép đô thị bốn tầng'
+  tieu_de: Ghép đô thị bốn tầng
   bo_cuc: bieu_do
   y: Tỉ lệ ghép
   hinh: figures/5-2_ty_le_khop_theo_tang_sl.png
@@ -2225,10 +2374,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thu thập dữ liệu qua API: ghép đô thị bốn tầng'
 - id: s4-18
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Thu thập dữ liệu qua API: làm giàu kho, {TESTS_ALL} phép kiểm thử'
+  tieu_de: Làm giàu kho bằng API
   bo_cuc: bang
   y: Bảng
   hinh: '-'
@@ -2241,10 +2391,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thu thập dữ liệu qua API: làm giàu kho, {TESTS_ALL} phép kiểm thử'
 - id: s4-19
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Phân tích dữ liệu API: GMV trên 1.000 dân theo bang'
+  tieu_de: GMV theo dân số của bang
   bo_cuc: bieu_do_nhan_xet
   y: Biểu đồ cột
   hinh: figures/slide/5-2_gmv_dau_nguoi_theo_bang_sl.png
@@ -2257,10 +2408,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Phân tích dữ liệu API: GMV trên 1.000 dân theo bang'
 - id: s4-20
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Phân tích dữ liệu API: GMV danh nghĩa, thực và USD'
+  tieu_de: GMV danh nghĩa, thực và USD
   bo_cuc: bieu_do_nhan_xet
   y: Biểu đồ đường
   hinh: figures/slide/5-2_danh_nghia_so_voi_thuc_sl.png
@@ -2273,10 +2425,11 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Phân tích dữ liệu API: GMV danh nghĩa, thực và USD'
 - id: s4-21
   phan: 4
   muc_nho: 5.2 Thu thập dữ liệu từ API
-  tieu_de: 'Dashboard D8: thị trường Brazil từ dữ liệu API'
+  tieu_de: Dashboard D8 – Thị trường Brazil
   bo_cuc: anh_dashboard
   y: Ảnh cả trang D8
   hinh: anh-dashboard/4_D8_mot_trang.png
@@ -2289,10 +2442,11 @@ slides:
   nguon: 04-mo-rong.tex; huong-dan/dashboards/D8.md
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'Dashboard D8: thị trường Brazil từ dữ liệu API'
 - id: s4-22
   phan: 4
   muc_nho: 5.3 Hướng mở rộng AI
-  tieu_de: 'Hướng mở rộng: AI trong Power BI đã dùng, Copilot, khai phá'
+  tieu_de: Hướng mở rộng AI
   bo_cuc: bang
   y: Bảng
   hinh: '-'
@@ -2305,10 +2459,28 @@ slides:
   nguon: 04-mo-rong.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Hướng mở rộng: AI trong Power BI đã dùng, Copilot, khai phá'
+- id: s3-00
+  phan: 3
+  muc_nho: Phần 3
+  tieu_de: Xây dựng hệ thống
+  bo_cuc: chuyen_phan
+  y: Bốn dashboard, DAX cảnh báo, phân tích đi sâu, publish
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 4
+  cach: Lướt
+  giay: 4
+  muc_bc: ''
+  nguon: ''
+  trang_thai: du
+  phu_luc: false
+  tieu_de_goc: Xây dựng hệ thống
 - id: s3-01
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Dashboard: bốn dashboard cho bốn loại phân tích'
+  tieu_de: Tổng quan bộ dashboard
   bo_cuc: anh_dashboard
   y: bản đồ bộ dashboard (P13 vẽ bằng shape, mục B)
   hinh: '-'
@@ -2321,10 +2493,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 1); số: [PBI], [DBx §9]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Dashboard: bốn dashboard cho bốn loại phân tích'
 - id: s3-02
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Thống kê bộ dashboard: 11 trang, 82 visual dữ liệu, 17 slicer'
+  tieu_de: Thống kê bộ dashboard
   bo_cuc: anh_dashboard
   y: bảng thống kê (mục A)
   hinh: '-'
@@ -2337,10 +2510,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 2); số: [PBI]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thống kê bộ dashboard: 11 trang, 82 visual dữ liệu, 17 slicer'
 - id: s3-03
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Mô hình Power BI: một mô hình sao dùng chung cho 4 dashboard'
+  tieu_de: Mô hình Power BI
   bo_cuc: anh_model_view
   y: ảnh Model view `4_mo_hinh_power_bi.png` + thẻ số (mục D)
   hinh: anh-dashboard/4_mo_hinh_power_bi.png
@@ -2353,10 +2527,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 3); số: [PBI], `powerbi/olist_base/README.md`'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'Mô hình Power BI: một mô hình sao dùng chung cho 4 dashboard'
 - id: s3-04
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Nguyên tắc thiết kế: một khuôn trang cho mọi dashboard'
+  tieu_de: Nguyên tắc thiết kế
   bo_cuc: so_do_khuon_trang
   y: sơ đồ khuôn trang vẽ bằng shape (mục C1)
   hinh: '-'
@@ -2369,10 +2544,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 4); số: [PBI]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Nguyên tắc thiết kế: một khuôn trang cho mọi dashboard'
 - id: s3-05
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Nguyên tắc thiết kế: màu, định dạng số, bộ lọc thời gian'
+  tieu_de: Màu và định dạng số
   bo_cuc: the_so
   y: thẻ số + ba mẫu màu (mục C2–C4)
   hinh: '-'
@@ -2385,10 +2561,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 5); số: [PBI], [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Nguyên tắc thiết kế: màu, định dạng số, bộ lọc thời gian'
 - id: s3-06
   phan: 3
   muc_nho: 4.1 Tổng quan và nguyên tắc
-  tieu_de: 'Mô hình Power BI: ngày giao, ngày chốt dùng USERELATIONSHIP'
+  tieu_de: Quan hệ ngày trong mô hình
   bo_cuc: hop_code_dax
   y: hộp DAX (mục D)
   hinh: '-'
@@ -2401,10 +2578,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/01-tong-quan-dashboard.md (slide 6); số: [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Mô hình Power BI: ngày giao, ngày chốt dùng USERELATIONSHIP'
 - id: s3-07
   phan: 3
   muc_nho: 4.1.1 DB1 Tổng quan và doanh thu
-  tieu_de: 'DB1 – Dashboard: tổng quan doanh thu 01/2017–08/2018'
+  tieu_de: DB1 – Tổng quan doanh thu
   bo_cuc: anh_dashboard
   y: '`4_DB1_ca_trang.png`'
   hinh: anh-dashboard/4_DB1_ca_trang.png
@@ -2417,10 +2595,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/02-DB1.md (slide 1); số: [PBI], [DB1 §9]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB1 – Dashboard: tổng quan doanh thu 01/2017–08/2018'
 - id: s3-08
   phan: 3
   muc_nho: 4.1.1 DB1 Tổng quan và doanh thu
-  tieu_de: 'DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt cùng tháng'
+  tieu_de: DB1 – Câu chuyện
   bo_cuc: cau_chuyen_dashboard
   y: '`4_DB1_ca_trang.png` + vòng số ①–④; ảnh phụ `4_DB1_du_bao.png`'
   hinh: anh-dashboard/4_DB1_ca_trang.png, anh-dashboard/4_DB1_du_bao.png
@@ -2433,10 +2612,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/02-DB1.md (slide 2); số: [DB1 §8], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt cùng tháng'
 - id: s3-09
   phan: 3
   muc_nho: 4.1.1 DB1 Tổng quan và doanh thu
-  tieu_de: 'DB1 – Trang Sản phẩm: 18 trong 74 danh mục tạo 80% GMV'
+  tieu_de: DB1 – Trang Sản phẩm
   bo_cuc: anh_dashboard
   y: '`4_DB1_san_pham.png`'
   hinh: anh-dashboard/4_DB1_san_pham.png
@@ -2449,10 +2629,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/02-DB1.md (slide 3); số: [DB1 §8], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB1 – Trang Sản phẩm: 18 trong 74 danh mục tạo 80% GMV'
 - id: s3-10
   phan: 3
   muc_nho: 4.1.1 DB1 Tổng quan và doanh thu
-  tieu_de: 'DB1 – Phát hiện và quyết định: Black Friday, Sudeste, đúng hạn'
+  tieu_de: DB1 – Phát hiện và khuyến nghị
   bo_cuc: phat_hien_khuyen_nghi
   y: hộp chữ (không hình)
   hinh: '-'
@@ -2465,10 +2646,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/02-DB1.md (slide 4); số: [DB1 §8], [SQL]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB1 – Phát hiện và quyết định: Black Friday, Sudeste, đúng hạn'
 - id: s3-11
   phan: 3
   muc_nho: 4.1.1 DB1 Tổng quan và doanh thu
-  tieu_de: 'DB1 – DAX chính: GMV, tăng trưởng MoM, màu cảnh báo'
+  tieu_de: DB1 – DAX chính
   bo_cuc: hop_code_dax
   y: hộp code DAX
   hinh: '-'
@@ -2481,10 +2663,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/02-DB1.md (slide 5); số: [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB1 – DAX chính: GMV, tăng trưởng MoM, màu cảnh báo'
 - id: s3-12
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – Dashboard: giao hàng và trải nghiệm khách'
+  tieu_de: DB2 – Giao hàng và trải nghiệm
   bo_cuc: anh_dashboard
   y: '`4_DB2_ca_trang.png`'
   hinh: anh-dashboard/4_DB2_ca_trang.png
@@ -2497,10 +2680,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 1); số: [PBI], [DB2 §9]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB2 – Dashboard: giao hàng và trải nghiệm khách'
 - id: s3-13
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày, review vẫn tụt'
+  tieu_de: DB2 – Câu chuyện
   bo_cuc: cau_chuyen_dashboard
   y: '`4_DB2_ca_trang.png` + vòng số ①–④'
   hinh: anh-dashboard/4_DB2_ca_trang.png
@@ -2513,10 +2697,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 2); số: [DB2 §9], [SQL] (chờ Người 2)'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày, review vẫn tụt'
 - id: s3-14
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – Key Influencers: giao trễ đứng đầu yếu tố review tiêu cực'
+  tieu_de: DB2 – Key Influencers
   bo_cuc: anh_dashboard
   y: '`4_DB2_key_influencers.png`'
   hinh: anh-dashboard/4_DB2_key_influencers.png
@@ -2529,10 +2714,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 3); số: `gia-tri-doc-tay.md`, [DB2 §5] (chờ Người 2)'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB2 – Key Influencers: giao trễ đứng đầu yếu tố review tiêu cực'
 - id: s3-15
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – Phát hiện và quyết định: giảm trễ ở tháng tải cao'
+  tieu_de: DB2 – Phát hiện và khuyến nghị
   bo_cuc: phat_hien_khuyen_nghi
   y: hộp chữ
   hinh: '-'
@@ -2545,10 +2731,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 4); số: [DB2 §8], [SQL] (chờ Người 2)'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB2 – Phát hiện và quyết định: giảm trễ ở tháng tải cao'
 - id: s3-16
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – DAX chính: hứa so với thực tế, review khi trễ'
+  tieu_de: DB2 – DAX chính
   bo_cuc: hop_code_dax
   y: hộp code DAX
   hinh: '-'
@@ -2561,10 +2748,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 5); số: [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB2 – DAX chính: hứa so với thực tế, review khi trễ'
 - id: s3-17
   phan: 3
   muc_nho: 4.1.2 DB2 Giao hàng và trải nghiệm khách
-  tieu_de: 'DB2 – Tooltip: số review tiêu cực theo tháng của nhóm trễ'
+  tieu_de: DB2 – Tooltip
   bo_cuc: anh_dashboard
   y: '`4_DB2_tooltips_muc_tre.png`'
   hinh: anh-dashboard/4_DB2_tooltips_muc_tre.png
@@ -2577,10 +2765,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 6); số: [IMG2]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB2 – Tooltip: số review tiêu cực theo tháng của nhóm trễ'
 - id: s3-18
   phan: 3
   muc_nho: 4.1.3 DB3 Địa lý và phí vận chuyển
-  tieu_de: 'DB3 – Dashboard: địa lý và phí vận chuyển 01/2017–08/2018'
+  tieu_de: DB3 – Địa lý và phí vận chuyển
   bo_cuc: anh_dashboard
   y: '`4_DB3_ca_trang.png`'
   hinh: anh-dashboard/4_DB3_ca_trang.png
@@ -2593,10 +2782,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/04-DB3.md (slide 1); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB3 – Dashboard: địa lý và phí vận chuyển 01/2017–08/2018'
 - id: s3-19
   phan: 3
   muc_nho: 4.1.3 DB3 Địa lý và phí vận chuyển
-  tieu_de: 'DB3 – Câu chuyện: Norte và Nordeste chịu phí 22–23% giá hàng'
+  tieu_de: DB3 – Câu chuyện
   bo_cuc: cau_chuyen_dashboard
   y: '`4_DB3_ca_trang.png` + vòng số ①–④'
   hinh: anh-dashboard/4_DB3_ca_trang.png
@@ -2609,10 +2799,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/04-DB3.md (slide 2); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB3 – Câu chuyện: Norte và Nordeste chịu phí 22–23% giá hàng'
 - id: s3-20
   phan: 3
   muc_nho: 4.1.3 DB3 Địa lý và phí vận chuyển
-  tieu_de: 'DB3 – Drill-through: bang MA phí 26,2%, giao 21,5 ngày'
+  tieu_de: DB3 – Drill-through
   bo_cuc: anh_dashboard
   y: '`4_DB3_chi_tiet_bang.png`; ảnh phụ `4_DB3_tooltip.png`'
   hinh: anh-dashboard/4_DB3_chi_tiet_bang.png, anh-dashboard/4_DB3_tooltip.png
@@ -2625,10 +2816,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/04-DB3.md (slide 3); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB3 – Drill-through: bang MA phí 26,2%, giao 21,5 ngày'
 - id: s3-21
   phan: 3
   muc_nho: 4.1.3 DB3 Địa lý và phí vận chuyển
-  tieu_de: 'DB3 – Phát hiện và quyết định: ưu tiên Norte, Nordeste, hàng nhỏ'
+  tieu_de: DB3 – Phát hiện và khuyến nghị
   bo_cuc: phat_hien_khuyen_nghi
   y: hộp chữ
   hinh: '-'
@@ -2641,10 +2833,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/04-DB3.md (slide 4); số: [DB3 §8], [GEO], [SQL]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB3 – Phát hiện và quyết định: ưu tiên Norte, Nordeste, hàng nhỏ'
 - id: s3-22
   phan: 3
   muc_nho: 4.1.3 DB3 Địa lý và phí vận chuyển
-  tieu_de: 'DB3 – DAX chính: GMV theo bang seller, phí / giá hàng, màu'
+  tieu_de: DB3 – DAX chính
   bo_cuc: hop_code_dax
   y: hộp code DAX
   hinh: '-'
@@ -2657,10 +2850,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/04-DB3.md (slide 5); số: [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB3 – DAX chính: GMV theo bang seller, phí / giá hàng, màu'
 - id: s3-23
   phan: 3
   muc_nho: 4.1.4 DB4 Thu hút và hiệu quả seller
-  tieu_de: 'DB4 – Dashboard: funnel thu hút và hiệu quả seller'
+  tieu_de: DB4 – Thu hút và hiệu quả seller
   bo_cuc: anh_dashboard
   y: '`4_DB4_ca_trang.png`'
   hinh: anh-dashboard/4_DB4_ca_trang.png
@@ -2673,10 +2867,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/05-DB4.md (slide 1); số: [PBI], [DB4 §9]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB4 – Dashboard: funnel thu hút và hiệu quả seller'
 - id: s3-24
   phan: 3
   muc_nho: 4.1.4 DB4 Thu hút và hiệu quả seller
-  tieu_de: 'DB4 – Câu chuyện: 8.000 MQL, 842 deal chốt, 379 seller có đơn'
+  tieu_de: DB4 – Câu chuyện
   bo_cuc: cau_chuyen_dashboard
   y: '`4_DB4_ca_trang.png` + vòng số ①–④'
   hinh: anh-dashboard/4_DB4_ca_trang.png
@@ -2689,10 +2884,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/05-DB4.md (slide 2); số: [DB4 §8], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB4 – Câu chuyện: 8.000 MQL, 842 deal chốt, 379 seller có đơn'
 - id: s3-25
   phan: 3
   muc_nho: 4.1.4 DB4 Thu hút và hiệu quả seller
-  tieu_de: 'DB4 – Drill-through: seller GMV cao nhưng trễ 11,5%'
+  tieu_de: DB4 – Drill-through
   bo_cuc: anh_dashboard
   y: '`4_DB4_chi_tiet_seller.png`'
   hinh: anh-dashboard/4_DB4_chi_tiet_seller.png
@@ -2705,10 +2901,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/05-DB4.md (slide 3); số: [SQL], [PBI]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'DB4 – Drill-through: seller GMV cao nhưng trễ 11,5%'
 - id: s3-26
   phan: 3
   muc_nho: 4.1.4 DB4 Thu hút và hiệu quả seller
-  tieu_de: 'DB4 – Phát hiện và quyết định: đánh giá kênh kèm cỡ mẫu'
+  tieu_de: DB4 – Phát hiện và khuyến nghị
   bo_cuc: phat_hien_khuyen_nghi
   y: hộp chữ
   hinh: '-'
@@ -2721,10 +2918,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/05-DB4.md (slide 4); số: [DB4 §8], [SQL]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB4 – Phát hiện và quyết định: đánh giá kênh kèm cỡ mẫu'
 - id: s3-27
   phan: 3
   muc_nho: 4.1.4 DB4 Thu hút và hiệu quả seller
-  tieu_de: 'DB4 – DAX chính: tỷ lệ chốt, trễ của seller, cảnh báo mẫu nhỏ'
+  tieu_de: DB4 – DAX chính
   bo_cuc: hop_code_dax
   y: hộp code DAX
   hinh: '-'
@@ -2737,10 +2935,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/05-DB4.md (slide 5); số: [MEAS]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DB4 – DAX chính: tỷ lệ chốt, trễ của seller, cảnh báo mẫu nhỏ'
 - id: s3-28
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: 'OLAP – Roll-up và drill-down: Vùng → Bang → Thành phố'
+  tieu_de: OLAP – Roll-up và drill-down
   bo_cuc: anh_dashboard
   y: '`4_OLAP_roll_up.png`, `4_OLAP_drill_down.png`'
   hinh: anh-dashboard/4_OLAP_roll_up.png, anh-dashboard/4_OLAP_drill_down.png
@@ -2753,10 +2952,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 1); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'OLAP – Roll-up và drill-down: Vùng → Bang → Thành phố'
 - id: s3-29
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: 'OLAP – Slice và dice: cắt theo vùng, rồi theo vùng và cỡ hàng'
+  tieu_de: OLAP – Slice và dice
   bo_cuc: anh_dashboard
   y: '`4_OLAP_slice.png`, `4_OLAP_dice.png`'
   hinh: anh-dashboard/4_OLAP_slice.png, anh-dashboard/4_OLAP_dice.png
@@ -2769,10 +2969,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 2); số: [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'OLAP – Slice và dice: cắt theo vùng, rồi theo vùng và cỡ hàng'
 - id: s3-30
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: 'Đi sâu (1/4) – Phát hiện bất thường: MA phí 26,2% giá hàng'
+  tieu_de: Đi sâu – Phát hiện bất thường
   bo_cuc: phat_hien_khuyen_nghi
   y: ảnh cắt thanh "Tỷ lệ phí vận chuyển theo Bang" (từ `4_DB3_ca_trang.png`)
   hinh: anh-dashboard/4_DB3_ca_trang.png
@@ -2785,10 +2986,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 3); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: 'Đi sâu (1/4) – Phát hiện bất thường: MA phí 26,2% giá hàng'
 - id: s3-31
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: Đi sâu (2/4) – Lọc bằng slicer về vùng Nordeste
+  tieu_de: Đi sâu – Lọc bằng slicer
   bo_cuc: di_sau_2
   y: '`4_OLAP_slice.png`'
   hinh: anh-dashboard/4_OLAP_slice.png
@@ -2801,10 +3003,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 4); số: [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: Đi sâu (2/4) – Lọc bằng slicer về vùng Nordeste
 - id: s3-32
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: Đi sâu (3/4) – Drill-through vào MA, thiết lập 3 bước
+  tieu_de: Đi sâu – Drill-through
   bo_cuc: anh_dashboard
   y: '`4_DB3_chi_tiet_bang.png` + 3 ô nối mũi tên (shape)'
   hinh: anh-dashboard/4_DB3_chi_tiet_bang.png
@@ -2817,10 +3020,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 5); số: [GUI4], [SQL]'
   trang_thai: cho_anh
   phu_luc: false
+  tieu_de_goc: Đi sâu (3/4) – Drill-through vào MA, thiết lập 3 bước
 - id: s3-33
   phan: 3
   muc_nho: 4.1.5 OLAP và phân tích đi sâu
-  tieu_de: Đi sâu (4/4) – Phát hiện, nguyên nhân, hành động cho MA
+  tieu_de: Đi sâu – Nguyên nhân và hành động
   bo_cuc: phat_hien_khuyen_nghi
   y: bảng 3 cột
   hinh: '-'
@@ -2833,10 +3037,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/06-olap-di-sau.md (slide 6); số: [SQL], [GEO]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Đi sâu (4/4) – Phát hiện, nguyên nhân, hành động cho MA
 - id: s3-34
   phan: 3
   muc_nho: 4.1.6 DAX cảnh báo và thư viện measure
-  tieu_de: 'DAX cảnh báo: 7 measure màu, đỏ chỉ khi vượt ngưỡng'
+  tieu_de: DAX cảnh báo
   bo_cuc: hop_code_dax
   y: bảng ngưỡng (mục A) + hộp code `Color Freight ratio`
   hinh: '-'
@@ -2849,10 +3054,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/07-dax-canh-bao-measure.md (slide 1); số: [TMDL], [PBI], [SUA-DB3]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DAX cảnh báo: 7 measure màu, đỏ chỉ khi vượt ngưỡng'
 - id: s3-35
   phan: 3
   muc_nho: 4.1.6 DAX cảnh báo và thư viện measure
-  tieu_de: 'DAX cảnh báo: gắn màu vào visual bằng fx trong 4 bước'
+  tieu_de: DAX cảnh báo – Gắn màu vào visual
   bo_cuc: hop_code_dax
   y: 4 ô nối mũi tên (shape)
   hinh: '-'
@@ -2865,10 +3071,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/07-dax-canh-bao-measure.md (slide 2); số: [SUA-DB3], `huong-dan/dashboards/README.md`'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'DAX cảnh báo: gắn màu vào visual bằng fx trong 4 bước'
 - id: s3-36
   phan: 3
   muc_nho: 4.1.6 DAX cảnh báo và thư viện measure
-  tieu_de: 'Thư viện measure: 99 measure, 7 nhóm chủ đề'
+  tieu_de: Thư viện measure
   bo_cuc: bang
   y: bảng thư mục (mục B)
   hinh: '-'
@@ -2881,10 +3088,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/07-dax-canh-bao-measure.md (slide 3); số: [PBIP `semi_final`]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Thư viện measure: 99 measure, 7 nhóm chủ đề'
 - id: s3-37
   phan: 3
   muc_nho: 4.1.7 Publish và checklist
-  tieu_de: 'Publish to web: bốn bước đưa dashboard lên một liên kết công khai'
+  tieu_de: Publish dashboard lên web
   bo_cuc: buoc_danh_so
   y: 4 ô đánh số (shape)
   hinh: '-'
@@ -2897,10 +3105,11 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/08-publish-checklist.md (slide 1); số: [model §9]'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Publish to web: bốn bước đưa dashboard lên một liên kết công khai'
 - id: s3-38
   phan: 3
   muc_nho: 4.1.7 Publish và checklist
-  tieu_de: 'Publish và QR: quét để xem 4 dashboard công khai'
+  tieu_de: Link dashboard
   bo_cuc: qr_link
   y: khung chờ link `[__]` + `figures/4_qr_dashboard.png`
   hinh: '-'
@@ -2913,31 +3122,16 @@ slides:
   nguon: 'slides-pptx/nop/Nguoi-4/08-publish-checklist.md (slide 2); số: chưa có'
   trang_thai: thieu
   phu_luc: false
-- id: s3-39
-  phan: 3
-  muc_nho: 4.1.7 Publish và checklist
-  tieu_de: 'Checklist dashboard: đủ dự báo, Key Influencers, drill-through'
-  bo_cuc: anh_dashboard
-  y: bảng rút gọn 12 dòng × 4 cột, chọn từ 18 dòng của mục B (bỏ Số lượng, Thanh tiêu đề, Theme, Bộ lọc InWindow, Tiêu đề đồ thị, Menu)
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 4
-  cach: Lướt
-  giay: 4
-  muc_bc: 4.1.7
-  nguon: 'slides-pptx/nop/Nguoi-4/08-publish-checklist.md (slide 3); số: [PBI]'
-  trang_thai: du
-  phu_luc: false
+  tieu_de_goc: 'Publish và QR: quét để xem 4 dashboard công khai'
 - id: s3-40
   phan: 3
   muc_nho: 4.1.7 Publish và checklist
-  tieu_de: Demo trực tiếp trên dashboard đã publish
+  tieu_de: Demo dashboard
   bo_cuc: demo
   y: Khoảng 2 phút trên link và mã QR; DB1 đến DB4 theo 09-ghi-chu-nguoi-noi.md
   hinh: '-'
   ket_luan: ''
-  ghi_chu: 'Link Publish to web và mã QR nằm ở slide Publish và QR.'
+  ghi_chu: Link Publish to web và mã QR nằm ở slide Publish và QR.
   nguoi: Người 4
   cach: Demo
   giay: 120
@@ -2945,26 +3139,28 @@ slides:
   nguon: slides-pptx/nop/Nguoi-4/08-publish-checklist.md
   trang_thai: thieu
   phu_luc: false
-- id: s5-01
+  tieu_de_goc: Demo trực tiếp trên dashboard đã publish
+- id: s5-00
   phan: 5
-  muc_nho: 6 Tổng kết
-  tieu_de: 'Đối chiếu với yêu cầu của thầy: đủ các mục trong barem'
-  bo_cuc: bang_doi_chieu
-  y: Bảng có/thiếu theo từng mục barem, kèm số slide
+  muc_nho: Phần 5
+  tieu_de: Tổng kết
+  bo_cuc: chuyen_phan
+  y: Bài học, kết quả đạt được, hướng phát triển
   hinh: '-'
-  ket_luan: Làm ở bước 3
+  ket_luan: ''
   ghi_chu: ''
   nguoi: Phú
-  cach: Nói kỹ
-  giay: 30
-  muc_bc: '6'
-  nguon: attach/chamdiem.jpg; huong-dan-lam-slide.md mục 6
+  cach: Lướt
+  giay: 4
+  muc_bc: ''
+  nguon: ''
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Tổng kết
 - id: s5-02
   phan: 5
   muc_nho: 6 Tổng kết
-  tieu_de: 'Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa, ghi cạnh con số'
+  tieu_de: Bài học 1 – Chỉ số
   bo_cuc: bai_hoc_dong_danh_so
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
@@ -2977,10 +3173,11 @@ slides:
   nguon: 'slides-pptx/nop/bai-hoc/bai-hoc-slide.md (slide 1); bài: A1, A2, A3'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa, ghi cạnh con số'
 - id: s5-03
   phan: 5
   muc_nho: 6 Tổng kết
-  tieu_de: 'Bài học 2/3 – Dữ liệu và ETL: đối soát, dựng lại được mới tin'
+  tieu_de: Bài học 2 – Dữ liệu và ETL
   bo_cuc: bai_hoc_dong_danh_so
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
@@ -2993,10 +3190,11 @@ slides:
   nguon: 'slides-pptx/nop/bai-hoc/bai-hoc-slide.md (slide 2); bài: B1, B2, B4'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Bài học 2/3 – Dữ liệu và ETL: đối soát, dựng lại được mới tin'
 - id: s5-04
   phan: 5
   muc_nho: 6 Tổng kết
-  tieu_de: 'Bài học 3/3 – Công cụ: ghép dashboard sai ở chỗ khó thấy'
+  tieu_de: Bài học 3 – Công cụ
   bo_cuc: bai_hoc_dong_danh_so
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
@@ -3009,10 +3207,11 @@ slides:
   nguon: 'slides-pptx/nop/bai-hoc/bai-hoc-slide.md (slide 3); bài: C1, C2'
   trang_thai: thieu
   phu_luc: false
+  tieu_de_goc: 'Bài học 3/3 – Công cụ: ghép dashboard sai ở chỗ khó thấy'
 - id: s5-05
   phan: 5
   muc_nho: 6 Tổng kết
-  tieu_de: 'Kết quả đạt được: kho chạy, bốn dashboard, 99 measure'
+  tieu_de: Kết quả đạt được
   bo_cuc: the_so_ket_qua
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
@@ -3025,10 +3224,11 @@ slides:
   nguon: 'slides-pptx/nop/bai-hoc/bai-hoc-slide.md (slide 4); bài: B4 và số kho'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kết quả đạt được: kho chạy, bốn dashboard, 99 measure'
 - id: s5-06
   phan: 5
   muc_nho: 6 Tổng kết
-  tieu_de: 'Kiến thức nền tảng thu được: năm mảng'
+  tieu_de: Kiến thức nền tảng
   bo_cuc: nam_mang_kien_thuc
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
@@ -3041,6 +3241,7 @@ slides:
   nguon: 'slides-pptx/nop/bai-hoc/bai-hoc-slide.md (slide 5); bài: -'
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: 'Kiến thức nền tảng thu được: năm mảng'
 - id: s5-07
   phan: 5
   muc_nho: 6 Tổng kết
@@ -3057,6 +3258,7 @@ slides:
   nguon: 05-tong-ket.tex
   trang_thai: du
   phu_luc: false
+  tieu_de_goc: Hạn chế và hướng phát triển
 - id: s5-08
   phan: 5
   muc_nho: 6 Tổng kết
@@ -3076,7 +3278,7 @@ slides:
 - id: pl-001
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Fact: vì sao fulfillment là accumulating snapshot (3)'
+  tieu_de: 'Fulfillment: accumulating snapshot'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3089,10 +3291,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 1)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Fact: vì sao fulfillment là accumulating snapshot (3)'
 - id: pl-002
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Vì sao chọn ROLAP mà không MOLAP? (25)
+  tieu_de: ROLAP so với MOLAP
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3105,10 +3308,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 2)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Vì sao chọn ROLAP mà không MOLAP? (25)
 - id: pl-003
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: SCD2 hoạt động thế nào? (6)
+  tieu_de: SCD2 trong dim_customer
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3121,10 +3325,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 3)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: SCD2 hoạt động thế nào? (6)
 - id: pl-004
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Xử lý 1 triệu dòng geolocation ra sao? (20)
+  tieu_de: Xử lý bảng geolocation
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3137,10 +3342,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 4)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Xử lý 1 triệu dòng geolocation ra sao? (20)
 - id: pl-005
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Vì sao đúng hạn 93,2% mà review đơn trễ vẫn tệ? (33)
+  tieu_de: Đúng hạn và điểm review
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3153,10 +3359,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 5)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Vì sao đúng hạn 93,2% mà review đơn trễ vẫn tệ? (33)
 - id: pl-006
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Hiệu năng: star schema chỉ nhanh hơn OLTP 1,0–1,6 lần (30)'
+  tieu_de: Hiệu năng star schema
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3169,10 +3376,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 6)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Hiệu năng: star schema chỉ nhanh hơn OLTP 1,0–1,6 lần (30)'
 - id: pl-007
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Làm sao biết nạp tăng dần đúng? (13)
+  tieu_de: Kiểm chứng nạp tăng dần
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3185,10 +3393,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 7)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Làm sao biết nạp tăng dần đúng? (13)
 - id: pl-008
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: GMV khác tổng giá hàng thế nào? (23)
+  tieu_de: GMV và tổng giá hàng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3201,10 +3410,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 8)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: GMV khác tổng giá hàng thế nào? (23)
 - id: pl-009
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Dòng mồ côi được xử lý ra sao? (15)
+  tieu_de: Xử lý dòng mồ côi
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3217,10 +3427,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 9)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Dòng mồ côi được xử lý ra sao? (15)
 - id: pl-010
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Ngày hứa giao so với thực tế cho thấy điều gì? (34)
+  tieu_de: Ngày hứa giao và thực tế
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3233,10 +3444,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 10)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Ngày hứa giao so với thực tế cho thấy điều gì? (34)
 - id: pl-011
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Kimball và Inmon: bottom-up so với top-down'
+  tieu_de: Kimball và Inmon
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3249,10 +3461,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 11)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Kimball và Inmon: bottom-up so với top-down'
 - id: pl-012
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Mô hình chiều: chọn grain trước'
+  tieu_de: Mô hình chiều và grain
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3265,10 +3478,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 12)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Mô hình chiều: chọn grain trước'
 - id: pl-013
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Ba loại fact và hai kiểu SCD đủ để mô tả mọi nhu cầu của bài toán
+  tieu_de: Ba loại fact, hai kiểu SCD
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3281,10 +3495,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 13)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Ba loại fact và hai kiểu SCD đủ để mô tả mọi nhu cầu của bài toán
 - id: pl-014
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'ETL: nguồn bẩn thành dữ liệu tin cậy qua ODS'
+  tieu_de: ETL qua tầng ODS
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3297,10 +3512,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 14)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'ETL: nguồn bẩn thành dữ liệu tin cậy qua ODS'
 - id: pl-015
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Năm thao tác OLAP đều quy về SQL trên lược đồ sao
+  tieu_de: Năm thao tác OLAP
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3313,10 +3529,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 15)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Năm thao tác OLAP đều quy về SQL trên lược đồ sao
 - id: pl-016
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'MOLAP, ROLAP, HOLAP: nhóm chọn ROLAP'
+  tieu_de: MOLAP, ROLAP, HOLAP
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3329,26 +3546,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 16)
   trang_thai: du
   phu_luc: true
-- id: pl-017
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'BI: từ kho đến người ra quyết định'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 17)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'MOLAP, ROLAP, HOLAP: nhóm chọn ROLAP'
 - id: pl-018
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Hạ tầng: bảy container có healthcheck, image Iceberg REST tự dựng'
+  tieu_de: Container và healthcheck
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3361,10 +3563,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 18)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Hạ tầng: bảy container có healthcheck, image Iceberg REST tự dựng'
 - id: pl-019
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn thật'
+  tieu_de: Minh chứng hạ tầng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3377,10 +3580,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 19)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn thật'
 - id: pl-020
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Mỗi bảng Iceberg là các tệp Parquet cộng metadata JSON trên MinIO
+  tieu_de: Bảng Iceberg trên MinIO
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3393,10 +3597,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 20)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Mỗi bảng Iceberg là các tệp Parquet cộng metadata JSON trên MinIO
 - id: pl-021
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Phát lại 11 tháng: 443.935 sự kiện, 468,5 sự kiện/giây'
+  tieu_de: Phát lại sự kiện
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3409,10 +3614,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 21)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Phát lại 11 tháng: 443.935 sự kiện, 468,5 sự kiện/giây'
 - id: pl-022
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Spark UI ghi lại hai lô dồn việc 20.000 dòng và 448 job
+  tieu_de: Spark UI
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3425,10 +3631,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 22)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Spark UI ghi lại hai lô dồn việc 20.000 dòng và 448 job
 - id: pl-023
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'dbt test: 71/71 phép kiểm thử đạt trong 20,38 giây'
+  tieu_de: dbt test
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3441,10 +3648,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 23)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'dbt test: 71/71 phép kiểm thử đạt trong 20,38 giây'
 - id: pl-024
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Lineage bốn tầng: 18 nguồn Silver, 10 dimension, 6 fact, 4 mart'
+  tieu_de: Lineage bốn tầng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3457,10 +3665,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 24)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Lineage bốn tầng: 18 nguồn Silver, 10 dimension, 6 fact, 4 mart'
 - id: pl-025
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Đủ 27 bang: GMV trên 1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)'
+  tieu_de: GMV theo dân số các bang
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3473,10 +3682,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 25)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Đủ 27 bang: GMV trên 1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)'
 - id: pl-026
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Dung sai: hai chỗ được nới và một ngoại lệ có giải thích'
+  tieu_de: Dung sai đối soát
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3489,10 +3699,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 26)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Dung sai: hai chỗ được nới và một ngoại lệ có giải thích'
 - id: pl-027
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Thông lượng: nạp bù 2.100 sự kiện/giây, UPDATE qua MERGE chỉ 241'
+  tieu_de: Thông lượng nạp bù
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3505,10 +3716,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 27)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Thông lượng: nạp bù 2.100 sự kiện/giây, UPDATE qua MERGE chỉ 241'
 - id: pl-028
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'RAM đỉnh khi chạy liên tục: Spark 1.534 MiB trên giới hạn 1.536'
+  tieu_de: RAM khi chạy liên tục
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3521,10 +3733,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 28)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'RAM đỉnh khi chạy liên tục: Spark 1.534 MiB trên giới hạn 1.536'
 - id: pl-029
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Kiểm thử ba lớp: 18 phép pytest, 71 phép dbt và đối soát 16 bảng'
+  tieu_de: Kiểm thử ba lớp
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3537,10 +3750,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 29)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Kiểm thử ba lớp: 18 phép pytest, 71 phép dbt và đối soát 16 bảng'
 - id: pl-030
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Thu thập API: bốn nguồn, mã đối chiếu với chính API'
+  tieu_de: Nguồn dữ liệu API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3553,10 +3767,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 30)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Thu thập API: bốn nguồn, mã đối chiếu với chính API'
 - id: pl-031
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Collector thử lại tối đa 5 lần, chờ tăng dần từ 1,5 đến 12 giây
+  tieu_de: Collector thử lại
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3569,10 +3784,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 31)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Collector thử lại tối đa 5 lần, chờ tăng dần từ 1,5 đến 12 giây
 - id: pl-032
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Thu thập API: landing zone 69 lời gọi, 48.016 bản ghi'
+  tieu_de: Landing zone của API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3585,10 +3801,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 32)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Thu thập API: landing zone 69 lời gọi, 48.016 bản ghi'
 - id: pl-033
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: Staging giữ nguyên giá trị API; ODS ép kiểu và ghi dòng bị loại
+  tieu_de: Staging và ODS của API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3601,10 +3818,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 33)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: Staging giữ nguyên giá trị API; ODS ép kiểu và ghi dòng bị loại
 - id: pl-034
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Thu thập API: ngưỡng fuzzy 95, 90--94 đã ghép sai'
+  tieu_de: Ngưỡng ghép fuzzy
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3617,10 +3835,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 34)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Thu thập API: ngưỡng fuzzy 95, 90--94 đã ghép sai'
 - id: pl-035
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Tỉ lệ ghép luỹ kế: zip lên 96,3% và GMV lên 99,5% sau bốn tầng'
+  tieu_de: Tỉ lệ ghép luỹ kế
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3633,10 +3852,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 35)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Tỉ lệ ghép luỹ kế: zip lên 96,3% và GMV lên 99,5% sau bốn tầng'
 - id: pl-036
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Phân tích API: ngày lễ thiếu 19 ngày, ít hơn 27,9% đơn'
+  tieu_de: Ngày lễ và đơn hàng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3649,10 +3869,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 36)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Phân tích API: ngày lễ thiếu 19 ngày, ít hơn 27,9% đơn'
 - id: pl-037
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Phân tích API (tuỳ chọn): mưa và giao trễ'
+  tieu_de: Mưa và giao trễ
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3665,10 +3886,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 37)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Phân tích API (tuỳ chọn): mưa và giao trễ'
 - id: pl-038
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 20 phép kiểm thử SQL mới và 18 test pytest đều đạt
+  tieu_de: Kiểm thử mở rộng API
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3681,26 +3903,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 38)
   trang_thai: du
   phu_luc: true
-- id: pl-039
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Haversine và PostGIS: khi nào cần PostGIS'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 39)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 20 phép kiểm thử SQL mới và 18 test pytest đều đạt
 - id: pl-040
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Quy trình nghiệp vụ: hai hệ thống rời nhau'
+  tieu_de: Hai hệ thống nguồn rời nhau
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3713,10 +3920,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 40)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Quy trình nghiệp vụ: hai hệ thống rời nhau'
 - id: pl-041
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Quy trình nghiệp vụ: kho phục vụ hai quy trình'
+  tieu_de: Kho phục vụ hai quy trình
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3729,10 +3937,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 41)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Quy trình nghiệp vụ: kho phục vụ hai quy trình'
 - id: pl-042
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Quy trình nghiệp vụ: đơn hàng qua bốn mốc'
+  tieu_de: BPMN xử lý đơn hàng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -3745,250 +3954,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 42)
   trang_thai: du
   phu_luc: true
-- id: pl-043
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Yêu cầu theo chủ điểm: bán hàng'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 43)
-  trang_thai: du
-  phu_luc: true
-- id: pl-044
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Yêu cầu theo chủ điểm: xử lý đơn'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 44)
-  trang_thai: du
-  phu_luc: true
-- id: pl-045
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Yêu cầu theo chủ điểm: trải nghiệm khách'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 45)
-  trang_thai: du
-  phu_luc: true
-- id: pl-046
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Yêu cầu theo chủ điểm: thu hút seller'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 46)
-  trang_thai: du
-  phu_luc: true
-- id: pl-047
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Mô hình kinh doanh: giá trị đề xuất, phí vận chuyển 16,6%'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 1
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 47)
-  trang_thai: du
-  phu_luc: true
-- id: pl-048
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Quy mô dữ liệu: bảng toạ độ chiếm 64% số dòng'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 48)
-  trang_thai: du
-  phu_luc: true
-- id: pl-049
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Tần suất cập nhật: nạp đầu 45.430 đơn, 11 đợt tháng'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 49)
-  trang_thai: du
-  phu_luc: true
-- id: pl-050
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'ERD OLTP: 65 trong 71 cột nguồn đi sang OLAP'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 50)
-  trang_thai: du
-  phu_luc: true
-- id: pl-051
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Chất lượng dữ liệu
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 51)
-  trang_thai: du
-  phu_luc: true
-- id: pl-052
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Phân bố
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 52)
-  trang_thai: du
-  phu_luc: true
-- id: pl-053
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Thống kê đặc trưng
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 53)
-  trang_thai: du
-  phu_luc: true
-- id: pl-054
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Tương quan
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 54)
-  trang_thai: du
-  phu_luc: true
-- id: pl-055
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: Khuynh hướng và mùa vụ
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 55)
-  trang_thai: du
-  phu_luc: true
-- id: pl-056
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Phân bố theo thời gian: hai đầu rất thưa'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 56)
-  trang_thai: du
-  phu_luc: true
-- id: pl-057
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Phân bố: 540 seller tạo 80% GMV (Pareto)'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 57)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'Quy trình nghiệp vụ: đơn hàng qua bốn mốc'
 - id: pl-058
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Khuynh hướng và mùa vụ: STL theo tháng'
+  tieu_de: Phân rã STL theo tháng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4001,138 +3971,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 58)
   trang_thai: du
   phu_luc: true
-- id: pl-059
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Chất lượng dữ liệu: tỷ lệ ô rỗng theo cột'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 59)
-  trang_thai: du
-  phu_luc: true
-- id: pl-060
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Chất lượng dữ liệu: bảng toạ độ bẩn nhất'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 2
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 60)
-  trang_thai: du
-  phu_luc: true
-- id: pl-061
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Kiến trúc: luồng sáu lớp đến bốn dashboard'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 61)
-  trang_thai: du
-  phu_luc: true
-- id: pl-062
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Kiến trúc: tách lớp giúp đối soát số dòng'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 62)
-  trang_thai: du
-  phu_luc: true
-- id: pl-063
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Tóm tắt ETL: extract chỉ lấy dòng chưa có'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 63)
-  trang_thai: du
-  phu_luc: true
-- id: pl-064
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'ETL jobs: SCD2 nạp bằng window function'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 64)
-  trang_thai: du
-  phu_luc: true
-- id: pl-065
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'ETL jobs: nạp fact, khoảng thời gian âm thành NULL'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 65)
-  trang_thai: du
-  phu_luc: true
-- id: pl-066
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'ETL jobs: dòng mồ côi được thử lại ở đợt sau'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 66)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'Khuynh hướng và mùa vụ: STL theo tháng'
 - id: pl-067
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Before – after: sản phẩm và seller'
+  tieu_de: 'Before – After: products, sellers'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4145,10 +3988,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 67)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Before – after: sản phẩm và seller'
 - id: pl-068
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Before – after: MQL và deal có giá trị trống'
+  tieu_de: 'Before – After: mql, closed_deals'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4161,10 +4005,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 68)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Before – after: MQL và deal có giá trị trống'
 - id: pl-069
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Nạp tăng dần: mỗi đợt 20–26 giây, kiểm thử hơn một nửa'
+  tieu_de: Nạp tăng dần theo đợt
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4177,42 +4022,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 69)
   trang_thai: du
   phu_luc: true
-- id: pl-070
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Nạp tăng dần: funnel lấp đầy dần'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 70)
-  trang_thai: du
-  phu_luc: true
-- id: pl-071
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Nhật ký ETL: etl_log theo từng lô'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 71)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'Nạp tăng dần: mỗi đợt 20–26 giây, kiểm thử hơn một nửa'
 - id: pl-072
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Giám sát ETL: 11 đợt 21--28 giây, 42 dòng bị loại'
+  tieu_de: Giám sát ETL
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4225,90 +4039,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 72)
   trang_thai: du
   phu_luc: true
-- id: pl-073
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Dimension: dim_seller dùng chung'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 73)
-  trang_thai: du
-  phu_luc: true
-- id: pl-074
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Dimension: chiều rác và role-playing'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 74)
-  trang_thai: du
-  phu_luc: true
-- id: pl-075
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Dimension: dòng Unknown -1 và khoá thay thế'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 75)
-  trang_thai: du
-  phu_luc: true
-- id: pl-076
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Data model logic: sáu quy trình, mười dimension'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 76)
-  trang_thai: du
-  phu_luc: true
-- id: pl-077
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Data model logic: fact_order_item nối sáu chiều'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Người 3
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 77)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'Giám sát ETL: 11 đợt 21--28 giây, 42 dòng bị loại'
 - id: pl-078
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data model: fact_order_fulfillment'
+  tieu_de: ERD fact_order_fulfillment
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4321,10 +4056,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 78)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data model: fact_order_fulfillment'
 - id: pl-079
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data model: fact_lead_funnel'
+  tieu_de: ERD fact_lead_funnel
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4337,10 +4073,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 79)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data model: fact_lead_funnel'
 - id: pl-080
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data model: fact_seller_monthly, 36.583 dòng'
+  tieu_de: ERD fact_seller_monthly
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4353,10 +4090,59 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 80)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data model: fact_seller_monthly, 36.583 dòng'
+- id: pl-102
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: ERD fact_order_item
+  bo_cuc: erd
+  y: ''
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_order_item.png
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: ''
+  trang_thai: du
+  phu_luc: true
+- id: pl-103
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: ERD fact_payment
+  bo_cuc: erd
+  y: ''
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_payment.png
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: ''
+  trang_thai: du
+  phu_luc: true
+- id: pl-104
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: ERD fact_review
+  bo_cuc: erd
+  y: ''
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-3-4_erd_dw_fact_review.png
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: ''
+  trang_thai: du
+  phu_luc: true
 - id: pl-081
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data mart: 17 view, 4 materialized view'
+  tieu_de: 'Data mart: các view'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4369,11 +4155,12 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 81)
   trang_thai: du
   phu_luc: true
-- id: pl-082
+  tieu_de_goc: 'Data mart: 17 view, 4 materialized view'
+- id: pl-105
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'OLAP: chọn ROLAP'
-  bo_cuc: phu_luc
+  tieu_de: 'Data mart: câu hỏi và dashboard'
+  bo_cuc: bang
   y: ''
   hinh: '-'
   ket_luan: ''
@@ -4382,13 +4169,29 @@ slides:
   cach: Lướt
   giay: 0
   muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 82)
+  nguon: ''
+  trang_thai: du
+  phu_luc: true
+- id: pl-106
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: Bảng phân cấp của chiều
+  bo_cuc: bang
+  y: ''
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 3
+  cach: Lướt
+  giay: 0
+  muc_bc: ''
+  nguon: ''
   trang_thai: du
   phu_luc: true
 - id: pl-086
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'DB1 – Tình huống: ban điều hành hỏi gì'
+  tieu_de: DB1 – Tình huống sử dụng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4401,10 +4204,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 86)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'DB1 – Tình huống: ban điều hành hỏi gì'
 - id: pl-087
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'DB2 – Tình huống: vận hành và chăm sóc khách'
+  tieu_de: DB2 – Tình huống sử dụng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4417,10 +4221,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 87)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'DB2 – Tình huống: vận hành và chăm sóc khách'
 - id: pl-088
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'DB3 – Tình huống: địa lý và phí vận chuyển'
+  tieu_de: DB3 – Tình huống sử dụng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4433,10 +4238,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 88)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'DB3 – Tình huống: địa lý và phí vận chuyển'
 - id: pl-089
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'DB4 – Tình huống: thu hút và hiệu quả seller'
+  tieu_de: DB4 – Tình huống sử dụng
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4449,26 +4255,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 89)
   trang_thai: du
   phu_luc: true
-- id: pl-090
-  phan: 9
-  muc_nho: Phụ lục
-  tieu_de: 'Nguyên tắc thiết kế: chủ đề màu'
-  bo_cuc: phu_luc
-  y: ''
-  hinh: '-'
-  ket_luan: ''
-  ghi_chu: ''
-  nguoi: Phú
-  cach: Lướt
-  giay: 0
-  muc_bc: ''
-  nguon: slides/sections/99-du-phong.tex (frame 90)
-  trang_thai: du
-  phu_luc: true
+  tieu_de_goc: 'DB4 – Tình huống: thu hút và hiệu quả seller'
 - id: pl-091
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data lakehouse: Kafka = Bronze = 1.720.555 sự kiện'
+  tieu_de: 'Lakehouse: Kafka và Bronze'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4481,10 +4272,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 91)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data lakehouse: Kafka = Bronze = 1.720.555 sự kiện'
 - id: pl-092
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data lakehouse: Bronze và Silver bằng MERGE'
+  tieu_de: 'Lakehouse: Bronze và Silver'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4497,10 +4289,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 92)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data lakehouse: Bronze và Silver bằng MERGE'
 - id: pl-093
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data lakehouse: lineage của fact_order_item'
+  tieu_de: Lineage fact_order_item
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4513,10 +4306,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 93)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data lakehouse: lineage của fact_order_item'
 - id: pl-094
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Bài học lakehouse: trim() của Trino khác PostgreSQL'
+  tieu_de: 'Bài học lakehouse: trim()'
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4529,10 +4323,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 94)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Bài học lakehouse: trim() của Trino khác PostgreSQL'
 - id: pl-095
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Data lakehouse: độ trễ nguồn đến Silver 22,6 giây'
+  tieu_de: Độ trễ nguồn đến Silver
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4545,10 +4340,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 95)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Data lakehouse: độ trễ nguồn đến Silver 22,6 giây'
 - id: pl-096
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Thu thập dữ liệu qua API: kiến trúc collector'
+  tieu_de: Kiến trúc API collector
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4561,10 +4357,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 96)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Thu thập dữ liệu qua API: kiến trúc collector'
 - id: pl-098
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Tương quan do định nghĩa: ma trận Spearman đã đánh dấu'
+  tieu_de: Tương quan Spearman
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4577,10 +4374,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 98)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Tương quan do định nghĩa: ma trận Spearman đã đánh dấu'
 - id: pl-099
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'Kiểm định $\chi^2$: bảy cặp biến phân loại mạnh nhất'
+  tieu_de: Kiểm định χ²
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4593,10 +4391,11 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 99)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'Kiểm định $\chi^2$: bảy cặp biến phân loại mạnh nhất'
 - id: pl-100
   phan: 9
   muc_nho: Phụ lục
-  tieu_de: 'MCA: bản đồ giao trễ, review, vùng khách, trạng thái'
+  tieu_de: MCA
   bo_cuc: phu_luc
   y: ''
   hinh: '-'
@@ -4609,3 +4408,21 @@ slides:
   nguon: slides/sections/99-du-phong.tex (frame 100)
   trang_thai: du
   phu_luc: true
+  tieu_de_goc: 'MCA: bản đồ giao trễ, review, vùng khách, trạng thái'
+- id: pl-101
+  phan: 9
+  muc_nho: Phụ lục
+  tieu_de: Checklist dashboard
+  bo_cuc: anh_dashboard
+  y: bảng rút gọn 12 dòng × 4 cột, chọn từ 18 dòng của mục B (bỏ Số lượng, Thanh tiêu đề, Theme, Bộ lọc InWindow, Tiêu đề đồ thị, Menu)
+  hinh: '-'
+  ket_luan: ''
+  ghi_chu: ''
+  nguoi: Người 4
+  cach: Lướt
+  giay: 0
+  muc_bc: 4.1.7
+  nguon: 'slides-pptx/nop/Nguoi-4/08-publish-checklist.md (slide 3); số: [PBI]'
+  trang_thai: du
+  phu_luc: true
+  tieu_de_goc: 'Checklist dashboard: đủ dự báo, Key Influencers, drill-through'

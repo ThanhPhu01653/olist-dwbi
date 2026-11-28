@@ -655,7 +655,7 @@ def build():
         src[i] = how
 
     for s in slides:
-        f = match_frame(frames, s["tieu_de"], 0.8 if not s["phu_luc"] else 0.95)
+        f = match_frame(frames, s.get("tieu_de_goc", s["tieu_de"]), 0.8 if not s["phu_luc"] else 0.95)
         if f:
             put(s["id"], dict(bullets=f["bullets"], table=f["table"], cards=f["cards"], notes=f["notes"], ket_luan=f["ket"]), "beamer")
     for s in slides:
@@ -851,6 +851,10 @@ def build():
     if b and b["table"]:
         put("s5-06", dict(table=dict(head=["Mảng", "Nội dung"], rows=[[cl(r[0]), cl(r[1])] for r in b["table"]["rows"]]), notes=b["notes"]), "baihoc")
     apply_p13c(out)
+    from p13d_noi_dung import apply_p13d
+    apply_p13d(out, cl, tex_clean)
+    for v in out.values():
+        v.pop("tieu_de", None)   # titles live in khung.yaml (P13d)
     return slides, out, src
 
 
