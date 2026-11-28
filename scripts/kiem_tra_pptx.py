@@ -1,10 +1,12 @@
 """P13 step 3: automatic checks of slides-pptx/Olist_Nhom19.pptx (run after scripts/gen_pptx.py).
 
-Checks: title <= 65 chars, font sizes (body >= 18 pt, table >= 14 pt), shapes inside the slide and clear of the footer / conclusion bar,
+Checks: title <= 65 chars and one line (width), no text cut with "…" (except shortened hashes like 0184d4dd…), no speaker script / file names on a slide,
+no slide with only a title, stale numbers (values replaced by the numbers sheet), font sizes (body >= 18 pt, table >= 14 pt), shapes inside the slide and clear of the footer / conclusion bar,
 text overflow estimate, images >= 250 ppi, unresolved {CODE}, [__] per person, total time 30-35 min (appendix excluded).
 Writes slides-pptx/_kiem_tra.md. Exit code 1 when there is an error (warnings do not fail).
 """
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -15,11 +17,12 @@ from pptx.util import Emu
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.stdout.reconfigure(encoding="utf-8")
-from gen_pptx import text_h, text_lines  # noqa: E402
+from gen_pptx import TITLE_W, fnt, text_h, text_lines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SP = ROOT / "slides-pptx"
-PPTX = SP / "Olist_Nhom19.pptx"
+_cands = [SP / "Olist_Nhom19.pptx", SP / "Olist_Nhom19_P13c.pptx"]   # gen_pptx.py writes the second one when the first is locked by PowerPoint
+PPTX = Path(os.environ["PPTX_OUT"]) if os.environ.get("PPTX_OUT") else max((p for p in _cands if p.exists()), key=lambda p: p.stat().st_mtime)
 REP = json.loads((SP / "_gen_report.json").read_text(encoding="utf-8"))
 prs = Presentation(str(PPTX))
 IN = 914400.0
@@ -45,6 +48,28 @@ def all_text(sl):
     return "\n".join(out)
 
 
+HASH_CUT = re.compile(r"[0-9a-f]{6,}…")
+SCRIPT = re.compile(r"Lời nói|Hình \(|bấm qua|chọn 1–2|hinh/|figures/|attach/|slides-pptx|[\w-]+\.(?:png|jpe?g)\b", re.I)
+FILE_WARN = re.compile(r"[\w/-]+\.(?:md|py|sql|pbix|tex)\b")
+STALE = [(r"\b443 giây", "443 giây (số cũ; chốt 396,0)"), (r"\b142 (?:test|phép)", "142 test (chốt 136)"), (r"5,38 lần|×5,38", "5,38 (chốt 5,56)"), (r"5,96", "5,96 (chốt 5,56)"),
+         (r"\b3,08\b", "3,08 (tooltip sai, chốt 4,09)"), (r"\b1\.46[12]\b", "1.461/1.462 ngày (chốt 1.828)"), (r"\b19\.178\b.*zip|zip.*\b19\.178\b", "19.178 zip (chốt 19.010 có toạ độ)"),
+         (r"7,2 ?(?:lần|×)", "Black Friday 7,2 lần (slide dùng 6,6 hoặc 5,2 có ghi cơ sở)"), (r"\b156 (?:test|phép)", "156 test (chốt 162 hoặc 136)")]
+
+
+def visible_text(sl):
+    out = []
+    for sh in sl.shapes:
+        if sh.name.startswith(("KHUNG CHỜ", "Nguồn")):
+            continue
+        if sh.has_text_frame:
+            out.append(sh.text_frame.text)
+        if sh.has_table:
+            for r in sh.table.rows:
+                for c in r.cells:
+                    out.append(c.text_frame.text)
+    return "\n".join(out)
+
+
 ph_count = defaultdict(int)
 person_ph = Counter()
 fonts_small = Counter()
@@ -53,6 +78,27 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
     t = meta["title"]
     if len(t) > 65:
         add(err, n, sid, "tiêu đề %d ký tự" % len(t))
+    if meta["bo_cuc"] not in ("bia", "cam_on", "chuyen_phan"):
+        tw = fnt(28, True).getlength(t) / 720
+        if tw > TITLE_W + 0.3:
+            add(warn, n, sid, "tiêu đề %.1f in, xuống 2 dòng (nội dung đã đẩy xuống 0,2 in): %s" % (tw, t))
+        elif tw > TITLE_W:
+            add(warn, n, sid, "tiêu đề %.1f in, sát biên 1 dòng: %s" % (tw, t))
+    vis = visible_text(sl)
+    for m in re.finditer(r"[^\n]{0,30}…", vis):
+        if not HASH_CUT.search(m.group(0)):
+            add(err, n, sid, "chữ bị cắt bằng … : " + m.group(0).strip())
+    for m in SCRIPT.finditer(vis):
+        add(err, n, sid, "kịch bản hoặc tên file ảnh trên slide chiếu: " + m.group(0))
+    for m in FILE_WARN.finditer(vis):
+        add(warn, n, sid, "tên file trên slide chiếu: " + m.group(0))
+    for pat, what in STALE:
+        if re.search(pat, vis):
+            add(err, n, sid, "số cũ: " + what)
+    if meta["bo_cuc"] not in ("bia", "cam_on", "chuyen_phan"):
+        body = [sh for sh in sl.shapes if not sh.is_placeholder and not sh.name.startswith(("Nguồn", "Số trang"))]
+        if not body:
+            add(err, n, sid, "slide chỉ có tiêu đề, không có nội dung")
     has_kl = sl.slide_layout.name.endswith("_KL") and any(p.placeholder_format.idx == 113 for p in sl.placeholders)
     for sh in sl.shapes:
         L, T, W, H = sh.left / IN, sh.top / IN, sh.width / IN, sh.height / IN
@@ -72,6 +118,13 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
             tbl = sh.table
             tot = 0
             ws = [c.width / IN for c in tbl.columns]
+            fb, fr = fnt(14, True), fnt(14, False)
+            for ri, r_ in enumerate(tbl.rows):
+                for j, c_ in enumerate(r_.cells):
+                    f_ = fb if (ri == 0 or j == 0) else fr
+                    for w_ in c_.text_frame.text.split():
+                        if f_.getlength(w_) / 720 + 0.17 > ws[j] + 0.01:
+                            add(err, n, sid, "bảng: từ '%s' dài hơn cột (%.2f in), sẽ bị bẻ giữa chừng" % (w_[:30], ws[j]))
             for r in tbl.rows:
                 rh = 0
                 for j, c in enumerate(r.cells):
@@ -119,10 +172,14 @@ for n, (sl, meta) in enumerate(zip(prs.slides, REP["slides"]), 1):
         ph_count[sid] += 1
 
 # images
-low = [i for i in REP["images"] if i["status"] == "co" and i["ppi"] < 250]
+EXEMPT_IMG = ("2-4_data_",)   # draw.io images of Người 2: kept as they are (decision of Nhi 28/11)
+low = [i for i in REP["images"] if i["status"] == "co" and i["ppi"] < 250 and not i["file"].startswith(EXEMPT_IMG)]
 wait = sorted({i["file"] for i in REP["images"] if i["status"] == "cho"})
 for i in low:
-    warn.append("ảnh %s (%s): %d ppi < 250 tại kích thước đặt" % (i["file"], i["id"], i["ppi"]))
+    need_w = int(i["in_w"] * 300 + 0.5)
+    need_h = int(i["in_w"] * 300 * i["px"][1] / i["px"][0] + 0.5)
+    warn.append("ảnh %s (%s): %d ppi < 250 tại kích thước đặt %.2f in; hiện %d × %d px, cần xuất ít nhất %d × %d px (300 ppi)" % (
+        i["file"], i["id"], i["ppi"], i["in_w"], i["px"][0], i["px"][1], need_w, need_h))
 # time
 main = [s for s in REP["slides"] if not s["phu_luc"]]
 sec = sum(s["giay"] for s in main)

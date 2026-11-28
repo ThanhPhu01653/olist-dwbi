@@ -1,5 +1,5 @@
 {
- "total": 300,
+ "total": 296,
  "unresolved": [],
  "images": [
   {
@@ -92,8 +92,14 @@
   },
   {
    "id": "s1-19",
-   "file": "3-2-6 chủ điểm 5 - seller.jpg",
-   "status": "cho"
+   "file": "Chu diem 5.png",
+   "status": "co",
+   "ppi": 75,
+   "px": [
+    538,
+    300
+   ],
+   "in_w": 7.13
   },
   {
    "id": "s1-20",
@@ -341,12 +347,12 @@
    "id": "s2-10",
    "file": "3-3-1_pareto_bang_khach.png",
    "status": "co",
-   "ppi": 183,
+   "ppi": 317,
    "px": [
-    1142,
-    731
+    2140,
+    1266
    ],
-   "in_w": 6.25
+   "in_w": 6.76
   },
   {
    "id": "s2-12",
@@ -550,23 +556,34 @@
    "id": "s2-55",
    "file": "3-3-4_erd_dw_fact_order_item.png",
    "status": "co",
-   "ppi": 242,
+   "ppi": 175,
    "px": [
     1724,
     719
    ],
-   "in_w": 7.13
+   "in_w": 9.83
   },
   {
    "id": "s2-60",
    "file": "3-5-1_benchmark.png",
    "status": "co",
-   "ppi": 245,
+   "ppi": 173,
    "px": [
     1748,
     710
    ],
-   "in_w": 7.13
+   "in_w": 10.09
+  },
+  {
+   "id": "s2-61",
+   "file": "3-5-3_thoi_gian_dung_lai.png",
+   "status": "co",
+   "ppi": 301,
+   "px": [
+    3585,
+    1233
+   ],
+   "in_w": 11.92
   },
   {
    "id": "s3-07",
@@ -756,7 +773,7 @@
   {
    "n": 2,
    "id": "s0-02",
-   "title": "Thành viên và phân công",
+   "title": "Thành viên nhóm 19",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -782,7 +799,7 @@
   {
    "n": 4,
    "id": "s0-04",
-   "title": "Mục tiêu: kho chạy được, bốn dashboard, một chủ đề mở rộng",
+   "title": "Mục tiêu: kho chạy được, 4 dashboard, 1 chủ đề mở rộng",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -795,7 +812,7 @@
   {
    "n": 5,
    "id": "s0-05",
-   "title": "Từ 1.559.764 dòng nguồn đến 6 fact, 17 view mart và 4 dashboard",
+   "title": "1.559.764 dòng nguồn → 6 fact, 17 view mart, 4 dashboard",
    "phan": 0,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -938,7 +955,7 @@
   {
    "n": 16,
    "id": "s1-09",
-   "title": "Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KP… (tiếp)",
+   "title": "Mô tả quy trình xử lý đơn: bước, dữ liệu sinh ra, KPI (tiếp)",
    "phan": 1,
    "nguoi": "Người 1",
    "cach": "Lướt",
@@ -1088,7 +1105,7 @@
    "giay": 4,
    "phu_luc": false,
    "cont": false,
-   "trang_thai": "thieu",
+   "trang_thai": "du",
    "bo_cuc": "the_chu_diem"
   },
   {
@@ -1315,7 +1332,7 @@
   {
    "n": 45,
    "id": "s1-36",
-   "title": "Quy mô chi tiết (1/2): đơn hàng, dòng hàng, thanh toán, review",
+   "title": "Quy mô chi tiết (1/2): đơn, dòng hàng, thanh toán, review",
    "phan": 1,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1718,7 +1735,7 @@
   {
    "n": 76,
    "id": "s2-11",
-   "title": "Thống kê đặc trưng (Python): lệch phải mạnh, review lệch trái",
+   "title": "Thống kê đặc trưng (Python): giá lệch phải, review lệch trái",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1783,7 +1800,7 @@
   {
    "n": 81,
    "id": "s2-16",
-   "title": "Tương quan dim–fact: giao trễ kéo điểm review từ 4,29 xuống 1,70",
+   "title": "Tương quan dim–fact: trễ kéo review từ 4,29 xuống 1,70",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Vừa",
@@ -1848,7 +1865,7 @@
   {
    "n": 86,
    "id": "s2-21",
-   "title": "Khuynh hướng và mùa vụ: đỉnh Black Friday 152.654 BRL một ngày",
+   "title": "Mùa vụ: đỉnh Black Friday 152.654 BRL một ngày",
    "phan": 2,
    "nguoi": "Người 2",
    "cach": "Lướt",
@@ -1965,7 +1982,7 @@
   {
    "n": 95,
    "id": "s2-29",
-   "title": "ODS làm sạch 18 bảng, 678.183 dòng; lỗi xử lý ba các… (tiếp)",
+   "title": "ODS làm sạch 18 bảng, 678.183 dòng; lỗi xử lý ba (tiếp)",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2212,7 +2229,7 @@
   {
    "n": 114,
    "id": "s2-46",
-   "title": "Chiều khái niệm: phân cấp mang theo cấp trên, số giá trị mỗi cấp",
+   "title": "Chiều khái niệm: phân cấp và số giá trị mỗi cấp",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Vừa",
@@ -2394,7 +2411,7 @@
   {
    "n": 128,
    "id": "s2-60",
-   "title": "Hiệu năng: star schema nhanh hơn OLTP 1,0–1,6×, tra cứu 7,8×",
+   "title": "Hiệu năng: star nhanh hơn OLTP 1,0–1,6×, tra cứu 7,8×",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Nói kỹ",
@@ -2407,7 +2424,7 @@
   {
    "n": 129,
    "id": "s2-61",
-   "title": "Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng 396,0 giây",
+   "title": "Dựng lại theo bước: lô đầu 15,7 giây, tổng 396,0 giây",
    "phan": 2,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -2446,7 +2463,7 @@
   {
    "n": 132,
    "id": "s3-03",
-   "title": "Mô hình Power BI: một mô hình sao dùng chung cho 4 dashboard",
+   "title": "Mô hình Power BI: một mô hình sao cho 4 dashboard",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2485,7 +2502,7 @@
   {
    "n": 135,
    "id": "s3-06",
-   "title": "Mô hình Power BI: ngày giao, ngày chốt dùng USERELATIONSHIP",
+   "title": "Mô hình: ngày giao, ngày chốt dùng USERELATIONSHIP",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2511,7 +2528,7 @@
   {
    "n": 137,
    "id": "s3-08",
-   "title": "DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt cùng tháng",
+   "title": "DB1 – Câu chuyện: GMV đỉnh 11/2017, đúng hạn tụt",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2537,7 +2554,7 @@
   {
    "n": 139,
    "id": "s3-10",
-   "title": "DB1 – Phát hiện và quyết định: Black Friday, Sudeste, đúng hạn",
+   "title": "DB1 – Phát hiện và quyết định: Black Friday, Sudeste",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2576,7 +2593,7 @@
   {
    "n": 142,
    "id": "s3-13",
-   "title": "DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày, review vẫn tụt",
+   "title": "DB2 – Câu chuyện: hứa 24,3 ngày, giao 12,5 ngày",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2589,7 +2606,7 @@
   {
    "n": 143,
    "id": "s3-14",
-   "title": "DB2 – Key Influencers: giao trễ đứng đầu yếu tố review tiêu cực",
+   "title": "DB2 – Key Influencers: giao trễ đứng đầu yếu tố tiêu cực",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Nói kỹ",
@@ -2654,7 +2671,7 @@
   {
    "n": 148,
    "id": "s3-19",
-   "title": "DB3 – Câu chuyện: Norte và Nordeste chịu phí 22–23% giá hàng",
+   "title": "DB3 – Câu chuyện: Norte, Nordeste chịu phí 22–23%",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2680,7 +2697,7 @@
   {
    "n": 150,
    "id": "s3-21",
-   "title": "DB3 – Phát hiện và quyết định: ưu tiên Norte, Nordeste, hàng nhỏ",
+   "title": "DB3 – Phát hiện và quyết định: Norte, Nordeste, hàng nhỏ",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2719,7 +2736,7 @@
   {
    "n": 153,
    "id": "s3-24",
-   "title": "DB4 – Câu chuyện: 8.000 MQL, 842 deal chốt, 379 seller có đơn",
+   "title": "DB4 – Câu chuyện: 8.000 MQL, 842 deal, 379 seller có đơn",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2758,7 +2775,7 @@
   {
    "n": 156,
    "id": "s3-27",
-   "title": "DB4 – DAX chính: tỷ lệ chốt, trễ của seller, cảnh báo mẫu nhỏ",
+   "title": "DB4 – DAX chính: tỷ lệ chốt, seller trễ, cảnh báo mẫu nhỏ",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2784,7 +2801,7 @@
   {
    "n": 158,
    "id": "s3-29",
-   "title": "OLAP – Slice và dice: cắt theo vùng, rồi theo vùng và cỡ hàng",
+   "title": "OLAP – Slice và dice: theo vùng, rồi vùng và cỡ hàng",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -2888,7 +2905,7 @@
   {
    "n": 166,
    "id": "s3-37",
-   "title": "Publish to web: bốn bước đưa dashboard lên một liên kết công khai",
+   "title": "Publish to web: bốn bước ra một liên kết công khai",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2914,7 +2931,7 @@
   {
    "n": 168,
    "id": "s3-39",
-   "title": "Checklist dashboard: đủ dự báo, Key Influencers, drill-through",
+   "title": "Checklist dashboard: dự báo, Key Influencers, drill-through",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Lướt",
@@ -2927,7 +2944,7 @@
   {
    "n": 169,
    "id": "s3-40",
-   "title": "Demo trực tiếp trên link public, có video dự phòng",
+   "title": "Demo trực tiếp trên dashboard đã publish",
    "phan": 3,
    "nguoi": "Người 4",
    "cach": "Demo",
@@ -3018,7 +3035,7 @@
   {
    "n": 176,
    "id": "s4-07",
-   "title": "Data lakehouse: CDC bằng Debezium, 1.273.620 dòng snapshot",
+   "title": "Lakehouse: CDC bằng Debezium, 1.273.620 dòng snapshot",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3070,7 +3087,7 @@
   {
    "n": 180,
    "id": "s4-11",
-   "title": "Bài học lakehouse: Silver thiếu 21.206 đơn mà log không báo",
+   "title": "Bài học: Silver thiếu 21.206 đơn mà log không báo",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3122,7 +3139,7 @@
   {
    "n": 184,
    "id": "s4-15",
-   "title": "Lý thuyết: thu thập dữ liệu qua API công khai và landing zone",
+   "title": "Lý thuyết: thu thập dữ liệu qua API và landing zone",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Vừa",
@@ -3213,7 +3230,7 @@
   {
    "n": 191,
    "id": "s4-22",
-   "title": "Hướng mở rộng: AI trong Power BI đã dùng, Copilot, khai phá",
+   "title": "Hướng mở rộng AI: đã dùng, Copilot, khai phá",
    "phan": 4,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3239,7 +3256,7 @@
   {
    "n": 193,
    "id": "s5-01",
-   "title": "Đối chiếu với yêu cầu của thầy: đủ các mục trong bar… (tiếp)",
+   "title": "Đối chiếu với yêu cầu của thầy (tiếp)",
    "phan": 5,
    "nguoi": "Phú",
    "cach": "Nói kỹ",
@@ -3252,7 +3269,7 @@
   {
    "n": 194,
    "id": "s5-02",
-   "title": "Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa, ghi cạnh con số",
+   "title": "Bài học 1/3 – Chỉ số: mỗi KPI một định nghĩa",
    "phan": 5,
    "nguoi": "Người 4",
    "cach": "Vừa",
@@ -3499,7 +3516,7 @@
   {
    "n": 213,
    "id": "pl-013",
-   "title": "Ba loại fact và hai kiểu SCD đủ để mô tả mọi nhu cầu của bài toán",
+   "title": "Ba loại fact và hai kiểu SCD đủ cho bài toán",
    "phan": 9,
    "nguoi": "Người 3",
    "cach": "Lướt",
@@ -3564,7 +3581,7 @@
   {
    "n": 218,
    "id": "pl-018",
-   "title": "Hạ tầng: bảy container có healthcheck, image Iceberg REST tự dựng",
+   "title": "Hạ tầng: bảy container có healthcheck, Iceberg REST",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3577,7 +3594,7 @@
   {
    "n": 219,
    "id": "pl-019",
-   "title": "Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn thật",
+   "title": "Minh chứng hạ tầng: 7/7 dịch vụ khoẻ, kiểm bằng truy vấn",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3590,7 +3607,7 @@
   {
    "n": 220,
    "id": "pl-020",
-   "title": "Mỗi bảng Iceberg là các tệp Parquet cộng metadata JSON trên MinIO",
+   "title": "Bảng Iceberg: tệp Parquet cộng metadata JSON trên MinIO",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3642,7 +3659,7 @@
   {
    "n": 224,
    "id": "pl-024",
-   "title": "Lineage bốn tầng: 18 nguồn Silver, 10 dimension, 6 fact, 4 mart",
+   "title": "Lineage bốn tầng: 18 nguồn, 10 dimension, 6 fact, 4 mart",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3655,7 +3672,7 @@
   {
    "n": 225,
    "id": "pl-025",
-   "title": "Đủ 27 bang: GMV trên 1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)",
+   "title": "Đủ 27 bang: GMV/1.000 dân từ 53,90 (RJ) xuống 2,58 (AM)",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3681,7 +3698,7 @@
   {
    "n": 227,
    "id": "pl-027",
-   "title": "Thông lượng: nạp bù 2.100 sự kiện/giây, UPDATE qua MERGE chỉ 241",
+   "title": "Thông lượng: nạp bù 2.100 sự kiện/giây, MERGE chỉ 241",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3694,7 +3711,7 @@
   {
    "n": 228,
    "id": "pl-028",
-   "title": "RAM đỉnh khi chạy liên tục: Spark 1.534 MiB trên giới hạn 1.536",
+   "title": "RAM đỉnh khi chạy liên tục: Spark 1.534 trên 1.536 MiB",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3707,7 +3724,7 @@
   {
    "n": 229,
    "id": "pl-029",
-   "title": "Kiểm thử ba lớp: 18 phép pytest, 71 phép dbt và đối soát 16 bảng",
+   "title": "Kiểm thử ba lớp: 18 pytest, 71 dbt, đối soát 16 bảng",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3759,7 +3776,7 @@
   {
    "n": 233,
    "id": "pl-033",
-   "title": "Staging giữ nguyên giá trị API; ODS ép kiểu và ghi dòng bị loại",
+   "title": "Staging giữ giá trị API; ODS ép kiểu, ghi dòng bị loại",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -3785,7 +3802,7 @@
   {
    "n": 235,
    "id": "pl-035",
-   "title": "Tỉ lệ ghép luỹ kế: zip lên 96,3% và GMV lên 99,5% sau bốn tầng",
+   "title": "Ghép luỹ kế: zip lên 96,3%, GMV lên 99,5% sau bốn tầng",
    "phan": 9,
    "nguoi": "Phú",
    "cach": "Lướt",
@@ -4408,45 +4425,6 @@
   },
   {
    "n": 283,
-   "id": "pl-083",
-   "title": "DB2 – DAX chính",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 284,
-   "id": "pl-084",
-   "title": "DB3 – DAX chính",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 285,
-   "id": "pl-085",
-   "title": "DB4 – DAX chính",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 286,
    "id": "pl-086",
    "title": "DB1 – Tình huống: ban điều hành hỏi gì",
    "phan": 9,
@@ -4459,7 +4437,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 287,
+   "n": 284,
    "id": "pl-087",
    "title": "DB2 – Tình huống: vận hành và chăm sóc khách",
    "phan": 9,
@@ -4472,7 +4450,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 288,
+   "n": 285,
    "id": "pl-088",
    "title": "DB3 – Tình huống: địa lý và phí vận chuyển",
    "phan": 9,
@@ -4485,7 +4463,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 289,
+   "n": 286,
    "id": "pl-089",
    "title": "DB4 – Tình huống: thu hút và hiệu quả seller",
    "phan": 9,
@@ -4498,7 +4476,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 290,
+   "n": 287,
    "id": "pl-090",
    "title": "Nguyên tắc thiết kế: chủ đề màu",
    "phan": 9,
@@ -4511,7 +4489,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 291,
+   "n": 288,
    "id": "pl-091",
    "title": "Data lakehouse: Kafka = Bronze = 1.720.555 sự kiện",
    "phan": 9,
@@ -4524,7 +4502,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 292,
+   "n": 289,
    "id": "pl-092",
    "title": "Data lakehouse: Bronze và Silver bằng MERGE",
    "phan": 9,
@@ -4537,7 +4515,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 293,
+   "n": 290,
    "id": "pl-093",
    "title": "Data lakehouse: lineage của fact_order_item",
    "phan": 9,
@@ -4550,7 +4528,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 294,
+   "n": 291,
    "id": "pl-094",
    "title": "Bài học lakehouse: trim() của Trino khác PostgreSQL",
    "phan": 9,
@@ -4563,7 +4541,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 295,
+   "n": 292,
    "id": "pl-095",
    "title": "Data lakehouse: độ trễ nguồn đến Silver 22,6 giây",
    "phan": 9,
@@ -4576,7 +4554,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 296,
+   "n": 293,
    "id": "pl-096",
    "title": "Thu thập dữ liệu qua API: kiến trúc collector",
    "phan": 9,
@@ -4589,20 +4567,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 297,
-   "id": "pl-097",
-   "title": "DB1 – DAX chính",
-   "phan": 9,
-   "nguoi": "Phú",
-   "cach": "Lướt",
-   "giay": 0,
-   "phu_luc": true,
-   "cont": false,
-   "trang_thai": "du",
-   "bo_cuc": "phu_luc"
-  },
-  {
-   "n": 298,
+   "n": 294,
    "id": "pl-098",
    "title": "Tương quan do định nghĩa: ma trận Spearman đã đánh dấu",
    "phan": 9,
@@ -4615,7 +4580,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 299,
+   "n": 295,
    "id": "pl-099",
    "title": "Kiểm định χ²: bảy cặp biến phân loại mạnh nhất",
    "phan": 9,
@@ -4628,7 +4593,7 @@
    "bo_cuc": "phu_luc"
   },
   {
-   "n": 300,
+   "n": 296,
    "id": "pl-100",
    "title": "MCA: bản đồ giao trễ, review, vùng khách, trạng thái",
    "phan": 9,

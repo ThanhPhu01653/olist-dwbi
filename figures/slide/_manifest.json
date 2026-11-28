@@ -337,15 +337,15 @@
  },
  "3-3-1_pareto_bang_khach.png": {
   "dpi": 300,
-  "h_in": 2.437,
-  "kind": "left60",
-  "min_pt": 9.3,
+  "h_in": 4.22,
+  "kind": "pptx_left",
+  "min_pt": 9.8,
   "px": [
-   1142,
-   731
+   2140,
+   1266
   ],
   "script": "scripts/p13b_pareto_bang.py",
-  "w_in": 3.807
+  "w_in": 7.133
  },
  "3-3-1_pareto_category.png": {
   "dpi": 300,
@@ -538,6 +538,18 @@
   ],
   "script": "scripts/geo_analysis.py",
   "w_in": 5.95
+ },
+ "3-5-3_thoi_gian_dung_lai.png": {
+  "dpi": 300,
+  "h_in": 4.11,
+  "kind": "pptx_full",
+  "min_pt": 14.0,
+  "px": [
+   3585,
+   1233
+  ],
+  "script": "scripts/p13c_thoi_gian_nap.py",
+  "w_in": 11.95
  },
  "3-5_data_model_vat_ly.png": {
   "dpi": 300,

@@ -5,6 +5,7 @@ Re-run after changing text, adding dashboard images to slides-pptx/anh-dashboard
 Writes slides-pptx/Olist_Nhom19.pptx and slides-pptx/_gen_report.json (used by scripts/kiem_tra_pptx.py).
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -25,10 +26,11 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 SP = ROOT / "slides-pptx"
 TEMPLATE = SP / "template" / "Olist_Nhom19_template.pptx"
-OUT = SP / "Olist_Nhom19.pptx"
+OUT = Path(os.environ["PPTX_OUT"]) if os.environ.get("PPTX_OUT") else SP / "Olist_Nhom19.pptx"   # PPTX_OUT: write elsewhere while PowerPoint holds the file open
 CACHE = SP / "_cache"
 SPEC = json.loads((SP / "template" / "layout_spec.json").read_text(encoding="utf-8"))
 FONT = "Arial"
+TITLE_W = 11.0   # usable width (in) of the title placeholder (11.6 in minus insets, with a safety margin); titles wider than this wrap to two lines
 MONO = "Consolas"
 
 C = {k: RGBColor.from_string(v) for k, v in SPEC["mau"].items()}
@@ -77,6 +79,7 @@ def load_numbers():
 
 NUM = load_numbers()
 UNRESOLVED = []
+OVERFLOWS = []
 
 
 def R(s, sid=""):
@@ -239,6 +242,17 @@ def cell_border(cell, color="E2D9F3", w=9525):
         tcPr.insert(0, ln)
 
 
+def column_min_widths(head, rows, pt):
+    """Smallest width (in) per column so that no word is split: header bold, first column bold, other cells regular."""
+    fb, fr = fnt(pt, True), fnt(pt, False)
+    req = []
+    for j in range(len(head)):
+        body = [r[j] if j < len(r) else "" for r in rows]
+        lw = max([fb.getlength(w) for w in str(head[j]).split(" ")] + [(fb if j == 0 else fr).getlength(w) for c_ in body for w in str(c_).split(" ")] + [0]) / 720
+        req.append(max(0.9, lw + 0.2))
+    return req
+
+
 def col_widths(head, rows, total, pt):
     n = len(head)
     wts = []
@@ -247,12 +261,7 @@ def col_widths(head, rows, total, pt):
         wts.append(max(6, min(longest, 46)) ** 0.85)
     s = sum(wts)
     ws = [total * w / s for w in wts]
-    f = fnt(pt, True)
-    req = []
-    for j in range(n):
-        cells = [head[j]] + [r[j] if j < len(r) else "" for r in rows]
-        lw = max([f.getlength(w) for c in cells for w in str(c).split(" ")] + [0]) / 720
-        req.append(max(0.9, lw + 0.25))
+    req = column_min_widths(head, rows, pt)
     for _ in range(6):
         ws = [max(a, b) for a, b in zip(ws, req)]
         extra = sum(ws) - total
@@ -424,8 +433,28 @@ def short_nguon(s):
     s = re.sub(r";?\s*số:\s*", "; ", s).replace("(chờ Người 2)", "")
     s = s.replace("slides-pptx/nop/Nguoi-4/", "").replace("slides-pptx/nop/bai-hoc/", "")
     s = re.sub(r"\(slide \d+\)", "", s)
+    s = re.sub(r"[;,]\s*[;,]", ";", s)
+    s = re.sub(r"[;,]\s*(?:figures|hinh)/?\s*$", "", s.strip())
     s = re.sub(r"\s+", " ", s).strip(" ;,.")
-    return s[:150]
+    if len(s) > 150:
+        cut = s[:150]
+        s = cut[:cut.rfind("; ")] if "; " in cut else cut[:cut.rfind(" ")]
+    return s
+
+
+def cont_title(title):
+    """Title of a continuation slide: full title + (tiếp) when it fits one line, else the part before the colon, else whole words."""
+    def ok(x):
+        return fnt(28, True).getlength(x) / 720 <= TITLE_W
+    if ok(title + " (tiếp)"):
+        return title + " (tiếp)"
+    head = title.split(":")[0].strip()
+    if ":" in title and ok(head + " (tiếp)"):
+        return head + " (tiếp)"
+    words = head.split(" ")
+    while len(words) > 3 and not ok(" ".join(words) + " (tiếp)"):
+        words.pop()
+    return " ".join(words) + " (tiếp)"
 
 
 def frame(deck, s, c, layout, has_kl, kind="noi_dung"):
@@ -433,7 +462,7 @@ def frame(deck, s, c, layout, has_kl, kind="noi_dung"):
     sid = s["id"]
     title = R(c.get("tieu_de", s["tieu_de"]), sid)
     if s.get("_cont"):
-        title = (title[:52] + "… (tiếp)") if len(title) > 52 else title + " (tiếp)"
+        title = cont_title(title)
     sl, names = deck.new(layout, dict(s=s, title=title))
     fill_ph(names.get("muc"), s["muc_nho"] if not s["phu_luc"] else s["muc_nho"])
     fill_ph(names.get("tieu_de"), title)
@@ -490,13 +519,12 @@ ROLES = ["Phú: mở đầu, chủ đề mở rộng (Lakehouse, API, D8), kết
 def r_thanh_vien(deck, s, c):
     sl, n = frame(deck, s, c, "NOI_DUNG", False)
     drop_ph(n, "noi_dung")
+    bw, x0 = 9.4, (13.333 - 9.4) / 2
     for i, (nm, mssv) in enumerate(MEMBERS):
-        y = 1.75 + i * 0.95
-        add_box(sl, 0.6, y, 7.6, 0.75, fill="F4F0FB")
-        circle_num(sl, 1.025, y + 0.375, i + 1, 0.45, "F2C46D" if i == 4 else "6F55A8", 16)
-        add_text(sl, 1.5, y, 6.5, 0.75, "%s – %s" % (nm, mssv), 20, True, C["chu_dam"], anchor=MSO_ANCHOR.MIDDLE)
-    add_text(sl, 8.6, 1.75, 4.2, 0.4, "Phân công phần trình bày", 18, True, C["tim_chu"])
-    add_text(sl, 8.6, 2.2, 4.2, 4.4, ROLES, 18, bullet=False, space_after=8)
+        y = 1.85 + i * 0.98
+        add_box(sl, x0, y, bw, 0.8, fill="F4F0FB")
+        circle_num(sl, x0 + 0.5, y + 0.4, i + 1, 0.5, "F2C46D" if i == 4 else "6F55A8", 18)
+        add_text(sl, x0 + 1.05, y, bw - 1.2, 0.8, "%s – %s" % (nm, mssv), 22, True, C["chu_dam"], anchor=MSO_ANCHOR.MIDDLE)
     add_source_and_notes(deck, sl, s, c)
     return sl
 
@@ -559,6 +587,8 @@ def bullets_block(sl, x, y, w, h, items, pt=18, color=None, bold_nums=False):
             r.text = piece
             set_run(r, pt, bool(bold_nums and k_ % 2 == 1), color if color is not None else C["chu"])
     used = sum(text_h(it, w - 0.4, pt) + 8 / 72 for it in items)
+    if used > h + 0.05:
+        OVERFLOWS.append("danh sách gạch đầu dòng cần %.2f in > %.2f in: %s" % (used, h, items[0][:50]))
     return used
 
 
@@ -672,15 +702,32 @@ def r_table(deck, s, c, t, img_tok=None):
     return out
 
 
+def min_table_width(head, rows, pt=14):
+    """Smallest width (in) at which no word of the table is split."""
+    return sum(column_min_widths(head, rows, pt))
+
+
 def r_tables2(deck, s, c, tabs):
     has_kl = bool(c.get("ket_luan_final"))
     sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
     drop_ph(n, "noi_dung")
-    w = (12.133 - 0.3) / 2 if len(tabs) == 2 else 12.133
+    total = 12.133 - 0.3
+    if len(tabs) == 2:
+        need = [min_table_width(t["head"], t["rows"]) for t in tabs]
+        if sum(need) <= total:
+            spare = (total - sum(need)) / 2
+            ws = [need[0] + spare, need[1] + spare]
+        else:
+            ws = [total * need[0] / sum(need), total * need[1] / sum(need)]
+            OVERFLOWS.append("%s: hai bảng cần %.2f in > %.2f in" % (s["id"], sum(need), total))
+    else:
+        ws = [12.133]
+    x = 0.6
     for j, t in enumerate(tabs):
-        x = 0.6 + j * (w + 0.3)
+        w = ws[j]
         add_text(sl, x, 1.62, w, 0.34, t.get("title", ""), 14, True, C["tim_chu"], name="Tên bảng")
         draw_table(sl, x, 1.98, w, t["head"], t["rows"], 14, hl_first_col=True, sid=s["id"])
+        x += w + 0.3
     add_source_and_notes(deck, sl, s, c)
     return [sl]
 
@@ -719,10 +766,10 @@ def r_steps_boxes(deck, s, c, steps, toks=None):
         circle_num(sl, x + 0.4, y0 + 0.3, i + 1, 0.46, "F2C46D" if i == k - 1 else "6F55A8", 16)
         t_ = R(st["t"], s["id"])
         if re.fullmatch(r"\d+", t_.strip()):
-            add_text(sl, x + 0.1, y0 + 0.65, w - 0.2, bh - 0.7, R(short(st["d"], 90), s["id"]), 18, False)
+            add_text(sl, x + 0.1, y0 + 0.65, w - 0.2, bh - 0.7, fit(R(st["d"], s["id"]), w - 0.3, 18, bh - 0.72, s["id"], "bước %d" % (i + 1)), 18, False)
         else:
             add_text(sl, x + 0.75, y0 + 0.1, w - 0.85, 0.5, t_, 18, True, C["chu_dam"], anchor=MSO_ANCHOR.MIDDLE)
-            add_text(sl, x + 0.1, y0 + 0.8, w - 0.2, bh - 0.85, R(short(st["d"], 70), s["id"]), 18, False)
+            add_text(sl, x + 0.1, y0 + 0.8, w - 0.2, bh - 0.85, fit(R(st["d"], s["id"]), w - 0.3, 18, bh - 0.87, s["id"], "bước %d" % (i + 1)), 18, False)
         if i < k - 1:
             arrow(sl, x + w + 0.04, y0 + bh / 2, x + w + gap - 0.04, y0 + bh / 2)
     add_source_and_notes(deck, sl, s, c)
@@ -762,13 +809,15 @@ def fig_caption(s, c):
     return "Hình %d.%d. %s" % (s["phan"], k, t[:95])
 
 
-def short(t, n):
+
+
+def fit(t, inner_w, pt, max_h, sid, where=""):
+    """Never cut text. Returns t unchanged and records an overflow when it does not fit (rewrite the content or split the slide)."""
     t = re.sub(r"\s+", " ", t).strip()
-    if len(t) <= n:
-        return t
-    cut = t[:n]
-    m = max(cut.rfind("; "), cut.rfind(". "), cut.rfind(", "), cut.rfind(" "))
-    return cut[:m if m > n * 0.5 else n].rstrip(" ,;.") + "…"
+    h = text_h(t, inner_w, pt)
+    if h > max_h + 0.02:
+        OVERFLOWS.append("%s %s: cần %.2f in > %.2f in: %s" % (sid, where, h, max_h, t[:70]))
+    return t
 
 
 def r_story(deck, s, c, circles, find, toks):
@@ -782,13 +831,18 @@ def r_story(deck, s, c, circles, find, toks):
         circle_num(sl, x0 + w0 * ci["x"] / 100, y0 + h0 * ci["y"] / 100, n_, 0.42, "D64545" if False else "6F55A8", 14)
     add_text(sl, 0.6, 1.65 + ih + 0.03, 7.0, 0.3, fig_caption(s, c), 11, color=GREY, italic=True, name="Chú thích hình")
     yy = 1.65
-    rowh = (4.35 if has_kl else 4.9) / max(1, len(find))
+    avail = 4.35 if has_kl else 4.9
+    texts = [fit(R(f["y"], s["id"]), 4.3, 18, 99, s["id"]) for f in find]
+    need = [max(0.62, text_h(x_, 4.3, 18) + 0.1) for x_ in texts]
+    if sum(need) > avail + 0.02:
+        OVERFLOWS.append("%s: cột phải cần %.2f in > %.2f in" % (s["id"], sum(need), avail))
+    extra = max(0.0, avail - sum(need)) / max(1, len(find))
     for i, f in enumerate(find):
+        rowh = need[i] + extra
         circle_num(sl, 7.95, yy + 0.3, {"①": 1, "②": 2, "③": 3, "④": 4}.get(f["n"], i + 1), 0.4, "6F55A8", 14)
-        txt = R(short(f["y"], 78), s["id"])
-        add_rich(sl, 8.25, yy, 4.5, rowh, [[(txt, False)]], 18, space_after=0)
+        add_rich(sl, 8.25, yy, 4.5, rowh, [[(texts[i], False)]], 18, space_after=0)
         yy += rowh
-    c["notes"] = (c.get("notes", "") + " Câu trả lời đầy đủ theo vòng số: " + " | ".join("%s %s" % (f["n"], f["y"]) for f in find)).strip()
+    c["notes"] = (c.get("notes", "") + " Câu trả lời đầy đủ theo vòng số: " + " | ".join("%s %s" % (f["n"], f.get("y_full", f["y"])) for f in find)).strip()
     add_source_and_notes(deck, sl, s, c)
     return [sl]
 
@@ -798,26 +852,35 @@ def r_findings(deck, s, c, find, decision):
     sl, n = frame(deck, s, c, "NOI_DUNG_KL" if has_kl else "NOI_DUNG", has_kl)
     drop_ph(n, "noi_dung")
     add_text(sl, 0.6, 1.6, 7.3, 0.35, "Kết luận từ dashboard", 18, True, C["tim_chu"])
-    k = max(1, len(find))
-    rh = (4.4 / k)
+    avail = 4.2 if has_kl else 4.7
+    lab = [R(f["nhan"], s["id"]) + ": " for f in find]
+    sos = [fit(R(f["so"], s["id"]), 6.9, 18, 99, s["id"]) for f in find]
+    need = [max(0.62, text_h(lab[i] + sos[i], 6.9, 18) + 0.1) for i in range(len(find))]
+    if sum(need) > avail + 0.02:
+        OVERFLOWS.append("%s: cột trái cần %.2f in > %.2f in" % (s["id"], sum(need), avail))
+    extra = max(0.0, avail - sum(need)) / max(1, len(find))
+    y = 2.0
     for i, f in enumerate(find):
-        y = 2.0 + i * rh
-        parts = [[(R(f["nhan"], s["id"]) + ": ", True), (R(short(f["so"], 95), s["id"]), False)]]
+        rh = need[i] + extra
+        parts = [[(lab[i], True), (sos[i], False)]]
         add_box(sl, 0.6, y, 0.07, rh - 0.12, fill="F2C46D", shape=MSO_SHAPE.RECTANGLE)
         add_rich(sl, 0.8, y, 7.1, rh - 0.1, parts, 18, space_after=0)
+        y += rh
     add_box(sl, 8.2, 1.65, 4.53, 4.35 if has_kl else 4.9, fill="6B57A6")
     add_text(sl, 8.4, 1.75, 4.1, 0.4, "Quyết định", 20, True, "F2C46D")
     dec = decision[:3] if decision else []
     yy = 2.25
     for i, d in enumerate(dec):
         d = re.sub(r"^\d+\.\s*", "", d)
-        t = R(short(d, 120), s["id"])
-        h = text_h(t, 3.9, 18) + 0.15
+        t = fit(R(d, s["id"]), 3.5, 18, 99, s["id"], "quyết định")
+        h = text_h(t, 3.5, 18) + 0.15
         circle_num(sl, 8.6, yy + 0.22, i + 1, 0.36, "F2C46D", 14)
         sl.shapes[-1].text_frame.paragraphs[0].runs[0].font.color.rgb = rgb("3A2C5E")
         add_text(sl, 8.9, yy, 3.7, h, t, 18, False, "FFFFFF")
         yy += h + 0.1
-    c["notes"] = (c.get("notes", "") + " Kết luận đầy đủ: " + " | ".join("%s: %s" % (f["nhan"], f["so"]) for f in find) + " Quyết định: " + " | ".join(decision)).strip()
+    if yy > (6.1 if has_kl else 6.6):
+        OVERFLOWS.append("%s: khung Quyết định cần đến %.2f in" % (s["id"], yy))
+    c["notes"] = (c.get("notes", "") + " Kết luận đầy đủ: " + " | ".join("%s: %s" % (f["nhan"], f.get("so_full", f["so"])) for f in find) + " Quyết định: " + " | ".join(c.get("decision_full") or decision)).strip()
     add_source_and_notes(deck, sl, s, c)
     return [sl]
 
@@ -882,7 +945,7 @@ def r_khuon_trang(deck, s, c, table):
         b = add_box(sl, X + px * W, Y + py * H, pw * W, ph_ * H, fill=f, line="FFFFFF", shape=MSO_SHAPE.RECTANGLE)
         if t:
             box_text(b, t, 14, True, fg)
-    bl = [" · ".join(r[:3]) if len(r) > 2 else " · ".join(r) for r in table["rows"]] if table else []
+    bl = [(r[0] + ": " + r[2]) if len(r) > 2 else " · ".join(r) for r in table["rows"]] if table else []
     bullets_block(sl, 7.3, 1.7, 5.4, 4.3, [R(x, s["id"]) for x in bl[:5]], 18)
     add_source_and_notes(deck, sl, s, c)
     return [sl]
@@ -900,8 +963,8 @@ def r_map4(deck, s, c, t):
         add_box(sl, x, y, 0.1, 2.15, fill=cols[i], shape=MSO_SHAPE.RECTANGLE)
         name = re.sub(r"\s*\(.*?\)", "", r[0]) + " · " + r[1]
         add_text(sl, x + 0.2, y + 0.05, 5.7, 0.4, name, 18, True, C["chu_dam"])
-        add_text(sl, x + 0.2, y + 0.5, 5.7, 0.7, short(r[2], 80), 18, False, GREY, italic=True)
-        add_text(sl, x + 0.2, y + 1.2, 5.7, 0.9, short(r[3], 86), 18, False)
+        add_text(sl, x + 0.2, y + 0.5, 5.7, 0.7, fit(r[2], 5.5, 18, 0.62, s["id"], "map4 mô tả"), 18, False, GREY, italic=True)
+        add_text(sl, x + 0.2, y + 1.2, 5.7, 0.9, fit(r[3], 5.5, 18, 0.92, s["id"], "map4 chi tiết"), 18, False)
     add_source_and_notes(deck, sl, s, c)
     return [sl]
 
@@ -984,7 +1047,11 @@ def render(deck, s, c):
                 break
             acc = cand
         if not acc:
-            acc = short(R(kl, sid), 72)
+            words = R(kl, sid).split(" ")
+            while words and text_lines(" ".join(words), 11.2, 18, True) > 1:
+                words.pop()
+            acc = " ".join(words).rstrip(" ,;")
+            OVERFLOWS.append("%s: câu kết luận phải rút (%s)" % (sid, acc[:50]))
         c["notes"] = (c.get("notes", "") + " Câu kết luận đầy đủ: " + R(full, sid)).strip()
         kl = acc.rstrip(";")
     c["ket_luan_final"] = kl
@@ -1064,7 +1131,7 @@ def main():
     for sl, meta in deck.items:
         if meta["s"]["bo_cuc"] in ("bia", "cam_on", "chuyen_phan"):
             continue
-        if text_lines(meta["title"], 11.5, 28, True) >= 2:
+        if fnt(28, True).getlength(meta["title"]) / 720 > TITLE_W + 0.3:
             for sh in list(sl.shapes):
                 if sh.is_placeholder:
                     continue
@@ -1091,11 +1158,19 @@ def main():
         if s["bo_cuc"] in ("bia", "cam_on"):
             continue
         tb = add_text(sl, 11.75, 7.02, 1.1, 0.3, "%d / %d" % (i, total), 10, True, "FFFFFF", PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, name="Số trang")
-    deck.prs.save(str(OUT))
+    global OUT
+    try:
+        deck.prs.save(str(OUT))
+    except PermissionError:
+        OUT = SP / "Olist_Nhom19_P13c.pptx"   # the main file is open in PowerPoint: write next to it; rename after closing PowerPoint
+        deck.prs.save(str(OUT))
+        print("CHÚ Ý: %s đang mở trong PowerPoint, đã ghi ra %s" % ("Olist_Nhom19.pptx", OUT.name))
     rep = dict(total=total, unresolved=UNRESOLVED, images=IMG_REPORT,
                slides=[dict(n=i, id=m["s"]["id"], title=m["title"], phan=m["s"]["phan"], nguoi=m["s"]["nguoi"], cach=m["s"]["cach"], giay=(4 if m["cont"] else m["s"]["giay"]),
                             phu_luc=m["s"]["phu_luc"], cont=m["cont"], trang_thai=m["s"]["trang_thai"], bo_cuc=m["s"]["bo_cuc"]) for i, (sl, m) in enumerate(deck.items, 1)])
     (SP / "_gen_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    for o in OVERFLOWS:
+        print("TRÀN:", o)
     mb = OUT.stat().st_size / 1e6
     print("ghi %s: %d slide (%d chính + %d phụ lục), %.1f MB; chưa thay mã: %d; ảnh chờ: %d" % (
         OUT.name, total, sum(1 for _, m in deck.items if not m["s"]["phu_luc"]), sum(1 for _, m in deck.items if m["s"]["phu_luc"]), mb, len(UNRESOLVED),
