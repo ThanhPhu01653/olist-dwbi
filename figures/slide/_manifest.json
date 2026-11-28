@@ -335,6 +335,18 @@
   "script": "scripts/eda/distributions.py",
   "w_in": 5.793
  },
+ "3-3-1_pareto_bang_khach.png": {
+  "dpi": 300,
+  "h_in": 2.437,
+  "kind": "left60",
+  "min_pt": 9.3,
+  "px": [
+   1142,
+   731
+  ],
+  "script": "scripts/p13b_pareto_bang.py",
+  "w_in": 3.807
+ },
  "3-3-1_pareto_category.png": {
   "dpi": 300,
   "h_in": 2.333,

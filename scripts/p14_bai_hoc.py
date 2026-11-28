@@ -119,10 +119,10 @@ add("C1", G_C, True, "Measure trùng tên: chép trang sang vẫn chạy bản c
     "Người 3, Nhi (người ghép file tổng)")
 add("C2", G_C, True, "Slicer không tới measure: dim_product chỉ nối một fact",
     "dim_product chỉ nối fact_order_item, nên slicer ngành và cỡ hàng không lọc measure tính trên fact_order_fulfillment và fact_review. Khi chỉ sửa mẫu số của % negative, tử số vẫn là toàn bộ.",
-    "7 measure phải sửa (On-time rate, Late rate, Avg lead days, Avg promised days, Reviews, Avg review, % negative). Thẻ % negative từng ra 1398,9% [__] (cần Nhi xác nhận số).",
+    "7 measure phải sửa (On-time rate, Late rate, Avg lead days, Avg promised days, Reviews, Avg review, % negative). Thẻ % negative từng ra 1398,9% (ảnh chụp màn hình của Nhi, 27/11, khi chỉ lọc mẫu số bằng TREATAS).",
     "Thêm nhánh ISCROSSFILTERED và TREATAS qua order_id, lọc cả tử lẫn mẫu; khi không có bộ lọc đó, kết quả bằng bản gốc.",
     "Lập bảng \"dim nào lọc được fact nào\" từ powerbi/model.md trước khi viết measure; thử từng measure với từng slicer.",
-    "PBIP file tổng (_Measures.tmdl); powerbi/measures.md mục 9.3. Số 1398,9% lấy từ mô tả của Nhi, chưa có file lưu lại.",
+    "PBIP file tổng (_Measures.tmdl); powerbi/measures.md mục 9.3. Số 1398,9%: ảnh chụp màn hình Nhi 27/11.",
     "Người 3, Người 2")
 add("C3", G_C, False, "Bảng mart rời không nhận slicer: thẻ tooltip ra 3,08 thay vì 4,09",
     "v_review_vs_delay, v_seller_scorecard, v_seller_by_channel không nối với dim nào: không nhận slicer, không drill-through được. Thẻ tooltip lấy trung bình đơn giản của 5 nhóm.",
@@ -155,11 +155,11 @@ SMALL = [
      "Sau khi chép, mở lại Page information và Format của từng visual theo danh sách kiểm.",
      "powerbi/SUA-DB3-FILE-TONG.md mục 3; số trang drill-through đếm từ PBIP file tổng.", "Người 3, Người 4"),
     ("S2", "Display units: thẻ GMV của một seller luôn hiện 0",
-     "Thẻ đặt đơn vị hiển thị là triệu cho một seller có GMV nhỏ.",
-     "GMV seller 7d13fca1… là 113.629 BRL; chia triệu ra 0,1, hiển thị 0 [__] (cần Nhi hoặc Người 4 xác nhận; PBIP file tổng hiện không còn thấy lỗi này).",
-     "Đổi đơn vị sang nghìn hoặc để tự động.",
+     "Display units đặt quá lớn so với giá trị: Millions cho số vài trăm nghìn.",
+     "GMV seller 7d13fca1… là 113.629 BRL; chia triệu ra 0,1, hiển thị 0. Nhi đã sửa: file tổng hiện hiển thị đúng (Display units = Thousands).",
+     "Đổi Display units sang Thousands (đã sửa trong file tổng).",
      "Chọn đơn vị hiển thị theo cỡ nhỏ nhất của dữ liệu trên thẻ.",
-     "Mô tả của Nhi trong yêu cầu P14; truy vấn mart_acquisition.v_seller_scorecard (113.628,97 BRL).", "Người 4"),
+     "Nhi (27/11); truy vấn mart_acquisition.v_seller_scorecard (113.628,97 BRL).", "Người 4"),
     ("S3", "Tenant trường tắt Publish to web; Key Influencers không hiện khi publish",
      "Tài khoản trường tắt mục Publish to web; visual Key Influencers không hiển thị ở bản công khai.",
      "1 visual (Key Influencers) phải thay bằng biểu đồ thanh ở bản publish; link và QR: [__] (Phú).",
@@ -300,8 +300,6 @@ def build_nhap_md():
         s.extend(lesson_md(dict(id=id, title=title, star=False, problem=p, number=n, fix=f, nxt=nx, source=src, people=people)))
     s.append("## Việc cần người xác nhận")
     s.append("")
-    s.append("- C2: số 1398,9% của thẻ % negative (Nhi): chưa có file lưu lại.")
-    s.append("- S2: Display units của thẻ GMV seller (Nhi hoặc Người 4): PBIP file tổng hiện không còn thấy lỗi.")
     s.append("- S3: link Publish to web và ảnh QR (Phú).")
     s.append("- C3: thẻ tooltip 3,08 vẫn chưa sửa trong file tổng (Người 2).")
     s.append("- Nhóm làm việc nhóm: chưa có bài từ Người 1, Người 2, Phú; Người 3 đã gửi bài về kho và ETL (đã đưa vào B2, B4, B5, B6, C1, C2).")
@@ -452,8 +450,7 @@ def build_docx(path):
     for (id, title, p, n, f, nx, src, people) in SMALL:
         lesson(dict(id=id, title=title, star=False, problem=p, number=n, fix=f, nxt=nx, source=src, people=people))
     d.add_heading("Việc cần người xác nhận", 1)
-    for line in ["C2: số 1398,9% của thẻ % negative (Nhi).", "S2: Display units của thẻ GMV seller (Nhi hoặc Người 4).",
-                 "S3: link Publish to web và ảnh QR (Phú).", "C3: thẻ tooltip 3,08 chưa sửa trong file tổng (Người 2).",
+    for line in ["S3: link Publish to web và ảnh QR (Phú).", "C3: thẻ tooltip 3,08 chưa sửa trong file tổng (Người 2).",
                  "Làm việc nhóm: chưa có bài từ Người 1, Người 2, Phú."]:
         d.add_paragraph(line, style="List Bullet")
     d.add_heading("Bài thêm (tối đa 2)", 1)

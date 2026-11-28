@@ -131,6 +131,19 @@ NUM = [
     ("LAKE_RECON", "16/16", "bảng Gold khớp kho", "lakehouse", "handoff/2026-11-19-P10-reconcile.md"),
     ("LESSON_WIN_CUT", "0,33%", "lệch cửa sổ so với toàn bộ", "GMV", "13.449.529,68 so với 13.494.400,74"),
 ]
+
+NUM.extend([
+    ("BF_ORDERS", "1.176", "đơn", "24/11/2017", "docx Người 2 mục 2.4.2 và 3.1.7"),
+    ("BF_MULT", "6,6", "lần so với trung bình 23 ngày đầu tháng 11/2017 (178 đơn/ngày)", "11/2017", "docx Người 2 mục 3.1.7"),
+    ("V_LATE_REV", "0,403", "Cramér's V cờ giao trễ – nhóm review", "toàn bộ", "docx Người 2 mục 3.1.6; handoff/2026-11-14-P8-eda.md"),
+    ("ETA_LEAD", "0,604", "η lead time – cờ giao trễ", "toàn bộ", "docx Người 2 mục 3.1.6"),
+    ("RHO_DIST_FREIGHT", "0,632", "Spearman khoảng cách – phí vận chuyển", "toàn bộ", "handoff/geo-distance.md"),
+    ("RHO_DIST_LEAD", "0,539", "Spearman khoảng cách – lead time", "toàn bộ", "handoff/geo-distance.md"),
+    ("PARETO_SELLER", "540/3.053", "seller tạo 80% GMV", "toàn bộ", "docx Người 2 mục 3.1.2"),
+    ("PARETO_STATE", "7/27", "bang của khách tạo 80% GMV", "cửa sổ 01/2017–08/2018", "truy vấn olist_dw 28/11/2026 (scripts/p13b_pareto_bang.py)"),
+    ("SP_STATE_SHARE", "38,3%", "GMV của bang SP", "cửa sổ", "như trên"),
+    ("TOP3_STATE_SHARE", "63,4%", "GMV ba bang đầu (SP, RJ, MG)", "cửa sổ", "như trên"),
+])
 NUM_D = {c[0]: c for c in NUM}
 
 # levels demoted after the first draft (2.394 s) to land in 30-35 minutes
@@ -210,6 +223,12 @@ LECH = [
     ("Thẻ tooltip điểm trung bình", "ảnh Người 2: 3,08; đúng: 4,09", "trung bình đơn giản của 5 nhóm", "chốt 4,09; Người 2 sửa"),
     ("Số bảng, quan hệ, measure Power BI", "mô hình gốc 46 / 33 / 76; file tổng 47 / 35 / 99", "file tổng thêm DimState và 24 measure", "chốt số file tổng (MODEL_*)"),
     ("Chủ điểm 5 (Seller) của Người 1", "TV1 có 6 chủ điểm; thiếu ảnh 3-2-6 cho chủ điểm 5", "chỉ thiếu hình", "Người 1 gửi hình"),
+    ("Điểm đơn trễ và review tiêu cực (docx Người 2, mục 4)", "docx đọc từ ảnh DB2 cũ: Key Influencers 5,96×; điểm đơn trễ 2,27; review tiêu cực 14,6%; điểm theo mức trễ 4,3 / 3,8 / 3,3 / 2,2 / 1,8", "ảnh DB2 cũ, trước khi ghép file tổng", "chốt ×5,56 và 4,29 / 4,03 / 3,29 / 2,10 / 1,70; điểm đơn trễ theo EDA 1,70; Người 2 sửa docx"),
+    ("Black Friday: gấp bao nhiêu lần (docx Người 2)", "gấp 7,2 lần trung bình toàn kỳ (163 đơn/ngày) và gấp 6,6 lần trung bình 23 ngày đầu tháng 11 (178 đơn/ngày)", "hai cơ sở so sánh khác nhau", "slide chọn một cơ sở: 6,6 lần so với 23 ngày đầu tháng 11, ghi rõ trên slide (BF_MULT)"),
+    ("Excel ToolPak (docx Người 2, mục 3.1.5)", "docx: chưa có ảnh Excel thực chạy; thư mục ảnh có 3-1_toolpak_descriptive.png", "ảnh có thật", "đọc ảnh: 8 số (mean, median, std của price_total; mean, std của lead_days và review_score) khớp Python; slide ghi khớp"),
+    ("Phạm vi thống kê giá và lead time (docx Người 2)", "bảng 3.1.2: giá trung bình 120,65, lead time 12,56 (theo dòng hàng); bảng ToolPak: giá đơn 138,22, lead time 12,43 (mẫu 5.000 đơn)", "khác grain và phạm vi", "slide ghi rõ phạm vi từng số; không trộn"),
+    ("Bang MA giao trễ", "DB2.md mục 8: 17,4%; DB3 và so-lieu-chot: 17,5%", "khác phạm vi lọc (toàn bộ và cửa sổ)", "slide DB3 dùng 17,5% (MA_LATE); slide EDA không nêu số MA"),
+    ("462 và 463 (docx Người 2)", "docx: deal chưa có seller trong OLTP 462/842; kho: 463 deal chốt chưa có đơn đầu", "hai đại lượng khác nhau", "giữ 462 (seller chỉ có trong CRM); thêm câu phân biệt với 463 trên slide funnel"),
 ]
 
 # ----------------------------------------------------------------------------- slides
@@ -233,8 +252,8 @@ def B(phan, muc, text):
 
 
 B(0, "Mở đầu", """
-L|P|1|bia|Kho dữ liệu và BI cho 99.441 đơn hàng thương mại điện tử Olist|-|00-mo-dau.tex|thieu|Chủ đề lớn, viên Thực hiện và Giảng viên|Tên nhóm, lớp, giảng viên: [__] Phú
-L|P|1|the_thanh_vien|Thành viên và phân công|-|huong-dan/phan-viec/README.md|thieu|Bốn thành viên và Phú, phần phụ trách|Họ tên và MSSV: [__] từng người
+L|P|1|bia|Kho dữ liệu và BI cho 99.441 đơn hàng thương mại điện tử Olist|-|00-mo-dau.tex; template giao_dien_mau slide 1|du|Chủ đề lớn, viên Nhóm 19 và Giảng viên (lấy từ template)|
+L|P|1|the_thanh_vien|Thành viên và phân công|-|template giao_dien_mau slide 2; huong-dan/phan-viec/README.md|du|Năm thành viên (họ tên, MSSV từ template) và phần phụ trách theo vai|
 L|P|1|muc_luc_the|Bài trình bày đi qua năm phần, từ khảo sát đến tổng kết|-|00-mo-dau.tex|du|Mục lục 5 thẻ đánh số|
 V|P|1|muc_tieu|Mục tiêu: kho chạy được, bốn dashboard, một chủ đề mở rộng|-|00-mo-dau.tex; attach/muctieu.jpg|du|Hộp mục tiêu tổng quát và 5 thẻ|
 V|P|1|the_so|Từ {SRC_ROWS} dòng nguồn đến {FACT_N} fact, {MART_VIEWS} view mart và 4 dashboard|-|00-mo-dau.tex|du|Bốn thẻ số lớn|Kho dùng số toàn bộ dữ liệu
@@ -468,8 +487,8 @@ def guess_layout(t):
 
 
 FILES4 = [
-    ("01-tong-quan-dashboard.md", "N4", "4.1"), ("02-DB1.md", "N1", "4.1.1"), ("03-DB2.md", "N2", "4.1.2"),
-    ("04-DB3.md", "N3", "4.1.3"), ("05-DB4.md", "N4", "4.1.4"), ("06-olap-di-sau.md", "N4", "4.1.6"),
+    ("01-tong-quan-dashboard.md", "N4", "4.1"), ("02-DB1.md", "N4", "4.1.1"), ("03-DB2.md", "N4", "4.1.2"),
+    ("04-DB3.md", "N4", "4.1.3"), ("05-DB4.md", "N4", "4.1.4"), ("06-olap-di-sau.md", "N4", "4.1.6"),
     ("07-dax-canh-bao-measure.md", "N4", "4.1.5"), ("08-publish-checklist.md", "N4", "4.1.7"),
 ]
 MUC3 = {"01": "4.1 Tổng quan và nguyên tắc", "02": "4.1.1 DB1 Tổng quan và doanh thu", "03": "4.1.2 DB2 Giao hàng và trải nghiệm khách",
@@ -706,7 +725,7 @@ def build_ghep(slides, app, miss):
         ("`attach/Nguoi 3/.../DAN-Y-SLIDE-NGUOI-3.md` (S30–S35) và `GUI-NGUOI-4.md`", "DB3: tình huống, trang chính, drill-through, kỹ thuật, phát hiện, quyết định", by(lambda s: "04-DB3.md" in s["nguon"]),
          "Số DB3 đã đối chiếu kho ở P13a; gộp S33 (kỹ thuật theo barem) vào checklist"),
         ("`slides-pptx/nop/Nguoi-4/01…09`", "tổng quan dashboard, DB1–DB4, OLAP, đi sâu, DAX, publish, checklist, lời nói", by(lambda s: s["nguon"].startswith("slides-pptx/nop/Nguoi-4")),
-         "DB1–DB3 gán cho Người 1–3 theo bảng phân công P13; `09-ghi-chu-nguoi-noi.md` đang để Người 4 nói cả DB1–DB3 (cần Phú chốt)"),
+         "P13b: Nhi chốt người nói toàn bộ phần dashboard (DB1–DB4) là Người 4, khớp `09-ghi-chu-nguoi-noi.md`"),
         ("`slides-pptx/nop/bai-hoc/`", "5 slide: 3 bài học, kết quả, kiến thức", by(lambda s: s["nguon"].startswith("slides-pptx/nop/bai-hoc")), "Dòng 3 của bài học 3/3 chờ nhóm"),
         ("`slides/sections/00-mo-dau.tex`, `04-mo-rong.tex`, `05-tong-ket.tex` (Phú)", "mở đầu, lakehouse, API và D8, tổng kết",
          by(lambda s: s["nguoi"] == "P" and s["phan"] in (0, 4, 5)), "Thêm slide lý thuyết lakehouse và API (chưa có trong Beamer)"),
@@ -784,11 +803,26 @@ def build_ghep(slides, app, miss):
     return "\n".join(L_)
 
 
+def apply_p13b(slides):
+    """P13b: statuses after merging Nguoi 2 text and writing the self-made slides."""
+    done = {"s2-10", "s2-48", "s2-49", "s2-50", "s2-61", "s4-02", "s4-03", "s4-04", "s4-15", "s1-30", "s5-01"}
+    for s in slides:
+        if s["trang_thai"] == "cho_nguoi_2":
+            s["trang_thai"] = "cho_anh" if "anh-dashboard" in s["hinh"] else "du"
+        if s["id"] in done:
+            s["trang_thai"] = "du"
+        if s["id"] == "s2-10":
+            s["ket_luan"] = ""
+        if s["id"] == "s2-61":
+            s["tieu_de"] = "Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây"
+
+
 def main():
     slides = build_slides()
     app = build_appendix()
     ch = apply_adjust(slides)
     apply_kl(slides)
+    apply_p13b(slides)
     print("da ha muc:", ch)
     miss = resolve_images(slides)
     bad = check_codes(slides)
