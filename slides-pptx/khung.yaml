@@ -6,32 +6,32 @@ slides:
   muc_nho: Mở đầu
   tieu_de: Kho dữ liệu và BI cho 99.441 đơn hàng thương mại điện tử Olist
   bo_cuc: bia
-  y: Chủ đề lớn, viên Thực hiện và Giảng viên
+  y: Chủ đề lớn, viên Nhóm 19 và Giảng viên (lấy từ template)
   hinh: '-'
-  ket_luan: 'Tên nhóm, lớp, giảng viên: [__] Phú'
+  ket_luan: ''
   ghi_chu: ''
   nguoi: Phú
   cach: Lướt
   giay: 4
   muc_bc: '1'
-  nguon: 00-mo-dau.tex
-  trang_thai: thieu
+  nguon: 00-mo-dau.tex; template giao_dien_mau slide 1
+  trang_thai: du
   phu_luc: false
 - id: s0-02
   phan: 0
   muc_nho: Mở đầu
   tieu_de: Thành viên và phân công
   bo_cuc: the_thanh_vien
-  y: Bốn thành viên và Phú, phần phụ trách
+  y: Năm thành viên (họ tên, MSSV từ template) và phần phụ trách theo vai
   hinh: '-'
-  ket_luan: 'Họ tên và MSSV: [__] từng người'
+  ket_luan: ''
   ghi_chu: ''
   nguoi: Phú
   cach: Lướt
   giay: 4
   muc_bc: '1'
-  nguon: huong-dan/phan-viec/README.md
-  trang_thai: thieu
+  nguon: template giao_dien_mau slide 2; huong-dan/phan-viec/README.md
+  trang_thai: du
   phu_luc: false
 - id: s0-03
   phan: 0
@@ -559,7 +559,7 @@ slides:
   giay: 4
   muc_bc: '2.3'
   nguon: tự làm từ repo (powerbi/measures.md)
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s1-31
   phan: 1
@@ -639,7 +639,7 @@ slides:
   giay: 12
   muc_bc: '2.4'
   nguon: 01b-du-lieu-nguon-erd.tex; handoff P0
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-36
   phan: 1
@@ -687,7 +687,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: 01b; figures/
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-39
   phan: 1
@@ -815,7 +815,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: 01b; attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-47
   phan: 1
@@ -831,7 +831,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-48
   phan: 1
@@ -847,7 +847,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-49
   phan: 1
@@ -863,7 +863,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-50
   phan: 1
@@ -879,7 +879,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-51
   phan: 1
@@ -895,7 +895,7 @@ slides:
   giay: 4
   muc_bc: '2.4'
   nguon: 01b; attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-52
   phan: 1
@@ -911,7 +911,7 @@ slides:
   giay: 30
   muc_bc: '2.4'
   nguon: 01b; attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-53
   phan: 1
@@ -927,7 +927,7 @@ slides:
   giay: 30
   muc_bc: '2.5'
   nguon: 01b; figures/
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-54
   phan: 1
@@ -943,7 +943,7 @@ slides:
   giay: 4
   muc_bc: '2.5'
   nguon: 01b; attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-55
   phan: 1
@@ -959,7 +959,7 @@ slides:
   giay: 4
   muc_bc: '2.5'
   nguon: 01b; attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s1-56
   phan: 1
@@ -975,7 +975,7 @@ slides:
   giay: 4
   muc_bc: '2.5'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-01
   phan: 2
@@ -1007,7 +1007,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-03
   phan: 2
@@ -1023,7 +1023,7 @@ slides:
   giay: 12
   muc_bc: '3.1'
   nguon: handoff/data-quality.md
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-04
   phan: 2
@@ -1039,7 +1039,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex; handoff/data-quality.md
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-05
   phan: 2
@@ -1055,7 +1055,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: handoff/data-quality.md
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-06
   phan: 2
@@ -1071,7 +1071,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-07
   phan: 2
@@ -1087,7 +1087,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-08
   phan: 2
@@ -1103,7 +1103,7 @@ slides:
   giay: 30
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-09
   phan: 2
@@ -1119,7 +1119,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 99-du-phong.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-10
   phan: 2
@@ -1128,14 +1128,14 @@ slides:
   bo_cuc: bieu_do_nhan_xet
   y: Pareto thứ ba cho đủ yêu cầu từ ba trở lên
   hinh: '-'
-  ket_luan: 'Chưa có: [__] Người 2 hoặc tự làm từ kho'
+  ket_luan: ''
   ghi_chu: ''
   nguoi: Người 2
   cach: Lướt
   giay: 4
   muc_bc: '3.1'
   nguon: tự làm từ kho
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s2-11
   phan: 2
@@ -1151,7 +1151,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-12
   phan: 2
@@ -1167,7 +1167,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: attach/Nguoi 2
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-13
   phan: 2
@@ -1183,7 +1183,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-14
   phan: 2
@@ -1199,7 +1199,7 @@ slides:
   giay: 12
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex; handoff P12c
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-15
   phan: 2
@@ -1215,7 +1215,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex; handoff/geo-distance.md
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-16
   phan: 2
@@ -1231,7 +1231,7 @@ slides:
   giay: 12
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-17
   phan: 2
@@ -1247,7 +1247,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-18
   phan: 2
@@ -1263,7 +1263,7 @@ slides:
   giay: 12
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-19
   phan: 2
@@ -1279,7 +1279,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-20
   phan: 2
@@ -1295,7 +1295,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-21
   phan: 2
@@ -1311,7 +1311,7 @@ slides:
   giay: 4
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-22
   phan: 2
@@ -1327,7 +1327,7 @@ slides:
   giay: 30
   muc_bc: '3.1'
   nguon: 02a-kham-pha.tex
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s2-23
   phan: 2
@@ -1743,7 +1743,7 @@ slides:
   giay: 4
   muc_bc: '3.4'
   nguon: tự làm từ repo (docs/DW_DESIGN.md)
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s2-49
   phan: 2
@@ -1759,7 +1759,7 @@ slides:
   giay: 4
   muc_bc: '3.4'
   nguon: tự làm từ repo (sql/40_dw)
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s2-50
   phan: 2
@@ -1775,7 +1775,7 @@ slides:
   giay: 4
   muc_bc: '3.5'
   nguon: tự làm từ repo (docs/DW_DESIGN.md)
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s2-51
   phan: 2
@@ -1940,7 +1940,7 @@ slides:
 - id: s2-61
   phan: 2
   muc_nho: 3.5 Data model OLAP
-  tieu_de: 'Thời gian nạp dữ liệu: lô đầu và 11 đợt tăng dần'
+  tieu_de: 'Thời gian dựng lại theo bước: lô đầu 15,7 giây, tổng {REBUILD_SEC} giây'
   bo_cuc: bieu_do
   y: Biểu đồ cột thời gian nạp
   hinh: '-'
@@ -1951,7 +1951,7 @@ slides:
   giay: 4
   muc_bc: '3.5'
   nguon: handoff/2026-11-19-etl-loi-va-api.md
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s4-01
   phan: 4
@@ -1983,7 +1983,7 @@ slides:
   giay: 4
   muc_bc: '5.1'
   nguon: handoff/2026-11-19-P10-lakehouse.md
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s4-03
   phan: 4
@@ -1999,7 +1999,7 @@ slides:
   giay: 4
   muc_bc: '5.1'
   nguon: handoff/2026-11-19-P10-lakehouse.md
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s4-04
   phan: 4
@@ -2015,7 +2015,7 @@ slides:
   giay: 12
   muc_bc: '5.1'
   nguon: handoff P10
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s4-05
   phan: 4
@@ -2191,7 +2191,7 @@ slides:
   giay: 12
   muc_bc: '5.2'
   nguon: handoff/2026-11-18-P9-api.md
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s4-16
   phan: 4
@@ -2410,7 +2410,7 @@ slides:
   hinh: anh-dashboard/4_DB1_ca_trang.png
   ket_luan: GMV cửa sổ {GMV_WINDOW} BRL từ {ORDERS_WINDOW} đơn; AOV {AOV_WINDOW} BRL
   ghi_chu: ''
-  nguoi: Người 1
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.1
@@ -2426,7 +2426,7 @@ slides:
   hinh: anh-dashboard/4_DB1_ca_trang.png, anh-dashboard/4_DB1_du_bao.png
   ket_luan: GMV đỉnh {GMV_NOV17} BRL tháng 11/2017 ({MOM_NOV17}); đúng hạn tụt còn {ONTIME_NOV17}; dự báo giữ quanh 0,85 triệu BRL mỗi tháng
   ghi_chu: ''
-  nguoi: Người 1
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.1
@@ -2442,7 +2442,7 @@ slides:
   hinh: anh-dashboard/4_DB1_san_pham.png
   ket_luan: '{PARETO_CAT} danh mục tạo 80% GMV'
   ghi_chu: ''
-  nguoi: Người 1
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.1
@@ -2458,7 +2458,7 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 1
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.1
@@ -2474,7 +2474,7 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 1
+  nguoi: Người 4
   cach: Lướt
   giay: 4
   muc_bc: 4.1.1
@@ -2490,12 +2490,12 @@ slides:
   hinh: anh-dashboard/4_DB2_ca_trang.png
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 1); số: [PBI], [DB2 §9]'
-  trang_thai: cho_nguoi_2
+  trang_thai: cho_anh
   phu_luc: false
 - id: s3-13
   phan: 3
@@ -2506,12 +2506,12 @@ slides:
   hinh: anh-dashboard/4_DB2_ca_trang.png
   ket_luan: Hứa {PROMISED_WINDOW} ngày, giao {LEAD_DAYS_WINDOW} ngày; điểm review từ {REVIEW_EARLY} xuống {REVIEW_L7} khi trễ trên 7 ngày
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 2); số: [DB2 §9], [SQL] (chờ Người 2)'
-  trang_thai: cho_nguoi_2
+  trang_thai: cho_anh
   phu_luc: false
 - id: s3-14
   phan: 3
@@ -2522,12 +2522,12 @@ slides:
   hinh: anh-dashboard/4_DB2_key_influencers.png
   ket_luan: Giao trễ làm khả năng review tiêu cực tăng {KI_TOP1}
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 3); số: `gia-tri-doc-tay.md`, [DB2 §5] (chờ Người 2)'
-  trang_thai: cho_nguoi_2
+  trang_thai: cho_anh
   phu_luc: false
 - id: s3-15
   phan: 3
@@ -2538,12 +2538,12 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 4); số: [DB2 §8], [SQL] (chờ Người 2)'
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s3-16
   phan: 3
@@ -2554,12 +2554,12 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Lướt
   giay: 4
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 5); số: [MEAS]'
-  trang_thai: cho_nguoi_2
+  trang_thai: du
   phu_luc: false
 - id: s3-17
   phan: 3
@@ -2570,12 +2570,12 @@ slides:
   hinh: anh-dashboard/4_DB2_tooltips_muc_tre.png
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 2
+  nguoi: Người 4
   cach: Lướt
   giay: 4
   muc_bc: 4.1.2
   nguon: 'slides-pptx/nop/Nguoi-4/03-DB2.md (slide 6); số: [IMG2]'
-  trang_thai: cho_nguoi_2
+  trang_thai: cho_anh
   phu_luc: false
 - id: s3-18
   phan: 3
@@ -2586,7 +2586,7 @@ slides:
   hinh: anh-dashboard/4_DB3_ca_trang.png
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 3
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.3
@@ -2602,7 +2602,7 @@ slides:
   hinh: anh-dashboard/4_DB3_ca_trang.png
   ket_luan: Phí vận chuyển Norte {FR_NORTE}, Nordeste {FR_NORDESTE}, Sudeste {FR_SUDESTE} giá hàng
   ghi_chu: ''
-  nguoi: Người 3
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.3
@@ -2618,7 +2618,7 @@ slides:
   hinh: anh-dashboard/4_DB3_chi_tiet_bang.png, anh-dashboard/4_DB3_tooltip.png
   ket_luan: 'MA: phí {FR_MA}, giao {MA_LEAD} ngày, trễ {MA_LATE}'
   ghi_chu: ''
-  nguoi: Người 3
+  nguoi: Người 4
   cach: Nói kỹ
   giay: 30
   muc_bc: 4.1.3
@@ -2634,7 +2634,7 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 3
+  nguoi: Người 4
   cach: Vừa
   giay: 12
   muc_bc: 4.1.3
@@ -2650,7 +2650,7 @@ slides:
   hinh: '-'
   ket_luan: ''
   ghi_chu: ''
-  nguoi: Người 3
+  nguoi: Người 4
   cach: Lướt
   giay: 4
   muc_bc: 4.1.3
@@ -2959,7 +2959,7 @@ slides:
   giay: 30
   muc_bc: '6'
   nguon: attach/chamdiem.jpg; huong-dan-lam-slide.md mục 6
-  trang_thai: thieu
+  trang_thai: du
   phu_luc: false
 - id: s5-02
   phan: 5
