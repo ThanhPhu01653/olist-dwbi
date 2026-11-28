@@ -1,7 +1,7 @@
 # Kết quả kiểm tra pptx (scripts/kiem_tra_pptx.py)
 
-- Tổng: **267 slide** (199 chính + 68 phụ lục); thời lượng slide chính **1928 giây = 32.1 phút** (phụ lục không tính).
-- Lỗi: **0**; cảnh báo: **68**; khung chờ ảnh: **16** file; ảnh dưới 250 ppi: **63**; `{MÃ}` chưa thay: **0**.
+- Tổng: **264 slide** (199 chính + 65 phụ lục); thời lượng slide chính **1928 giây = 32.1 phút** (phụ lục không tính).
+- Lỗi: **0**; cảnh báo: **72**; khung chờ ảnh: **16** file; ảnh dưới 250 ppi: **65**; `{MÃ}` chưa thay: **0**.
 
 ## Thời lượng
 
@@ -55,13 +55,15 @@ Mức: Lướt 119, Vừa 49, Nói kỹ 24, Lướt (tiếp) 6, Demo 1
 
 (không)
 
-## Cảnh báo (68, hiện tối đa 60)
+## Cảnh báo (72, hiện tối đa 400)
 
+- slide 27 (s1-20): hình chưa đủ to: 7.5 × 3.9 in (cần rộng ≥ 85% hoặc cao ≥ 80% vùng nội dung)
 - slide 63 (s1-55): ảnh chỉ chiếm 31% vùng nội dung, còn 69% trống
+- slide 73 (s2-09): hình chưa đủ to: 8.1 × 3.5 in (cần rộng ≥ 85% hoặc cao ≥ 80% vùng nội dung)
 - slide 216 (pl-018): tên file trên slide chiếu: check_health.py
-- slide 227 (pl-029): tên file trên slide chiếu: reconcile.py
-- slide 238 (pl-041): ảnh chỉ chiếm 23% vùng nội dung, còn 77% trống
-- slide 264 (pl-098): ảnh chỉ chiếm 38% vùng nội dung, còn 62% trống
+- slide 228 (pl-029): tên file trên slide chiếu: reconcile.py
+- slide 237 (pl-041): ảnh chỉ chiếm 23% vùng nội dung, còn 77% trống
+- slide 262 (pl-098): ảnh chỉ chiếm 38% vùng nội dung, còn 62% trống
 - ảnh 3-2-3 BMC.jpg (s1-03): 168 ppi < 250 tại kích thước đặt 12.13 in; hiện 2040 × 678 px, cần xuất ít nhất 3639 × 1209 px (300 ppi)
 - ảnh 3-2-1 BPMN quy trình xử lý đơn.jpg (s1-08): 191 ppi < 250 tại kích thước đặt 10.74 in; hiện 2048 × 858 px, cần xuất ít nhất 3222 × 1350 px (300 ppi)
 - ảnh 3-2-2 BPMN quy trình thu hút seller.jpg (s1-10): 217 ppi < 250 tại kích thước đặt 9.42 in; hiện 2040 × 975 px, cần xuất ít nhất 2826 × 1351 px (300 ppi)
@@ -94,6 +96,8 @@ Mức: Lướt 119, Vừa 49, Nói kỹ 24, Lướt (tiếp) 6, Demo 1
 - ảnh 3-4-3_before_after_products.png (s2-35): 246 ppi < 250 tại kích thước đặt 8.13 in; hiện 1997 × 1068 px, cần xuất ít nhất 2439 × 1304 px (300 ppi)
 - ảnh 3-4_phan_cap.png (s2-46): 234 ppi < 250 tại kích thước đặt 11.04 in; hiện 2582 × 1052 px, cần xuất ít nhất 3312 × 1349 px (300 ppi)
 - ảnh 3-3-4_constellation_a.png (s2-52): 234 ppi < 250 tại kích thước đặt 11.04 in; hiện 2582 × 1052 px, cần xuất ít nhất 3312 × 1349 px (300 ppi)
+- ảnh 3-5_data_model_logic.png (s2-52a): 227 ppi < 250 tại kích thước đặt 11.05 in; hiện 2508 × 1021 px, cần xuất ít nhất 3315 × 1350 px (300 ppi)
+- ảnh 3-5_data_mart.png (s2-57): 243 ppi < 250 tại kích thước đặt 9.91 in; hiện 2406 × 1093 px, cần xuất ít nhất 2973 × 1351 px (300 ppi)
 - ảnh 3-5-1_benchmark.png (s2-60): 158 ppi < 250 tại kích thước đặt 11.08 in; hiện 1748 × 710 px, cần xuất ít nhất 3324 × 1350 px (300 ppi)
 - ảnh 5-1_kien_truc_lakehouse_sl.png (s4-05): 145 ppi < 250 tại kích thước đặt 11.96 in; hiện 1735 × 653 px, cần xuất ít nhất 3588 × 1350 px (300 ppi)
 - ảnh 5-1_reconcile_tc.png (s4-10): 122 ppi < 250 tại kích thước đặt 11.26 in; hiện 1376 × 550 px, cần xuất ít nhất 3378 × 1350 px (300 ppi)
@@ -102,10 +106,12 @@ Mức: Lướt 119, Vừa 49, Nói kỹ 24, Lướt (tiếp) 6, Demo 1
 - ảnh 5-2_danh_nghia_so_voi_thuc_sl.png (s4-20): 159 ppi < 250 tại kích thước đặt 11.13 in; hiện 1768 × 715 px, cần xuất ít nhất 3339 × 1350 px (300 ppi)
 - ảnh 3-4-3_before_after_geolocation.png (pl-004): 159 ppi < 250 tại kích thước đặt 12.13 in; hiện 1935 × 673 px, cần xuất ít nhất 3639 × 1266 px (300 ppi)
 - ảnh 3-3-1_delay_vs_review.png (pl-005): 223 ppi < 250 tại kích thước đặt 10.26 in; hiện 2285 × 1002 px, cần xuất ít nhất 3078 × 1350 px (300 ppi)
-- ảnh 3-5-1_benchmark.png (pl-006): 247 ppi < 250 tại kích thước đặt 12.13 in; hiện 3000 × 920 px, cần xuất ít nhất 3639 × 1116 px (300 ppi)
-- ảnh 5-1_minio_console_tc.png (pl-019): 198 ppi < 250 tại kích thước đặt 5.05 in; hiện 1000 × 455 px, cần xuất ít nhất 1515 × 689 px (300 ppi)
+- ảnh 3-5-1_benchmark.png (pl-006): 158 ppi < 250 tại kích thước đặt 11.08 in; hiện 1748 × 710 px, cần xuất ít nhất 3324 × 1350 px (300 ppi)
+- ảnh 3-4-1_pipeline.png (pl-014): 147 ppi < 250 tại kích thước đặt 12.13 in; hiện 1786 × 662 px, cần xuất ít nhất 3639 × 1349 px (300 ppi)
+- ảnh 5-1_minio_console_tc.png (pl-019): 133 ppi < 250 tại kích thước đặt 7.50 in; hiện 1000 × 455 px, cần xuất ít nhất 2250 × 1024 px (300 ppi)
 - ảnh 5-1_minio_iceberg_tc.png (pl-020): 107 ppi < 250 tại kích thước đặt 12.13 in; hiện 1300 × 377 px, cần xuất ít nhất 3639 × 1055 px (300 ppi)
-- ảnh 5-1_spark_ui_streaming_tc.png (pl-022): 200 ppi < 250 tại kích thước đặt 5.97 in; hiện 1192 × 648 px, cần xuất ít nhất 1791 × 974 px (300 ppi)
+- ảnh 5-1_spark_ui_streaming_tc.png (pl-022): 144 ppi < 250 tại kích thước đặt 8.28 in; hiện 1192 × 648 px, cần xuất ít nhất 2484 × 1350 px (300 ppi)
+- ảnh 5-1_spark_ui_jobs_tc.png (pl-022b): 204 ppi < 250 tại kích thước đặt 9.29 in; hiện 1900 × 920 px, cần xuất ít nhất 2787 × 1349 px (300 ppi)
 - ảnh 5-1_dbt_test_tc.png (pl-023): 111 ppi < 250 tại kích thước đặt 11.25 in; hiện 1250 × 500 px, cần xuất ít nhất 3375 × 1350 px (300 ppi)
 - ảnh 5-1_dbt_lineage.png (pl-024): 234 ppi < 250 tại kích thước đặt 8.73 in; hiện 2038 × 1051 px, cần xuất ít nhất 2619 × 1351 px (300 ppi)
 - ảnh 5-2_gmv_dau_nguoi_theo_bang_full_sl.png (pl-025): 194 ppi < 250 tại kích thước đặt 12.13 in; hiện 2356 × 789 px, cần xuất ít nhất 3639 × 1219 px (300 ppi)
@@ -114,6 +120,12 @@ Mức: Lướt 119, Vừa 49, Nói kỹ 24, Lướt (tiếp) 6, Demo 1
 - ảnh 5-2_mua_va_giao_tre_sl.png (pl-037): 195 ppi < 250 tại kích thước đặt 12.13 in; hiện 2360 × 788 px, cần xuất ít nhất 3639 × 1215 px (300 ppi)
 - ảnh 3-2-4_erd_oltp.png (pl-040): 224 ppi < 250 tại kích thước đặt 8.48 in; hiện 1904 × 1010 px, cần xuất ít nhất 2544 × 1349 px (300 ppi)
 - ảnh 3-2-1_bpmn_don_hang.png (pl-042): 167 ppi < 250 tại kích thước đặt 11.39 in; hiện 1904 × 752 px, cần xuất ít nhất 3417 × 1350 px (300 ppi)
-- ảnh 3-4-3_before_after_sellers.png (pl-067): 237 ppi < 250 tại kích thước đặt 5.76 in; hiện 1368 × 1068 px, cần xuất ít nhất 1728 × 1349 px (300 ppi)
-- ảnh 3-4-3_before_after_mql.png (pl-068): 245 ppi < 250 tại kích thước đặt 5.97 in; hiện 1461 × 1068 px, cần xuất ít nhất 1791 × 1309 px (300 ppi)
 - ảnh 3-3-4_erd_dw_fact_order_fulfillment.png (pl-078): 141 ppi < 250 tại kích thước đặt 12.13 in; hiện 1713 × 541 px, cần xuất ít nhất 3639 × 1149 px (300 ppi)
+- ảnh 3-3-4_erd_dw_fact_lead_funnel.png (pl-079): 141 ppi < 250 tại kích thước đặt 12.13 in; hiện 1713 × 649 px, cần xuất ít nhất 3639 × 1379 px (300 ppi)
+- ảnh 3-3-4_erd_dw_fact_seller_monthly.png (pl-080): 141 ppi < 250 tại kích thước đặt 12.13 in; hiện 1713 × 492 px, cần xuất ít nhất 3639 × 1045 px (300 ppi)
+- ảnh 3-3-4_erd_dw_fact_order_item.png (pl-102): 142 ppi < 250 tại kích thước đặt 12.13 in; hiện 1724 × 719 px, cần xuất ít nhất 3639 × 1518 px (300 ppi)
+- ảnh 3-3-4_erd_dw_fact_payment.png (pl-103): 141 ppi < 250 tại kích thước đặt 12.13 in; hiện 1713 × 502 px, cần xuất ít nhất 3639 × 1066 px (300 ppi)
+- ảnh 3-3-4_erd_dw_fact_review.png (pl-104): 141 ppi < 250 tại kích thước đặt 12.13 in; hiện 1713 × 492 px, cần xuất ít nhất 3639 × 1045 px (300 ppi)
+- ảnh 5-1_dbt_lineage_fact_tc.png (pl-093): 177 ppi < 250 tại kích thước đặt 7.33 in; hiện 1300 × 913 px, cần xuất ít nhất 2199 × 1544 px (300 ppi)
+- ảnh 5-1_latency_sl.png (pl-095): 208 ppi < 250 tại kích thước đặt 11.45 in; hiện 2386 × 938 px, cần xuất ít nhất 3435 × 1350 px (300 ppi)
+- ảnh 5-2_kien_truc_api_sl.png (pl-096): 165 ppi < 250 tại kích thước đặt 12.13 in; hiện 2006 × 459 px, cần xuất ít nhất 3639 × 833 px (300 ppi)

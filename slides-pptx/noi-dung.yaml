@@ -13,7 +13,7 @@ s0-03:
   ket_luan: ''
 s1-03:
   notes: 'Ô doanh thu là suy luận, dữ liệu không có doanh thu của Olist. Tiêu đề trước đây: Mô hình kinh doanh hai phía: seller được thu hút, người mua mua qua sàn'
-  ket_luan: Business Model Canvas 9 ô (bản nháp)
+  ket_luan: Business Model Canvas 9 ô
 s1-04:
   bullets:
   - Giá trị đề xuất → giao đúng hạn và đủ rẻ? → On-time rate, Freight ratio 16,6% → DB2, DB3
@@ -1433,7 +1433,7 @@ pl-005:
   - Trễ chỉ 6,8% đơn nhưng tạo 27,4% review tiêu cực; điểm 4,29 → 1,70; ngày dự kiến quá rộng
   notes: 'B05 - dự phòng cho câu hỏi: Vì sao đúng hạn 93,2% mà review đơn trễ vẫn tệ? (33). Xem huong-dan/04-cau-hoi-van-dap.md.'
 pl-006:
-  hinh: figures/3-5-1_benchmark.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-5-1_benchmark.png
   bullets:
   - Dữ liệu nhỏ; giá trị là truy vấn đơn giản, KPI nhất quán; tốc độ từ materialized view và index
   notes: 'B06 - dự phòng cho câu hỏi: Vì sao star schema chỉ nhanh hơn OLTP 1,0–1,6 lần mà vẫn đáng dùng? (30). Xem huong-dan/04-cau-hoi-van-dap.md. Tiêu đề trước đây: Vì sao star schema chỉ nhanh hơn OLTP
@@ -1533,7 +1533,7 @@ pl-013:
   ket_luan: Transaction · periodic snapshot · accumulating snapshot; SCD1 (ghi đè) và SCD2 (giữ lịch sử)
   notes: Dự án có đủ cả ba loại fact và dùng SCD2 cho khách, SCD1 cho seller.
 pl-014:
-  hinh: figures/3-4-1_pipeline.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4-1_pipeline.png
   bullets:
   - Extract → làm sạch ở ODS → nạp chiều và fact; full và incremental
   notes: 'Nguyên tắc của nhóm là không xóa âm thầm: dòng lỗi được gắn cờ hoặc ghi vào bảng loại kèm lý do. Tiêu đề trước đây: ETL biến dữ liệu nguồn bẩn thành dữ liệu đáng tin qua staging và ODS'
@@ -1614,7 +1614,7 @@ pl-019:
     - - Spark 3.5.6, Trino 477
       - chạy được truy vấn thử
   hinh: figures/5-1_minio_console_tc.png
-  layout: anh_tren_bang
+  layout: anh_canh_bang
   ket_luan: 7/7 dịch vụ khoẻ trong giới hạn 4 GB RAM của WSL
   notes: 'Bảng lấy từ python lakehouse/scripts/check_health.py. Ảnh Phú chụp: figures/5-1_minio_console.png (đã cắt: 5-1_minio_console_tc.png).'
 pl-020:
@@ -1646,7 +1646,7 @@ pl-021:
     khoảng 10 phút). Danh sách sự kiện sinh chỉ từ CSV, UPDATE không đưa đơn về trạng thái trước nên chạy lại an toàn. Tiêu đề trước đây: Phát lại 11 tháng: 443.935 sự kiện của lần chạy tính giờ, 468,5
     sự kiện/giây'
 pl-022:
-  hinh: figures/5-1_spark_ui_streaming_tc.png, figures/5-1_spark_ui_jobs_tc.png
+  hinh: figures/5-1_spark_ui_streaming_tc.png
   ket_luan: 41 lô đã xong; Input Rows 20.000 ở hai lô (cập nhật và hoàn nguyên)
   notes: Ảnh Phú chụp từ Spark UI http://127.0.0.1:4040 khi luồng chạy liên tục (figures/5-1_spark_ui_streaming.png và 5-1_spark_ui_jobs.png, đã cắt). Spark ghi cảnh báo lô bị chậm (78 giây trên trigger
     30 giây) khi dồn việc.
@@ -1710,8 +1710,12 @@ pl-029:
   - 'pytest chậm (–run-slow): chạy dbt test (71 phép) và reconcile.py (16 bảng)'
   - 'Lần chạy ngày 20/11/2026: 18 phép nhanh đạt trong 36 giây; hai phép chậm đạt trong 135 giây'
   - Phép so Silver với nguồn sẽ báo ngay loại lỗi ở Lỗi 1
+  - Tỷ giá có đủ 1.827 ngày; IPCA đủ 60 tháng, trùng chỉ số IBGE (chênh 0,000)
+  - Mã IBGE hợp lệ, cùng bang; không zip nào gán hai đô thị; 96,3% zip có mã (ngưỡng 95%)
+  - fact_state_year khớp GMV, số đơn 98.199 và dân số Brazil 2017 = 207.660.929
+  - Tổng số phép của pipeline tăng từ 136 lên 156
   notes: lakehouse/tests. Phép nhanh gồm Silver địa lý = ODS của kho. Lần chạy gộp đầu tiên báo một phép Gold hỏng vì biểu thức đọc kết quả dbt của chính bộ kiểm thử (đã sửa); chạy lại hai phép Gold riêng
-    đều đạt.
+    đều đạt. Test mới nằm trong sql/90_tests/050_api_tests.sql; khi chưa nạp API các phép này đạt trống. pytest chạy offline.
 pl-030:
   table:
     head:
@@ -1744,9 +1748,9 @@ pl-031:
   - Banco Central chỉ xin phần sau watermark; cửa sổ ngày ≤ 10 năm
   - Một nguồn lỗi không chặn nguồn khác; mọi lời gọi ghi vào etl_log.api_call
   - 'pytest: thử lại có backoff, lỗi 404 không thử lại, chạy lại không nhân đôi'
-  notes: Collector trong api_ingest/collect.py và http.py; có timeout, giữ khoảng cách giữa các lời gọi và dùng User-Agent chung (không dùng email cá nhân). Pytest chạy offline bằng session giả; kiểm thử
-    watermark.
-pl-032:
+  notes: 'Collector trong api_ingest/collect.py và http.py; có timeout, giữ khoảng cách giữa các lời gọi và dùng User-Agent chung (không dùng email cá nhân). Pytest chạy offline bằng session giả; kiểm thử
+    watermark. Số liệu lấy từ manifest.json của landing zone. Banco Central 2 lời gọi 1.336 bản ghi 0,05 MB; BrasilAPI 5 lời gọi 65 bản ghi 0,01 MB (gộp thành một dòng cho gọn); thời gian gọi tổng 60,0
+    giây. Tiêu đề trước đây: Landing zone giữ JSON nguyên văn: 69 lời gọi, 48.016 bản ghi, không lỗi'
   table:
     head:
     - Nguồn
@@ -1770,9 +1774,8 @@ pl-032:
       - '69'
       - '48.016'
       - 4,66
+  layout: bullets_bang
   ket_luan: Mỗi lời gọi có URL, thời điểm, HTTP, số bản ghi, byte và sha256 trong manifest
-  notes: 'Số liệu lấy từ manifest.json của landing zone. Banco Central 2 lời gọi 1.336 bản ghi 0,05 MB; BrasilAPI 5 lời gọi 65 bản ghi 0,01 MB (gộp thành một dòng cho gọn); thời gian gọi tổng 60,0 giây.
-    Tiêu đề trước đây: Landing zone giữ JSON nguyên văn: 69 lời gọi, 48.016 bản ghi, không lỗi'
 pl-033:
   table:
     head:
@@ -1819,13 +1822,6 @@ pl-037:
   ket_luan: Liên hệ thống kê; mưa đo ở thủ phủ bang, không ở nơi khách ở
   notes: 'Mưa ngày giao tại thủ phủ bang của khách. Nguồn tuỳ chọn Open-Meteo (CC BY 4.0; ghi nguồn Weather data by Open-Meteo.com). Tiêu đề trước đây: (Tuỳ chọn) Giao trễ tăng từ 5,45% lúc không mưa lên
     9,55% khi mưa từ 20 mm'
-pl-038:
-  bullets:
-  - Tỷ giá có đủ 1.827 ngày; IPCA đủ 60 tháng, trùng chỉ số IBGE (chênh 0,000)
-  - Mã IBGE hợp lệ, cùng bang; không zip nào gán hai đô thị; 96,3% zip có mã (ngưỡng 95%)
-  - fact_state_year khớp GMV, số đơn 98.199 và dân số Brazil 2017 = 207.660.929
-  - Tổng số phép của pipeline tăng từ 136 lên 156
-  notes: Test mới nằm trong sql/90_tests/050_api_tests.sql; khi chưa nạp API các phép này đạt trống. pytest chạy offline.
 pl-040:
   hinh: figures/3-2-4_erd_oltp.png
   ket_luan: Hai hệ thống chỉ gặp nhau ở _id
@@ -1844,13 +1840,103 @@ pl-058:
   ket_luan: 'Theo tháng: xu hướng 0,948, mùa vụ 0,800 nhưng chỉ có 20 điểm'
   notes: Phân rã STL số đơn theo tháng (chu kỳ 12 tháng); số lấy từ handoff/2026-11-14-P8-eda.md.
 pl-067:
-  hinh: figures/3-4-3_before_after_products.png, figures/3-4-3_before_after_sellers.png
   ket_luan: _lenght → _length; thành phố bỏ dấu, chữ thường
-  notes: 'Hai hình cùng một slide. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: sản phẩm và seller được chuẩn hóa tên cột và thành phố'
+  notes: 'Tiêu đề trước đây: Trước và sau ETL: sản phẩm và seller được chuẩn hóa tên cột và thành phố'
+  tables:
+  - title: Trước (staging)
+    head:
+    - product id
+    - product category name
+    - product name lenght
+    - product description lenght
+    - product weight g
+    rows:
+    - - 0082684b…
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '500.0'
+    - - 00ab8a8b…
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '2100.0'
+    - - 00d62b33…
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '400.0'
+  - title: Sau (ods)
+    head:
+    - product id
+    - product category name
+    - name length
+    - description length
+    - weight g
+    - dq missing dimensions
+    rows:
+    - - 0082684b…
+      - unknown
+      - 'NULL'
+      - 'NULL'
+      - '500.0'
+      - 'False'
+    - - 00ab8a8b…
+      - unknown
+      - 'NULL'
+      - 'NULL'
+      - '2100.0'
+      - 'False'
+    - - 00d62b33…
+      - unknown
+      - 'NULL'
+      - 'NULL'
+      - '400.0'
+      - 'False'
+  layout: truoc_sau
 pl-068:
-  hinh: figures/3-4-3_before_after_mql.png, figures/3-4-3_before_after_closed_deals.png
   ket_luan: origin rỗng → unknown; doanh thu khai báo 0 gắn cờ
-  notes: 'Không đoán giá trị, chỉ đánh dấu. Bấm để chuyển giữa hai hình (hình 1, hình 2). Tiêu đề trước đây: Trước và sau ETL: MQL và deal có giá trị trống thành unknown'
+  notes: 'Không đoán giá trị, chỉ đánh dấu.  Tiêu đề trước đây: Trước và sau ETL: MQL và deal có giá trị trống thành unknown'
+  tables:
+  - title: Trước (staging)
+    head:
+    - mql id
+    - first contact date
+    - landing page id
+    - origin
+    rows:
+    - - 0138fa79…
+      - '2017-07-07'
+      - 22c29808…
+      - 'NULL'
+    - - 0b99dab7…
+      - '2017-06-14'
+      - d41d8cd9…
+      - 'NULL'
+    - - 33ce1e73…
+      - '2017-07-11'
+      - d41d8cd9…
+      - 'NULL'
+  - title: Sau (ods)
+    head:
+    - mql id
+    - first contact date
+    - landing page id
+    - origin
+    rows:
+    - - 0138fa79…
+      - '2017-07-07'
+      - 22c29808…
+      - unknown
+    - - 0b99dab7…
+      - '2017-06-14'
+      - d41d8cd9…
+      - unknown
+    - - 33ce1e73…
+      - '2017-07-11'
+      - d41d8cd9…
+      - unknown
+  layout: truoc_sau
 pl-069:
   tables:
   - title: ''
@@ -1994,63 +2080,35 @@ pl-081:
 pl-086:
   table:
     head:
-    - Mục
-    - Nội dung
+    - Dashboard
+    - Ai dùng
+    - Xem khi nào
+    - Câu hỏi chính
     rows:
-    - - Ai dùng
+    - - DB1 Tổng quan và doanh thu
       - ban điều hành; quản lý kinh doanh và danh mục
-    - - Xem khi nào
       - hằng tuần, hằng tháng
-    - - Câu hỏi chính
       - doanh thu có tăng không; giao hàng và khách hàng ra sao
-  ket_luan: GMV tăng hay giảm so với tháng trước và cùng kỳ năm trước?
-  notes: 'Ai dùng và câu hỏi của DB1 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB1.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: ban
-    điều hành và quản lý kinh doanh, xem hằng tuần và hằng tháng; Câu hỏi: GMV tăng trưởng MoM, YoY và quy luật 80/20.'
-pl-087:
-  table:
-    head:
-    - Mục
-    - Nội dung
-    rows:
-    - - Ai dùng
+    - - DB2 Giao hàng và trải nghiệm khách
       - quản lý vận hành và logistics; chăm sóc khách hàng
-    - - Xem khi nào
       - hằng ngày đến hằng tuần (vận hành); hằng tuần (chăm sóc khách)
-    - - Câu hỏi chính
       - chặng nào chậm; vì sao review thấp
-  ket_luan: Ngày hứa giao và ngày giao thực tế chênh nhau bao nhiêu?
-  notes: 'Ai dùng và câu hỏi của DB2 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB2.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
-    hành và logistics (hằng ngày đến hằng tuần), chăm sóc khách hàng; Câu hỏi: hứa so với thực tế chênh bao nhiêu, giao trễ có kéo điểm review xuống không.'
-pl-088:
-  table:
-    head:
-    - Mục
-    - Nội dung
-    rows:
-    - - Ai dùng
+    - - DB3 Địa lý và phí vận chuyển
       - quản lý vận hành và logistics; quản lý kinh doanh
-    - - Xem khi nào
       - hằng ngày đến hằng tuần (vận hành); hằng tháng (kinh doanh)
-    - - Câu hỏi chính
       - phí vận chuyển chiếm bao nhiêu phần trăm giá hàng theo vùng
-  ket_luan: Seller và khách xa nhau bao nhiêu, ảnh hưởng freight và lead time ra sao?
-  notes: 'Ai dùng và câu hỏi của DB3 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB3.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
-    hành và logistics; Câu hỏi: địa lý quyết định trải nghiệm giao hàng và phí vận chuyển ra sao.'
-pl-089:
-  table:
-    head:
-    - Mục
-    - Nội dung
-    rows:
-    - - Ai dùng
+    - - DB4 Thu hút và hiệu quả seller
       - quản lý seller và đội sales (SDR, SR)
-    - - Xem khi nào
       - hằng tuần, hằng tháng
-    - - Câu hỏi chính
       - kênh nào chuyển đổi tốt; seller từ funnel bán ra sao
-  ket_luan: Bao nhiêu phần trăm MQL được chốt, theo từng kênh?
-  notes: 'Ai dùng và câu hỏi của DB4 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB4.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: quản
-    lý seller và đội sales; Câu hỏi: kênh nào chuyển đổi tốt và seller từ funnel bán ra sao.'
+  ket_luan: Mỗi dashboard trả lời một nhóm câu hỏi của một nhóm người dùng
+  notes: 'Ai dùng và câu hỏi của DB1 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB1.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: ban
+    điều hành và quản lý kinh doanh, xem hằng tuần và hằng tháng; Câu hỏi: GMV tăng trưởng MoM, YoY và quy luật 80/20. Ai dùng và câu hỏi của DB2 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn:
+    huong-dan/dashboards/DB2.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận hành và logistics (hằng ngày đến hằng tuần), chăm sóc khách hàng; Câu hỏi: hứa so với thực
+    tế chênh bao nhiêu, giao trễ có kéo điểm review xuống không. Ai dùng và câu hỏi của DB3 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB3.md mục 2 (người dùng, câu
+    hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận hành và logistics; Câu hỏi: địa lý quyết định trải nghiệm giao hàng và phí vận chuyển ra sao. Ai dùng và câu hỏi của DB4 (mạch Tình huống, Dashboard,
+    Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB4.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: quản lý seller và đội sales; Câu hỏi: kênh nào chuyển đổi tốt và
+    seller từ funnel bán ra sao.'
 pl-091:
   table:
     head:
@@ -4353,6 +4411,40 @@ pl-017:
   bullets:
   - 'Power BI: nạp CSV, quan hệ, measure DAX, dashboard'
   notes: 'Mọi KPI được định nghĩa một lần bằng DAX và đối chiếu với giá trị tính bằng SQL. Tiêu đề trước đây: BI đưa kho dữ liệu đến người ra quyết định qua mô hình ngữ nghĩa, KPI và dashboard'
+pl-032:
+  table:
+    head:
+    - Nguồn
+    - Lời gọi
+    - Bản ghi
+    - JSON (MB)
+    rows:
+    - - IBGE
+      - '8'
+      - '16.794'
+      - 4,02
+    - - Banco Central, BrasilAPI
+      - '7'
+      - '1.401'
+      - 0,06
+    - - Open-Meteo
+      - '54'
+      - '29.821'
+      - 0,59
+    - - Tổng
+      - '69'
+      - '48.016'
+      - 4,66
+  ket_luan: Mỗi lời gọi có URL, thời điểm, HTTP, số bản ghi, byte và sha256 trong manifest
+  notes: 'Số liệu lấy từ manifest.json của landing zone. Banco Central 2 lời gọi 1.336 bản ghi 0,05 MB; BrasilAPI 5 lời gọi 65 bản ghi 0,01 MB (gộp thành một dòng cho gọn); thời gian gọi tổng 60,0 giây.
+    Tiêu đề trước đây: Landing zone giữ JSON nguyên văn: 69 lời gọi, 48.016 bản ghi, không lỗi'
+pl-038:
+  bullets:
+  - Tỷ giá có đủ 1.827 ngày; IPCA đủ 60 tháng, trùng chỉ số IBGE (chênh 0,000)
+  - Mã IBGE hợp lệ, cùng bang; không zip nào gán hai đô thị; 96,3% zip có mã (ngưỡng 95%)
+  - fact_state_year khớp GMV, số đơn 98.199 và dân số Brazil 2017 = 207.660.929
+  - Tổng số phép của pipeline tăng từ 136 lên 156
+  notes: Test mới nằm trong sql/90_tests/050_api_tests.sql; khi chưa nạp API các phép này đạt trống. pytest chạy offline.
 pl-039:
   bullets:
   - GiST chỉ mục không gian; haversine sai số tối đa 0,5%
@@ -4386,7 +4478,7 @@ pl-048:
   - 1.000.163 dòng geolocation
   notes: 'Đây là bảng cần xử lý nhiều nhất ở ODS. Tiêu đề trước đây: Bảng toạ độ chiếm 64% số dòng nhưng chỉ đại diện 19.015 mã bưu chính'
 pl-049:
-  hinh: figures/3-4-1_pipeline.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4-1_pipeline.png
   ket_luan: Tổng 286.144 bản ghi mới qua 11 đợt
   notes: 'Dữ liệu Kaggle là ảnh tĩnh nên nhóm mô phỏng cập nhật. Tiêu đề trước đây: Luồng dữ liệu và tần suất cập nhật: nạp ban đầu 45.430 đơn rồi 11 đợt hằng tháng'
 pl-050:
@@ -4432,7 +4524,7 @@ pl-060:
   notes: 'Giải pháp: lọc khung Brazil, lấy trung vị toạ độ và mode tên thành phố theo zip. Tiêu đề đầy đủ trước khi rút gọn: Bảng toạ độ bẩn nhất: 93,5% mã bưu chính có nhiều toạ độ, 26,2% dòng trùng hoàn
     toàn Tiêu đề trước đây: Toạ độ bẩn nhất: 93,5% mã bưu chính nhiều toạ độ, 26,2% dòng trùng hoàn toàn'
 pl-061:
-  hinh: figures/3-4-1_pipeline.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4-1_pipeline.png
   ket_luan: oltp/crm → staging → ODS → kho → data mart → Power BI; etl_log giám sát
   notes: 'Mỗi lớp có một việc và một cách kiểm tra riêng. Tiêu đề trước đây: Kiến trúc sáu lớp từ hai hệ thống nguồn đến bốn dashboard'
 pl-062:
@@ -4440,7 +4532,7 @@ pl-062:
   - Chỗ nào hỏng biết ngay lớp nào
   notes: 'Không phải lấy lại dữ liệu từ nguồn khi ODS lỗi. Tiêu đề trước đây: Tách lớp giúp đối soát: staging = ODS + dòng bị loại cho mọi bảng'
 pl-063:
-  hinh: figures/3-4-1_pipeline.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/3-4-1_pipeline.png
   ket_luan: Chế độ full 52 giây; incremental khoảng 22 giây
   notes: 'MQL và deal không dùng watermark ngày vì deal có thể đến trước MQL. Tiêu đề trước đây: Extract chỉ lấy dòng chưa có: đơn theo watermark, bảng nhỏ theo khoá'
 pl-064:
@@ -4477,7 +4569,7 @@ pl-075:
   - Mọi lỗi tra khoá được ghi _load_issue
   notes: 'Nhờ đó ETL không làm rơi dòng khi chiều thiếu. Tiêu đề trước đây: Dòng Unknown -1 và khoá thay thế bảo đảm fact không bao giờ có khoá rỗng'
 pl-076:
-  hinh: figures/3-5_data_model_logic.png
+  hinh: attach/Nguoi 3/goi-cho-Phu-nguoi3/hinh/bao-cao/3-5_data_model_logic.png
   ket_luan: Fact cam, dimension xanh; không ghi kiểu dữ liệu
   notes: 'Mô hình logic. Tiêu đề trước đây: Data model logic: sáu quy trình nối với mười dimension và các cấp phân cấp'
 pl-077:
@@ -4505,6 +4597,51 @@ pl-084:
   notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
 pl-085:
   notes: Khung chờ ảnh đoạn DAX chính; nguồn powerbi/measures.md (Người phụ trách dashboard điền).
+pl-087:
+  table:
+    head:
+    - Mục
+    - Nội dung
+    rows:
+    - - Ai dùng
+      - quản lý vận hành và logistics; chăm sóc khách hàng
+    - - Xem khi nào
+      - hằng ngày đến hằng tuần (vận hành); hằng tuần (chăm sóc khách)
+    - - Câu hỏi chính
+      - chặng nào chậm; vì sao review thấp
+  ket_luan: Ngày hứa giao và ngày giao thực tế chênh nhau bao nhiêu?
+  notes: 'Ai dùng và câu hỏi của DB2 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB2.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
+    hành và logistics (hằng ngày đến hằng tuần), chăm sóc khách hàng; Câu hỏi: hứa so với thực tế chênh bao nhiêu, giao trễ có kéo điểm review xuống không.'
+pl-088:
+  table:
+    head:
+    - Mục
+    - Nội dung
+    rows:
+    - - Ai dùng
+      - quản lý vận hành và logistics; quản lý kinh doanh
+    - - Xem khi nào
+      - hằng ngày đến hằng tuần (vận hành); hằng tháng (kinh doanh)
+    - - Câu hỏi chính
+      - phí vận chuyển chiếm bao nhiêu phần trăm giá hàng theo vùng
+  ket_luan: Seller và khách xa nhau bao nhiêu, ảnh hưởng freight và lead time ra sao?
+  notes: 'Ai dùng và câu hỏi của DB3 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB3.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: vận
+    hành và logistics; Câu hỏi: địa lý quyết định trải nghiệm giao hàng và phí vận chuyển ra sao.'
+pl-089:
+  table:
+    head:
+    - Mục
+    - Nội dung
+    rows:
+    - - Ai dùng
+      - quản lý seller và đội sales (SDR, SR)
+    - - Xem khi nào
+      - hằng tuần, hằng tháng
+    - - Câu hỏi chính
+      - kênh nào chuyển đổi tốt; seller từ funnel bán ra sao
+  ket_luan: Bao nhiêu phần trăm MQL được chốt, theo từng kênh?
+  notes: 'Ai dùng và câu hỏi của DB4 (mạch Tình huống, Dashboard, Phát hiện, Quyết định). Nguồn: huong-dan/dashboards/DB4.md mục 2 (người dùng, câu hỏi, tần suất xem). Ý đã chuyển khỏi slide: Ai dùng: quản
+    lý seller và đội sales; Câu hỏi: kênh nào chuyển đổi tốt và seller từ funnel bán ra sao.'
 pl-090:
   bullets:
   - powerbi/theme.json; ngưỡng cảnh báo on-time 90%/95%
@@ -4709,3 +4846,122 @@ pl-105:
       - v_funnel_by_origin_month
       - chuyển đổi MQL theo kênh
       - DB4
+pl-022b:
+  hinh: figures/5-1_spark_ui_jobs_tc.png
+  notes: Ảnh Phú chụp từ Spark UI http://127.0.0.1:4040 khi luồng chạy liên tục (figures/5-1_spark_ui_streaming.png và 5-1_spark_ui_jobs.png, đã cắt). Spark ghi cảnh báo lô bị chậm (78 giây trên trigger
+    30 giây) khi dồn việc.
+  ket_luan: 41 lô đã xong; Input Rows 20.000 ở hai lô (cập nhật và hoàn nguyên)
+pl-067b:
+  notes: 'Tiêu đề trước đây: Trước và sau ETL: sản phẩm và seller được chuẩn hóa tên cột và thành phố'
+  ket_luan: _lenght → _length; thành phố bỏ dấu, chữ thường
+  tables:
+  - title: Trước (staging)
+    head:
+    - seller id
+    - seller zip code prefix
+    - seller city
+    - seller state
+    rows:
+    - - 0015a82c…
+      - 09080
+      - santo andre
+      - SP
+    - - 001cca7a…
+      - '29156'
+      - cariacica
+      - ES
+    - - 001e6ad4…
+      - '24754'
+      - sao goncalo
+      - RJ
+  - title: Sau (ods)
+    head:
+    - seller id
+    - zip code prefix
+    - city
+    - state code
+    rows:
+    - - 0015a82c…
+      - 09080
+      - santo andre
+      - SP
+    - - 001cca7a…
+      - '29156'
+      - cariacica
+      - ES
+    - - 001e6ad4…
+      - '24754'
+      - sao goncalo
+      - RJ
+  layout: truoc_sau
+pl-068b:
+  notes: 'Không đoán giá trị, chỉ đánh dấu.  Tiêu đề trước đây: Trước và sau ETL: MQL và deal có giá trị trống thành unknown'
+  ket_luan: origin rỗng → unknown; doanh thu khai báo 0 gắn cờ
+  tables:
+  - title: Trước (staging)
+    head:
+    - mql id
+    - business segment
+    - lead type
+    - lead behaviour profile
+    - has company
+    - average stock
+    - declared monthly revenue
+    rows:
+    - - 512f3a7e…
+      - computers
+      - offline
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '0.0'
+    - - 51b030d0…
+      - health_beauty
+      - online_small
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '0.0'
+    - - dedd5db8…
+      - food_supplement
+      - industry
+      - 'NULL'
+      - 'NULL'
+      - 'NULL'
+      - '0.0'
+  - title: Sau (ods)
+    head:
+    - mql id
+    - business segment
+    - lead type
+    - lead behaviour profile
+    - has company
+    - average stock
+    - declared monthly revenue
+    - dq flags
+    rows:
+    - - 512f3a7e…
+      - computers
+      - offline
+      - unknown
+      - unknown
+      - unknown
+      - '0.0'
+      - '{''declared_revenue_zero''}'
+    - - 51b030d0…
+      - health_beauty
+      - online_small
+      - unknown
+      - unknown
+      - unknown
+      - '0.0'
+      - '{''declared_revenue_zero''}'
+    - - dedd5db8…
+      - food_supplement
+      - industry
+      - unknown
+      - unknown
+      - unknown
+      - '0.0'
+      - '{''declared_revenue_zero''}'
+  layout: truoc_sau
