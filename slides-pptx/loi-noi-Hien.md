@@ -205,4 +205,4 @@ Bây giờ em xin demo trực tiếp. Ở DB1, em drill từ vùng xuống bang.
 
 ### Lưu ý khi demo (KHÔNG đọc)
 
-Không bấm slicer “Ngành seller” ở DB4. Ngành chỉ có ở 842 deal đã chốt, nên lọc theo ngành thì tỷ lệ chốt luôn ra 100%.
+Không bấm slicer “Ngành seller” ở DB4. Ngành chỉ có ở 842 deal đã chốt, nên lọc theo ngành thì tỷ lệ chốt luôn ra 100%. Ở DB2, nếu tooltip mức trễ hiện lên thì nói rõ 96K review và 12K review tiêu cực là số của toàn giai đoạn, không phải của riêng cột đang rê.

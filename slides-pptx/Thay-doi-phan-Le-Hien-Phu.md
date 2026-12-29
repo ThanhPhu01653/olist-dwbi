@@ -200,7 +200,7 @@ Chỉ gồm các nhận xét thuộc phần Lê, Hiền, Phú, hoặc chạm c�
   - Đã sửa: trang "DB4 Chi tiết seller", thẻ Bang dùng `dim_seller[state_code]` thay cho `DimState[state_name]`. Seller 7d13fca1… hiện SP, seller 612170e3… hiện RS, khớp file nguồn.
   - Đã sửa: trang "Tooltip_Muc_tre", bỏ thẻ điểm trung bình 3,08; hai thẻ còn lại dàn đều.
   - **Còn lỗi: slicer "Ngành seller" ở DB4.** Ngành chỉ có ở 842 deal đã chốt, nên lọc theo ngành thì tỷ lệ chốt luôn ra 100%. Không bấm slicer này khi demo.
-  - **Còn lỗi: tooltip mức trễ ở DB2 không lọc theo cột đang rê.** Đã thử cột "Trễ 1-3 ngày" và "Trễ 4-7 ngày" trên hai biểu đồ: đều hiện 96K review, 12K tiêu cực và cùng một biểu đồ, tức là số của toàn giai đoạn. Khi demo, nói đây là số chung.
+  - **Giữ nguyên (Phú quyết định 29/12/2026): tooltip mức trễ ở DB2 không lọc theo cột đang rê.** Đã thử cột "Trễ 1-3 ngày" và "Trễ 4-7 ngày" trên hai biểu đồ: đều hiện 96K review, 12K tiêu cực và cùng một biểu đồ, tức là số của toàn giai đoạn. Khi demo, nói đây là số toàn giai đoạn.
   - **Phú cần publish lại**: link publish vẫn là bản cũ cho đến khi publish.
 - Thanh tiêu đề trên ảnh dashboard vẫn ghi D1–D5; slide 134 và 189 có ghi chú.
 - Slide 189: ảnh DB5 đang lọc năm 2017, đã ghi ở dòng nguồn.
