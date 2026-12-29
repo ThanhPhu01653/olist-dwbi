@@ -1,33 +1,125 @@
 \section{Data model OLAP}\label{sec:data-model}
-\subsection{Ba mức mô tả data model: logic, vật lý và data mart}\label{sec:ba-hinh-model}
-Mô hình dữ liệu của kho được trình bày ở ba mức. \textbf{Mô hình logic} (Hình \ref{fig:model-logic}) cho thấy sáu quy trình nghiệp vụ (sáu bảng fact, màu cam) nối với các dimension (màu xanh) và các cấp phân cấp của từng dimension, không ghi kiểu dữ liệu: bán hàng, xử lý đơn, thanh toán, đánh giá, thu hút seller và hiệu suất seller. \textbf{Mô hình vật lý tổng thể} (Hình \ref{fig:model-vat-ly}) liệt kê mọi bảng của schema \code{dw} với từng cột, kiểu dữ liệu, khoá chính (PK) và khoá ngoại (FK) sang chiều tương ứng; hình được sinh từ \code{information\_schema} nên luôn khớp với cơ sở dữ liệu. Fact và dimension khác màu để phân biệt ngay. \textbf{Data mart} (Hình \ref{fig:model-mart}) gom bốn mart; mỗi mart gồm fact, các dimension mà fact dùng và 3--4 câu hỏi phân tích mà mart trả lời.
-\hinh{3-5_data_model_logic.png}{Data model logic: sáu quy trình (fact) nối với dimension và các cấp phân cấp (bản nháp)}{fig:model-logic}{1.0}
-\hinh{3-5_data_model_vat_ly.png}{Data model vật lý của schema dw, sinh từ information\_schema: fact màu cam, dimension màu xanh (bản nháp)}{fig:model-vat-ly}{1.0}
-\hinh{3-5_data_mart.png}{Bốn data mart: fact, dimension và câu hỏi phân tích của từng mart (bản nháp)}{fig:model-mart}{1.0}
-\todo{Nhóm vẽ lại ba hình bằng draw.io từ docs/diagrams/data-model-logic.drawio, data-model-vat-ly.drawio và data-model-theo-mart.drawio (giữ tên file hình 3-5\_data\_model\_logic.png, 3-5\_data\_model\_vat\_ly.png, 3-5\_data\_mart.png); hình vật lý cần bố cục lại cho dễ đọc khi đưa vào báo cáo (có thể tách thành hai hình: bảng fact và bảng dimension).}
-\subsection{Thiết kế kho dữ liệu}
-\subsubsection*{Bảng fact và mô hình vật lý}
-Kho dữ liệu có sáu bảng fact thuộc cả ba loại của Kimball. Hai bảng giao dịch ở mức chi tiết nhất là \code{fact\_\allowbreak{}order\_\allowbreak{}item} (một dòng cho mỗi sản phẩm trong đơn, 112.650 dòng khi nạp đủ) và \code{fact\_\allowbreak{}payment} (một dòng cho mỗi lần thanh toán); \code{fact\_\allowbreak{}review} ghi điểm đánh giá, kèm cờ cho biết đơn có giao trễ hay không. Bảng \code{fact\_\allowbreak{}order\_\allowbreak{}fulfillment} là snapshot tích luỹ: mỗi đơn một dòng và được cập nhật khi đơn đi qua từng mốc (mua, duyệt, bàn giao vận chuyển, giao khách, ngày dự kiến), từ đó tính thời gian từng chặng, số ngày trễ và số ngày Olist hứa giao. Quy trình thu hút seller dùng snapshot tích luỹ thứ hai \code{fact\_\allowbreak{}lead\_\allowbreak{}funnel} (mỗi khách tiềm năng một dòng, đi từ liên hệ đầu, chốt deal đến đơn đầu tiên), còn \code{fact\_\allowbreak{}seller\_\allowbreak{}monthly} là snapshot định kỳ, mỗi seller mỗi tháng một dòng, lưu dày đặc để đo được cả những tháng seller không bán. Mọi khoá ngoại đều không rỗng; nếu không tra được chiều thì dùng dòng Unknown và ghi vào nhật ký ETL. Khoá khách hàng luôn trỏ tới phiên bản địa chỉ có hiệu lực vào ngày mua. Các khoảng thời gian âm do lỗi nguồn được đặt rỗng và đếm lại, không xoá đơn. Sau khi nạp, tổng giá bán ở fact khớp từng đồng với dữ liệu nguồn (13.591.643,70 BRL khi nạp đủ), và 112 phép kiểm thử về số dòng, tổng tiền, grain, khoá ngoại và logic nghiệp vụ đều đạt. Ở mức vật lý, mỗi bảng fact có khoá chính theo grain, khoá ngoại sang các chiều và chỉ mục B-tree trên mọi khoá ngoại.
+Data model cho biết các bảng của kho nối với nhau thế nào. Mục này đi từ rộng đến hẹp: hình tổng quan, từng lược đồ sao, rồi mô hình vật lý với cột và kiểu dữ liệu.
 
+\subsection{Tổng quan: fact và dimension}\label{sec:ba-hinh-model}
+Hai loại bảng có vai trò khác hẳn nhau:
+\begin{itemize}
+  \item \textbf{Fact} (màu cam, khối lớn ở giữa) ghi \emph{số đo} của một quy trình: tiền, số ngày, điểm. Bảng dài, mỗi ngày thêm nhiều dòng.
+  \item \textbf{Dimension} (màu xanh, nằm quanh fact) ghi \emph{góc nhìn} để chia số đo: ngày nào, khách nào, bang nào. Bảng ngắn hơn và ít thay đổi.
+\end{itemize}
+\hinh{bao-cao/3-5_tong_quan_fact_dimension.png}{Tổng quan data model: 6 bảng fact và 10 bảng dimension}{fig:model-logic}{1.0}
+
+Trong Hình \ref{fig:model-logic}, ba thanh ngang \code{dim\_date}, \code{dim\_customer} và \code{dim\_seller} chạm vào nhiều fact. Đây là các chiều dùng chung. Khi nhiều lược đồ sao dùng chung chiều, mô hình có dạng chòm sao (constellation). Nhờ \code{dim\_seller} nằm giữa quy trình bán hàng và quy trình thu hút, câu hỏi ``người bán đến từ kênh nào thì bán được bao nhiêu'' trả lời được bằng một truy vấn.
+
+Bảng \ref{tab:bus-matrix} là bus matrix: hàng là quy trình, cột là góc nhìn. Bảng này giúp kiểm tra nhanh một câu hỏi có trả lời được không. Ví dụ ``điểm đánh giá theo người bán'' không trả lời trực tiếp được từ \code{fact\_review}, vì đánh giá gắn với đơn mà một đơn có thể có nhiều người bán.
+
+\begin{table}[htbp]\centering\small
+\caption{Bus matrix: fact nào dùng dimension nào}\label{tab:bus-matrix}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccccccc}\toprule
+\textbf{Fact} & \rotatebox{70}{\code{date}} & \rotatebox{70}{\code{customer}} & \rotatebox{70}{\code{seller}} & \rotatebox{70}{\code{product}} & \rotatebox{70}{\code{geography}} & \rotatebox{70}{\code{order\_status}} & \rotatebox{70}{\code{payment\_type}} & \rotatebox{70}{\code{lead\_origin}} & \rotatebox{70}{\code{lead\_profile}} & \rotatebox{70}{\code{sales\_rep}}\\\midrule
+\code{fact\_order\_item} & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & & & & \\
+\code{fact\_order\_fulfillment} & $\bullet$ & $\bullet$ & & & $\bullet$ & $\bullet$ & & & & \\
+\code{fact\_payment} & $\bullet$ & $\bullet$ & & & & & $\bullet$ & & & \\
+\code{fact\_review} & $\bullet$ & $\bullet$ & & & & & & & & \\
+\code{fact\_lead\_funnel} & $\bullet$ & & $\bullet$ & & & & & $\bullet$ & $\bullet$ & $\bullet$\\
+\code{fact\_seller\_monthly} & $\bullet$ & & $\bullet$ & & & & & & & \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Sáu bảng fact và lý do chọn grain}\label{sec:grain}
+\textbf{Grain} trả lời câu ``một dòng fact là gì''. Chọn sai grain thì số bị nhân đôi: nếu ghi số tiền thanh toán vào từng dòng hàng, một đơn ba dòng sẽ được cộng tiền ba lần. Vì vậy nhóm tách sáu fact, mỗi fact một grain (Bảng \ref{tab:facts}). Tổng cộng 459.784 dòng.
 \input{tables/facts}
-\hinh{3-3-4_erd_dw.png}{Mô hình dữ liệu của kho (data model; bản nháp tự động)}{fig:erd-dw}{1.0}
-\hinh{3-3-4_constellation.png}{Mô hình constellation theo data mart: fact (cam), dimension (xanh) (bản nháp tự động)}{fig:constellation}{0.9}
-\todo{Yêu cầu của môn: \textbf{data model logic và vật lý} của staging / data mart / kho, dùng màu phân biệt fact (cam) và dimension (xanh), nhóm các vùng liên quan bằng khung. Vẽ lại bằng draw.io từ docs/diagrams/data-model-theo-mart.drawio. Thêm: hệ thống chiều khái niệm (phân cấp từng dimension), thống kê số bản ghi từng dimension (đã có Bảng \ref{tab:dims}), phân nhóm các dimension.}
-\todo{Thêm bus matrix (docs/DW\_DESIGN.md mục 4) và sơ đồ phân cấp: ngày, địa lý, sản phẩm, seller, khách (SCD2).}
 
-\subsection{Data mart và các thao tác OLAP}
-Trên kho dữ liệu hình sao, nhóm dựng bốn data mart theo chủ đề: bán hàng, xử lý đơn, trải nghiệm khách và thu hút seller. Mỗi mart là một lớp view trong schema riêng, tổng hợp sẵn các độ đo mà dashboard cần (GMV theo ngày, danh mục, bang; thời gian từng chặng và tỷ lệ giao trễ; điểm đánh giá theo mức trễ, cơ cấu thanh toán, RFM, cohort; funnel từ khách tiềm năng đến seller có đơn và scorecard seller). Các view có chi phí tính toán lớn được cài dưới dạng materialized view và được làm mới trong mỗi lần chạy pipeline, nên mọi truy vấn trên mart đều trả lời dưới 0,2 giây. Các thao tác OLAP được minh hoạ bằng SQL theo mô hình ROLAP: roll-up bằng ROLLUP, GROUPING SETS và CUBE; drill-down bằng cách thêm cấp thấp hơn của phân cấp vào GROUP BY; slice bằng cách cố định một chiều (năm 2017); dice bằng cách giới hạn đồng thời nhiều chiều (vùng Sudeste, nhóm ngành Home \& Furniture, quý 4); pivot bằng tổng có điều kiện FILTER. Ví dụ, lát cắt năm 2017 cho thấy vùng Sudeste chiếm 64,3\% GMV, và drill-down tháng 11/2017 chỉ ra ngày Black Friday 24/11 có GMV cao nhất tháng (152.653,74 BRL). Nhóm chọn ROLAP thay vì MOLAP vì hệ thống dùng PostgreSQL, dữ liệu vài trăm nghìn dòng fact, kho luôn cập nhật sau mỗi lần nạp tăng dần mà không cần xử lý lại khối đa chiều, còn Power BI đảm nhiệm lớp ngữ nghĩa và tương tác kéo thả cho người dùng cuối. Lớp ngữ nghĩa đó gồm 32 quan hệ, các phân cấp thời gian, địa lý, sản phẩm, seller và thư viện measure DAX cho các KPI chính, được đối chiếu với giá trị tính bằng SQL.
+Sáu fact thuộc ba loại theo cách phân loại của Kimball \cite{kimball2013}:
+\begin{itemize}
+  \item \textbf{Giao dịch} (transaction): mỗi sự kiện ghi một lần và không sửa lại.
+  \item \textbf{Snapshot tích luỹ} (accumulating snapshot): mỗi đối tượng một dòng, được cập nhật dần khi đi qua từng mốc. Nhờ vậy kho tính sẵn được thời gian từng chặng.
+  \item \textbf{Snapshot định kỳ} (periodic snapshot): chụp trạng thái theo tháng. Bảng ghi cả tháng không bán được hàng, để thấy người bán nào đã ngừng.
+\end{itemize}
 
+\subsection{Từng lược đồ sao}\label{sec:luoc-do-sao}
+Mỗi hình dưới đây lấy một fact làm tâm. PK là khoá chính, FK là khoá ngoại trỏ sang dimension.
+
+\paragraph{Dòng hàng.} \code{fact\_order\_item} là fact chi tiết nhất và là nguồn của doanh thu (GMV). Địa lý xuất hiện hai lần, một cho khách và một cho người bán, nên tính được khoảng cách và so nơi mua với nơi bán.
+\hinh{bao-cao/3-3-4_erd_dw_fact_order_item.png}{Lược đồ sao của fact dòng hàng}{fig:sao-dong-hang}{0.95}
+
+\paragraph{Giao hàng.} \code{fact\_order\_fulfillment} có năm khoá ngày cho năm mốc của đơn. Các số đo chính là số giờ duyệt, số ngày người bán xử lý, số ngày vận chuyển, số ngày trễ và cờ giao trễ.
+\hinh{bao-cao/3-3-4_erd_dw_fact_order_fulfillment.png}{Lược đồ sao của fact giao hàng}{fig:sao-giao-hang}{0.95}
+
+\paragraph{Thanh toán.} Một đơn có thể trả nhiều lần, bằng nhiều hình thức, nên khoá chính là cặp mã đơn và thứ tự lần trả.
+\hinh{bao-cao/3-3-4_erd_dw_fact_payment.png}{Lược đồ sao của fact thanh toán}{fig:sao-thanh-toan}{0.9}
+
+\paragraph{Đánh giá.} \code{fact\_review} giữ điểm, cờ đánh giá tiêu cực (1--2 điểm) và cờ đơn giao trễ, nên so điểm của đơn trễ với đơn đúng hạn mà không cần nối thêm bảng.
+\hinh{bao-cao/3-3-4_erd_dw_fact_review.png}{Lược đồ sao của fact đánh giá}{fig:sao-danh-gia}{0.9}
+
+\paragraph{Thu hút người bán.} Mỗi lead một dòng, đi qua ba mốc: liên hệ đầu, chốt hợp đồng, bán đơn đầu tiên. Bảng \code{dim\_sales\_rep} được dùng hai lần cho hai vai SDR và SR.
+\hinh{bao-cao/3-3-4_erd_dw_fact_lead_funnel.png}{Lược đồ sao của fact thu hút người bán}{fig:sao-thu-hut}{0.95}
+
+\paragraph{Người bán theo tháng.} Mỗi người bán mỗi tháng một dòng, tính từ tháng có đơn đầu tiên đến tháng có đơn cuối cùng.
+\hinh{bao-cao/3-3-4_erd_dw_fact_seller_monthly.png}{Lược đồ sao của fact người bán theo tháng}{fig:sao-seller-thang}{0.9}
+
+\subsection{Mô hình vật lý}\label{sec:vat-ly}
+Mô hình vật lý ghi đúng những gì có trong PostgreSQL: tên cột, kiểu dữ liệu, khoá chính, khoá ngoại. Hình \ref{fig:vat-ly-fact1} đến Hình \ref{fig:vat-ly-dim2} được sinh từ danh mục hệ thống của database nên khớp với bảng thật. Ba quy ước chung: tiền dùng \code{numeric(12,2)} để không sai số làm tròn; khoá thay thế là số nguyên; mọi khoá ngoại không được rỗng và đều có chỉ mục. Các cột kỹ thuật ghi mã lô và thời điểm nạp được lược bớt trong hình.
+
+\hinh{bao-cao/3-5_vat_ly_fact_1.png}{Mô hình vật lý, fact của quy trình bán hàng và giao hàng}{fig:vat-ly-fact1}{1.0}
+\hinh{bao-cao/3-5_vat_ly_fact_2.png}{Mô hình vật lý, fact của quy trình thu hút người bán}{fig:vat-ly-fact2}{1.0}
+\hinh{bao-cao/3-5_vat_ly_dim_1.png}{Mô hình vật lý, dimension dùng chung và danh mục}{fig:vat-ly-dim1}{1.0}
+\hinh{bao-cao/3-5_vat_ly_dim_2.png}{Mô hình vật lý, dimension sản phẩm và marketing}{fig:vat-ly-dim2}{1.0}
+
+Vài cột của \code{dim\_date} (tỷ giá, chỉ số giá, ngày lễ chính thức) và \code{dim\_geography} (mã đô thị, dân số) đến từ API ở chương 5; các cột còn lại đến từ dữ liệu Olist.
+
+\subsection{Data mart}\label{sec:data-mart}
+Trên lược đồ sao, nhóm dựng bốn data mart gồm 17 view. Mỗi mart phục vụ một chủ đề (Bảng \ref{tab:mart-cau-hoi}). Bốn view tốn công tính nhất là materialized view: kết quả được lưu sẵn và làm mới sau mỗi lần nạp. Danh sách đầy đủ ở Bảng \ref{tab:marts}.
+
+\begin{table}[htbp]\centering\small
+\caption{Bốn data mart và câu hỏi mà mỗi mart trả lời}\label{tab:mart-cau-hoi}
+\begin{tabularx}{\textwidth}{L{3.0cm}XL{4.6cm}l}\toprule
+\textbf{Mart} & \textbf{Câu hỏi} & \textbf{Fact dùng} & \textbf{Dashboard}\\\midrule
+\code{mart\_sales} & Doanh thu theo ngày, bang, danh mục; danh mục nào tạo 80\% doanh thu & \code{fact\_order\_item} & DB1\\
+\code{mart\_fulfillment} & Thời gian từng chặng, tỷ lệ trễ, khoảng cách người bán đến khách & \code{fact\_order\_fulfillment}, \code{fact\_order\_item} & DB2\\
+\code{mart\_cx} & Điểm đánh giá theo mức trễ, cơ cấu thanh toán, nhóm khách theo hành vi mua & \code{fact\_review}, \code{fact\_payment} & DB2\\
+\code{mart\_acquisition} & Kênh nào đưa về người bán chốt được và bán được & \code{fact\_lead\_funnel}, \code{fact\_seller\_monthly} & DB4\\
+\bottomrule\end{tabularx}
+\end{table}
+
+DB3 không đọc view của mart: các measure tính thẳng trên hai fact dòng hàng và giao hàng. Số liệu khoảng cách trong báo cáo lấy từ view \code{v\_shipping\_distance} bằng SQL.
 \input{tables/marts}
-\paragraph{Roll-up và pivot trên dữ liệu thật.} Bảng \ref{tab:olap-rollup} là kết quả roll-up bằng \code{ROLLUP} (SQL ở Phụ lục B); Bảng \ref{tab:olap-pivot} là pivot GMV theo vùng và năm bằng tổng có điều kiện \code{FILTER}.
+
+\subsection{Thao tác OLAP}\label{sec:olap}
+OLAP là cách hỏi dữ liệu theo nhiều chiều. Nhóm chọn \textbf{ROLAP}: dữ liệu nằm trong bảng quan hệ và mỗi câu hỏi là một câu SQL. Cách khác là \textbf{MOLAP}, tính sẵn một khối nhiều chiều (Bảng \ref{tab:rolap-molap}). Với vài trăm nghìn dòng fact, ROLAP đủ nhanh và luôn có số mới ngay sau khi nạp.
+
+\begin{table}[htbp]\centering\small
+\caption{ROLAP và MOLAP trong bối cảnh bài toán}\label{tab:rolap-molap}
+\begin{tabularx}{\textwidth}{L{2.6cm}XX}\toprule
+\textbf{Tiêu chí} & \textbf{ROLAP (nhóm chọn)} & \textbf{MOLAP}\\\midrule
+Lưu trữ & Bảng quan hệ, lược đồ sao trong PostgreSQL & Khối nhiều chiều tính sẵn trên máy chủ OLAP\\
+Độ mới của số & Có ngay sau mỗi lần nạp & Phải xử lý lại khối\\
+Tốc độ & Phụ thuộc chỉ mục và materialized view & Rất nhanh vì đã tính trước\\
+Cần thêm gì & Không & Máy chủ OLAP riêng và bản lưu của khối\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Năm thao tác dưới đây dùng dữ liệu giai đoạn 01/2017--08/2018; SQL mẫu ở Phụ lục B, còn thao tác trên dashboard ở mục \ref{sec:olap-dashboard}.
+\begin{itemize}
+  \item \textbf{Roll-up}: gộp từ quý lên năm rồi lên tổng (Bảng \ref{tab:olap-rollup}). Quý 4/2017 đạt 2,41 triệu BRL, cao nhất năm 2017.
+  \item \textbf{Drill-down}: mở tháng 11/2017 xuống từng ngày, thấy ngày 24/11 (Black Friday) đạt 152.654 BRL, gấp 5,2 lần trung bình các ngày còn lại trong tháng.
+  \item \textbf{Slice}: cố định một chiều. Chỉ xét năm 2017, vùng Sudeste chiếm 64,3\% doanh thu.
+  \item \textbf{Dice}: giới hạn nhiều chiều cùng lúc. Vùng Sudeste, nhóm ngành Home \& Furniture, quý 4/2017: riêng bang SP đạt 199.179 BRL.
+  \item \textbf{Pivot}: xoay năm từ hàng thành cột (Bảng \ref{tab:olap-pivot}).
+\end{itemize}
 \input{tables/olap_rollup}
 \input{tables/olap_pivot}
-\todo{Chọn thêm các truy vấn drill-down, slice, dice từ handoff/olap-examples.md; viết đoạn so sánh ROLAP và MOLAP trong bối cảnh bài toán (liên hệ mục 1.6).}
 
-\subsection{Hiệu năng truy vấn}
-Nhóm đo thời gian của bốn truy vấn phân tích trên dữ liệu đầy đủ (112.650 dòng hàng) bằng EXPLAIN ANALYZE, lấy trung bình năm lần. Trên các truy vấn quét toàn bộ dữ liệu, lược đồ hình sao chỉ nhanh hơn lược đồ chuẩn hoá của hệ thống nguồn từ 1,0 đến 1,6 lần vì dữ liệu còn nhỏ; lợi ích chính của mô hình chiều là truy vấn đơn giản và nhất quán. Chỉ mục trên khoá ngoại không thay đổi các truy vấn quét toàn bộ nhưng làm truy vấn chọn lọc theo một seller nhanh gấp khoảng chín lần. Đáng kể nhất là materialized view: đọc kết quả tổng hợp sẵn mất dưới một mili giây so với 150–750 mili giây khi view thường phải tính lại, với chi phí là phải làm mới mỗi lần nạp dữ liệu (khoảng hai giây). Fact snapshot định kỳ theo seller-tháng cũng làm scorecard seller nhanh gấp hai lần so với tính từ dòng hàng.
-
+\subsection{Hiệu năng truy vấn}\label{sec:hieu-nang}
+Nhóm đo bốn truy vấn trên 112.650 dòng hàng, mỗi truy vấn chạy năm lần và lấy trung bình (Bảng \ref{tab:benchmark}, Hình \ref{fig:benchmark}).
 \input{tables/benchmark}
-\hinh{3-5-1_benchmark.png}{Thời gian thực thi trung bình: oltp so với dw, có và không có index khóa ngoại, view thường so với materialized view (thang logarit)}{fig:benchmark}{1.0}
-\paragraph{Nhận xét.} Trên dữ liệu khoảng 100 nghìn đơn, lược đồ hình sao chỉ nhanh hơn lược đồ chuẩn hóa của hệ thống nguồn từ 1,0 đến 1,6 lần ở các truy vấn quét toàn bộ, và scorecard seller không nhanh hơn; lợi ích chính của mô hình chiều là \textbf{truy vấn đơn giản và số liệu nhất quán} (một định nghĩa cho mỗi KPI). Tốc độ đến chủ yếu từ hai kỹ thuật: \textbf{materialized view} (đọc dưới 1 ms thay vì 150--750 ms) và \textbf{chỉ mục} trên khóa ngoại (truy vấn chọn lọc một seller nhanh gấp khoảng 9 lần). Cần lưu ý đo trên một máy, một người dùng, dữ liệu còn nhỏ.
-\todo{Nhóm xác nhận số đo trên máy của mình nếu chạy lại (python scripts/benchmark.py); thêm giải thích kế hoạch thực thi (EXPLAIN) cho một truy vấn nếu muốn.}
+\hinh{bao-cao/3-5_hieu_nang.png}{Thời gian chạy trung bình của bốn truy vấn (thang logarit)}{fig:benchmark}{1.0}
+
+Kết quả cho ba nhận xét:
+\begin{itemize}
+  \item \textbf{Lược đồ sao không tự nhiên nhanh hơn.} Ở ba truy vấn quét toàn bộ dữ liệu (Q1--Q3), kho chỉ nhanh hơn hệ thống nguồn 1,0--1,6 lần. Lợi ích chính của lược đồ sao ở quy mô này là câu hỏi viết ngắn hơn và số liệu nhất quán.
+  \item \textbf{Chỉ mục giúp khi lọc hẹp.} Tra một người bán (Q4) nhanh gấp 9 lần nhờ chỉ mục trên khoá ngoại (0,8 so với 7,3 mili giây).
+  \item \textbf{Materialized view giúp nhiều nhất.} Doanh thu theo bang và tháng (Q1) đọc sẵn mất dưới 0,1 mili giây so với 770 mili giây khi phải tính lại, nhanh gấp 13.709 lần. Đổi lại, mỗi lần nạp phải làm mới các view này.
+\end{itemize}
+Số đo lấy trên một máy, một người dùng, dữ liệu nhỏ; với dữ liệu lớn hơn, tỷ lệ này có thể khác.

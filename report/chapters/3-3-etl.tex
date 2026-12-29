@@ -72,7 +72,7 @@ Lần theo đơn \code{19c36691\ldots} của một khách ở Belo Horizonte gi�
 \subsection{Từ OLTP sang OLAP}\label{sec:oltp-olap}
 Hệ thống nguồn (OLTP) tối ưu cho việc \emph{ghi} từng giao dịch: dữ liệu tách thành nhiều bảng nhỏ để không lặp. Kho (OLAP) tối ưu cho việc \emph{đọc và tổng hợp}: số đo nằm ở fact, thuộc tính mô tả nằm ở dimension, mỗi câu hỏi chỉ cần nối fact với vài dimension. Chuyển từ dạng này sang dạng kia gồm bốn việc:
 \begin{itemize}
-  \item \textbf{Chọn cột.} 65 trong 71 cột nguồn được dùng (mục \ref{sec:erd-mau}).
+  \item \textbf{Chọn cột.} 70 trong 71 cột nguồn được dùng (mục \ref{sec:erd-mau}).
   \item \textbf{Gộp bảng.} Ví dụ \code{products} và bảng dịch danh mục gộp thành \code{dim\_product}; \code{sellers} và \code{closed\_deals} gộp thành \code{dim\_seller}.
   \item \textbf{Đổi khoá.} Mã 32 ký tự thành khoá số nguyên; khách được gom theo người thật (\code{customer\_unique\_id}) thay vì mã khách theo đơn.
   \item \textbf{Tính số đo.} Từ các mốc thời gian tính ra số ngày duyệt, xử lý, vận chuyển, và cờ giao trễ.

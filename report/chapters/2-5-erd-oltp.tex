@@ -1,15 +1,43 @@
-\section{ERD hệ thống OLTP và luồng dữ liệu}\label{sec:erd-oltp}
-Sơ đồ quan hệ thực thể của hệ thống bán hàng có \code{orders} làm trung tâm: mỗi khách (\code{customers}) đặt nhiều đơn; mỗi đơn có nhiều dòng hàng (\code{order\_\allowbreak{}items}), nhiều lần thanh toán (\code{order\_\allowbreak{}payments}) và nhiều đánh giá (\code{order\_\allowbreak{}reviews}). Dòng hàng nối tới sản phẩm (\code{products}) và người bán (\code{sellers}). Toàn bộ nguồn có 11 khoá chính và 7 khoá ngoại. Khoá chính của \code{order\_\allowbreak{}items} là cặp (\code{order\_\allowbreak{}id}, \code{order\_\allowbreak{}item\_\allowbreak{}id}), của \code{order\_\allowbreak{}payments} là (\code{order\_\allowbreak{}id}, \code{payment\_\allowbreak{}sequential}). Với \code{order\_\allowbreak{}reviews}, mã \code{review\_\allowbreak{}id} xuất hiện lặp ở nhiều đơn nên không dùng làm khoá chính được; khoá là cặp (\code{review\_\allowbreak{}id}, \code{order\_\allowbreak{}id}). Bảng \code{geolocation} không có khoá tự nhiên, vì một mã bưu chính có nhiều toạ độ, nên được thêm cột kỹ thuật \code{id}; nó chỉ liên hệ logic với khách và người bán qua mã bưu chính. Cũng chỉ liên hệ logic là \code{products} và bảng dịch tên danh mục, vì có danh mục không có bản dịch. Hệ thống CRM gồm \code{mql} và \code{closed\_\allowbreak{}deals} nối theo quan hệ 1–0..1 (một khách tiềm năng có thể được chốt thành một thương vụ). Cột \code{closed\_\allowbreak{}deals.seller\_\allowbreak{}id} nối logic sang \code{oltp.sellers} bằng đường nét đứt trong sơ đồ và không có khoá ngoại. Mã bưu chính trong bản dữ liệu này đã đầy đủ 5 chữ số, kể cả số 0 đầu, nên được lưu dạng văn bản.
+\section{ERD hệ thống nguồn và luồng dữ liệu sang kho}\label{sec:erd-oltp}
+Sơ đồ quan hệ thực thể (ERD) cho biết hệ thống nguồn có những bảng nào và nối với nhau ra sao. Đọc ERD là bước bắt buộc trước khi thiết kế kho, vì mọi số đo và góc nhìn của kho đều phải lấy từ các bảng này.
 
-\hinh{3-2-4_erd_oltp.png}{ERD hai hệ thống nguồn: bán hàng (oltp) và marketing (crm)}{fig:erd-oltp}{1.0}
-\todo{Yêu cầu của môn: trên ERD OLTP \textbf{gạch chân các trường dữ liệu sẽ dùng sang OLAP} và ghi chú \textbf{mapping} tương ứng. Vẽ lại ERD bằng draw.io từ hình nháp, gạch chân các cột dùng và ghi chú (bảng mapping đầy đủ ở Phụ lục C, nguồn docs/mapping\_oltp\_olap.md). Thêm sơ đồ luồng dữ liệu (data flow) từ nguồn đến kho.}
+\subsection{ERD tổng thể}
+\hinh{bao-cao/2-5_erd_oltp_tong_the.png}{ERD tổng thể của hai hệ thống nguồn, tô màu theo nhóm dữ liệu}{fig:erd-oltp}{1.0}
 
-\subsection{ERD tô màu và các cột dùng sang OLAP}\label{sec:erd-mau}
-Hình \ref{fig:erd-mau} vẽ lại ERD với màu theo nhóm dữ liệu (dữ liệu chủ, giao dịch, tương tác, tham chiếu, cùng nhóm với cây phân loại ở mục \ref{sec:taxonomy}); các cột \underline{gạch chân} là cột nguồn được dùng để tạo cột của dimension hoặc fact, suy ra tự động từ bảng mapping (Phụ lục C). Trong 71 cột của 11 bảng nguồn có 65 cột được dùng sang OLAP; 6 cột còn lại gồm khoá kỹ thuật \code{geolocation.id}, ba thuộc tính mô tả sản phẩm không dùng (độ dài tên, độ dài mô tả, số ảnh) và hai thuộc tính khai báo của deal (doanh thu hằng tháng và quy mô danh mục sản phẩm khai báo). Bảy thuộc tính còn lại của deal được gom vào chiều rác \code{dim\_lead\_profile}.
-\hinh{2-5_erd_oltp_gach_chan.png}{ERD hệ thống nguồn tô màu theo nhóm dữ liệu, gạch chân các cột dùng sang OLAP (bản nháp)}{fig:erd-mau}{1.0}
+Trung tâm của Hình \ref{fig:erd-oltp} là bảng \code{orders}. Một khách đặt nhiều đơn; một đơn có nhiều dòng hàng (\code{order\_items}), nhiều lần thanh toán và nhiều đánh giá. Mỗi dòng hàng trỏ tới một sản phẩm và một người bán. Hệ thống marketing nằm riêng: mỗi lead (\code{mql}) có thể trở thành một hợp đồng (\code{closed\_deals}).
 
-\subsection{Tổng hợp mapping OLTP sang OLAP}\label{sec:mapping-tong-hop}
-Bảng \ref{tab:mapping-tong-hop} tổng hợp, cho từng bảng nguồn, số cột được dùng, các bảng dimension và fact nhận dữ liệu và một ví dụ phép biến đổi; bảng mapping đầy đủ từng cột ở Phụ lục C. Hình \ref{fig:flow-oltp-olap} cho thấy luồng dữ liệu từ bảng nguồn qua ODS đến từng dimension và fact.
+Bốn điểm cần chú ý khi thiết kế kho:
+\begin{itemize}
+  \item \textbf{Hai hệ thống không có khoá ngoại nối nhau.} Chúng chỉ gặp nhau qua mã người bán, vẽ bằng nét đứt. Kho phải tự nối, và phải giữ cả 462 người bán chỉ có trong CRM.
+  \item \textbf{Mã khách đổi theo từng đơn.} \code{customer\_id} là mã riêng của mỗi đơn; người thật nằm ở \code{customer\_unique\_id}. Đếm nhầm cột sẽ thấy không ai mua lại.
+  \item \textbf{Mã đánh giá bị lặp} ở nhiều đơn, nên khoá phải là cặp (mã đánh giá, mã đơn).
+  \item \textbf{Bảng toạ độ không có khoá.} Một mã bưu chính có nhiều toạ độ, nên phải gom lại trước khi dùng.
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{Các quan hệ giữa bảng nguồn}\label{tab:quan-he-nguon}
+\begin{tabularx}{\textwidth}{llXll}\toprule
+\textbf{Bảng cha} & \textbf{Bảng con} & \textbf{Khoá liên kết} & \textbf{Bội số} & \textbf{Loại}\\\midrule
+customers & orders & customer\_id & 1 -- N & khoá ngoại\\
+orders & order\_items & order\_id & 1 -- N & khoá ngoại\\
+orders & order\_payments & order\_id & 1 -- N & khoá ngoại\\
+orders & order\_reviews & order\_id & 1 -- N & khoá ngoại\\
+products & order\_items & product\_id & 1 -- N & khoá ngoại\\
+sellers & order\_items & seller\_id & 1 -- N & khoá ngoại\\
+mql & closed\_deals & mql\_id & 1 -- 0..1 & khoá ngoại\\\midrule
+customers, sellers & geolocation & mã bưu chính & N -- N & chỉ theo giá trị\\
+category\_translation & products & tên danh mục & 0..1 -- N & chỉ theo giá trị\\
+sellers & closed\_deals & seller\_id & 1 -- 0..1 & chỉ theo giá trị\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Các trường đi sang kho}\label{sec:erd-mau}
+Hình \ref{fig:erd-mau} là ERD rút gọn: các trường cùng loại được gộp vào một dòng, trường gạch chân được đưa sang kho. Màu xanh là trường mô tả, sẽ thành thuộc tính của dimension; màu cam là trường sẽ thành khoá hoặc số đo của fact.
+\hinh{bao-cao/2-5_erd_oltp_truong_sang_kho.png}{ERD rút gọn: trường gạch chân được đưa sang kho, màu cho biết trở thành dimension hay fact}{fig:erd-mau}{1.0}
+
+Trong 71 cột của 11 bảng nguồn, 70 cột được dùng. Cột duy nhất không dùng là \code{geolocation.id}, một số thứ tự kỹ thuật. Nội dung đánh giá không được chép nguyên văn sang kho mà chỉ giữ độ dài và cờ có bình luận hay không.
+
+\subsection{Nguồn nào tạo ra dimension và fact}\label{sec:mapping-tong-hop}
+Hình \ref{fig:flow-oltp-olap} đọc theo hàng: mỗi chấm là một bảng của kho nhận dữ liệu từ bảng nguồn đó. Bảng \code{orders} nuôi nhiều bảng nhất vì nó giữ các mốc thời gian và trạng thái của đơn. Bảng \ref{tab:mapping-tong-hop} cho ví dụ phép biến đổi; ánh xạ đầy đủ từng cột nằm ở Phụ lục C.
+\hinh{bao-cao/2-5_nguon_sang_kho.png}{Bảng nguồn nào tạo ra dimension (xanh) và fact (cam) nào}{fig:flow-oltp-olap}{1.0}
 \input{tables/p8_mapping_summary}
-\hinh{2-5_data_flow_oltp_olap.png}{Luồng dữ liệu OLTP sang OLAP: bảng nguồn nào nuôi bảng nào của kho (bản nháp)}{fig:flow-oltp-olap}{1.0}
-\todo{Nhóm vẽ lại ERD bằng draw.io từ docs/diagrams/erd-oltp-tomau.drawio (giữ tên file hình 2-5\_erd\_oltp\_gach\_chan.png) và sơ đồ data flow OLTP sang OLAP từ docs/diagrams/data-flow-oltp-olap.drawio.}

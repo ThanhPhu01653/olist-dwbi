@@ -1,17 +1,12 @@
-\begin{table}[htbp]
-\centering\small
-\caption{Các bảng fact: loại, grain và số dòng}
-\label{tab:facts}
-\begin{tabular}{lllr}
-\toprule
-\textbf{Fact} & \textbf{Loại} & \textbf{Grain} & \textbf{Số dòng} \\
-\midrule
-fact\_order\_item & Transaction & 1 dòng hàng của 1 đơn & 112.650 \\
-fact\_order\_fulfillment & Accumulating snapshot & 1 đơn (5 mốc thời gian) & 99.441 \\
-fact\_payment & Transaction & 1 lần thanh toán & 103.886 \\
-fact\_review & Transaction & 1 review của 1 đơn & 99.224 \\
-fact\_lead\_funnel & Accumulating snapshot & 1 MQL & 8.000 \\
-fact\_seller\_monthly & Periodic snapshot (dày đặc) & 1 seller × 1 tháng & 36.583 \\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]\centering\small
+\caption{Sáu bảng fact: loại, grain và lý do chọn}\label{tab:facts}
+\begin{tabularx}{\textwidth}{L{4.0cm}L{2.0cm}L{2.7cm}Xr}\toprule
+\textbf{Fact} & \textbf{Loại} & \textbf{Mỗi dòng là} & \textbf{Vì sao} & \textbf{Số dòng}\\\midrule
+\code{fact\_order\_item} & Giao dịch & một dòng hàng của đơn & Sản phẩm và người bán nằm ở cấp dòng hàng & 112.650\\\addlinespace
+\code{fact\_payment} & Giao dịch & một lần thanh toán & Một đơn có thể trả nhiều lần & 103.886\\\addlinespace
+\code{fact\_review} & Giao dịch & một đánh giá của một đơn & Đánh giá gắn với đơn, không gắn với dòng hàng & 99.224\\\addlinespace
+\code{fact\_order\_ fulfillment} & Snapshot tích luỹ & một đơn, năm mốc thời gian & Các mốc giao hàng là thuộc tính của đơn & 99.441\\\addlinespace
+\code{fact\_lead\_funnel} & Snapshot tích luỹ & một lead, ba mốc & Đo chuyển đổi từ liên hệ đến đơn đầu tiên & 8.000\\\addlinespace
+\code{fact\_seller\_monthly} & Snapshot định kỳ & một người bán, một tháng & Cần thấy cả tháng không bán & 36.583\\
+\bottomrule\end{tabularx}
 \end{table}
