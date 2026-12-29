@@ -113,7 +113,10 @@ DB2 cho thấy Nordeste trễ nhiều nhất, nên ở DB3 ta xem vì sao. Mư�
 *Số cũ trong bản 203: 157 · khoảng 18 giây*
 
 Nhấp chuột phải vào một bang để drill-through sang trang chi tiết. Ví dụ MA: phí 26,2% giá hàng, giao 21,5 ngày, trễ 17,5%, hơn 2,5 lần mức trung bình. Bảng thành phố cho biết thành phố nào kéo tỷ lệ lên. Rê chuột lên bản đồ sẽ hiện tooltip với số tóm tắt của bang, không cần chuyển trang.
-Nếu bị hỏi: Vì sao slicer cỡ hàng lọc được tỷ lệ trễ? Tỷ lệ trễ ở grain đơn, còn dim_product chỉ nối fact_order_item, nên measure lọc tập đơn qua order_id bằng TREATAS. Một đơn có nhiều cỡ được tính ở mỗi cỡ, nên cộng các cỡ không ra số toàn sàn. Kimball gọi đây là fact ở cấp header (tr. 184–185).
+
+### Nếu bị hỏi (KHÔNG đọc khi quay)
+
+Vì sao slicer cỡ hàng lọc được tỷ lệ trễ? Tỷ lệ trễ ở grain đơn, còn dim_product chỉ nối fact_order_item, nên measure lọc tập đơn qua order_id bằng TREATAS. Một đơn có nhiều cỡ được tính ở mỗi cỡ, nên cộng các cỡ không ra số toàn sàn. Kimball gọi đây là fact ở cấp header (tr. 184–185).
 
 ## Slide 152 – DB3 – Phát hiện và khuyến nghị
 *Số cũ trong bản 203: 158 · khoảng 16 giây*
@@ -199,3 +202,7 @@ Cả năm dashboard đã được publish lên web trong cùng một link. Thầ
 *Số cũ trong bản 203: 174 · khoảng 120 giây*
 
 Bây giờ em xin demo trực tiếp. Ở DB1, em drill từ vùng xuống bang. Ở DB2, em chọn kết quả tiêu cực trên Key Influencers. Ở DB3, em chuột phải bang MA để drill-through sang trang chi tiết. Ở DB4, em lọc theo kênh rồi drill-through vào một seller. Phần chủ đề mở rộng và tổng kết em xin mời bạn Phú.
+
+### Lưu ý khi demo (KHÔNG đọc)
+
+Không bấm slicer “Ngành seller” ở DB4. Ngành chỉ có ở 842 deal đã chốt, nên lọc theo ngành thì tỷ lệ chốt luôn ra 100%.

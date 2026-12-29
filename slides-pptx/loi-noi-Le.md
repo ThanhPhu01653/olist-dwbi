@@ -2,7 +2,7 @@
 
 Lấy từ ghi chú người nói trong `Olist_Nhom19_final_sua_Phu.pptx`. Số slide theo bản 198 slide của file đó; sau khi Phúc ghép, số sẽ đổi. Thời lượng ước tính ở tốc độ khoảng 200 từ (âm tiết) mỗi phút.
 
-**Tổng: 42 slide, khoảng 10 phút 11 giây.**
+**Tổng: 42 slide, khoảng 10 phút 25 giây.**
 
 ## Slide 43 – Quy mô dữ liệu tổng quan
 *Số cũ trong bản 203: 43 · khoảng 14 giây*
@@ -80,9 +80,9 @@ Bảng này liệt kê 7 quan hệ khoá ngoại và 4 quan hệ logic giữa c�
 Slide này chỉ giữ các trường được đưa sang kho, có gạch chân. Nền xanh là trường tạo ra dimension, ví dụ trạng thái đơn, kênh thu hút, danh mục sản phẩm. Nền cam là trường tạo ra fact, ví dụ giá, phí vận chuyển, điểm đánh giá và các mốc thời gian của đơn. Gần như mọi trường nguồn đều được dùng, chỉ bỏ số thứ tự dòng của bảng toạ độ; mã khách theo từng đơn thì chỉ dùng để nối.
 
 ## Slide 58 – Nguồn nào tạo ra dimension và fact
-*Số cũ trong bản 203: 65 · khoảng 22 giây*
+*Số cũ trong bản 203: 65 · khoảng 36 giây*
 
-Bảng này cho thấy mỗi bảng nguồn tạo ra dimension và fact nào, sau khi đi qua khu làm sạch của staging. Mỗi dòng là một bảng nguồn, chấm xanh là dimension, chấm cam là fact. Ví dụ bảng đơn hàng góp vào bốn fact, còn chiều seller lấy từ cả bán hàng lẫn CRM. Chiều ngày không có trong bảng vì được sinh từ lịch. Chi tiết từng cột ở phần ETL.
+Bảng này cho thấy mỗi bảng nguồn tạo ra dimension và fact nào, sau khi đi qua khu làm sạch của staging. Mỗi dòng là một bảng nguồn, chấm xanh là dimension, chấm cam là fact. Ví dụ bảng đơn hàng góp vào bốn fact, còn chiều seller lấy từ cả bán hàng lẫn CRM. Hai bảng không nằm trong ma trận vì không lấy thẳng từ nguồn: dim_date được sinh từ lịch, còn fact_seller_monthly được tổng hợp theo tháng từ fact_order_item, cộng thêm số đơn trễ và điểm đánh giá từ hai fact khác. Fact dân số theo bang và năm lấy từ API, trình bày ở phần mở rộng. Chi tiết từng cột ở phần ETL.
 
 ## Slide 59 – PHẦN 2 – Phân tích và thiết kế – Khám phá dữ liệu, kiến trúc, ETL, OLTP → OLAP, chiều
 *Số cũ trong bản 203: 66 · khoảng 5 giây*

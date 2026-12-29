@@ -13,29 +13,32 @@
 | Slide thêm mới | 2: "DB1 – Xu thế, mùa vụ và dự báo" (số mới 142), "Bài học 4 – Phân tích và thiết kế" (số mới 194) |
 | Slide bỏ | 1: số cũ 45, đã gộp vào 44 |
 | Slide chuyển sang phụ lục | 6: số cũ 50–55 (từng cột của bảng nguồn), vì trùng 7 slide mapping mức cột của Phúc |
-| Slide chính | 203 → **198**. Ghép với bản 207 của Phúc: **202** |
+| Slide chính | 203 → **198**. Ghép với bản 207 của Phúc và 41 slide mới của Phương Anh: **201** |
 | Phụ lục | 65 → **71** |
+
+Phần mới của Phương Anh có **41 slide**, thay cho slide 1–42 cũ (trong đó slide 4 cũ bị ẩn). Tổng sau khi ghép: 198 − 42 + 41 + 4 (Phúc thêm 4 slide) = **201**.
 
 Slide số cũ 1–42 và 92–136 giữ nguyên như bản gốc (đã so từng slide: hình, chữ, ghi chú, bố cục). Vì vậy **số trang in trên các slide đó vẫn là "… / 203"**; cần đánh lại khi ghép. Số giây trong ghi chú của phần Lê, Hiền, Phú được tính lại theo độ dài lời nói.
 
 ## 2. Bảng đổi số slide
 
-| Số cũ (203) | Bản 207 của Phúc | Số mới (198) | Vị trí sau khi ghép (202, dự kiến) |
+| Số cũ (203) | Bản 207 của Phúc | Số mới (198) | Vị trí sau khi ghép (201, dự kiến) |
 | --- | --- | --- | --- |
-| 1–44 | 1–44 | 1–44 | 1–44 |
+| 1–42 | 1–42 | 1–42 (không sửa) | 1–41 (bản mới của Phương Anh) |
+| 43–44 | 43–44 | 43–44 | 42–43 |
 | 45 | 45 | bỏ, gộp vào 44 | – |
-| 46–49 | 46–49 | 45–48 | 45–48 |
+| 46–49 | 46–49 | 45–48 | 44–47 |
 | 50–55 | 50–55 | phụ lục 66–71 | phụ lục 66–71 |
-| 56–91 | 56–91 | 49–84 | 49–84 |
-| 92–108 | 92–108 | 85–101 (không sửa) | 85–101 |
-| 109–136 | 109–140 (Phúc đã đổi) | 102–129 (không sửa) | 102–133 |
-| 137–148 | 141–152 | 130–141 | 134–145 |
-| mới | – | 142 | 146 |
-| 149–199 | 153–203 | 143–193 | 147–197 |
-| mới | – | 194 | 198 |
-| 200–203 | 204–207 | 195–198 | 199–202 |
+| 56–91 | 56–91 | 49–84 | 48–83 |
+| 92–108 | 92–108 | 85–101 (không sửa) | 84–100 |
+| 109–136 | 109–140 (Phúc đã đổi) | 102–129 (không sửa) | 101–132 (bản của Phúc) |
+| 137–148 | 141–152 | 130–141 | 133–144 |
+| mới | – | 142 | 145 |
+| 149–199 | 153–203 | 143–193 | 146–196 |
+| mới | – | 194 | 197 |
+| 200–203 | 204–207 | 195–198 | 198–201 |
 
-Từ số cũ 137 trở đi: vị trí sau khi ghép = số mới + 4.
+Từ số cũ 137 trở đi: vị trí sau khi ghép = số mới + 3. Số mới 43–84: vị trí sau khi ghép = số mới − 1.
 
 ## 3. Đã sửa gì
 
@@ -51,7 +54,7 @@ Từ số cũ 137 trở đi: vị trí sau khi ghép = số mới + 4.
 | 61 → 54 | nguồn → staging → ODS → kho | ODS (oltp, crm) → Staging hai khu → Kho → Data mart → Power BI; Power BI nối với cả kho và mart | Kiến trúc chưa hợp lý |
 | 62 → 55 | ERD đầy đủ cột | Chỉ tên bảng và quan hệ, bốn màu theo nhóm | ERD nhiều thông tin, màu chưa nổi |
 | 64 → 57 | Ảnh ERD đầy đủ, gạch chân mờ | Chỉ các trường đi sang kho; xanh = tạo dimension, cam = tạo fact | Như trên |
-| 65 → 58 | Khung ghi "ODS", hình tràn lề | "ODS (nguồn)", "Staging – khu làm sạch (schema ods)"; vẽ lại thành ma trận | Thống nhất ODS |
+| 65 → 58 | Khung ghi "ODS", hình tràn lề | "ODS (nguồn)", "Staging – khu làm sạch (schema ods)"; vẽ lại thành ma trận; thêm chú thích nguồn của `dim_date` và `fact_seller_monthly` | Thống nhất ODS |
 | 68 → 61 | Bản đồ nhiệt, không bình luận | Biểu đồ cột tỷ lệ thiếu, ba ý bình luận | Bình luận biểu đồ |
 | 69 → 62 | "xử lý và ghi nhận tại ODS"; tiêu đề font Times | "xử lý tại khu làm sạch của staging, ghi nhận vào etl_log"; Arial | Thống nhất ODS |
 | 70–74 → 63–67 | Ít hoặc không bình luận; "cửa sổ" | Vẽ lại 71, 72, 73; thêm bình luận; "giai đoạn"; số làm tròn | Bình luận biểu đồ; con số có nghĩa |
@@ -84,7 +87,7 @@ Từ số cũ 137 trở đi: vị trí sau khi ghép = số mới + 4.
 | 157 → 151 | Ảnh giao diện cũ | Ảnh mới trang chi tiết và tooltip của MA (118,6 nghìn BRL, 732 đơn) | Ảnh khớp số |
 | 158 → 152 | Nhiều số lẻ | Làm tròn, ghi phạm vi | Con số có nghĩa |
 | 161 → 155 | Danh sách số | 8.000 lead → 842 deal → 379 seller có đơn → 463 deal chưa bán | Story telling |
-| 162 → 156 | Thẻ bang hiện Acre (đúng là SP) | Cắt bỏ hàng thẻ | Số sai |
+| 162 → 156 | Thẻ bang hiện Acre (đúng là SP) | Ảnh mới chụp sau khi sửa `.pbix`: đủ hàng thẻ, bang SP | Số sai |
 | 163 → 157 | "380 seller" không giải thích | "380 seller (có đơn ở mọi trạng thái)" | Con số có nghĩa |
 | 165 → 159 | Từ "thủ phạm" | "đến nơi phí cao nhất"; chữ 16 pt | Từ ngữ |
 | 167 → 161 | Chỉ có ảnh | Khoanh bốn chỗ bất thường: MA, Norte, Nordeste | Phân tích sâu |
@@ -156,16 +159,16 @@ Số slide dưới đây là số cũ (bản 203), trừ khi ghi khác.
 ## 7. Việc cho Phương Anh
 
 - [ ] Slide 3 còn "Đối chiếu yêu cầu" (phần 5 không có mục này) và còn "D5".
-- [ ] Slide 4 đang bị **ẩn** trong PowerPoint nên PDF thiếu một trang; bỏ ẩn hoặc xoá.
+- [ ] Slide 4 của bản cũ bị **ẩn** trong PowerPoint; bản mới 41 slide đã thay toàn bộ 1–42. Kiểm lại để không còn slide ẩn khi ghép.
 - [ ] Cây phân tích DB2: chọn cách B, ghi rõ nhánh nào đã có trên dashboard, nhánh nào mới tính trong kho.
 - [ ] Sơ đồ hệ thống mới (slide 15) theo luồng ODS ở mục 5.
 - [ ] Câu kết luận chữ đậm, căn trái.
 
 ## 8. Khi ghép
 
-1. Lấy từ `_sua_Phu`: số mới 43–84 và 130–198. Không lấy 1–42 và 85–129, vì đó là bản cũ.
+1. Đặt 41 slide mới của Phương Anh ở đầu, rồi lấy từ `_sua_Phu`: số mới 43–84 và 130–198. Không lấy 1–42 và 85–129, vì đó là bản cũ.
 2. Dán bằng **Keep Source Formatting**.
-3. Đánh lại số trang toàn bộ (dự kiến "N / 202"); ô số trang là chữ thường, không tự nhảy.
+3. Đánh lại số trang toàn bộ (dự kiến "N / 201"); ô số trang là chữ thường, không tự nhảy.
 4. Kiểm mục lục và mọi chỗ nhắc số slide. Slide số mới 58 ghi "Mapping từng cột ở phần ETL", trỏ tới 7 slide mapping của Phúc.
 5. Kiểm ghi chú người nói còn đủ sau khi dán.
 6. Dùng phụ lục 71 slide thay cho bản 65.
@@ -193,7 +196,12 @@ Chỉ gồm các nhận xét thuộc phần Lê, Hiền, Phú, hoặc chạm c�
 
 - **Nguồn logo** ở slide 173 (tải 29/12/2026, file ở `figures/p15/logo_*.png`): Debezium, Trino, Superset, Iceberg lấy từ repo GitHub của chính dự án; Kafka, Spark, dbt từ `gilbarbara/logos`; MinIO từ `homarr-labs/dashboard-icons`; PostgreSQL cắt từ hình công nghệ của nhóm.
 - Slide 183 (thu thập API) ghi tên bốn nguồn bằng chữ, chưa có logo nguồn.
-- **Lỗi trong file Power BI, chưa sửa** (P15a không đổi `.pbix`): tooltip DB2 hiện điểm trung bình 3,08 thay vì 4,09; trang chi tiết seller của DB4 hiện bang Acre thay vì São Paulo; bộ lọc ngành seller làm tỷ lệ chốt thành 100%. Trên slide đã cắt phần sai, nhưng **khi demo trực tiếp hoặc mở link publish vẫn thấy**.
+- **File Power BI** (`powerbi/DB_nhom_19_publish_final.pbix`, sửa 29/12/2026; bản dự phòng `DB_nhom_19_publish_final_backup_2912.pbix`; cả hai không nằm trong git):
+  - Đã sửa: trang "DB4 Chi tiết seller", thẻ Bang dùng `dim_seller[state_code]` thay cho `DimState[state_name]`. Seller 7d13fca1… hiện SP, seller 612170e3… hiện RS, khớp file nguồn.
+  - Đã sửa: trang "Tooltip_Muc_tre", bỏ thẻ điểm trung bình 3,08; hai thẻ còn lại dàn đều.
+  - **Còn lỗi: slicer "Ngành seller" ở DB4.** Ngành chỉ có ở 842 deal đã chốt, nên lọc theo ngành thì tỷ lệ chốt luôn ra 100%. Không bấm slicer này khi demo.
+  - **Còn lỗi: tooltip mức trễ ở DB2 không lọc theo cột đang rê.** Đã thử cột "Trễ 1-3 ngày" và "Trễ 4-7 ngày" trên hai biểu đồ: đều hiện 96K review, 12K tiêu cực và cùng một biểu đồ, tức là số của toàn giai đoạn. Khi demo, nói đây là số chung.
+  - **Phú cần publish lại**: link publish vẫn là bản cũ cho đến khi publish.
 - Thanh tiêu đề trên ảnh dashboard vẫn ghi D1–D5; slide 134 và 189 có ghi chú.
 - Slide 189: ảnh DB5 đang lọc năm 2017, đã ghi ở dòng nguồn.
 - Cỡ chữ dưới 16 pt: bảng mẫu dữ liệu 50–53 (13,5 pt), nhãn sơ đồ 49, 54, 55, 57, 58 (12–15 pt), đoạn code DAX, dòng nguồn (11 pt); bảng ở 48, 69 giữ cỡ 14 pt như cũ.
