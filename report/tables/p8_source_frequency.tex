@@ -1,4 +1,4 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Tần suất cập nhật và công nghệ xử lý đề xuất cho từng bảng nguồn (cửa sổ 01/2017--08/2018)}\label{tab:tan-suat}
+\begin{table}[htbp]\centering\scriptsize\caption{Tần suất cập nhật và công nghệ xử lý đề xuất cho từng bảng nguồn (giai đoạn 01/2017--08/2018)}\label{tab:tan-suat}
 \begin{tabular}{p{2.66cm}p{1.38cm}p{2.02cm}p{3.31cm}p{4.23cm}}\toprule
 \textbf{Bảng nguồn} & \textbf{Trung bình / ngày} & \textbf{Đỉnh một ngày} & \textbf{Tần suất cập nhật} & \textbf{Công nghệ xử lý đề xuất}\\\midrule
 \code{oltp.orders} & 163,0 & 1.176 (24/11/2017) & liên tục: mỗi đơn đổi trạng thái 4–5 lần (mua, duyệt, bàn giao, giao) & lô hằng ngày bằng procedure PostgreSQL; nếu cần gần thời gian thực: CDC + Kafka (chương 5)\\

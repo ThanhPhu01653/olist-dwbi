@@ -1,5 +1,5 @@
 {\small\begin{longtable}{p{2.35cm}p{3.03cm}p{3.52cm}p{5.28cm}}
-\caption{Ánh xạ ODS → kho (cột đích, nguồn, phép biến đổi)}\label{tab:mapping}\\
+\caption{Ánh xạ từ khu làm sạch của staging sang kho (cột đích, nguồn, phép biến đổi)}\label{tab:mapping}\\
 \toprule
 \textbf{Bảng đích} & \textbf{Cột đích} & \textbf{Nguồn} & \textbf{Phép biến đổi} \\
 \midrule
@@ -19,7 +19,7 @@ dim\_date & is\_weekend & (lịch): full\_date & Thứ Bảy, Chủ Nhật \\
 dim\_date & is\_holiday\_br / holiday\_name & (package holidays): holidays.Brazil & Ngày lễ quốc gia Brazil \\
 dim\_date & is\_black\_friday & (lịch): full\_date & Thứ Sáu sau thứ Năm thứ 4 của tháng 11 \\
 dim\_geography & geography\_key & -: - & Khoá thay thế tự sinh (identity); dòng Unknown có key -1 \\
-dim\_geography & zip\_code\_prefix & ods.geolocation\_zip ∪ ods.customers ∪ ods.sellers: zip\_code\_prefix & Hợp nhất mọi zip (khoá tự nhiên, UNIQUE) \\
+dim\_geography & zip\_code\_prefix & ods.geolocation\_zip, ods.customers, ods.sellers: zip\_code\_prefix & Hợp nhất mọi zip (khoá tự nhiên, UNIQUE) \\
 dim\_geography & city / state\_code & ods.geolocation\_zip (ưu tiên) hoặc ods.customers/sellers: city, state\_code & Lấy từ geolocation\_zip; zip chỉ có ở customers/sellers thì lấy mode \\
 dim\_geography & state\_name / region & ods.ref\_state\_region: state\_name, region & Tra theo state\_code; không có → 'Unknown' \\
 dim\_geography & latitude / longitude & ods.geolocation\_zip: latitude, longitude & Giữ median; NULL nếu zip không có toạ độ hợp lệ (không có trong geolocation hoặc mọi điểm nằm ngoài bbox) \\
@@ -30,7 +30,7 @@ dim\_customer & zip\_code\_prefix / city / state\_code & ods.customers: zip\_cod
 dim\_customer & geography\_key & dw.dim\_geography: geography\_key & Tra theo zip; không có → -1 \\
 dim\_customer & effective\_from / effective\_to / is\_current / version\_no & ods.orders + ods.customers: order\_purchase\_timestamp, zip & SCD2: mỗi lần zip đổi so với đơn trước mở phiên bản mới (effective\_from = ngày mua; phiên bản đầu 1900-01-01; hiện hành 9999-12-31) \\
 dim\_seller & seller\_key & -: - & Khoá thay thế tự sinh (identity); dòng Unknown có key -1 \\
-dim\_seller & seller\_id & ods.sellers ∪ ods.closed\_deals: seller\_id & Khoá tự nhiên; seller chỉ có trong CRM vẫn có dòng \\
+dim\_seller & seller\_id & ods.sellers, ods.closed\_deals: seller\_id & Khoá tự nhiên; seller chỉ có trong CRM vẫn có dòng \\
 dim\_seller & zip\_code\_prefix / city / state\_code & ods.sellers: zip\_code\_prefix, city, state\_code & NULL / 'unknown' nếu seller chỉ có trong CRM \\
 dim\_seller & geography\_key & dw.dim\_geography: geography\_key & Tra theo zip; không có → -1 \\
 dim\_seller & is\_from\_funnel / mql\_id & ods.closed\_deals: mql\_id & true nếu seller có trong closed\_deals \\
@@ -80,14 +80,14 @@ fact\_order\_fulfillment & is\_canceled & ods.orders: order\_status & 1 nếu st
 fact\_order\_fulfillment & item\_count / seller\_count & ods.order\_items: order\_item\_id, seller\_id & count(*) và count(distinct seller\_id) theo đơn \\
 fact\_order\_fulfillment & order\_value / freight\_total & ods.order\_items: price, freight\_value & Σ theo đơn (0 nếu đơn không có dòng hàng) \\
 fact\_order\_fulfillment & payment\_total & ods.order\_payments: payment\_value & Σ theo đơn \\
-fact\_order\_fulfillment & dq\_flag\_count & ods.orders: dq\_flag\_count & Số cờ lỗi ODS của đơn + số khoảng thời gian bị đặt NULL vì âm \\
+fact\_order\_fulfillment & dq\_flag\_count & ods.orders: dq\_flag\_count & Số cờ lỗi của đơn + số khoảng thời gian bị đặt NULL vì âm \\
 fact\_order\_fulfillment & etl\_batch\_id & -: - & Lô ETL cuối cùng ghi dòng \\
 fact\_payment & order\_id / payment\_sequential & ods.order\_payments: order\_id, payment\_sequential & Giữ nguyên (khoá chính) \\
 fact\_payment & purchase\_date\_key & ods.orders: order\_purchase\_timestamp & Ngày → yyyymmdd (dim\_date); NULL hoặc ngoài 2016–2020 → -1 \\
 fact\_payment & customer\_key & ods.orders, ods.customers, dw.dim\_customer: customer\_id & ods.orders.customer\_id → ods.customers.customer\_unique\_id → dw.dim\_customer: phiên bản SCD2 có hiệu lực tại ngày mua; không có → -1 \\
 fact\_payment & payment\_type\_key & ods.order\_payments, dw.dim\_payment\_type: payment\_type & Tra theo loại thanh toán; không có → -1 \\
-fact\_payment & payment\_installments / payment\_value & ods.order\_payments: payment\_installments, payment\_value & Giữ nguyên (installments đã chuẩn hoá ≥ 1 ở ODS) \\
-fact\_review & review\_id / order\_id & ods.order\_reviews: review\_id, order\_id & Giữ nguyên (khoá chính; đã khử trùng ở ODS) \\
+fact\_payment & payment\_installments / payment\_value & ods.order\_payments: payment\_installments, payment\_value & Giữ nguyên (installments đã chuẩn hoá ≥ 1 ở khu làm sạch) \\
+fact\_review & review\_id / order\_id & ods.order\_reviews: review\_id, order\_id & Giữ nguyên (khoá chính; đã khử trùng ở khu làm sạch) \\
 fact\_review & review\_creation\_date\_key / review\_answer\_date\_key & ods.order\_reviews: review\_creation\_date, review\_answer\_timestamp & Ngày → yyyymmdd (dim\_date); NULL hoặc ngoài 2016–2020 → -1 \\
 fact\_review & customer\_key & ods.orders, ods.customers, dw.dim\_customer: customer\_id & ods.orders.customer\_id → ods.customers.customer\_unique\_id → dw.dim\_customer: phiên bản SCD2 có hiệu lực tại ngày mua; không có → -1 \\
 fact\_review & review\_score & ods.order\_reviews: review\_score & Giữ nguyên (CHECK 1–5) \\

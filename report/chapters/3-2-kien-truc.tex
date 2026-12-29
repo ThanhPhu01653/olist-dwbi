@@ -1,13 +1,71 @@
 \section{Kiến trúc kho dữ liệu}\label{sec:kien-truc}
-Kiến trúc gồm sáu lớp (Hình \ref{fig:pipeline}): hai hệ thống nguồn, staging, ODS, kho dữ liệu hình sao, các data mart theo chủ đề và Power BI; lớp giám sát \code{etl\_log} ghi lại mỗi lần chạy, dòng bị loại và kết quả kiểm thử. Python điều phối pipeline, mọi biến đổi chính viết bằng SQL procedure trên PostgreSQL. Vai trò từng lớp: staging giữ bản sao thô để nạp tăng dần và đối soát; ODS làm sạch và chuẩn hóa mà không xóa dữ liệu; kho tổ chức theo mô hình chiều với khóa thay thế và SCD; data mart tổng hợp sẵn cho từng nhóm dashboard.
-\hinh{3-4-1_pipeline.png}{Kiến trúc các lớp và pipeline ETL (bản nháp tự động)}{fig:pipeline}{1.0}
-Số bảng và số dòng của từng lớp ở trạng thái cuối được thống kê ở Bảng \ref{tab:layers} (mục 
-ef{sec:du-lieu-nguon}).
-\todo{Yêu cầu của môn: sơ đồ kiến trúc \textbf{có logo công nghệ ở mỗi phần} (PostgreSQL, Python, Power BI, GitHub...), nêu các hoạt động ETL, dimension, fact và tên các dashboard. Vẽ lại bằng draw.io từ các file docs/diagrams/kien-truc-cac-lop.drawio và pipeline-etl.drawio, xuất PNG vào report/figures/.}
+\subsection{Năm vùng dữ liệu}\label{sec:nam-vung}
+Dữ liệu đi qua năm vùng, từ trái sang phải trong Hình \ref{fig:kien-truc-tong-quan}: \textbf{ODS} là hai hệ thống nguồn đang vận hành, \textbf{Staging} là nơi chép và làm sạch, \textbf{Kho dữ liệu} lưu mô hình sao, \textbf{Data mart} tổng hợp sẵn theo chủ đề, và \textbf{BI} là năm dashboard mà người quản lý nhìn thấy.
 
-\subsection{Kiến trúc theo lớp: thành phần, công nghệ, số bảng và số dòng}\label{sec:kien-truc-lop}
-Hình \ref{fig:pipeline} ở trên là sơ đồ luồng; để thấy \emph{cấu trúc} của hệ thống, Hình \ref{fig:kien-truc-lop} vẽ lại kiến trúc theo lớp: các khối xếp tầng từ lớp trình bày (Power BI, bốn dashboard) xuống lớp nguồn (hai hệ thống \code{oltp} và \code{crm}), mỗi lớp liệt kê thành phần, công nghệ, số bảng và số dòng. Hai thanh ngang ở dưới là các thành phần xuyên suốt: giám sát \code{etl\_log} (6 bảng) và điều phối bằng Python với mã nguồn quản lý trên GitHub. Nhóm vẽ theo lớp thay vì theo luồng vì kiến trúc trả lời câu hỏi \emph{hệ thống gồm những gì và mỗi phần dùng công nghệ nào}, còn câu hỏi \emph{dữ liệu đi từ đâu đến đâu} đã có sơ đồ data flow ở mục \ref{sec:dataflow} và sơ đồ các job ở mục \ref{sec:etl-jobs}.
-\hinh{3-2_kien_truc_cac_lop.png}{Kiến trúc kho dữ liệu theo lớp (bản nháp; ô công nghệ là ô chữ, nhóm thay bằng logo chính thức)}{fig:kien-truc-lop}{1.0}
-Bảng \ref{tab:p8-layers} bổ sung số bảng, số dòng ở trạng thái cuối và tần suất cập nhật của từng lớp. Công nghệ chính là PostgreSQL 18 (lưu trữ và biến đổi bằng procedure PL/pgSQL), Python 3.11 (điều phối, nạp nguồn, xuất CSV), Power BI Desktop (mô hình ngữ nghĩa và dashboard) và Git/GitHub (quản lý mã nguồn, mỗi giai đoạn một nhánh).
-\input{tables/p8_layers}
-\todo{Thay các ô chữ công nghệ trong Hình \ref{fig:kien-truc-lop} bằng logo chính thức (PostgreSQL, Python, Power BI, GitHub) khi vẽ lại bằng draw.io từ docs/diagrams/kien-truc-cac-lop.drawio; giữ nguyên tên file hình 3-2\_kien\_truc\_cac\_lop.png.}
+\hinh{bao-cao/3-2_kien_truc_tong_quan.png}{Kiến trúc tổng quan: năm vùng dữ liệu, công nghệ và câu hỏi của từng dashboard}{fig:kien-truc-tong-quan}{1.0}
+
+Mỗi vùng giải quyết một việc riêng (Bảng \ref{tab:nam-vung}). Cách chia này giúp tìm lỗi nhanh: khi một con số trên dashboard sai, nhóm so từng vùng với vùng liền trước để biết sai từ đâu.
+
+\begin{table}[htbp]\centering\small
+\caption{Mỗi vùng để làm gì, minh hoạ bằng đơn \code{19c36691\ldots}}\label{tab:nam-vung}
+\begin{tabularx}{\textwidth}{L{1.7cm}XXL{2.6cm}}\toprule
+\textbf{Vùng} & \textbf{Để làm gì} & \textbf{Đơn 19c36691 ở vùng này} & \textbf{Công nghệ}\\\midrule
+ODS & Nơi nghiệp vụ ghi dữ liệu hằng ngày. Kho chỉ đọc, không sửa. & Đơn đã giao, mua 24/10/2017 14:33, ba dòng hàng, trả bằng boleto 88,30 BRL & PostgreSQL 18, hai schema \code{oltp} và \code{crm}\\\addlinespace
+Staging & Khu 1 chép nguyên trạng để đối soát với nguồn. Khu 2 chuẩn hoá, gắn cờ lỗi, tách dòng sai. & Khu 1 giữ nguyên, thêm mã lô 2. Khu 2 chuẩn hoá mã bưu chính 31930; đơn không có cờ lỗi & Python chép, PL/pgSQL làm sạch\\\addlinespace
+Kho dữ liệu & Sắp lại thành fact (số đo) và dimension (góc nhìn) để hỏi theo nhiều chiều. & Ba dòng ở \code{fact\_order\_item} (giá 43,00 BRL, phí 45,30 BRL), một dòng ở \code{fact\_order\_fulfillment} (giao sau 15,1 ngày) & PL/pgSQL\\\addlinespace
+Data mart & Tổng hợp sẵn cho từng chủ đề để dashboard đọc nhanh. & Cộng vào doanh thu ngày 24/10/2017 và gắn nhãn ``Giao sớm'' & View và materialized view\\\addlinespace
+BI & Trả lời câu hỏi của người quản lý bằng biểu đồ. & Góp 43,00 BRL vào doanh thu bang MG, vùng Sudeste & Power BI, đọc 45 file CSV\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Power BI đọc cả bảng fact, dimension của kho lẫn các view của data mart, qua 45 file CSV do Python xuất ra. Nhờ vậy dashboard mở được trên máy không cài PostgreSQL.
+
+\subsection{Quy ước tên gọi: ODS và Staging}\label{sec:quy-uoc-ods}
+\textbf{ODS} (Operational Data Store) là kho dữ liệu tác nghiệp: nó chứa dữ liệu hiện tại, chi tiết, được cập nhật liên tục và phục vụ công việc hằng ngày. Trong báo cáo này, ODS là hai hệ thống nguồn đang vận hành: hệ thống bán hàng (\code{oltp}) và hệ thống marketing (\code{crm}). ODS khác kho dữ liệu ở ba điểm (Bảng \ref{tab:ods-kho}).
+
+\begin{table}[htbp]\centering\small
+\caption{ODS khác kho dữ liệu ở đâu}\label{tab:ods-kho}
+\begin{tabularx}{\textwidth}{L{2.8cm}XX}\toprule
+\textbf{Tiêu chí} & \textbf{ODS} & \textbf{Kho dữ liệu}\\\midrule
+Dữ liệu & Trạng thái hiện tại của từng đơn, từng khách & Lịch sử, sắp theo chủ đề phân tích\\
+Cập nhật & Liên tục, từng giao dịch & Theo đợt, mỗi lần chạy pipeline\\
+Người dùng & Nhân viên vận hành, website & Người quản lý, người phân tích\\
+Câu hỏi hợp & ``Đơn này đang ở đâu?'' & ``Tháng nào giao trễ nhiều nhất, vì sao?''\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Khi viết mã, nhóm từng đặt tên schema \code{ods} cho khu làm sạch. Tên này đã nằm trong hàng chục thủ tục SQL và phép kiểm thử nên được giữ nguyên trong mã. Bảng \ref{tab:nhan-schema} cho biết tên trong báo cáo ứng với schema nào; người đọc cần bảng này khi xem mã SQL ở các phụ lục.
+
+\begin{table}[htbp]\centering\small
+\caption{Tên gọi trong báo cáo và tên schema trong mã nguồn}\label{tab:nhan-schema}
+\begin{tabularx}{\textwidth}{L{4.2cm}L{4.4cm}X}\toprule
+\textbf{Tên trong báo cáo} & \textbf{Schema trong mã} & \textbf{Số bảng, số dòng}\\\midrule
+ODS & \code{oltp}, \code{crm} & 11 bảng, 1.559.764 dòng\\
+Staging, khu 1 (chép) & \code{staging} & 11 bảng, 1.559.764 dòng\\
+Staging, khu 2 (làm sạch) & \code{ods} & 18 bảng, 678.183 dòng\\
+Kho dữ liệu & \code{dw} & 16 bảng, 614.223 dòng\\
+Data mart & \code{mart\_sales}, \code{mart\_fulfillment}, \code{mart\_cx}, \code{mart\_acquisition} & 17 view, trong đó 4 materialized view\\
+Nhật ký ETL & \code{etl\_log} & 6 bảng, 3 view\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Số dòng giảm mạnh giữa hai khu của staging vì bảng toạ độ hơn một triệu điểm được gom về một dòng cho mỗi mã bưu chính; các bảng khác giữ nguyên số dòng.
+
+\subsection{Kiến trúc chi tiết}\label{sec:kien-truc-lop}
+Hình \ref{fig:kien-truc-lop} đi vào từng vùng: mỗi khối ghi thành phần, số bảng, số dòng; mũi tên ghi việc xảy ra giữa hai vùng. Cột bên phải là hai phần chạy suốt pipeline: điều phối bằng Python và nhật ký \code{etl\_log}.
+
+\hinh{bao-cao/3-2_kien_truc_chi_tiet.png}{Kiến trúc chi tiết của kho dữ liệu, đọc từ dưới lên}{fig:kien-truc-lop}{1.0}
+
+\subsection{Công nghệ và lý do chọn}\label{sec:cong-nghe}
+\begin{table}[htbp]\centering\small
+\caption{Công nghệ dùng trong hệ thống}\label{tab:cong-nghe}
+\begin{tabularx}{\textwidth}{L{2.9cm}XX}\toprule
+\textbf{Công nghệ} & \textbf{Dùng vào việc gì} & \textbf{Lý do chọn}\\\midrule
+PostgreSQL 18 & Lưu mọi vùng dữ liệu; biến đổi bằng thủ tục PL/pgSQL & Miễn phí, chạy tốt trên laptop, đủ khoá ngoại và view để kiểm tra dữ liệu\\
+Python 3.11 & Nạp nguồn, điều phối các bước, kiểm thử, xuất CSV & Một lệnh chạy cả pipeline; có sẵn thư viện thống kê cho khám phá dữ liệu\\
+Power BI & Mô hình ngữ nghĩa, measure DAX, dashboard, Power Query & Công cụ của môn học; có phân cấp, drill-through, dự báo\\
+Git, GitHub & Lưu mã nguồn và tài liệu & Mỗi giai đoạn một nhánh, quay lại được bản cũ\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Dữ liệu lớn nhất chỉ khoảng một triệu dòng, nên một máy PostgreSQL là đủ và dễ dựng lại. Chương 5 trình bày kiến trúc thứ hai (lakehouse) cho trường hợp cần nạp gần thời gian thực.

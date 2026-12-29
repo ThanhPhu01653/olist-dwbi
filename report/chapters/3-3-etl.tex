@@ -1,65 +1,148 @@
 \section{ETL: từ hệ thống nguồn đến kho dữ liệu}\label{sec:etl}
-\subsection{ODS và phân tích dữ liệu nguồn}\label{sec:ods}
-Dữ liệu từ hai hệ thống nguồn trước hết được chép nguyên trạng vào tầng staging (11 bảng), mỗi dòng gắn mã đợt nạp và thời điểm nạp để truy vết. Có hai chế độ trích xuất: toàn phần (xoá và chép lại) và tăng dần (chỉ lấy dòng mới dựa trên watermark: ngày mua của đơn, ngày liên hệ đầu của MQL, ngày chốt của deal; các bảng con lấy theo đơn mới). Từ staging, các thủ tục SQL làm sạch dữ liệu vào tầng ODS. Bảng toạ độ địa lý 1.000.163 điểm được gom về 19.010 mã bưu chính, lấy median toạ độ và mode tên thành phố sau khi loại 42 điểm nằm ngoài phạm vi Brazil. Tên thành phố được chuẩn hoá chữ thường, bỏ dấu (73.440 điểm toạ độ bị đổi). Cột sai chính tả \code{*\_\allowbreak{}lenght} được đổi tên; 610 sản phẩm không có danh mục được gán \code{unknown}; 13 sản phẩm thuộc hai danh mục thiếu bản dịch được bổ sung bằng bảng seed. Với đơn hàng, thay vì xoá, hệ thống gắn cờ lỗi: 129 trong 45.430 đơn có mốc thời gian sai thứ tự hoặc thiếu ngày (phổ biến nhất là ngày bàn giao vận chuyển trước ngày duyệt, 84 đơn). Các dòng không nạp được đều ghi vào bảng \code{etl\_\allowbreak{}log.rejected\_\allowbreak{}rows} kèm lý do; kiểm thử đối soát cho thấy với mọi bảng số dòng staging bằng số dòng ODS cộng số dòng bị loại.
+ETL gồm ba việc: trích xuất dữ liệu từ nguồn (extract), biến đổi (transform) và nạp vào kho (load). Toàn bộ chạy bằng một lệnh \code{python -m etl.run\_pipeline}.
 
+\subsection{Các bước của pipeline}\label{sec:etl-tom-tat}
+\hinh{bao-cao/3-3_cac_buoc_etl.png}{Sáu bước của pipeline ETL và kết quả đo được ở từng bước}{fig:etl-jobs}{1.0}
+
+Hình \ref{fig:etl-jobs} đi từ trái sang phải:
+\begin{enumerate}
+  \item \textbf{Trích xuất.} Chép dữ liệu từ ODS sang khu 1 của staging. Có hai chế độ: nạp toàn phần, hoặc nạp tăng dần chỉ lấy dòng chưa có. Mốc đã nạp đến đâu được lưu lại (watermark): ngày mua của đơn, ngày liên hệ đầu của lead, ngày chốt hợp đồng.
+  \item \textbf{Làm sạch.} Khu 2 của staging chuẩn hoá mã bưu chính, tên thành phố, giá trị trống; gắn cờ lỗi thay vì xoá dòng.
+  \item \textbf{Nạp dimension.} Cấp khoá thay thế và giữ lịch sử địa chỉ khách.
+  \item \textbf{Nạp fact.} Đổi mã của nguồn thành khoá thay thế, tính thời gian từng chặng giao hàng.
+  \item \textbf{Data mart và kiểm thử.} Làm mới các view tổng hợp rồi chạy 136 phép kiểm thử.
+  \item \textbf{Xuất CSV} cho Power BI.
+\end{enumerate}
+\label{sec:etl-jobs}Một chi tiết về thứ tự: ngày bán đầu tiên của người bán chỉ tính được từ \code{fact\_order\_item}, nên job cập nhật cột này của \code{dim\_seller} chạy sau khi nạp fact.
+
+\subsection{Làm sạch dữ liệu ở staging}\label{sec:staging-ods}
+\label{sec:ods}Nguyên tắc của nhóm là \emph{không âm thầm bỏ dữ liệu}. Dòng có lỗi vẫn được giữ và gắn cờ trong cột \code{dq\_flags}; dòng không nạp được thì ghi vào \code{etl\_log.rejected\_rows} kèm lý do. Trên toàn bộ 99.441 đơn, 1.411 đơn (1,4\%) có ít nhất một cờ và không đơn nào bị xoá. Chỉ 42 điểm toạ độ nằm ngoài Brazil bị loại (Bảng \ref{tab:dq-errors}).
 \input{tables/dq_errors}
-\todo{Nhóm bổ sung phần ``Giới thiệu về ODS'' theo giáo trình (khái niệm, vị trí giữa nguồn và kho, khác biệt với kho) và liên hệ với Chương 1.}
 
-\subsection{Môi trường và mã nguồn}
-Hệ thống chạy trên PostgreSQL 18 (cài trực tiếp, không dùng Docker và không dùng PostGIS), Python 3.11 (pandas, SQLAlchemy, psycopg2) cho điều phối và nạp dữ liệu, SQL procedure (PL/pgSQL) cho biến đổi, Power BI Desktop cho dashboard và Git/GitHub để quản lý mã nguồn (nhánh theo từng phase, nhánh \code{main} luôn chạy được). Cấu trúc thư mục: \code{sql/} (DDL, procedure, view, kiểm thử), \code{etl/} (gói Python), \code{scripts/} (xuất dữ liệu, báo cáo), \code{powerbi/} (đặc tả mô hình và DAX), \code{handoff/} và \code{huong-dan/} (tài liệu). Toàn bộ dự án dựng lại từ đầu bằng một lệnh \code{python scripts/rebuild\_all.py --drop} và cho kết quả giống hệt lần trước (Bảng \ref{tab:rebuild}).
-\input{tables/rebuild}
-\todo{Thêm bảng công nghệ (logo, phiên bản, vai trò), hình cấu trúc thư mục repo, và hướng dẫn cài đặt rút gọn (README.md). Nêu quy ước đặt tên và quy trình làm việc nhóm với Git.}
+Các quy tắc chuẩn hoá chính:
+\begin{itemize}
+  \item \textbf{Mã bưu chính} thành chuỗi 5 ký tự, thêm số 0 ở đầu nếu thiếu.
+  \item \textbf{Tên thành phố} về chữ thường, bỏ dấu, cắt khoảng trắng: \emph{são paulo} và \emph{sao paulo} trở thành một.
+  \item \textbf{Toạ độ.} Hơn một triệu điểm được gom về một dòng cho mỗi mã bưu chính, lấy trung vị toạ độ và tên thành phố xuất hiện nhiều nhất. Kết quả có 19.010 mã có toạ độ.
+  \item \textbf{Danh mục.} 610 sản phẩm không có danh mục được gán \code{unknown}; 13 sản phẩm thuộc hai danh mục thiếu bản dịch được bổ sung bằng bảng tham chiếu.
+\end{itemize}
 
-\subsection{Staging và ODS: làm sạch dữ liệu}\label{sec:staging-ods}
-Quy tắc staging và ODS đã mô tả ở mục \ref{sec:ods}; phần này tổng hợp các quy tắc làm sạch và số dòng bị ảnh hưởng.
+\subsection{Dữ liệu trước và sau ETL}\label{sec:doi-soat}
+Bảng \ref{tab:ba-orders} là bốn đơn có mốc thời gian sai thứ tự hoặc bị thiếu. Trước ETL, không có gì báo rằng các dòng này bất thường. Sau ETL, dữ liệu gốc giữ nguyên và cột cờ nói rõ lỗi gì, nên khi tính thời gian giao, kho biết để trống những khoảng thời gian âm.
 
-Các quy tắc làm sạch và số dòng bị ảnh hưởng được tổng hợp ở Bảng \ref{tab:dq-errors} (mục 
-ef{sec:ods}). Mỗi dòng bị loại được ghi vào \code{etl\_log.rejected\_rows} cùng lý do; không có dòng nào bị bỏ âm thầm.
-\todo{Thêm sơ đồ luồng staging $\rightarrow$ ODS (các job ETL) và bảng ``nguồn $\rightarrow$ đích $\rightarrow$ phép biến đổi'' (Phụ lục C).}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Trước và sau ETL: bảng đơn hàng (ô in đậm là chỗ sai hoặc thiếu; cột cuối thêm ở bước làm sạch)}\label{tab:ba-orders}
+\begin{tabularx}{\textwidth}{lllllL{3.3cm}}\toprule
+\textbf{Đơn} & \textbf{Mua} & \textbf{Duyệt} & \textbf{Bàn giao} & \textbf{Giao khách} & \textbf{Cờ lỗi (sau ETL)}\\\midrule
+0184d4dd… & 01/09 20:04 & \textbf{13/09 22:17} & \textbf{04/09 14:05} & 09/09 15:12 & bàn giao trước duyệt\\
+0922ee16… & 11/07 10:45 & 11/07 10:55 & \textbf{14/07 12:41} & \textbf{12/07 20:49} & giao khách trước bàn giao\\
+12a95a3c… & 17/02 13:05 & \textbf{trống} & 22/02 11:23 & 02/03 11:09 & đã giao, thiếu ngày duyệt\\
+2aa91108… & 29/09 08:52 & 29/09 09:07 & \textbf{trống} & 20/11 19:44 & đã giao, thiếu ngày bàn giao\\
+\bottomrule\end{tabularx}
 
-\subsection{Đối soát trước và sau ETL, nạp tăng dần}\label{sec:doi-soat}
-Mẫu dữ liệu trước và sau làm sạch được đối chiếu ở các hình dưới đây (nguồn: handoff/before-after-samples.md).
-\hinh{3-4-3_before_after_orders.png}{Trước và sau ETL: bảng đơn hàng}{fig:ba-orders}{0.95}
-\hinh{3-4-3_before_after_products.png}{Trước và sau ETL: bảng sản phẩm}{fig:ba-products}{0.95}
-\hinh{3-4-3_before_after_sellers.png}{Trước và sau ETL: bảng seller}{fig:ba-sellers}{0.95}
-\hinh{3-4-3_before_after_geolocation.png}{Trước và sau ETL: bảng toạ độ địa lý}{fig:ba-geo}{0.95}
-\hinh{3-4-3_before_after_mql.png}{Trước và sau ETL: bảng MQL}{fig:ba-mql}{0.95}
-\hinh{3-4-3_before_after_closed_deals.png}{Trước và sau ETL: bảng deal đã chốt}{fig:ba-deals}{0.95}
-\paragraph{Nạp tăng dần.}
-Vì bộ dữ liệu Olist là ảnh chụp tĩnh, nhóm mô phỏng việc cập nhật theo tháng. Hệ thống nguồn ban đầu chứa mọi bản ghi đến 31/12/2017 (45.430 đơn); sau đó một chương trình mô phỏng đổ thêm từng tháng vào hệ thống bán hàng và CRM, và kho dữ liệu được nạp tăng dần sau mỗi đợt. Ở mỗi đợt, bước extract chỉ lấy những dòng chưa có ở staging (đơn hàng theo mốc thời gian, các bảng còn lại theo khoá), tầng ODS làm sạch và thử lại các dòng từng bị loại vì thiếu bản ghi cha, chiều khách hàng đóng phiên bản cũ và mở phiên bản mới khi khách đổi mã bưu chính, bảng fact giao dịch thêm dòng, fact snapshot tích luỹ được cập nhật theo mã đơn, còn các snapshot nhỏ được tính lại. Toàn bộ nguồn được đưa vào kho sau 11 đợt hằng tháng (286.144 bản ghi mới), mỗi đợt mất khoảng 17–23 giây gồm cả kiểm thử. Kết quả cuối cùng khớp hoàn toàn với một lần nạp đầy đủ: cả 16 bảng chiều và fact có cùng số dòng, cùng tổng tiền và cùng giá trị kiểm tra nội dung. Mỗi lần chạy đều được ghi vào nhật ký \code{etl\_\allowbreak{}log} (thời gian, số dòng đọc/chèn/cập nhật/loại), làm nguồn cho dashboard giám sát; nhờ đó có thể thấy funnel marketing "lấp đầy" dần: số seller từ funnel có đơn tăng từ 0 lên 379 qua các đợt.
+\smallskip{\footnotesize Mọi mốc đều thuộc năm 2017.\par}
+\end{table}
 
+Bảng \ref{tab:ba-khac} tóm tắt thay đổi ở các bảng còn lại bằng giá trị thật.
+
+\begin{table}[htbp]\centering\small
+\caption{Trước và sau ETL ở các bảng khác}\label{tab:ba-khac}
+\begin{tabularx}{\textwidth}{L{2.3cm}L{4.3cm}L{4.3cm}X}\toprule
+\textbf{Bảng} & \textbf{Trước} & \textbf{Sau} & \textbf{Số dòng ảnh hưởng}\\\midrule
+Sản phẩm & danh mục trống & \code{unknown} & 610 sản phẩm\\
+Sản phẩm & cân nặng trống hoặc 0 g & giữ nguyên, gắn cờ, cỡ hàng Unknown & 6 sản phẩm\\
+Người bán & \emph{são paulo} & \emph{sao paulo} & tên thành phố chuẩn hoá\\
+Toạ độ & mã 01006 có 9 điểm, vĩ độ từ $-23{,}5507$ đến $-23{,}5491$ & một dòng, vĩ độ $-23{,}5503$ & 1.000.163 điểm còn 19.015 mã\\
+Lead & kênh trống & \code{unknown} & 60 lead\\
+Hợp đồng & hồ sơ trống, doanh thu khai báo 0 & \code{unknown}, gắn cờ & 797 hợp đồng khai doanh thu 0\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Một đơn hàng đi qua pipeline}\label{sec:etl-vi-du}
+Lần theo đơn \code{19c36691\ldots} của một khách ở Belo Horizonte giúp thấy rõ mỗi vùng thêm gì.
+\begin{enumerate}
+  \item \textbf{ODS.} Đơn có năm mốc: mua 24/10/2017 14:33, duyệt 26/10 03:09, bàn giao vận chuyển 26/10 20:10, giao 08/11 16:18, ngày hứa 14/11.
+  \item \textbf{Staging khu 1.} Chép nguyên trạng, thêm mã lô nạp.
+  \item \textbf{Staging khu 2.} Mã bưu chính \code{31930} đủ 5 ký tự, tên thành phố viết thường không dấu. Các mốc đúng thứ tự nên không có cờ lỗi.
+  \item \textbf{Kho, dimension.} Khách này có hai phiên bản địa chỉ; đơn trỏ về phiên bản có hiệu lực vào ngày mua (Bảng \ref{tab:scd2-vi-du}).
+  \item \textbf{Kho, fact.} \code{fact\_order\_item} có ba dòng, tổng giá 43,00 BRL. \code{fact\_order\_fulfillment} gom cả đơn thành một dòng và tính sẵn: duyệt mất 36,6 giờ, người bán xử lý 0,7 ngày, vận chuyển 12,8 ngày, tổng 15,1 ngày. Ngày hứa là 21 ngày nên đơn giao sớm 6 ngày.
+  \item \textbf{Data mart.} Đơn được gắn nhãn ``Giao sớm''; khoảng cách từ người bán đến khách là 553,3 km.
+\end{enumerate}
+
+\subsection{Từ OLTP sang OLAP}\label{sec:oltp-olap}
+Hệ thống nguồn (OLTP) tối ưu cho việc \emph{ghi} từng giao dịch: dữ liệu tách thành nhiều bảng nhỏ để không lặp. Kho (OLAP) tối ưu cho việc \emph{đọc và tổng hợp}: số đo nằm ở fact, thuộc tính mô tả nằm ở dimension, mỗi câu hỏi chỉ cần nối fact với vài dimension. Chuyển từ dạng này sang dạng kia gồm bốn việc:
+\begin{itemize}
+  \item \textbf{Chọn cột.} 65 trong 71 cột nguồn được dùng (mục \ref{sec:erd-mau}).
+  \item \textbf{Gộp bảng.} Ví dụ \code{products} và bảng dịch danh mục gộp thành \code{dim\_product}; \code{sellers} và \code{closed\_deals} gộp thành \code{dim\_seller}.
+  \item \textbf{Đổi khoá.} Mã 32 ký tự thành khoá số nguyên; khách được gom theo người thật (\code{customer\_unique\_id}) thay vì mã khách theo đơn.
+  \item \textbf{Tính số đo.} Từ các mốc thời gian tính ra số ngày duyệt, xử lý, vận chuyển, và cờ giao trễ.
+\end{itemize}
+Bảng \ref{tab:mapping-bang} cho biết mỗi bảng của kho lấy từ đâu và số dòng thay đổi thế nào. Số dòng chỉ đổi ở chỗ có quy tắc rõ ràng. Ánh xạ từng cột nằm ở Phụ lục C.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Ánh xạ bảng nguồn sang bảng kho (dòng ra của dimension gồm dòng Unknown)}\label{tab:mapping-bang}
+\begin{tabularx}{\textwidth}{lL{3.6cm}Xr}\toprule
+\textbf{Bảng đích} & \textbf{Nguồn} & \textbf{Quy tắc chính} & \textbf{Dòng ra}\\\midrule
+\code{dim\_date} & lịch 2016--2020 & mỗi ngày một dòng, gắn ngày lễ & 1.828\\
+\code{dim\_geography} & geolocation, customers, sellers & hợp mọi mã bưu chính, toạ độ trung vị & 19.178\\
+\code{dim\_customer} & customers, orders & 99.441 mã theo đơn gom thành 96.096 khách; thêm phiên bản khi đổi địa chỉ & 96.339\\
+\code{dim\_seller} & sellers, closed\_deals, mql & 3.095 người bán cộng 462 chỉ có trong CRM & 3.558\\
+\code{dim\_product} & products, bảng dịch & dịch danh mục, gom nhóm ngành, chia cỡ hàng & 32.952\\
+5 bảng nhỏ & orders, order\_payments, mql, closed\_deals & mỗi giá trị hoặc tổ hợp một dòng & 584\\\midrule
+\code{fact\_order\_item} & order\_items, orders & mỗi dòng hàng một dòng & 112.650\\
+\code{fact\_order\_fulfillment} & orders, order\_items, order\_payments & mỗi đơn một dòng; khoảng thời gian âm để trống & 99.441\\
+\code{fact\_payment} & order\_payments & mỗi lần thanh toán một dòng & 103.886\\
+\code{fact\_review} & order\_reviews & mỗi đánh giá của một đơn một dòng & 99.224\\
+\code{fact\_lead\_funnel} & mql, closed\_deals & mỗi lead một dòng, ba mốc thời gian & 8.000\\
+\code{fact\_seller\_monthly} & ba fact ở trên & mỗi người bán mỗi tháng một dòng & 36.583\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Ba công cụ ETL: SQL, Python và Power Query}\label{sec:etl-nhieu-cong-cu}
+Pipeline chính dùng SQL để biến đổi và Python để điều phối. Để so sánh công cụ, nhóm làm cùng một quy tắc (chuẩn hoá tên thành phố trên 1.000.163 dòng toạ độ) bằng cả ba cách. Bảng \ref{tab:ba-cong-cu} cho thấy cả ba đều gộp 8.011 tên thành 5.968 tên.
+
+\begin{table}[htbp]\centering\small
+\caption{Cùng một quy tắc làm sạch bằng ba công cụ}\label{tab:ba-cong-cu}
+\begin{tabularx}{\textwidth}{L{2.4cm}XrrL{4.0cm}}\toprule
+\textbf{Công cụ} & \textbf{Cách làm} & \textbf{Số tên} & \textbf{Dòng đổi} & \textbf{Hợp với}\\\midrule
+SQL & \code{lower(unaccent(trim(city)))} & 5.968 & 73.440 & dữ liệu lớn nằm sẵn trong database\\
+Python & chuẩn hoá Unicode NFD, bỏ dấu & 5.968 & 73.438 & đọc file, gọi API, điều phối\\
+Power Query & bảng thay ký tự có dấu bằng không dấu & 5.968 & 73.440 & bảng nhỏ, làm trực tiếp trong Power BI\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Python lệch 2 dòng vì ký tự \emph{º} trong tên \emph{4º centenario} không tách được khi chuẩn hoá Unicode. Hình \ref{fig:power-query} là cùng cột đó trong Power Query: trước khi làm sạch có 8.011 giá trị, sau khi làm sạch còn 5.968.
+\hinh{bao-cao/3-3_power_query_before_after.png}{Power Query trước và sau khi chuẩn hoá tên thành phố}{fig:power-query}{0.85}
+
+\subsection{Nạp tăng dần}\label{sec:nap-tang-dan}
+Bộ dữ liệu Olist là ảnh chụp tĩnh, nên nhóm mô phỏng việc dữ liệu mới về hằng tháng. ODS ban đầu chứa mọi bản ghi đến 31/12/2017 (45.430 đơn). Sau đó mỗi tháng một đợt được thêm vào nguồn và pipeline chỉ nạp phần mới. Toàn bộ nguồn vào kho sau 11 đợt với 286.144 bản ghi mới (Bảng \ref{tab:increments}). Mỗi đợt mất 21,3--27,6 giây, gồm cả kiểm thử.
 \input{tables/increments}
-\paragraph{Thử lại dòng mồ côi.} Dòng con bị loại vì chưa có dòng cha (ví dụ deal đến trước MQL) được thử lại ở các đợt sau và biến mất khỏi danh sách loại khi đã nạp. \textbf{Lưu ý trung thực}: cơ chế này mới được chứng minh bằng kịch bản kiểm thử; trong 11 đợt thật không có dòng mồ côi nào xảy ra vì nguồn luôn nạp dòng cha trước.
-\todo{Thêm sơ đồ data pipeline hoặc ETL jobs (có logo công nghệ); ví dụ trước/sau cho thêm bảng nếu giảng viên yêu cầu; kết quả so sánh incremental với full: 16/16 bảng khớp (handoff/2026-11-05-P5.md).}
 
-\subsection{Tóm tắt các hoạt động ETL}\label{sec:etl-tom-tat}
-Bảng \ref{tab:etl-stages} tóm tắt các giai đoạn ETL theo thứ tự chạy của \code{python -m etl.run\_pipeline}: nội dung từng giai đoạn, công cụ và kết quả; số dòng lấy từ bảng nhật ký \code{etl\_log.job\_run} (lô đầu là lần nạp full đến 31/12/2017, tổng tính qua mọi lô gồm cả các đợt nạp tăng dần).
-\input{tables/p8_etl_stages}
+Bảng cũng cho thấy funnel thu hút người bán ``đầy dần'': hợp đồng chốt tăng từ 76 lên 842, người bán mới có đơn tăng từ 3 lên 379. Kết quả cuối cùng khớp hoàn toàn với một lần nạp đầy đủ: cả 16 bảng có cùng số dòng, cùng tổng tiền và cùng giá trị kiểm tra nội dung.
 
-\subsection{Sơ đồ các job của pipeline}\label{sec:etl-jobs}
-Hình \ref{fig:etl-jobs} liệt kê các job theo thứ tự chạy: 11 job extract vào staging, 17 job seed và ODS, 11 job dimension, 6 job fact, làm mới mart và kiểm thử. Mỗi ô ghi tên job, bảng đích và số dòng chèn của lô full đầu tiên; sơ đồ được sinh từ chính \code{etl\_log.job\_run} nên khớp với những gì đã chạy. Job \code{dw.load\_dim\_seller\_first\_sale} chạy sau khi nạp \code{fact\_order\_item}, vì ngày bán đầu tiên của seller chỉ tính được từ bảng fact.
-\hinh{3-3_etl_jobs.png}{Các job của run\_pipeline theo thứ tự chạy, sinh từ etl\_log.job\_run (bản nháp)}{fig:etl-jobs}{1.0}
+\paragraph{Dòng đến trước dòng cha.} Một hợp đồng có thể đến trước lead của nó. Khi đó dòng bị tạm loại, được thử lại ở các đợt sau và rời khỏi danh sách loại khi đã nạp. Cơ chế này mới được chứng minh bằng kịch bản kiểm thử; trong 11 đợt thật không có trường hợp nào vì nguồn luôn nạp dòng cha trước.
 
-\subsection{Ví dụ minh hoạ: một đơn hàng đi qua pipeline}\label{sec:etl-vi-du}
-Để dễ theo dõi, nhóm lần theo đơn \code{19c36691\ldots} (đã giao, ba dòng hàng của một seller, có thanh toán và review). Ở nguồn, đơn có năm mốc thời gian: mua 24/10/2017 14:33, duyệt 26/10 03:09, bàn giao vận chuyển 26/10 20:10, giao 08/11 16:18 và ngày dự kiến 14/11. Staging chép nguyên trạng và chỉ thêm mã lô nạp. Ở ODS, mã bưu chính \code{31930} được chuẩn hoá thành \code{char(5)} và cờ chất lượng \code{dq\_flags} rỗng vì các mốc thời gian đúng thứ tự. Ở kho, mã chữ dài 32 ký tự của seller và sản phẩm đổi thành khoá thay thế số nguyên; khách thật của đơn có hai phiên bản địa chỉ trong \code{dim\_customer} (SCD loại 2) và đơn trỏ tới phiên bản có hiệu lực ngày mua. Bảng \code{fact\_order\_fulfillment} gom cả đơn thành một dòng và tính sẵn thời gian từng chặng: duyệt 36,61 giờ, xử lý 0,71 ngày, vận chuyển 12,84 ngày, tổng lead time 15,07 ngày; ngày hứa giao là 21 ngày nên số ngày trễ là $-6$ (giao sớm 6 ngày) và đơn tính là đúng hạn. Cuối cùng view \code{v\_fulfillment\_order} gắn nhãn ``Giao sớm'' và \code{v\_shipping\_distance} tính khoảng cách seller đến khách là 553,3 km. Bản đầy đủ từng bảng ở mỗi lớp nằm trong \code{huong-dan/01-pipeline-bang-loi.md}.
+\subsection{Kết quả nạp, đối soát và kiểm thử}\label{sec:etl-ket-qua}
+\label{sec:etl-giam-sat}Nhóm kiểm tra kho theo ba lớp. Thứ nhất, \emph{đối soát số dòng} (Bảng \ref{tab:doi-soat-dong}): số dòng nguồn bằng số dòng khu 1, và bằng số dòng khu 2 cộng số dòng bị loại. Tổng giá hàng trong \code{fact\_order\_item} là 13.591.643,70 BRL, khớp từng đồng với nguồn.
 
-\subsection{Kết quả nạp kho dữ liệu}\label{sec:etl-ket-qua}
-Bảng \ref{tab:etl-results} cho kết quả nạp từng bảng của schema \code{dw}: loại bảng, số cột, số dòng, đối chiếu với nguồn và số phép kiểm thử đạt. Số dòng của mọi bảng fact bằng số dòng bảng nguồn tương ứng, mỗi dimension có thêm một dòng Unknown (khoá $-1$), và tổng \code{price} của \code{fact\_order\_item} là 13.591.643,70 BRL, khớp từng đồng với nguồn.
+\begin{table}[htbp]\centering\small
+\caption{Đối soát số dòng từ nguồn đến khu làm sạch}\label{tab:doi-soat-dong}
+\begin{tabularx}{\textwidth}{Xrrrr}\toprule
+\textbf{Bảng nguồn} & \textbf{Nguồn} & \textbf{Khu 1} & \textbf{Khu 2} & \textbf{Bị loại}\\\midrule
+orders & 99.441 & 99.441 & 99.441 & 0\\
+order\_items & 112.650 & 112.650 & 112.650 & 0\\
+order\_payments & 103.886 & 103.886 & 103.886 & 0\\
+order\_reviews & 99.224 & 99.224 & 99.224 & 0\\
+6 bảng khách, sản phẩm, người bán, CRM & 144.400 & 144.400 & 144.400 & 0\\
+geolocation (tính theo điểm toạ độ) & 1.000.163 & 1.000.163 & 1.000.121 & 42\\\midrule
+\textbf{Tổng} & \textbf{1.559.764} & \textbf{1.559.764} & \textbf{1.559.722} & \textbf{42}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Thứ hai, \emph{136 phép kiểm thử} chạy sau mỗi lần nạp và đều đạt: 25 phép cho khu làm sạch, 42 cho dimension, 49 cho fact, 17 cho data mart và 3 cho kịch bản thử lại dòng đến trước dòng cha. Bảng \ref{tab:etl-results} cho kết quả của từng bảng trong kho.
 \input{tables/p8_etl_results}
 
-\subsection{Giám sát ETL: kết quả nạp, dòng bị loại và kiểm thử}\label{sec:etl-giam-sat}
-Giám sát pipeline: mỗi lô chạy bao lâu, nạp bao nhiêu dòng, bao nhiêu dòng bị loại và vì sao, kiểm thử có đạt không, funnel ``lấp đầy dần'' qua các đợt. Trước đây phần này là một dashboard giám sát; sau khi gộp bộ dashboard còn bốn dashboard, các số liệu được trình bày thành bảng ở đây, lấy từ các bảng nhật ký \code{etl\_log} (\code{v\_run\_summary}, \code{v\_dq\_summary}, \code{v\_rejected\_summary}, \code{batch\_metrics}, \code{fact\_load\_issue}) và vẫn được xuất CSV. Bảng này trả lời bốn câu hỏi: pipeline chạy có ổn định và mất bao lâu mỗi đợt; bao nhiêu dòng bị loại và lý do; bao nhiêu phép kiểm thử đạt; số MQL, deal, seller có đơn thay đổi ra sao qua các đợt.
+Khi nạp fact, kho ghi nhận 1.359 đơn có thời gian xử lý âm, 23 đơn có thời gian vận chuyển âm và một hợp đồng chốt trước ngày liên hệ đầu. Các giá trị này được để trống và đếm lại, không bị xoá.
 
-\paragraph{Số dòng qua từng lớp.} Bảng \ref{tab:etl-layers} cho số dòng đi qua từng lớp trong toàn bộ các đợt nạp: số dòng ở staging bằng số dòng nguồn, ODS chỉ loại 42 dòng và kho nhận 614.213 dòng chèn.
-\input{tables/p8b_etl_layers}
-
-\paragraph{Dòng bị loại theo lý do.} Bảng \ref{tab:etl-rejected} liệt kê các dòng bị loại hoặc được ghi nhận: chỉ có \textbf{42 điểm toạ độ ngoài Brazil}; không có dòng mồ côi; các khoảng thời gian âm được đặt trống và đếm ở \code{fact\_\allowbreak{}load\_\allowbreak{}issue} (1.359 \code{handling\_\allowbreak{}days}, 23 \code{transit\_\allowbreak{}days}, 1 \code{days\_\allowbreak{}to\_\allowbreak{}close}), không có dòng nào bị xoá âm thầm.
-\input{tables/p8b_etl_rejected}
-
-\paragraph{Thời gian và kiểm thử của các đợt.} Bảng \ref{tab:etl-batches} cho từng đợt: 11 đợt tăng dần, mỗi đợt \textbf{21,3--27,6 giây} (trung bình 23,8 giây), trong đó kiểm thử chiếm 11,6--16,0 giây; 136 phép kiểm thử đạt 100\% ở mọi lô và 6/6 đối chiếu với khám phá dữ liệu khớp ở lô cuối. \textbf{Funnel lấp đầy dần}: MQL từ 2.002 lên 8.000 (đủ từ đợt 5), deal chốt từ 3 lên 842 (đủ ở đợt 11), seller của funnel có đơn từ 0 lên 379 (đủ từ đợt 8).
-\input{tables/p8b_etl_batches}
-\todo{Nhóm kiểm tra các nhận xét giám sát ETL trên số liệu thật và viết lại bằng lời của nhóm; vẽ biểu đồ thời gian mỗi đợt và đường funnel lấp đầy dần từ handoff/2026-11-14-P8-etl.md nếu cần.}
-
-\subsection{Dùng nhiều công cụ cho ETL: SQL, Python và Power Query}\label{sec:etl-nhieu-cong-cu}
-Pipeline chính dùng SQL (procedure PostgreSQL biến đổi và nạp) và Python (điều phối, nạp nguồn, xuất CSV). Để minh hoạ công cụ thứ ba, nhóm viết lại một quy tắc làm sạch bằng \textbf{Power Query (ngôn ngữ M)}: chuẩn hoá tên thành phố của bảng toạ độ (cắt khoảng trắng, chữ thường, bỏ dấu) và đưa mã bưu chính về đủ 5 ký tự. Cùng một quy tắc cho cùng kết quả ở ba công cụ: số tên thành phố giảm từ 8.011 xuống 5.968 và 73.440 dòng bị đổi tên (SQL \code{lower(unaccent(trim(city)))}; Python chuẩn hoá Unicode và cho 73.438 dòng, chênh 2 dòng do ký tự \code{º}; bản M dùng bảng thay thế đã thêm \code{º} nên khớp SQL). Mã M, hướng dẫn chụp ảnh before/after trong Power BI và đối chiếu chi tiết nằm ở \code{powerbi/power-query-vi-du.md}.
-\todo{Nhóm chạy mã M trong Power BI Desktop để xác nhận 5.968 thành phố và 73.440 dòng đổi, chụp ảnh before/after (cột \code{geolocation\_city}, Column distribution) theo powerbi/power-query-vi-du.md mục 4 và đặt vào figures/3-3\_power\_query\_before\_after.png.}
+Thứ ba, \emph{dựng lại từ đầu}. Xoá database rồi chạy lại toàn bộ mất 396,0 giây khi không gọi API (Bảng \ref{tab:rebuild}), và cả 16 bảng khớp trạng thái cũ.
+\input{tables/rebuild}
