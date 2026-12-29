@@ -1,8 +1,21 @@
 \chapter*{Lời mở đầu}
 \addcontentsline{toc}{chapter}{Lời mở đầu}
-\todo{Viết lời mở đầu (nửa trang đến một trang): bối cảnh (thương mại điện tử, nhu cầu phân tích dữ liệu), mục tiêu của bài tập lớn, phạm vi (hai bộ dữ liệu Olist, PostgreSQL, Power BI), bố cục báo cáo sáu chương, lời cảm ơn giảng viên.}
-\begin{itemize}
-  \item Bối cảnh: thương mại điện tử Brazil và vai trò của dữ liệu đơn hàng (gợi ý số liệu: 99.441 đơn, 3.095 seller, 8.000 khách tiềm năng).
-  \item Mục tiêu: xây kho dữ liệu chủ đề Order Management, tích hợp funnel thu hút seller, và 4 dashboard Power BI.
-  \item Bố cục: Chương 1 tổng quan lý thuyết (kho dữ liệu và BI), Chương 2 khảo sát, Chương 3 phân tích và thiết kế, Chương 4 dashboard và BI, Chương 5 mở rộng, Chương 6 kết luận.
+Mỗi đơn hàng trên sàn thương mại điện tử để lại nhiều dấu vết: lúc đặt, lúc thanh toán, lúc giao, điểm khách chấm. Các dấu vết này nằm ở nhiều bảng và nhiều hệ thống, được lưu để vận hành chứ không để phân tích. Vì vậy những câu hỏi rất đời thường của người quản lý, như ``tháng này vì sao khách phàn nàn nhiều hơn'', lại khó trả lời.
+
+Đề tài xây dựng một kho dữ liệu và bộ dashboard cho Olist, một sàn trung gian ở Brazil, trên hai bộ dữ liệu công khai: 99.441 đơn hàng giai đoạn 2016--2018 và 8.000 người bán tiềm năng. Đề tài tập trung vào ba câu hỏi: doanh số đến từ đâu, đơn hàng chậm ở đâu và khách phản ứng thế nào, kênh marketing nào mang về người bán tốt.
+
+Kho dữ liệu được xây trên PostgreSQL theo mô hình đa chiều, dashboard dựng bằng Power BI. Hai phần mở rộng là kiến trúc lakehouse cập nhật gần thời gian thực và dữ liệu thu thập từ các API công khai của Brazil.
+
+Báo cáo gồm sáu chương:
+\begin{itemize}[nosep]
+\item \textbf{Chương 1} tóm tắt lý thuyết về kho dữ liệu và kinh doanh thông minh.
+\item \textbf{Chương 2} khảo sát nghiệp vụ, yêu cầu phân tích và dữ liệu nguồn.
+\item \textbf{Chương 3} khám phá dữ liệu, rồi thiết kế kiến trúc, quy trình ETL và mô hình dữ liệu.
+\item \textbf{Chương 4} trình bày các dashboard và kết luận rút ra.
+\item \textbf{Chương 5} trình bày hai phần mở rộng.
+\item \textbf{Chương 6} tổng kết kết quả, bài học và hạn chế.
 \end{itemize}
+
+Nhóm cảm ơn ThS. Nguyễn Danh Tú đã hướng dẫn và góp ý trong quá trình thực hiện. Báo cáo khó tránh khỏi thiếu sót, nhóm mong nhận được nhận xét của thầy và các bạn.
+
+\begin{flushright}\emph{Nhóm 19}\end{flushright}

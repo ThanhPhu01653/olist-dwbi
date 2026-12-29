@@ -90,7 +90,7 @@ WHEN NOT MATCHED THEN INSERT *
 
 \paragraph{Xem lại quá khứ.} Bảng đơn hàng của Silver có 31 phiên bản, bản đầu có 307 đơn, bản mới nhất có 99.441 đơn. Đọc một phiên bản cũ mất dưới 0,2 giây. Nhóm thử sửa nhầm trên một bản sao, đổi toàn bộ đơn đã giao thành đã huỷ, làm số đơn huỷ tăng lên 97.103. Lệnh rollback đưa bảng về đúng trạng thái trước đó trong khoảng 0,1 giây, vì chỉ đổi con trỏ chứ không chép dữ liệu. Ngoài ra, bảng lịch sử trạng thái có 310.725 dòng, trả lời được câu ``đơn này ở trạng thái nào lúc T'', điều mà kho hiện tại không làm được.
 
-\paragraph{Hai lỗi chỉ lộ ra khi đối soát.}
+\needspace{6\baselineskip}\paragraph{Hai lỗi chỉ lộ ra khi đối soát.}
 \begin{itemize}
   \item \textbf{Silver thiếu 21.206 đơn} (24.765 thay vì 45.971) dù nhật ký không báo lỗi. Spark tính lại dữ liệu tạm sau khi các đơn đang chờ đã bị xoá, nên mất những đơn đến trước thông tin khách. Cách sửa là chốt dữ liệu tạm xuống đĩa (\code{localCheckpoint}) trước khi xoá.
   \item \textbf{Số review có bình luận lệch 18 dòng} (40.950 so với 40.968). Hàm \code{trim()} của Trino bỏ cả ký tự xuống dòng, còn của PostgreSQL chỉ bỏ dấu cách.

@@ -1,90 +1,147 @@
-\todo{Rút gọn chương này còn khoảng 10 trang (barem không có mục lý thuyết; chỉ giữ phần phục vụ các chương sau).}
-\todo{Chương 1 chỉ có khung: nhóm tự viết văn bản từ các ý chính bên dưới, trích dẫn nguồn đã đọc. Các trích dẫn dưới đây là gợi ý trong refs.bib; kiểm tra lại trang/phiên bản trước khi dùng. Tham chiếu nội dung môn học: giáo trình và slide chương 1, 2, 5, 6.}
+Chương này trình bày phần lý thuyết được dùng trực tiếp ở các chương sau. Mỗi khái niệm đi kèm một ví dụ từ dự án Olist.
 
-\section{Giới thiệu về kho dữ liệu}
-\begin{itemize}
-  \item Khái niệm kho dữ liệu; định nghĩa của Inmon: hướng chủ đề, tích hợp, biến thiên theo thời gian, không biến động \cite{inmon2005}; cách nhìn của Kimball \cite{kimball2013}.
-  \item Vì sao doanh nghiệp cần kho dữ liệu: hệ thống nguồn rời rạc, dữ liệu không nhất quán, nhu cầu phân tích lịch sử.
-  \item Đặc tính của kho dữ liệu và lợi ích (một nguồn sự thật, định nghĩa KPI thống nhất).
+\section{Kho dữ liệu}\label{sec:lt-kho}
+\subsection{Khái niệm}
+Theo Inmon \cite{inmon2005}, kho dữ liệu là tập hợp dữ liệu phục vụ việc ra quyết định, có bốn đặc tính:
+\begin{itemize}[nosep]
+\item \textbf{Hướng chủ đề}: tổ chức quanh đối tượng cần phân tích, như bán hàng hay giao hàng, không quanh từng phần mềm.
+\item \textbf{Tích hợp}: dữ liệu từ nhiều nguồn được đưa về cùng tên, cùng mã, cùng đơn vị.
+\item \textbf{Gắn với thời gian}: giữ lịch sử để so sánh các kỳ.
+\item \textbf{Ổn định}: dữ liệu đã vào kho không bị sửa hằng ngày như ở hệ thống giao dịch.
 \end{itemize}
+Kimball \cite{kimball2013} nhìn từ phía người dùng: kho phải giúp người kinh doanh đọc được dữ liệu dễ và nhanh, và các con số phải nhất quán. Hai cách nhìn bổ sung cho nhau: Inmon nói kho \emph{chứa gì}, Kimball nói kho \emph{phục vụ thế nào}.
 
-\section{OLTP và OLAP}
-\begin{itemize}
-  \item So sánh hệ thống giao dịch (OLTP) và hệ thống phân tích (OLAP): mục đích, mô hình dữ liệu (chuẩn hóa so với chiều), kiểu truy vấn, khối lượng, người dùng \cite{chaudhuri1997}.
-  \item Ví dụ minh họa lấy từ dự án: 9 bảng chuẩn hóa của hệ thống bán hàng so với 1 fact và các chiều (liên hệ Chương 3).
-\end{itemize}
+Doanh nghiệp cần kho khi dữ liệu nằm rải ở nhiều hệ thống. Ở Olist, đơn hàng nằm trong hệ thống bán hàng, còn kênh thu hút người bán nằm trong CRM. Câu hỏi ``người bán đến từ kênh nào bán tốt hơn'' không hệ thống nào tự trả lời được.
+
+\subsection{OLTP và OLAP}
+Hệ thống giao dịch (OLTP) và hệ thống phân tích (OLAP) phục vụ hai loại việc khác nhau \cite{chaudhuri1997}, tóm tắt ở Bảng \ref{tab:oltp-olap}. Vì vậy nên tách kho khỏi hệ thống bán hàng: một báo cáo quét toàn bộ đơn hàng không được làm chậm người đang đặt mua.
+\begin{table}[htbp]\centering\small\caption{So sánh OLTP và OLAP}\label{tab:oltp-olap}
+\begin{tabular}{L{2.6cm}L{5.8cm}L{6.2cm}}\toprule
+ & \textbf{OLTP} & \textbf{OLAP}\\\midrule
+Mục đích & ghi nhận từng giao dịch hằng ngày & tổng hợp để ra quyết định\\
+Thao tác & thêm, sửa vài dòng mỗi lần & đọc và cộng dồn hàng trăm nghìn dòng\\
+Mô hình & chuẩn hoá, tránh lặp dữ liệu & hình sao, chấp nhận lặp để dễ đọc\\
+Thời gian & trạng thái hiện tại & nhiều năm lịch sử\\
+Người dùng & khách hàng, nhân viên nghiệp vụ & quản lý, người phân tích\\
+Ở dự án này & 9 bảng bán hàng và 2 bảng marketing & 10 bảng chiều và 6 bảng fact\\\bottomrule
+\end{tabular}\end{table}
 
 \section{Kiến trúc kho dữ liệu}
-\begin{itemize}
-  \item Kiến trúc Kimball: bus matrix, conformed dimension, data mart theo quy trình nghiệp vụ \cite{kimball2013}.
-  \item Kiến trúc Inmon: kho dữ liệu doanh nghiệp (3NF) và data mart phụ thuộc \cite{inmon2005}.
-  \item Kiến trúc lai, vai trò của staging và ODS; so sánh ưu nhược điểm.
-  \item Các lớp dữ liệu: nguồn, staging, ODS, kho, data mart, BI (liên hệ kiến trúc nhóm chọn ở mục ef{sec:kien-truc}).
+\subsection{Các vùng dữ liệu}
+Dữ liệu thường đi qua năm vùng:
+\begin{itemize}[nosep]
+\item \textbf{Nguồn}: các hệ thống đang vận hành. Kho dữ liệu tác nghiệp (ODS, \emph{Operational Data Store}) nằm ở vùng này: dữ liệu chi tiết, hiện thời, cập nhật liên tục.
+\item \textbf{Staging}: vùng trung chuyển để chép và làm sạch, người dùng cuối không truy cập.
+\item \textbf{Kho}: dữ liệu đã tích hợp, tổ chức theo mô hình đa chiều.
+\item \textbf{Data mart}: phần dữ liệu tổng hợp cho một chủ đề hoặc một bộ phận.
+\item \textbf{BI}: báo cáo và dashboard.
 \end{itemize}
+
+\subsection{Hai cách xây kho}
+\begin{table}[htbp]\centering\small\caption{Cách tiếp cận của Inmon và Kimball}\label{tab:inmon-kimball}
+\begin{tabular}{L{2.8cm}L{5.8cm}L{6.0cm}}\toprule
+ & \textbf{Inmon} & \textbf{Kimball}\\\midrule
+Thứ tự & từ trên xuống: kho toàn doanh nghiệp trước, data mart sau & từ dưới lên: từng quy trình nghiệp vụ, ghép lại bằng chiều dùng chung\\
+Mô hình kho & chuẩn hoá (3NF) & đa chiều (hình sao)\\
+Điểm mạnh & nhất quán ở quy mô lớn, dễ thêm nguồn & có kết quả sớm, người dùng dễ hiểu\\
+Điểm yếu & tốn thời gian và nhân lực ban đầu & phải giữ kỷ luật với các chiều dùng chung\\\bottomrule
+\end{tabular}\end{table}
+Nhóm theo Kimball (Bảng \ref{tab:inmon-kimball}) vì bài toán chỉ có hai quy trình nghiệp vụ và thời gian ngắn. Hai quy trình được ghép qua chiều người bán. Kiến trúc cụ thể ở mục \ref{sec:kien-truc}.
 
 \section{Mô hình dữ liệu đa chiều}
+\subsection{Fact, chiều và mức chi tiết}
+Mô hình đa chiều chia dữ liệu làm hai loại bảng \cite{kimball2013}. \textbf{Bảng fact} chứa số đo của sự kiện: giá, phí, số ngày giao. \textbf{Bảng chiều} (dimension) mô tả bối cảnh: ai, cái gì, ở đâu, khi nào. Câu hỏi ``doanh số ngành sức khoẻ và làm đẹp ở São Paulo tháng 11/2017'' là một số đo nhìn qua ba chiều.
+
+Quyết định quan trọng nhất là \textbf{mức chi tiết} (grain): một dòng của bảng fact ứng với cái gì. Nếu gộp dòng hàng và lần thanh toán vào một bảng, một đơn có hai món và hai lần trả tiền sẽ sinh ra bốn dòng, doanh số bị nhân đôi. Vì vậy mỗi mức chi tiết là một bảng riêng.
+
+Có ba dạng lược đồ. \emph{Hình sao}: fact ở giữa, chiều xung quanh, mỗi chiều một bảng. \emph{Bông tuyết}: chiều được tách tiếp thành nhiều bảng. \emph{Chòm sao}: nhiều fact dùng chung chiều. Kho của nhóm có dạng chòm sao, mỗi fact là một hình sao.
+
+\subsection{Ba loại bảng fact}
+\begin{table}[htbp]\centering\small\caption{Ba loại bảng fact và ví dụ trong dự án}\label{tab:loai-fact}
+\begin{tabular}{L{3.6cm}L{5.4cm}L{5.6cm}}\toprule
+\textbf{Loại} & \textbf{Một dòng là} & \textbf{Ví dụ}\\\midrule
+Giao dịch & một sự kiện, ghi một lần & một món hàng, một lần thanh toán, một review\\
+Chụp định kỳ & tình trạng cuối mỗi kỳ & một người bán trong một tháng\\
+Tích luỹ theo mốc & một quy trình, cập nhật khi qua từng mốc & một đơn hàng với năm mốc; một lead từ liên hệ đến đơn đầu tiên\\\bottomrule
+\end{tabular}\end{table}
+Dự án dùng cả ba loại (Bảng \ref{tab:loai-fact}). Loại thứ ba phù hợp với câu hỏi ``chậm ở chặng nào'' vì các mốc của một đơn nằm trên cùng một dòng.
+
+\subsection{Kỹ thuật với bảng chiều}
 \begin{itemize}
-  \item Fact, dimension, measure, grain; lược đồ sao, bông tuyết, chòm sao (constellation).
-  \item Ba loại bảng fact: transaction, periodic snapshot, accumulating snapshot \cite{kimball2013}.
-  \item Khóa thay thế, dòng Unknown, degenerate dimension, conformed dimension, junk dimension, role-playing dimension.
-  \item Slowly changing dimension: loại 1, 2, 3 và khi nào dùng.
-  \item Phân cấp (hierarchy) và cách dùng trong roll-up / drill-down.
+\item \textbf{Khoá thay thế}: mỗi dòng của chiều có một số nguyên do kho cấp, không dùng mã của nguồn. Nhờ đó một khách có thể có nhiều dòng lịch sử.
+\item \textbf{Dòng Unknown}: dòng có khoá $-1$ đứng thay khi không tìm thấy thông tin, để không mất dòng fact.
+\item \textbf{Chiều dùng chung} (conformed): nhiều fact dùng cùng một bảng chiều, nên số liệu ghép được với nhau.
+\item \textbf{Chiều nhiều vai} (role-playing): một bảng ngày dùng cho ngày mua, ngày duyệt, ngày giao.
+\item \textbf{Chiều rác} (junk): gom nhiều thuộc tính nhỏ vào một bảng; dự án gom hồ sơ của lead theo cách này.
+\item \textbf{Phân cấp}: các mức từ tổng quát đến chi tiết, như vùng $\rightarrow$ bang $\rightarrow$ thành phố, là đường đi khi cuộn lên hoặc đi sâu.
 \end{itemize}
+Thuộc tính của chiều có thể đổi theo thời gian (\emph{Slowly Changing Dimension}). Loại 1 ghi đè giá trị cũ, đơn giản nhưng mất lịch sử. Loại 2 thêm dòng mới kèm khoảng hiệu lực, giữ đủ lịch sử. Loại 3 thêm cột giá trị trước, chỉ nhớ được một lần đổi. Dự án dùng loại 2 cho địa chỉ khách: đơn mua khi khách còn ở bang cũ vẫn được tính cho bang cũ.
 
 \section{Quy trình ETL}
-\begin{itemize}
-  \item Extract, Transform, Load; nạp đầy đủ và nạp tăng dần (incremental), watermark, upsert.
-  \item Làm sạch dữ liệu, kiểm soát chất lượng, ghi nhận dòng lỗi.
-  \item Công cụ ETL phổ biến và lựa chọn của nhóm (Python điều phối, biến đổi bằng SQL procedure).
+ETL gồm ba việc: \emph{trích xuất} dữ liệu từ nguồn, \emph{biến đổi} (làm sạch, chuẩn hoá, tra khoá) và \emph{nạp} vào kho. Theo kinh nghiệm được nêu trong \cite{kimball2008}, đây là phần tốn công nhất của một dự án kho dữ liệu.
+
+Có hai cách nạp. \textbf{Nạp toàn phần} xoá và nạp lại hết, đơn giản nhưng chậm dần khi dữ liệu lớn lên. \textbf{Nạp tăng dần} chỉ lấy phần mới, dựa vào một \emph{mốc đã nạp} (watermark). Nạp tăng dần cần thêm hai điều kiện: chạy lại không sinh dòng trùng, và kết quả phải bằng nạp toàn phần. Nhóm kiểm tra cả hai ở mục \ref{sec:etl-ket-qua}.
+
+Làm sạch không đồng nghĩa với xoá. Một dòng có lỗi vẫn có thể mang doanh số thật, nên cách làm an toàn là sửa khi chắc chắn, gắn cờ khi nghi ngờ, và ghi lại lý do mỗi khi loại.
+
+\section{OLAP}\label{sec:lt-olap}
+\subsection{Các thao tác}
+OLAP cho phép người dùng xoay dữ liệu theo nhiều chiều \cite{codd1993,chaudhuri1997}. Năm thao tác cơ bản, với ví dụ từ dự án:
+\begin{itemize}[nosep]
+\item \textbf{Cuộn lên} (roll-up): từ tháng lên quý, lên năm.
+\item \textbf{Đi sâu} (drill-down): từ vùng Nordeste xuống bang Maranhão, xuống thành phố.
+\item \textbf{Cắt lát} (slice): cố định một chiều, chỉ xem năm 2018.
+\item \textbf{Cắt khối} (dice): cố định nhiều chiều, ví dụ hàng cỡ lớn gửi tới vùng Norte.
+\item \textbf{Xoay} (pivot): đổi hàng thành cột, ví dụ bang theo năm thành năm theo bang.
 \end{itemize}
 
-\section{OLAP: MOLAP, ROLAP, HOLAP}
-\begin{itemize}
-  \item Các thao tác OLAP: roll-up, drill-down, slice, dice, pivot \cite{chaudhuri1997,codd1993}.
-  \item \textbf{So sánh MOLAP / ROLAP / HOLAP} (lưu trữ, tốc độ truy vấn, khả năng mở rộng, chi phí xử lý khối, độ tươi của dữ liệu, công cụ điển hình): nhóm lập bảng so sánh và trích nguồn.
-  \item \textbf{Vì sao nhóm chọn ROLAP}: dùng PostgreSQL (không có khối đa chiều như SSAS), dữ liệu cỡ vài trăm nghìn dòng fact nên SQL trên lược đồ sao trả lời trong vòng một giây, kho luôn cập nhật sau mỗi lần nạp tăng dần mà không phải xử lý lại khối, Power BI đóng vai trò lớp ngữ nghĩa; đổi lại cần materialized view cho truy vấn nặng (liên hệ mục ef{sec:data-model}).
-\end{itemize}
+\subsection{MOLAP, ROLAP và HOLAP}
+\begin{table}[htbp]\centering\small\caption{So sánh ba cách lưu trữ OLAP}\label{tab:molap}
+\begin{tabular}{L{3.0cm}L{3.8cm}L{3.8cm}L{3.8cm}}\toprule
+ & \textbf{MOLAP} & \textbf{ROLAP} & \textbf{HOLAP}\\\midrule
+Nơi lưu & khối đa chiều riêng & bảng quan hệ & chi tiết ở bảng, tổng hợp ở khối\\
+Tốc độ đọc & nhanh, đã tính sẵn & phụ thuộc chỉ mục và tổng hợp sẵn & nhanh ở mức tổng hợp\\
+Dữ liệu lớn & khó hơn, khối phình to & tốt & tốt\\
+Khi có dữ liệu mới & phải xử lý lại khối & có ngay sau khi nạp & xử lý lại phần tổng hợp\\\bottomrule
+\end{tabular}\end{table}
+Nhóm chọn ROLAP (Bảng \ref{tab:molap}) vì kho đặt trên PostgreSQL và có dưới nửa triệu dòng fact. Những truy vấn nặng được tính trước bằng \emph{materialized view}, tức bảng kết quả lưu sẵn và làm mới sau mỗi lần nạp \cite{postgresql_docs}. Đo đạc ở mục \ref{sec:hieu-nang}.
 
-\section{Data mart và kho dữ liệu trong kinh doanh}
-\begin{itemize}
-  \item Khái niệm data mart, độc lập và phụ thuộc; tổng hợp sẵn bằng view / materialized view.
-  \item Ứng dụng kho dữ liệu trong bán lẻ, thương mại điện tử, quản lý đơn hàng (giáo trình chương 7).
+\section{Kinh doanh thông minh}\label{sec:lt-bi}
+\subsection{Khái niệm và các cấp phân tích}
+Kinh doanh thông minh (BI) là tập hợp phương pháp và công cụ biến dữ liệu thành thông tin để ra quyết định. Kho dữ liệu lo phần dữ liệu đúng và nhất quán, BI lo phần đưa dữ liệu đến người dùng. Phân tích có bốn cấp:
+\begin{itemize}[nosep]
+\item \textbf{Mô tả}: chuyện gì đã xảy ra? Ví dụ: tỷ lệ giao trễ là 6,8\%.
+\item \textbf{Chẩn đoán}: yếu tố nào đi kèm? Ví dụ: trễ tập trung ở vùng Nordeste.
+\item \textbf{Dự đoán}: sắp tới ra sao? Ví dụ: dự báo doanh số ba tháng.
+\item \textbf{Đề xuất}: nên làm gì?
 \end{itemize}
+Dự án tập trung vào hai cấp đầu, có một phần dự đoán và nêu hành động đề xuất ở cuối mỗi dashboard.
 
-\todo{Chương 2 chỉ có khung: nhóm tự viết văn bản từ các ý chính bên dưới và trích nguồn đã đọc; các mục tương ứng nội dung môn học (chương 6, 8).}
+\subsection{Công cụ BI}
+Power BI, Tableau và Qlik đều kết nối được nhiều nguồn và vẽ dashboard tương tác. Nhóm chọn Power BI vì ba lý do: bản Desktop miễn phí, có mô hình ngữ nghĩa để định nghĩa chỉ số một lần rồi dùng ở mọi trang, và có sẵn Key Influencers, dự báo, drill-through \cite{powerbi_docs}.
 
-\section{Tổng quan về kinh doanh thông minh}
-\begin{itemize}
-  \item Khái niệm BI, vòng đời từ dữ liệu đến quyết định; BI và DW bổ trợ nhau \cite{kimball2013}.
-  \item Các cấp phân tích: mô tả, chẩn đoán, dự đoán, đề xuất; phạm vi bài tập (mô tả và chẩn đoán).
-\end{itemize}
+Power BI đọc dữ liệu theo hai chế độ. \emph{Import} chép dữ liệu vào file, nhanh khi xem nhưng phải làm mới. \emph{DirectQuery} gửi truy vấn về cơ sở dữ liệu mỗi lần bấm, luôn mới nhưng chậm hơn và cần máy chủ luôn bật. Dự án dùng Import từ file CSV để mọi thành viên mở được mà không cần truy cập máy chủ.
 
-\section{Kiến trúc và công cụ BI}
-\begin{itemize}
-  \item Các thành phần: nguồn dữ liệu, kho / data mart, mô hình ngữ nghĩa, báo cáo và dashboard, phân phối.
-  \item So sánh các công cụ phổ biến (Power BI, Tableau, Qlik) và lý do chọn Power BI \cite{powerbi_docs}.
-  \item Chế độ Import so với DirectQuery; Publish to web và các lưu ý về chia sẻ dữ liệu.
-\end{itemize}
+\subsection{KPI}
+KPI là chỉ số gắn với một mục tiêu. Một KPI tốt cần rõ bốn điều: đo cái gì, công thức nào, phạm vi nào, và ngưỡng nào là tốt. Thiếu phạm vi, cùng một tên gọi cho hai con số; Bảng \ref{tab:gioi-han} có các ví dụ thật của dự án. KPI cũng cần đọc theo cặp: tỷ lệ đúng hạn 93\% trông tốt, nhưng ý nghĩa đổi khi đặt cạnh ngày hẹn rộng gần gấp đôi ngày giao thực tế.
 
-\section{KPI và đo lường hiệu quả}
-\begin{itemize}
-  \item KPI, chỉ số dẫn dắt và chỉ số kết quả; tiêu chí SMART; cây KPI.
-  \item Liên hệ KPI của bài toán: GMV, AOV, tỷ lệ giao đúng hạn, điểm review, tỷ lệ chuyển đổi MQL sang seller (mục ef{sec:kpi}).
-\end{itemize}
+\subsection{Trực quan hoá}
+Loại biểu đồ được chọn theo câu hỏi, không theo hình thức (Bảng \ref{tab:chon-bieu-do}).
 
-\section{Trực quan hóa dữ liệu và thiết kế dashboard}
-\begin{itemize}
-  \item Nguyên tắc chọn biểu đồ theo mục đích (so sánh, xu hướng, cấu thành, phân bố, quan hệ, bản đồ).
-  \item Nguyên tắc bố cục, màu sắc, định dạng có điều kiện, slicer và drill-down; các loại dashboard (theo thời gian, OLAP, vận hành, thống kê).
-\end{itemize}
+\begin{table}[htbp]\centering\small\caption{Chọn biểu đồ theo câu hỏi}\label{tab:chon-bieu-do}
+\begin{tabular}{L{4.2cm}L{4.4cm}L{6.0cm}}\toprule
+\textbf{Câu hỏi} & \textbf{Biểu đồ} & \textbf{Ví dụ trong dự án}\\\midrule
+Thay đổi theo thời gian? & đường, cột theo tháng & doanh số và tỷ lệ đúng hạn theo tháng\\
+Cái nào lớn hơn? & thanh ngang, đã sắp xếp & tỷ lệ trễ theo vùng\\
+Phần nào chiếm nhiều? & Pareto, thanh xếp chồng & danh mục tạo 80\% doanh số\\
+Hai số liên hệ ra sao? & phân tán & doanh số và tỷ lệ trễ của người bán\\
+Ở đâu? & bản đồ & tỷ lệ trễ theo bang\\
+Rơi rụng qua các bước? & phễu & lead, deal, đơn đầu tiên\\\bottomrule
+\end{tabular}\end{table}
+Một dashboard tốt có ít màu, mỗi màu một nghĩa, và số quan trọng nhất nằm ở góc trên bên trái. Người xem đi từ tổng quan đến chi tiết: thẻ số, rồi biểu đồ, rồi trang chi tiết.
 
-\section{Mô hình ngữ nghĩa và ngôn ngữ DAX}
-\begin{itemize}
-  \item Bảng, quan hệ, cardinality, role-playing date và \code{USERELATIONSHIP}; ngữ cảnh bộ lọc và ngữ cảnh hàng \cite{dax_docs}.
-  \item Measure so với cột tính toán; time intelligence (MoM, YoY).
-\end{itemize}
+\subsection{Mô hình ngữ nghĩa và DAX}
+Mô hình ngữ nghĩa gồm bảng, quan hệ giữa các bảng và các công thức viết bằng DAX \cite{dax_docs}. Có hai loại công thức. \emph{Cột tính toán} được tính một lần cho mỗi dòng khi nạp dữ liệu. \emph{Measure} được tính lại mỗi khi người dùng lọc, theo \emph{ngữ cảnh bộ lọc}: cùng công thức GMV cho kết quả khác nhau ở từng cột của biểu đồ vì mỗi cột đứng trong một tháng. Khi một bảng ngày nối với nhiều cột ngày, chỉ một quan hệ hoạt động; các quan hệ còn lại được bật trong từng measure bằng \code{USERELATIONSHIP}.
 
-\section{Xu hướng}
-\begin{itemize}
-  \item BI tự phục vụ, BI nhúng, tích hợp AI; dữ liệu lớn (giáo trình chương 8).
-\end{itemize}
+\section{Xu hướng mở rộng}
+Ba xu hướng liên quan trực tiếp đến dự án. \textbf{Lakehouse} ghép kho dữ liệu với hồ dữ liệu, cho phép cập nhật gần thời gian thực trên định dạng bảng mở; nhóm dựng thử ở mục \ref{sec:lakehouse}. \textbf{Dữ liệu mở qua API} bổ sung bối cảnh mà doanh nghiệp không có, như dân số và tỷ giá, ở mục \ref{sec:api}. \textbf{AI trong BI} tự tìm yếu tố đi kèm một kết quả; dự án dùng Key Influencers và luôn đối chiếu với phân tích thống kê ở chương 3.

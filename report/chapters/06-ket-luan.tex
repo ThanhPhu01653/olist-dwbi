@@ -1,22 +1,79 @@
 \section{Kết quả đạt được}
-\todo{Viết lại bằng lời của nhóm. Gợi ý các ý đã có số liệu: kho dữ liệu hình sao với 10 bảng chiều và 6 bảng fact thuộc cả ba loại; hai hệ thống nguồn và 1,56 triệu dòng; pipeline chạy lại từ đầu bằng một lệnh trong khoảng 7 phút, kết quả nạp tăng dần trùng khớp nạp đầy đủ (16/16 bảng); 136 phép kiểm thử đạt; 4 data mart, 17 view; 4 dashboard; các phát hiện chính (giao trễ làm điểm review giảm từ 4,29 xuống 1,70; funnel chỉ nối được 45,0\% deal với seller có đơn; khoảng cách seller--khách làm phí vận chuyển và lead time tăng).}
+Đề tài đặt ra ba câu hỏi ở mục \ref{sec:nghiep-vu}. Số liệu trong kho trả lời như sau.
 
-\section{Bài học kinh nghiệm}
-\begin{itemize}
-  \item Làm sạch không đồng nghĩa với xóa: gắn cờ lỗi và ghi dòng bị loại giúp kiểm toán được dữ liệu.
-  \item Chọn grain trước khi thiết kế fact; accumulating snapshot hợp với quy trình có nhiều mốc.
-  \item Định nghĩa KPI một lần (GMV loại đơn Failed) và đối chiếu bằng SQL để tránh số lệch giữa các dashboard.
-  \item Mô hình chiều không phải lúc nào cũng nhanh hơn trên dữ liệu nhỏ; giá trị nằm ở sự nhất quán, còn tốc độ đến từ materialized view và chỉ mục.
-  \item Kiểm thử tái lập (dựng lại toàn bộ từ đầu) phát hiện sớm sự phụ thuộc ngầm giữa các bước.
-  \item Đối soát với nguồn bắt được lỗi mà log không thấy: ở lakehouse, tầng Silver từng thiếu gần một nửa số đơn (24.765 trên 45.971) mà luồng vẫn chạy xong không báo lỗi; chỉ phép so Silver với bảng nguồn mới làm lộ ra.
-\end{itemize}
-\todo{Nhóm bổ sung bài học về làm việc nhóm, phân công, công cụ (Git, Power BI) và khó khăn thực tế.}
+\textbf{Doanh số đến từ đâu?} Trong giai đoạn 01/2017--08/2018, sàn đạt 13,45 triệu BRL từ 97.905 đơn. Doanh số tăng nhờ số đơn, giá trị mỗi đơn gần như không đổi ở mức 137 BRL. São Paulo chiếm 38\%, và 18 trong 74 danh mục tạo ra 80\% doanh số.
+
+\textbf{Đơn chậm ở đâu, khách phản ứng thế nào?} Vận chuyển chiếm khoảng ba phần tư thời gian giao. Tỷ lệ trễ cao nhất ở vùng Nordeste, riêng Alagoas là 21\%. Đơn trễ trên 7 ngày chỉ được 1,70 điểm, so với 4,29 điểm của đơn giao sớm.
+
+\textbf{Kênh nào mang về người bán tốt?} Trong 8.000 khách tiềm năng, 842 người ký hợp đồng và 379 người có đơn. Điểm nghẽn nằm sau khi ký: hơn một nửa số người bán đã ký chưa bán được đơn nào.
+
+Về sản phẩm, Bảng \ref{tab:ket-qua} tóm tắt những gì đã chạy được.
+\begin{table}[htbp]\centering\small\caption{Sản phẩm của đề tài}\label{tab:ket-qua}
+\begin{tabular}{L{3.4cm}L{11.2cm}}\toprule
+\textbf{Phần} & \textbf{Kết quả}\\\midrule
+Kho dữ liệu & 1,56 triệu dòng nguồn từ hai hệ thống; 10 bảng chiều, 6 bảng fact đủ cả ba loại; 4 data mart với 17 view\\
+Quy trình ETL & dựng lại từ đầu bằng một lệnh trong 396 giây; 136 trên 136 phép kiểm thử đạt; nạp tăng dần cho kết quả bằng nạp toàn phần ở 16 trên 16 bảng\\
+Hiệu năng & materialized view trả lời truy vấn doanh số theo bang và tháng nhanh hơn 13.709 lần so với tính lại từ bảng fact\\
+Dashboard & DB1--DB4 cho bốn nhóm người dùng, DB5 về thị trường Brazil; publish trên web\\
+Phần mở rộng & lakehouse cập nhật gần thời gian thực; dữ liệu từ bốn API công khai của Brazil\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Bài học kinh nghiệm}\label{sec:bai-hoc}
+Các bài học dưới đây đều lấy từ việc đã xảy ra trong dự án, viết theo cùng một khuôn: vấn đề, con số, cách xử lý và việc sẽ làm khác đi lần sau.
+
+\subsection{Con số chỉ có nghĩa khi biết nó đo cái gì}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Bài học về chỉ số}\label{tab:bh-chi-so}
+\begin{tabular}{L{3.5cm}L{3.6cm}L{4.0cm}L{3.7cm}}\toprule
+\textbf{Vấn đề} & \textbf{Con số} & \textbf{Cách xử lý} & \textbf{Lần sau}\\\midrule
+Có hai cách tính GMV & 13,49 và 13,59 triệu BRL, lệch 0,7\% & chọn cách bỏ đơn huỷ; mọi trang dùng chung một công thức & thống nhất định nghĩa trước khi vẽ biểu đồ đầu tiên\\
+Điểm review của đơn đúng hạn bị tính sai & 4,21, số đúng là 4,29; do lẫn 2.871 review của đơn chưa giao & bỏ đơn chưa giao khỏi nhóm này; sửa trong kho, không sửa trên dashboard & kiểm tra từng chỉ số bằng một câu SQL độc lập\\
+Chỉ số đẹp che mất vấn đề & đúng hạn 93\%, vì hẹn 24 ngày mà giao chỉ 12--13 ngày & thêm chỉ số so ngày hẹn với ngày thực tế & với mỗi chỉ số, hỏi thêm: vì sao nó đẹp?\\\bottomrule
+\end{tabular}\end{table}
+Ba trường hợp ở Bảng \ref{tab:bh-chi-so} có chung một nguyên nhân: tên chỉ số đã rõ nhưng phạm vi chưa rõ. Cả ba đều không gây ra lỗi nào trên màn hình.
+
+\subsection{Chạy xong không báo lỗi chưa chắc đã đúng}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Bài học về dữ liệu và ETL}\label{tab:bh-etl}
+\begin{tabular}{L{3.5cm}L{3.6cm}L{4.0cm}L{3.7cm}}\toprule
+\textbf{Vấn đề} & \textbf{Con số} & \textbf{Cách xử lý} & \textbf{Lần sau}\\\midrule
+Mất đơn mà chương trình không báo & tầng Silver của lakehouse thiếu 21.206 trong 45.971 đơn & so với bảng nguồn mới phát hiện; sửa cách lưu tạm dữ liệu trong Spark & so số dòng và tổng tiền với nguồn sau mỗi lần chạy\\
+Dữ liệu lỗi: xoá hay giữ & 1.411 đơn (1,4\%) có dấu hiệu lỗi; chỉ loại 42 điểm toạ độ & giữ lại và gắn cờ; dòng bị loại được ghi kèm lý do & quyết định cách xử lý từng loại lỗi trước khi viết code\\
+Khó chắc kho dựng lại được từ đầu & 396 giây; 136 trên 136 kiểm thử đạt & gom mọi bước vào một lệnh, dựng lại để kiểm tra & dựng lại thường xuyên, không đợi đến cuối\\\bottomrule
+\end{tabular}\end{table}
+Trường hợp thứ nhất ở Bảng \ref{tab:bh-etl} đáng nhớ nhất: gần một nửa số đơn biến mất mà nhật ký vẫn ghi ``thành công''. Từ đó nhóm coi đối soát với nguồn là một bước bắt buộc của quy trình.
+
+\subsection{Lỗi trên dashboard thường không hiện ra}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Bài học về công cụ}\label{tab:bh-cong-cu}
+\begin{tabular}{L{3.5cm}L{3.6cm}L{4.0cm}L{3.7cm}}\toprule
+\textbf{Vấn đề} & \textbf{Con số} & \textbf{Cách xử lý} & \textbf{Lần sau}\\\midrule
+Chép trang sang file chung, công thức cũ vẫn chạy & hàng cỡ XL hiện 12,5 ngày, trễ 6,8\%; số đúng là 15,2 ngày, 9,5\% & sửa thẳng công thức có sẵn trong file chung & dùng một file mô hình chung ngay từ đầu\\
+Lọc theo hàng hoá không tác động tới số liệu giao hàng & 7 measure bị ảnh hưởng & lọc tập đơn theo mã đơn bằng \code{TREATAS} & thử từng bộ lọc với từng chỉ số trước khi công bố\\
+Khó khớp số giữa các thành viên & 45 file CSV, hơn 50 file bàn giao & chốt một bảng số liệu chung làm chuẩn & chốt bảng này trước khi chia việc\\\bottomrule
+\end{tabular}\end{table}
+Hai lỗi đầu ở Bảng \ref{tab:bh-cong-cu} đều cho ra con số trông hợp lý. Chỉ khi so với kết quả SQL mới thấy sai.
+
+\subsection{Phân tích trước, thiết kế sau}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Bài học về phân tích và thiết kế}\label{tab:bh-thiet-ke}
+\begin{tabular}{L{3.5cm}L{3.6cm}L{4.0cm}L{3.7cm}}\toprule
+\textbf{Vấn đề} & \textbf{Con số} & \textbf{Cách xử lý} & \textbf{Lần sau}\\\midrule
+Gọi lớp làm sạch là ODS & 1.559.764 dòng nguồn mới đúng là ODS & ODS là hệ thống nguồn đang hoạt động; làm sạch thuộc staging & thống nhất thuật ngữ trước khi đặt tên\\
+Lẫn chiều khái niệm với bảng dimension & 10 bảng \code{dim\_*} trong kho & chiều khái niệm viết bằng tên nghiệp vụ; bảng chỉ xuất hiện ở bước thiết kế & phân tích xong với người dùng rồi mới thiết kế bảng\\\bottomrule
+\end{tabular}\end{table}
+Phân tích trả lời ``cần xem gì'', thiết kế trả lời ``lưu thế nào''. Ở lần đầu, nhóm đi thẳng vào bảng và cột nên khó giải thích vì sao có từng bảng. Báo cáo này trình bày lại theo đúng thứ tự: chiều khái niệm ở mục \ref{sec:chieu}, bảng ở mục \ref{sec:data-model}.
+
+\subsection{Làm việc nhóm}
+\todo{Cả nhóm: mỗi người viết 2--3 câu về một khó khăn thật khi phối hợp và cách đã giải quyết (Phương Anh, Hiền, Lê, Phúc, Phú). Không có dữ liệu trong repo để viết thay phần này.}
 
 \section{Hạn chế và hướng phát triển}
-\begin{itemize}
-  \item Nạp tăng dần chỉ mô phỏng bản ghi mới với trạng thái cuối, chưa có đơn đổi trạng thái giữa chừng; cơ chế thử lại dòng mồ côi mới được chứng minh bằng kịch bản kiểm thử, chưa phát sinh từ dữ liệu thật.
-  \item Toạ độ theo mã bưu chính (không phải địa chỉ); haversine là khoảng cách đường chim bay.
-  \item Dữ liệu 2016 và cuối 2018 rất thưa; chỉ 45,0\% deal đã chốt có đơn nên so sánh theo kênh có cỡ mẫu nhỏ.
-  \item Hướng phát triển: CDC thật với trạng thái trung gian, lịch chạy tự động, PostGIS cho truy vấn không gian, phân vùng bảng fact, đo hiệu năng nhiều người dùng.
-\end{itemize}
-\todo{Chỉnh danh sách hạn chế theo thực tế sau khi dựng dashboard.}
+Bảng \ref{tab:han-che} nêu từng hạn chế kèm việc nên làm tiếp.
+\begin{table}[htbp]\centering\small\caption{Hạn chế và hướng phát triển}\label{tab:han-che}
+\begin{tabular}{L{7.4cm}L{7.2cm}}\toprule
+\textbf{Hạn chế} & \textbf{Hướng phát triển}\\\midrule
+Dữ liệu năm 2016 rất thưa, tháng 09/2018 bị cắt; chỉ 20 tháng dùng được & bổ sung các kỳ còn thiếu để kết luận được về mùa vụ\\
+Không có chi phí marketing nên không tính được hiệu quả đầu tư theo kênh & thu thập chi phí theo kênh và theo tháng\\
+Mỗi đơn chỉ giữ trạng thái mới nhất; nạp tăng dần mới được thử với dữ liệu mô phỏng & lưu lịch sử trạng thái đơn, bắt thay đổi từ nguồn thật\\
+Kho chạy theo lô bằng tay; lakehouse chỉ thử trên một máy với 4 GB RAM & đặt lịch chạy tự động; đo với nhiều người dùng cùng lúc\\
+Khoảng cách là đường chim bay giữa hai mã bưu chính & dùng PostGIS và khoảng cách đường bộ\\
+Phân tích mới tìm được yếu tố đi kèm, chưa chứng minh nguyên nhân & thử nghiệm có đối chứng, ví dụ rút ngắn ngày hẹn ở một số bang\\
+Một số yêu cầu mới có trong kho: thời gian từng chặng, thanh toán, RFM & thêm trang vào DB2\\\bottomrule
+\end{tabular}\end{table}
+Hướng ưu tiên đầu tiên là lưu lịch sử trạng thái đơn. Khi có nó, kho trả lời được đơn đang kẹt ở đâu ngay hôm nay, thay vì chỉ giải thích những đơn đã giao xong.

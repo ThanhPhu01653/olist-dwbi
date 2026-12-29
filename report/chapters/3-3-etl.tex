@@ -105,7 +105,7 @@ Pipeline chính dùng SQL để biến đổi và Python để điều phối. �
 \caption{Cùng một quy tắc làm sạch bằng ba công cụ}\label{tab:ba-cong-cu}
 \begin{tabularx}{\textwidth}{L{2.4cm}XrrL{4.0cm}}\toprule
 \textbf{Công cụ} & \textbf{Cách làm} & \textbf{Số tên} & \textbf{Dòng đổi} & \textbf{Hợp với}\\\midrule
-SQL & \code{lower(unaccent(trim(city)))} & 5.968 & 73.440 & dữ liệu lớn nằm sẵn trong database\\
+SQL & \code{lower(\allowbreak{}unaccent(\allowbreak{}trim(city)))} & 5.968 & 73.440 & dữ liệu lớn nằm sẵn trong database\\
 Python & chuẩn hoá Unicode NFD, bỏ dấu & 5.968 & 73.438 & đọc file, gọi API, điều phối\\
 Power Query & bảng thay ký tự có dấu bằng không dấu & 5.968 & 73.440 & bảng nhỏ, làm trực tiếp trong Power BI\\
 \bottomrule\end{tabularx}

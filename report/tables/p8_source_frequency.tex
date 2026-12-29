@@ -1,5 +1,5 @@
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Tần suất cập nhật và công nghệ xử lý đề xuất cho từng bảng nguồn (giai đoạn 01/2017--08/2018)}\label{tab:tan-suat}
-\begin{tabular}{L{2.66cm}L{1.38cm}L{2.02cm}L{3.31cm}L{4.23cm}}\toprule
+\begin{tabular}{L{2.95cm}L{1.35cm}L{2.0cm}L{3.5cm}L{4.4cm}}\toprule
 \textbf{Bảng nguồn} & \textbf{Trung bình / ngày} & \textbf{Đỉnh một ngày} & \textbf{Tần suất cập nhật} & \textbf{Công nghệ xử lý đề xuất}\\\midrule
 \code{oltp.orders} & 163,0 & 1.176 (24/11/2017) & liên tục: mỗi đơn đổi trạng thái 4–5 lần (mua, duyệt, bàn giao, giao) & lô hằng ngày bằng procedure PostgreSQL; nếu cần gần thời gian thực: CDC + Kafka (chương 5)\\
 \code{oltp.order\_items} & 184,7 & 1.366 (24/11/2017) & cùng lúc với đơn (ghi một lần khi đặt) & lô hằng ngày, nạp theo khoá (order\_id, order\_item\_id)\\

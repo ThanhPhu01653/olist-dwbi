@@ -16,7 +16,7 @@ Mười một bảng nguồn chia thành bốn nhóm theo vai trò (Hình \ref{f
 \hinh{bao-cao/47_don_moi_ngay.png}{Số đơn mới mỗi ngày, 01/2017--08/2018}{fig:tan-suat}{0.95}
 Hình \ref{fig:tan-suat} cho thấy hệ thống nhận trung bình 163 đơn mỗi ngày; ngày cao nhất là Black Friday 24/11/2017 với 1.176 đơn, gấp 7,2 lần. Điều đáng chú ý là ngay cả ngày cao nhất vẫn rất nhỏ so với khả năng của một máy chủ cơ sở dữ liệu. Vì vậy nhóm chọn nạp theo lô, mỗi ngày một lần, chỉ lấy dữ liệu mới, và dùng thủ tục PostgreSQL thay cho công cụ xử lý phân tán. Bảng \ref{tab:tan-suat} nêu lựa chọn cho từng bảng.
 \input{tables/p8_source_frequency}
-Dữ liệu Kaggle là ảnh chụp tĩnh, nên để thử cách nạp này nhóm mô phỏng nguồn: nạp ban đầu 45.430 đơn đến hết năm 2017, sau đó 11 đợt theo tháng với 286.144 bản ghi mới (mục \ref{sec:doi-soat}). Trường hợp cần số liệu gần thời gian thực được thử riêng ở mục \ref{sec:lakehouse}.
+Dữ liệu Kaggle là ảnh chụp tĩnh, nên để thử cách nạp này nhóm mô phỏng nguồn: nạp ban đầu 45.430 đơn đến hết năm 2017, sau đó 11 đợt theo tháng với 286.144 bản ghi mới (mục \ref{sec:nap-tang-dan}). Trường hợp cần số liệu gần thời gian thực được thử riêng ở mục \ref{sec:lakehouse}.
 
 \subsection{Luồng dữ liệu giữa các hệ thống}\label{sec:dataflow}
 \hinh{bao-cao/2-4_luong_du_lieu_hien_trang.png}{Luồng dữ liệu hiện trạng; nhãn mũi tên là thông tin được truyền}{fig:flow-now}{1.0}

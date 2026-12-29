@@ -1,5 +1,5 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Kết quả nạp kho dữ liệu: loại bảng, số cột, số dòng và đối chiếu với nguồn}\label{tab:etl-results}
-\begin{tabular}{p{2.70cm}p{2.53cm}p{0.84cm}p{1.18cm}p{4.90cm}p{1.01cm}}\toprule
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Kết quả nạp kho dữ liệu: loại bảng, số cột, số dòng và đối chiếu với nguồn}\label{tab:etl-results}
+\begin{tabular}{L{2.70cm}L{2.53cm}L{0.84cm}L{1.18cm}L{4.90cm}L{1.01cm}}\toprule
 \textbf{Bảng} & \textbf{Loại} & \textbf{Số cột} & \textbf{Số dòng} & \textbf{Đối chiếu với nguồn} & \textbf{Test đạt}\\\midrule
 \code{dim\_date} & dimension (role-playing) & 18 & 1.828 & 1.827 ngày 2016-01-01 $\rightarrow$ 2020-12-31: 1.827 (+1 dòng Unknown) khớp & 4/4\\
 \code{dim\_geography} & dimension (SCD1) & 11 & 19.178 & số mã bưu chính trong geolocation, customers, sellers: 19.177 (+1 dòng Unknown) khớp & 8/8\\

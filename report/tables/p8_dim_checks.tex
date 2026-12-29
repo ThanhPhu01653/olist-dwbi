@@ -1,5 +1,5 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Kiểm tra tính đúng của các phân cấp (đếm từ kho dữ liệu)}\label{tab:hier-checks}
-\begin{tabular}{p{3.41cm}p{6.83cm}p{4.36cm}}\toprule
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Kiểm tra tính đúng của các phân cấp (đếm từ kho dữ liệu)}\label{tab:hier-checks}
+\begin{tabular}{L{3.41cm}L{6.83cm}L{4.36cm}}\toprule
 \textbf{Phân cấp} & \textbf{Kết quả đếm} & \textbf{Kết luận}\\\midrule
 Tháng phải đi kèm năm & chỉ có 12 số tháng nhưng 60 cặp (năm, tháng): tên tháng một mình không xác định một nút của phân cấp & đúng: dùng year\_month ('YYYY-MM') và year\_quarter làm cấp, không dùng month một mình\\
 Thành phố phải đi kèm bang & 5.814 tên thành phố nhưng 6.190 cặp (bang, thành phố); 303 tên thành phố xuất hiện ở từ 2 bang trở lên & đúng: cấp thành phố luôn đi kèm bang; không gộp theo tên thành phố\\
