@@ -1,11 +1,11 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Thống kê bộ dashboard theo thiết kế (số thật thay vào sau khi dựng)}\label{tab:dash-thong-ke}
-\begin{tabular}{p{4.0cm}p{3.6cm}rrrrr}\toprule
-\textbf{Dashboard} & \textbf{Loại} & \textbf{Trang} & \textbf{Tooltip} & \textbf{Visual} & \textbf{Slicer} & \textbf{Measure}\\\midrule
-DB1 – Tổng quan và doanh thu & Theo dòng thời gian, có dự báo & 1 & 1 & 20 & 8 & 14\\
-DB2 – Giao hàng và trải nghiệm khách & Vận hành và thống kê (Key Influencers) & 1 & 1 & 22 & 6 & 28\\
-DB3 – Địa lý và phí vận chuyển & OLAP & 1 & 1 & 12 & 5 & 1\\
-DB4 – Thu hút và hiệu quả seller & Vận hành (funnel) & 1 & 1 & 14 & 4 & 13\\
-\midrule
-\textbf{Tổng} & & 4 & 4 & 68 & 23 & 56\\
-\bottomrule\end{tabular}\\[2pt]{\footnotesize Visual: số dòng của bảng bố cục trong hướng dẫn từng dashboard (DB*.md); slicer: số slicer và bộ lọc khác nhau của dashboard; measure: số measure định nghĩa ở mục tương ứng của \code{powerbi/measures.md} (measure dùng chung chỉ tính một lần).}
+\begin{table}[htbp]\centering\small
+\caption{Thống kê bốn dashboard chính}\label{tab:dash-thong-ke}
+\begin{tabularx}{\textwidth}{XR{1.5cm}R{2.2cm}R{1.6cm}R{2.2cm}R{1.4cm}}\toprule
+\textbf{Dashboard} & \textbf{Trang chính} & \textbf{Trang chi tiết} & \textbf{Trang tooltip} & \textbf{Biểu đồ, thẻ, bảng} & \textbf{Bộ lọc}\\\midrule
+DB1 Tổng quan và doanh thu & 2 & 0 & 2 & 17 & 6\\
+DB2 Giao hàng và trải nghiệm khách & 1 & 0 & 1 & 10 & 4\\
+DB3 Địa lý và phí vận chuyển & 1 & 1 & 1 & 20 & 4\\
+DB4 Thu hút và hiệu quả seller & 1 & 1 & 0 & 19 & 3\\\midrule
+\textbf{Tổng} & \textbf{5} & \textbf{2} & \textbf{4} & \textbf{66} & \textbf{17}\\
+\bottomrule\end{tabularx}\\[2pt]{\footnotesize Trang chi tiết mở bằng drill-through. Tính thêm 16 thẻ trong các trang tooltip thì tổng là 82. Chưa tính DB5.}
 \end{table}

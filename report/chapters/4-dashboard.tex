@@ -1,241 +1,197 @@
-\section{Dashboard và kinh doanh thông minh}\label{sec:dashboard}
+\section{Tổng quan bộ dashboard}\label{sec:dashboard}
+Nhóm dựng bốn dashboard chính trên Power BI và một dashboard mở rộng (Bảng \ref{tab:dash-tong-quan}). Cả năm dùng chung một mô hình dữ liệu nên cùng một chỉ số luôn cho cùng một con số. Trên màn hình, tiêu đề ghi D1 đến D5, tương ứng DB1 đến DB5 trong báo cáo.
 
-Bộ dashboard có \textbf{4} dashboard Power BI dựng trên cùng một mô hình ngữ nghĩa (32 quan hệ, role-playing date, phân cấp thời gian, địa lý, sản phẩm, seller). Mỗi dashboard thuộc một loại mà môn học yêu cầu và do một thành viên dựng, Phú làm file gốc: DB1 theo dòng thời gian (có dự báo), DB2 vận hành và thống kê (Key Influencers), DB3 OLAP (drill-down vùng, bang, thành phố; drill-through; tooltip) và DB4 vận hành về thu hút seller (funnel, drill-through sang chi tiết seller). Giám sát chất lượng dữ liệu và ETL không còn là dashboard: số liệu nằm ở mục \ref{sec:etl-giam-sat}; dữ liệu thị trường Brazil lấy từ API thuộc chương 5. Cách dựng từng bước: \code{powerbi/model.md}; hướng dẫn từng dashboard: \code{huong-dan/dashboards/DB1.md} đến \code{DB4.md}.
+\begin{table}[htbp]\centering\small
+\caption{Năm dashboard: người dùng, câu hỏi chính và con số nổi bật}\label{tab:dash-tong-quan}
+\begin{tabularx}{\textwidth}{L{3.5cm}L{2.6cm}XL{3.0cm}}\toprule
+\textbf{Dashboard} & \textbf{Người dùng} & \textbf{Câu hỏi chính} & \textbf{Con số nổi bật}\\\midrule
+DB1 Tổng quan và doanh thu & Ban điều hành & Doanh thu tăng hay giảm; vùng, ngành nào đóng góp? & GMV 13,45 triệu BRL\\\addlinespace
+DB2 Giao hàng và trải nghiệm khách & Vận hành, chăm sóc khách & Giao có đúng hẹn; đơn trễ thì khách đánh giá ra sao? & 93\% đơn đúng hạn\\\addlinespace
+DB3 Địa lý và phí vận chuyển & Vận hành, kinh doanh & Nơi nào chịu phí nặng; người bán có ở gần khách không? & Phí bằng 16,6\% giá hàng\\\addlinespace
+DB4 Thu hút và hiệu quả seller & Quản lý seller, đội sales & Kênh nào chốt tốt; người bán mới có bán được hàng? & 842 hợp đồng trên 8.000 lead\\\addlinespace
+DB5 Thị trường Brazil (mục \ref{sec:d8}) & Ban điều hành, tài chính & Bang nào còn dư địa; tăng trưởng thực là bao nhiêu? & Tăng thực 131\%\\
+\bottomrule\end{tabularx}
+\end{table}
 
-\subsection{DB1 -- Tổng quan và doanh thu}\label{sec:db1}
-Loại: theo dòng thời gian, có dự báo. Gồm một trang dashboard (nhóm chọn các biểu đồ quan trọng) và một trang tooltip \code{Tooltip\_Thang}; đường GMV theo tháng có đường dự báo ba điểm (Analytics $\rightarrow$ Forecast, tin cậy 95\%).
+\paragraph{Phạm vi số liệu.} DB1 đến DB4 chỉ tính giai đoạn 01/2017--08/2018. Các tháng trước và sau giai đoạn này có quá ít đơn nên làm sai lệch xu hướng. Số nào tính trên toàn bộ dữ liệu sẽ được ghi rõ. GMV luôn bỏ các đơn bị huỷ hoặc không khả dụng.
 
-\subsubsection*{Trang dashboard -- Tổng quan}
+\paragraph{Bố cục chung.} Mỗi trang có thanh tiêu đề với nút chuyển trang, cột bộ lọc bên trái, một hàng thẻ chỉ số và khoảng bốn đến sáu biểu đồ. Mỗi dashboard có một màu riêng. Trên các chỉ số có ngưỡng, xanh là tốt, vàng là cần chú ý, đỏ là vượt ngưỡng.
 
-Cho lãnh đạo thấy sức khoẻ toàn doanh nghiệp trong một trang: doanh thu, giao hàng, hài lòng, và xu hướng theo tháng.
+\paragraph{Cách trình bày.} Mỗi dashboard được viết như một câu chuyện: tình huống, điểm bất thường, đào sâu, yếu tố đi kèm và hành động đề xuất. Các số tròn trong ảnh trỏ tới từng ý trong câu chuyện. Phân tích trên dashboard cho biết hai hiện tượng xảy ra cùng nhau, không chứng minh cái này gây ra cái kia.
 
-\paragraph{Câu hỏi dashboard trả lời.}
+\section{DB1 -- Tổng quan và doanh thu}\label{sec:db1}
+\hinh{bao-cao/4_DB1_tong_quan.png}{DB1, trang Tổng quan}{fig:db1}{1.0}
 
-\begin{itemize}
-  \item Doanh thu (GMV) bao nhiêu, tăng hay giảm so với tháng trước và cùng kỳ năm trước?
-  \item Giao hàng có đúng hạn không, tỷ lệ hủy bao nhiêu?
-  \item Khách hài lòng không (điểm review)?
-  \item Vùng nào và nhóm ngành nào đóng góp nhiều nhất?
-\end{itemize}
+\paragraph{Tình huống (1).} Tháng gần nhất, 08/2018, GMV đạt 849 nghìn BRL từ 6.421 đơn, giảm 3,3\% so với tháng trước. Cả giai đoạn đạt 13,45 triệu BRL từ 97.905 đơn, trung bình 137 BRL mỗi đơn. Ba thẻ đầu của trang luôn hiện tháng gần nhất; thẻ điểm đánh giá và tỷ lệ huỷ tính cho cả giai đoạn.
 
-\khunganh{[Ảnh chụp DB1 (cả trang) sau khi dựng trên Power BI]}{DB1 (cả trang)}
+\paragraph{Điểm bất thường (2).} GMV tăng gần như liên tục trong năm 2017 rồi vọt lên 1,00 triệu BRL vào 11/2017, tăng 52\% so với tháng 10. Tháng sau giảm ngay còn 0,74 triệu.
 
-\todo{Chèn ảnh chụp DB1 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB1\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB1.md mục 3--6).}
+\paragraph{Đào sâu (3).} Đỉnh này đến từ số đơn hay từ giá trị mỗi đơn? Bảng \ref{tab:db1-dinh} cho thấy số đơn tăng từ 4.547 lên 7.421, còn giá trị trung bình mỗi đơn lại giảm từ 145 xuống 135 BRL. Riêng ngày 24/11 (Black Friday) đạt 153 nghìn BRL, gấp 5,2 lần trung bình các ngày còn lại của tháng.
+\begin{table}[htbp]\centering\small
+\caption{Ba tháng quanh đỉnh 11/2017}\label{tab:db1-dinh}
+\begin{tabular}{lrrr}\toprule
+\textbf{Chỉ số} & \textbf{10/2017} & \textbf{11/2017} & \textbf{12/2017}\\\midrule
+GMV (nghìn BRL) & 660 & 1.004 & 742\\
+Số đơn & 4.547 & 7.421 & 5.618\\
+Giá trị trung bình mỗi đơn (BRL) & 145 & 135 & 132\\
+Tỷ lệ giao đúng hạn & 95,8\% & 87,6\% & 92,5\%\\
+\bottomrule\end{tabular}
+\end{table}
 
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
+\paragraph{Yếu tố đi kèm (4).} Tháng cao điểm đi kèm giao chậm: tỷ lệ đúng hạn 11/2017 chỉ còn 88\%, trong khi cả giai đoạn là 93\% và mục tiêu là 95\%. Vì sao điều này đáng lo được trả lời ở DB2.
 
-\begin{itemize}
-  \item GMV tăng từ 120.098 BRL (01/2017) lên \textbf{1.003.862 BRL (11/2017)}, tháng cao nhất; \textbf{+52,1\% so với 10/2017} nhờ Black Friday 24/11/2017 (một ngày 152.654 BRL, gấp 5,2 lần ngày thường trong tháng).
-  \item Từ 03/2018 GMV đi ngang quanh 0,85–0,99 triệu BRL/tháng, nhưng vẫn \textbf{cao hơn cùng kỳ năm trước}: 05/2018 +97,3\%, 08/2018 +49,4\%.
-  \item \textbf{Vùng Sudeste chiếm 65,4\% GMV} (8,79 / 13,45 triệu BRL trong cửa sổ), Norte chỉ 2,5\%: thị trường tập trung rất mạnh.
-  \item Giao đúng hạn 93,2\% nhưng \textbf{tụt còn 87,6\% ở 11/2017} (tháng Black Friday) và 81,0\% ở 03/2018: tải cao làm giao chậm.
-  \item Nhóm ngành hàng dẫn đầu: Home \& Furniture 22,8\% GMV, tiếp theo Gifts \& Others và Electronics \& Computers (14,0\% mỗi nhóm).
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB1 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
+\paragraph{Vùng và ngành hàng.} Doanh thu tập trung mạnh. Vùng Sudeste chiếm 65\% GMV, vùng Norte chỉ 2,5\%. Theo sản phẩm (Hình \ref{fig:db1-sp}), 18 trong 74 danh mục (24\%) tạo ra 80\% GMV. Nhóm ngành lớn nhất là Home \& Furniture với 3,07 triệu BRL.
+\hinh{bao-cao/4_DB1_san_pham.png}{DB1, trang Sản phẩm: tăng trưởng theo ngành, danh mục, cỡ hàng, phí vận chuyển}{fig:db1-sp}{1.0}
 
-\paragraph{Doanh thu theo sản phẩm (cùng trang dashboard).}
+\paragraph{Hành động đề xuất.}
+\begin{enumerate}
+  \item Chuẩn bị người bán và vận chuyển trước Black Friday, vì một ngày có thể gấp hơn 5 lần ngày thường.
+  \item Ưu tiên khuyến mãi và thu hút người bán ở 18 danh mục tạo 80\% GMV.
+  \item Theo dõi tỷ lệ đúng hạn từng tháng so với mục tiêu 95\%, nhất là tháng cao điểm.
+\end{enumerate}
 
-Đào sâu doanh số theo sản phẩm: ngành hàng nào bán chạy, quy luật 80/20, giá và phí vận chuyển theo ngành.
+\section{DB2 -- Giao hàng và trải nghiệm khách}\label{sec:db2}
+\hinh{bao-cao/4_DB2.png}{DB2, trang Giao hàng và trải nghiệm khách}{fig:db2}{1.0}
 
-\paragraph{Câu hỏi dashboard trả lời.}
+\paragraph{Tình huống (1).} 93\% đơn giao đúng hạn, nghe có vẻ ổn. Khách đánh giá trung bình 4,09 điểm, và 14,6\% đánh giá là tiêu cực (1--2 điểm).
 
-\begin{itemize}
-  \item Nhóm ngành / danh mục nào tạo nhiều GMV nhất và thay đổi thế nào theo quý?
-  \item Bao nhiêu danh mục tạo 80\% GMV (Pareto)?
-  \item AOV và phí vận chuyển của từng ngành ra sao?
-\end{itemize}
+\paragraph{Điểm bất thường (2).} Tỷ lệ đúng hạn cao một phần vì ngày hứa rất rộng: hứa trung bình 24,3 ngày nhưng giao thật chỉ 12,5 ngày, và 92\% đơn đến sớm hơn ngày hứa. Dù vậy, tỷ lệ đúng hạn vẫn tụt còn 88\% ở 11/2017, 86\% ở 02/2018 và 81\% ở 03/2018.
 
-\khunganh{[Ảnh chụp DB1 (cả trang) sau khi dựng trên Power BI]}{DB1 (cả trang)}
+\paragraph{Đào sâu (3).} Đơn trễ đi kèm điểm đánh giá thấp hẳn (Hình \ref{fig:db2-diem}). Đơn giao sớm được 4,29 điểm, đơn trễ trên 7 ngày chỉ còn 1,70. Đánh giá của đơn trễ chỉ chiếm 6,5\% tổng số, nhưng chiếm 28\% số đánh giá tiêu cực (3.998 trên 14.479).
+\hinh{bao-cao/4_DB2_diem_theo_muc_tre.png}{Điểm đánh giá trung bình theo mức độ giao trễ (cắt từ DB2)}{fig:db2-diem}{0.72}
 
-\todo{Chèn ảnh chụp DB1 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB1\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB1.md mục 3--6).}
+Tooltip của DB2 cho thêm một bằng chứng. Rê chuột vào biểu đồ sẽ hiện số đánh giá tiêu cực theo tháng (Hình \ref{fig:db2-tooltip}). Ba tháng cao nhất là 03/2018 (1.480), 02/2018 (1.273) và 11/2017 (1.207), đúng ba tháng có tỷ lệ đúng hạn thấp nhất.
+\hinh{bao-cao/4_DB2_tooltip.png}{Trang tooltip của DB2: số đánh giá tiêu cực theo tháng}{fig:db2-tooltip}{0.85}
 
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
+\paragraph{Yếu tố đi kèm.} Visual Key Influencers của Power BI xếp hạng các yếu tố đi kèm đánh giá tiêu cực (Hình \ref{fig:db2-ki}). Giao trễ đứng đầu: khi đơn trễ, khả năng nhận đánh giá tiêu cực cao gấp 5,56 lần. Hai dòng ``số lượng sản phẩm 0'' và ``giá trị đơn 0'' là các đơn không có dòng hàng, chủ yếu là đơn bị huỷ hoặc không khả dụng.
+\hinh{bao-cao/4_DB2_key_influencers.png}{Key Influencers: các yếu tố đi kèm đánh giá tiêu cực}{fig:db2-ki}{0.95}
 
-\begin{itemize}
-  \item \textbf{18/74 danh mục (24,3\%) tạo 80\% GMV}; đứng đầu \code{health\_\allowbreak{}beauty} (9,31\%).
-  \item Home \& Furniture dẫn đầu với 3,07 triệu BRL (22,8\% GMV trong cửa sổ).
-  \item AOV toàn sàn 137,42 BRL; phí vận chuyển chiếm 16,6\% giá hàng, nhưng \textbf{nặng hơn ở hàng giá thấp} (xem scatter AOV – Freight ratio).
-  \item Doanh số theo quý tăng rõ: quý 4/2017 là 2,41 triệu BRL so với 0,73 triệu ở quý 1/2017.
-  \item Quy luật 80/20 ở seller yếu hơn: 540/3.053 seller (17,7\%) tạo 80\% GMV nhưng 5 seller lớn nhất chỉ chiếm 7,7\%.
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB1 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
+Đơn chậm ở chặng nào? Vận chuyển mất 9,3 ngày, người bán bàn giao mất 2,8 ngày, còn duyệt đơn chỉ 10,2 giờ. Theo vùng (4), Nordeste trễ 13\%, gấp đôi Sudeste (6\%). Lý do được tìm tiếp ở DB3.
 
-\todo{Dự báo trên Power BI chỉ để thấy hướng đi vì dữ liệu chỉ có 20 tháng; ghi chú cạnh biểu đồ, không kết luận mùa vụ theo năm (mục \ref{sec:mua-vu}).}
+\paragraph{Hành động đề xuất.}
+\begin{enumerate}
+  \item Đặt ngày hứa sát thực tế hơn và theo dõi chỉ số ``hứa so với thực tế''.
+  \item Ưu tiên xử lý sớm đơn có nguy cơ trễ, vì đơn trễ trên 7 ngày chỉ được 1,70 điểm.
+  \item Tập trung giảm trễ ở tháng cao điểm và ở vùng Nordeste.
+\end{enumerate}
 
+\section{DB3 -- Địa lý và phí vận chuyển}\label{sec:db3}
+\hinh{bao-cao/4_DB3.png}{DB3, trang Địa lý và phí vận chuyển}{fig:db3}{1.0}
 
-\subsection{DB2 -- Giao hàng và trải nghiệm khách}\label{sec:db2}
-Loại: vận hành và thống kê. Gồm một trang dashboard (nhóm chọn các biểu đồ quan trọng) và tooltip \code{Tooltip\_Muc\_tre}.
+\paragraph{Tình huống (1).} Toàn sàn, phí vận chuyển bằng 16,6\% giá hàng. Nhưng 10 bang có tỷ lệ phí cao nhất đều thuộc Norte và Nordeste. Cao nhất là Roraima (RR) 27,8\% và Maranhão (MA) 26,2\%. Hàng nhỏ cũng chịu phí nặng hơn: cỡ S là 20\%, cỡ L là 14\%.
 
-\subsubsection*{Trang dashboard -- Giao hàng}
+\paragraph{Điểm bất thường (2).} MA vừa phí cao vừa giao chậm: 21,5 ngày so với 12,5 ngày của toàn sàn. RR có tỷ lệ phí cao hơn nhưng chỉ có 41 đơn, nên nhóm chọn MA với 732 đơn để phân tích tiếp.
 
-Theo dõi chu trình xử lý đơn: mỗi chặng mất bao lâu, vùng nào chậm, lời hứa giao hàng có sát thực tế không.
+\paragraph{Đào sâu (3).} Mở bảng từ vùng xuống bang, MA có tỷ lệ phí cao nhất trong 9 bang của Nordeste. Rê chuột lên bang này sẽ hiện nhanh bốn chỉ số (Hình \ref{fig:db3-tooltip}). Bấm chuột phải để sang trang chi tiết của riêng MA (Hình \ref{fig:db3-ma}).
+\hinh{bao-cao/4_DB3_tooltip_MA.png}{Tooltip của DB3 khi rê chuột lên bang MA}{fig:db3-tooltip}{0.7}
+\hinh{bao-cao/4_DB3_chi_tiet_MA.png}{Trang chi tiết bang, mở bằng drill-through từ MA}{fig:db3-ma}{1.0}
 
-\paragraph{Câu hỏi dashboard trả lời.}
+\paragraph{Yếu tố đi kèm (4).} Người bán ở xa khách. Khách Nordeste mua 1,5 triệu BRL nhưng người bán ở vùng này chỉ bán 0,47 triệu. Hàng đến MA đi trung bình 2.106 km, trong khi ở SP là 248 km (toàn bộ dữ liệu, tính bằng SQL). Chỉ 1,8\% dòng hàng của MA có người bán cùng bang, ở SP là 75,8\%.
 
-\begin{itemize}
-  \item Đơn mất bao lâu ở từng chặng (duyệt $\rightarrow$ bàn giao $\rightarrow$ giao)?
-  \item Tỷ lệ giao trễ và hủy là bao nhiêu, vùng/bang nào chậm nhất?
-  \item Ngày hứa giao so với ngày giao thực tế chênh bao nhiêu?
-\end{itemize}
+\paragraph{Hành động đề xuất.}
+\begin{enumerate}
+  \item Đàm phán phí theo tuyến ở Norte và Nordeste, bắt đầu từ MA.
+  \item Thu hút người bán gần các bang xa: người bán ở Norte chỉ bán 5,9 nghìn BRL, trong khi khách Norte mua 333 nghìn.
+  \item Xem lại cách tính phí hoặc gom đơn với hàng cỡ S.
+\end{enumerate}
 
-\khunganh{[Ảnh chụp DB2 (cả trang) sau khi dựng trên Power BI]}{DB2 (cả trang)}
+\section{DB4 -- Thu hút và hiệu quả seller}\label{sec:db4}
+DB3 cho thấy cần thêm người bán ở vùng xa. DB4 trả lời câu tiếp theo: việc thu hút người bán đang hiệu quả đến đâu?
+\hinh{bao-cao/4_DB4.png}{DB4, trang Thu hút và hiệu quả seller}{fig:db4}{1.0}
 
-\todo{Chèn ảnh chụp DB2 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB2\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB2.md mục 3--6).}
+\paragraph{Tình huống (1).} Từ 8.000 lead đủ điều kiện (MQL), đội sales chốt được 842 hợp đồng, tức 10,5\%. Trong số đó chỉ 379 người bán có đơn, bằng 4,7\% số lead ban đầu.
 
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
+\paragraph{Điểm bất thường (2).} Các kênh chênh nhau nhiều (Hình \ref{fig:db4-kenh}). Kênh \code{unknown} (không ghi nguồn) chốt 16,7\%, \code{paid\_search} 12,3\%, còn \code{email} chỉ 3,0\% dù có 493 lead. Kênh tốt nhất lại là kênh không rõ nguồn, nên cần ghi nguồn lead đầy đủ trước khi phân bổ ngân sách.
+\hinh{bao-cao/4_DB4_ty_le_chot_kenh.png}{Tỷ lệ chốt theo kênh (cắt từ DB4); đỏ là dưới 5\%}{fig:db4-kenh}{0.62}
 
-\begin{itemize}
-  \item Olist \textbf{hứa TB 24,4 ngày nhưng giao thực tế 12,6 ngày}: giao sớm hơn lời hứa 11,8 ngày, 91,9\% đơn giao sớm hơn dự kiến $\rightarrow$ "đúng hạn" 93,2\% dễ đạt vì ngày dự kiến quá rộng.
-  \item Chặng dài nhất là \textbf{vận chuyển (9,3 ngày)}, bàn giao của seller 2,9 ngày, duyệt 10,3 giờ.
-  \item \textbf{Nordeste trễ nhiều nhất (12,8\%)}, Sudeste 6,1\%; Norte có lead time dài nhất (22,6 ngày so với 10,7 ngày ở Sudeste). Bang MA trễ 17,4\%.
-  \item Đúng hạn tụt từ 95,8\% (10/2017) xuống \textbf{87,6\% (11/2017, Black Friday)} và 81,0\% (03/2018): đợt cao điểm làm vận chuyển quá tải.
-  \item Tỷ lệ hủy / không khả dụng toàn sàn chỉ 1,24\% (1.234 đơn).
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB2 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
+\paragraph{Đào sâu (3).} Chốt được hợp đồng chưa có nghĩa là bán được hàng. Trung bình mất 48,5 ngày để chốt, rồi thêm 51,9 ngày đến đơn đầu tiên. Chỉ 45\% hợp đồng có đơn; 463 người bán đã ký nhưng chưa bán.
 
-\paragraph{Trải nghiệm khách (cùng trang dashboard).}
+\paragraph{Yếu tố đi kèm (4).} Bán nhiều không đồng nghĩa giao tốt. Người bán đứng đầu nhóm này đạt 114 nghìn BRL nhưng giao trễ 11,5\%, so với 6,8\% của toàn sàn (Hình \ref{fig:db4-seller}). Trong 380 người bán từ marketing có đơn ở mọi trạng thái, 50 người giao trễ trên 10\%. Nhóm này mới đóng góp 5,0\% GMV (0,67 trên 13,49 triệu BRL, toàn bộ dữ liệu).
+\hinh{bao-cao/4_DB4_chi_tiet_seller.png}{Trang chi tiết seller, mở bằng drill-through}{fig:db4-seller}{1.0}
 
-Hiểu trải nghiệm khách hàng: điểm đánh giá, ảnh hưởng của giao trễ, cơ cấu thanh toán, khách quay lại.
+\paragraph{Hành động đề xuất.}
+\begin{enumerate}
+  \item Hỗ trợ 463 người bán đã ký nhưng chưa bán: đăng sản phẩm, có đơn đầu sớm hơn.
+  \item Đánh giá kênh kèm số mẫu, không chỉ nhìn tỷ lệ.
+  \item Nhắc nhở người bán có doanh thu cao nhưng hay giao trễ.
+\end{enumerate}
+Bộ lọc ``Ngành seller'' của DB4 chỉ áp dụng cho người bán có thông tin ngành từ hệ thống marketing, nên không dùng để so với toàn sàn.
 
-\paragraph{Câu hỏi dashboard trả lời.}
+\section{Phân tích đi sâu: thao tác OLAP trên dashboard}\label{sec:olap-dashboard}
+Mục này đi theo một phiên phân tích thật trên DB3 để thấy các thao tác OLAP nối với nhau.
 
-\begin{itemize}
-  \item Điểm review TB bao nhiêu, bao nhiêu \% tiêu cực?
-  \item Giao trễ làm điểm review giảm thế nào?
-  \item Khách thanh toán bằng gì, trả góp bao nhiêu kỳ?
-  \item Bao nhiêu khách quay lại; phân khúc RFM và cohort?
-\end{itemize}
+\paragraph{Roll-up.} Gộp lên cấp vùng (Hình \ref{fig:olap-rollup}): Norte 22,7\% và Nordeste 21,7\%, còn Sudeste chỉ 15,2\%.
+\hinh{bao-cao/4_DB3_rollup.png}{Roll-up: phí vận chuyển theo vùng}{fig:olap-rollup}{0.95}
 
-\khunganh{[Ảnh chụp DB2 (cả trang) sau khi dựng trên Power BI]}{DB2 (cả trang)}
+\paragraph{Drill-down.} Mở Nordeste xuống bang rồi xuống thành phố của MA (Hình \ref{fig:olap-drill}): 82 trong 121 thành phố có phí trên 25\% giá hàng.
+\hinh{bao-cao/4_DB3_drilldown.png}{Drill-down: từ vùng Nordeste xuống các thành phố của MA}{fig:olap-drill}{0.95}
 
-\todo{Chèn ảnh chụp DB2 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB2\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB2.md mục 3--6).}
+\paragraph{Slice.} Chọn riêng vùng Nordeste, mọi biểu đồ tính lại theo vùng này (Hình \ref{fig:olap-slice}): GMV 1,53 triệu BRL, bằng 11,4\% toàn sàn.
+\hinh{bao-cao/4_DB3_slice.png}{Slice: chỉ vùng Nordeste}{fig:olap-slice}{1.0}
 
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
+\paragraph{Dice.} Chọn thêm cỡ hàng S (Hình \ref{fig:olap-dice}): tỷ lệ phí lên 27,0\% trên 3.852 đơn. Ngược lại, hàng cỡ L ở Sudeste chỉ 13,3\%.
+\hinh{bao-cao/4_DB3_dice.png}{Dice: vùng Nordeste và cỡ hàng S}{fig:olap-dice}{1.0}
 
-\begin{itemize}
-  \item \textbf{Điểm review tụt theo mức trễ: 4,29 (giao sớm) $\rightarrow$ 3,29 (trễ 1–3 ngày) $\rightarrow$ 2,10 (4–7) $\rightarrow$ 1,70 (trên 7 ngày)}; \% tiêu cực tăng 9,2\% $\rightarrow$ 79,2\%.
-  \item Đơn trễ chỉ chiếm 6,5\% số review nhưng tạo \textbf{27,4\% số review tiêu cực} (4.000/14.575).
-  \item Thẻ tín dụng chiếm \textbf{78,3\% giá trị thanh toán}, boleto 17,9\%; thẻ trả góp TB 3,5 kỳ và 66,9\% giao dịch thẻ trả góp nhiều kỳ.
-  \item Chỉ \textbf{3,12\% khách mua lại} (2.997/96.096); cohort cho thấy tỷ lệ quay lại sau 1 tháng chỉ \textasciitilde{}0,5\%.
-  \item RFM: 94.983 khách; "Ngủ đông" 36.957 và "Khách mới" 36.752 chiếm gần hết; chỉ 129 khách Champions.
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB2 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
+\paragraph{Từ phát hiện đến hành động.} Trang chi tiết MA cho thấy hai đỉnh giao chậm: 30,4 ngày ở 11/2017 và 29,3 ngày ở 02/2018. Tách theo chặng, hãng vận chuyển mất 26,4 và 25,1 ngày, trong khi thường chỉ khoảng 16 ngày; người bán vẫn bàn giao trong khoảng 4 ngày. Vậy chậm ở khâu vận chuyển, không phải ở người bán. Số mẫu nhỏ, chỉ 53 và 55 đơn, nên cần theo dõi thêm trước khi quyết định.
 
-\paragraph{Yếu tố ảnh hưởng đến review tiêu cực (Key Influencers, cùng trang dashboard).}
+\begin{table}[htbp]\centering\small
+\caption{Từ phát hiện ở bang MA đến hành động}\label{tab:ma-hanh-dong}
+\begin{tabularx}{\textwidth}{XXX}\toprule
+\textbf{Phát hiện} & \textbf{Yếu tố đi kèm} & \textbf{Hành động}\\\midrule
+Phí 26,2\% giá hàng, giao 21,5 ngày, trễ 17,5\% & Người bán ở xa, trung bình 2.106 km; chỉ 1,8\% cùng bang & Đàm phán theo tuyến đến MA, bắt đầu từ São Luís (42\% GMV của bang)\\\addlinespace
+Hai đỉnh giao chậm ở 11/2017 và 02/2018 & Chặng vận chuyển kéo dài; cả sàn cùng chậm & Báo trước hãng vận chuyển, nới ngày hứa cho vùng xa trong các tháng này\\\addlinespace
+82/121 thành phố có phí trên 25\% & Phần lớn là thành phố nhỏ, ít đơn & Xem xét điểm nhận hàng chung cho cụm thành phố nhỏ\\
+\bottomrule\end{tabularx}
+\end{table}
 
-Trang này dùng visual \emph{Key influencers} của Power BI: biến cần giải thích là review tiêu cực (\code{fact\_review[Review type]} = Tiêu cực); các yếu tố giải thích gồm giao trễ, số ngày trễ, lead time, số ngày hứa giao, phí vận chuyển, giá trị đơn, số dòng hàng, có bình luận hay không, bang của khách và quý. Từ khám phá dữ liệu nhóm kỳ vọng giao trễ là yếu tố đứng đầu (Cramér's V giữa cờ giao trễ và nhóm review là 0,403; $\eta$ của điểm review theo cờ trễ là 0,392). Key Influencers là mô hình thống kê tự động: cho biết yếu tố nào đi kèm review tiêu cực, không chứng minh nhân quả.
-\khunganh{[Ảnh chụp DB2 (Key Influencers, cùng trang) (Key Influencers) sau khi dựng trên Power BI]}{DB2 (Key Influencers, cùng trang): Key Influencers}
-\todo{Người 2 dựng trang Key Influencers theo powerbi/model.md mục 8 (cột tính toán LOOKUPVALUE), ghi lại các yếu tố đứng đầu mà visual trả về và so với kỳ vọng ở trên.}
+\section{Xu thế, mùa vụ và dự báo}\label{sec:xu-the}
+\hinh{bao-cao/4_xu_the_mua_vu_du_bao.png}{GMV theo tháng kèm dự báo, số đơn theo thứ và quanh Black Friday}{fig:xu-the}{1.0}
 
+\paragraph{Xu thế.} GMV tăng mạnh trong 2017, từ 0,12 lên 1,00 triệu BRL mỗi tháng. Sang 2018, GMV dao động trong khoảng 0,84--1,00 triệu: giai đoạn tăng nhanh đã qua.
 
-\subsection{DB3 -- Địa lý và phí vận chuyển}\label{sec:db3}
-Loại: OLAP. Gồm trang tổng quan địa lý với drill-down vùng $\rightarrow$ bang $\rightarrow$ thành phố $\rightarrow$ mã bưu chính, trang drill-through \emph{Chi tiết bang} (chuột phải một bang để sang trang này) và tooltip \code{Tooltip\_Bang}.
+\paragraph{Mùa vụ.} Nhịp rõ nhất là theo tuần: thứ Hai trung bình 188 đơn mỗi ngày, thứ Bảy chỉ 126. Tháng 11 có đỉnh Black Friday nhưng dữ liệu chỉ thấy một lần, nên chưa thể gọi là mùa vụ theo năm. Phân tích chi tiết ở mục \ref{sec:mua-vu}.
 
-\subsubsection*{Trang dashboard -- Địa lý và phí vận chuyển}
+\paragraph{Dự báo.} Chức năng Forecast của Power BI (phương pháp san bằng mũ) dự báo ba tháng tiếp theo với khoảng tin cậy 95\%: 846.572, 844.285 và 841.997 BRL cho 09, 10 và 11/2018. Dự báo gần như đi ngang vì mô hình không thấy mùa vụ.
 
-Cho thấy doanh số và phí vận chuyển phân bố theo địa lý, và quan hệ giữa khoảng cách, phí vận chuyển và thời gian giao.
+\paragraph{Dùng dự báo thế nào.} Con số này chỉ để định hướng. Với 20 tháng dữ liệu, mô hình không biết Black Friday sẽ lặp lại, nên dự báo 11/2018 nhiều khả năng thấp hơn thực tế. Khi lập kế hoạch tháng 11, nên lấy đỉnh 11/2017 làm mốc tham khảo.
 
-\paragraph{Câu hỏi dashboard trả lời.}
+\section{Mô hình Power BI và measure}\label{sec:mo-hinh-pbi}
+Mô hình gồm 47 bảng, 35 quan hệ (25 hoạt động, 10 không hoạt động) và 100 measure, trong đó 99 có công thức. \textbf{Measure} là công thức tính khi người dùng bấm lọc, viết bằng ngôn ngữ DAX.
 
-\begin{itemize}
-  \item GMV tập trung ở vùng / bang nào?
-  \item Phí vận chuyển chiếm bao nhiêu \% giá hàng theo vùng?
-  \item Seller và khách xa nhau bao nhiêu và điều đó ảnh hưởng freight và lead time ra sao?
-\end{itemize}
+\paragraph{Một ngày, nhiều vai.} Mỗi fact có nhiều cột ngày nhưng chỉ một quan hệ được hoạt động. Mặc định là ngày mua. Khi cần đếm theo ngày giao hoặc ngày chốt, measure bật quan hệ khác bằng \code{USERELATIONSHIP}.
 
-\khunganh{[Ảnh chụp DB3 (cả trang) sau khi dựng trên Power BI]}{DB3 (cả trang)}
+\begin{lstlisting}[language=SQLvi,caption={Ba measure tiêu biểu: GMV, đơn giao theo ngày giao và màu cảnh báo},label={lst:dax}]
+GMV = CALCULATE ( SUM ( fact_order_item[price] ),
+        KEEPFILTERS ( dim_order_status[status_group] <> "Failed" ) )
 
-\todo{Chèn ảnh chụp DB3 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB3\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB3.md mục 3--6).}
+Delivered orders by delivery date = CALCULATE ( [Delivered orders],
+        USERELATIONSHIP ( fact_order_fulfillment[delivered_date_key], dim_date[date_key] ) )
 
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
+Color On-time rate = SWITCH ( TRUE (), ISBLANK ( [On-time rate] ), "#8A94A6",
+        [On-time rate] < 0.90, "#D64545",
+        [On-time rate] < 0.95, "#E0A100", "#2E9E6B" )
+\end{lstlisting}
 
-\begin{itemize}
-  \item \textbf{Sudeste 65,4\% GMV, Sul 14,4\%, Nordeste 11,4\%, Centro-Oeste 6,4\%, Norte 2,5\%.}
-  \item Phí vận chuyển nặng ở vùng xa: \textbf{Norte 22,7\% và Nordeste 21,7\% giá hàng so với 15,2\% ở Sudeste}.
-  \item Từ dưới 100 km lên trên 1.000 km, phí vận chuyển TB tăng 11,75 $\rightarrow$ 31,65 BRL và lead time 6,5 $\rightarrow$ 19,0 ngày (xem \code{handoff/geo-distance.md}).
-  \item Seller và khách \textbf{cùng bang ở 36,1\%} dòng hàng; khoảng cách TB 598 km (trung vị 433 km).
-  \item 555 dòng hàng (0,49\%) không tính được khoảng cách vì thiếu toạ độ; cần ghi chú trên trang.
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB3 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
+\paragraph{Cảnh báo bằng màu.} Ngưỡng được khai báo một lần trong measure và dùng lại ở nhiều biểu đồ (Bảng \ref{tab:nguong}). Thư viện measure đầy đủ ở Phụ lục A.
+\begin{table}[htbp]\centering\small
+\caption{Ngưỡng cảnh báo của các chỉ số}\label{tab:nguong}
+\begin{tabular}{lll}\toprule
+\textbf{Chỉ số} & \textbf{Đỏ} & \textbf{Vàng}\\\midrule
+Tỷ lệ giao đúng hạn & dưới 90\% & dưới 95\%\\
+Tỷ lệ huỷ & trên 2\% & trên 1\%\\
+Điểm đánh giá trung bình & dưới 3,8 & dưới 4,2\\
+Phí vận chuyển / giá hàng & trên 25\% & trên 18\%\\
+Tỷ lệ giao trễ & trên 10\% & trên 5\%\\
+Tỷ lệ chốt lead & dưới 5\% & không dùng\\
+Tỷ lệ giao trễ của người bán & trên 10\% & trên 5\%\\
+\bottomrule\end{tabular}
+\end{table}
 
-\subsubsection*{Trang ẩn -- Chi tiết bang (drill-through)}
-
-Trang drill-through nhận trường \code{dim\_geography[state\_code]}: thẻ GMV, Orders, Freight ratio, Avg lead days, Late rate của bang; bảng theo thành phố của bang; cột GMV và đường lead time theo tháng của bang.
-\khunganh{[Ảnh chụp DB3 trang ẩn (Chi tiết bang) sau khi dựng trên Power BI]}{DB3 trang ẩn: Chi tiết bang}
-\todo{Người 3 dựng trang drill-through và tooltip, chụp ảnh thao tác drill-down vùng đến thành phố.}
-
-
-\subsection{DB4 -- Thu hút và hiệu quả seller}\label{sec:db4}
-Loại: vận hành (funnel). Gồm một trang dashboard (nhóm chọn các biểu đồ quan trọng) và trang ẩn drill-through \emph{Chi tiết seller} (chuột phải một seller); tooltip \code{Tooltip\_Kenh}.
-
-\subsubsection*{Trang dashboard -- Funnel theo kênh, seller từ funnel và hiệu suất}
-
-Đo hiệu quả thu hút seller: kênh nào chuyển đổi tốt, chốt deal mất bao lâu, seller từ funnel có bán được không (luôn ghi cỡ mẫu).
-
-\paragraph{Câu hỏi dashboard trả lời.}
-
-\begin{itemize}
-  \item Bao nhiêu \% MQL được chốt, theo kênh?
-  \item Chốt deal và có đơn đầu tiên mất bao lâu?
-  \item Seller từ funnel đóng góp GMV bao nhiêu, giao trễ và review ra sao?
-  \item Seller nào GMV cao nhưng hay trễ?
-\end{itemize}
-
-\khunganh{[Ảnh chụp DB4 (cả trang) sau khi dựng trên Power BI]}{DB4 (cả trang)}
-
-\todo{Chèn ảnh chụp DB4 (cả trang) (xuất PNG từ Power BI, đặt tên 4\_DB4\_\ldots.png) thay cho khung trống; mô tả bố cục, slicer, định dạng có điều kiện đã dùng (xem huong-dan/dashboards/DB4.md mục 3--6).}
-
-\paragraph{Nhận xét (gợi ý từ số liệu kho; \textbf{nhóm xác nhận lại sau khi dựng và đối chiếu số}).}
-
-\begin{itemize}
-  \item \textbf{8.000 MQL $\rightarrow$ 842 deal (10,5\%) $\rightarrow$ 379 seller có đơn bán được (45,0\% số đã chốt, tức 4,74\% MQL)}; 463 deal chốt nhưng chưa bán.
-  \item Tỷ lệ chốt theo origin: \code{unknown} 16,7\%, \code{paid\_\allowbreak{}search} 12,3\%, \code{organic\_\allowbreak{}search} 11,8\%… thấp nhất \code{email} 3,0\% (493 MQL) và \code{other} 2,7\% (150 MQL).
-  \item Thời gian chốt TB 48,5 ngày (Social 61,0; Paid 55,0; Organic 45,9; Unknown 41,9); từ chốt đến đơn đầu TB 51,9 ngày.
-  \item Seller từ funnel chỉ tạo \textasciitilde{}5\% GMV: kênh Organic 153 seller có đơn (GMV 246.767), Unknown 85 (214.726), Paid 103 (153.720), Social 31, Email 6 (\textbf{mẫu nhỏ}), Other 2 (\textbf{mẫu nhỏ}).
-  \item Seller Unknown có \textbf{GMV/seller cao nhất (2.526 BRL)} trong các nhóm funnel nhưng mẫu 85 seller; Organic chỉ 1.613 BRL/seller – cần nói rõ cỡ mẫu khi so sánh.
-\end{itemize}
-\todo{Nhóm kiểm tra các nhận xét của DB4 (cả trang) trên dashboard thực tế rồi viết lại bằng lời của nhóm.}
-
-\subsubsection*{Trang ẩn -- Chi tiết seller (drill-through)}
-
-Trang drill-through nhận trường \code{dim\_seller[seller\_id]}: thẻ kênh thu hút, bang, GMV và tỷ lệ trễ của seller; đường GMV theo tháng (thấy tháng seller ngừng bán nhờ snapshot dày đặc); cảnh báo mẫu nhỏ.
-\khunganh{[Ảnh chụp DB4 trang ẩn (Chi tiết seller) sau khi dựng trên Power BI]}{DB4 trang ẩn: Chi tiết seller}
-\todo{Người 4 dựng trang drill-through chi tiết seller và chụp ảnh.}
-
-
-\subsection{Thống kê bộ dashboard}\label{sec:dash-thong-ke}
-Bảng \ref{tab:dash-thong-ke} thống kê bộ dashboard theo thiết kế (số trang, số biểu đồ, số slicer, số measure); số thật sau khi dựng sẽ thay vào.
+\section{Thống kê và kiểm tra bộ dashboard}\label{sec:dash-thong-ke}
+Bốn dashboard chính có 11 trang và 82 biểu đồ, thẻ hoặc bảng (Bảng \ref{tab:dash-thong-ke}). Bảng \ref{tab:dash-checklist} đối chiếu với danh sách yêu cầu chung của dashboard.
 \input{tables/p8b_dashboard_stats}
-\todo{Nhóm cập nhật bảng thống kê bằng số thật sau khi dựng xong trên Power BI (số trang, số biểu đồ, số slicer, số measure) và liệt kê các loại biểu đồ đã dùng.}
+\input{tables/p8b_dashboard_matrix}\label{sec:dash-checklist}
 
-
-\subsection{Yêu cầu chung của dashboard}\label{sec:dash-checklist}
-Ngoài nội dung riêng của từng dashboard, cả bốn dashboard tuân theo một checklist chung (\code{huong-dan/dashboards/README.md}): định dạng số rút gọn (nghìn K, triệu M, phần trăm một chữ số thập phân, có dấu phân cách); tiêu đề mỗi visual là một câu hỏi; màu đỏ chỉ dùng để cảnh báo (bảng màu dữ liệu của chủ đề không có đỏ); định dạng có điều kiện bằng DAX; slicer và biểu đồ theo phân cấp để roll-up, drill-down như thao tác OLAP; drill-through; tooltip; chuỗi thời gian có đường dự báo; visual thống kê Key Influencers; và publish công khai kèm mã QR. Bảng \ref{tab:dash-checklist} là ma trận mục checklist theo dashboard: dự báo ở DB1, Key Influencers ở DB2, OLAP drill-down ở DB3, drill-through ở DB3 và DB4; định dạng số, tiêu đề câu hỏi, màu đỏ cảnh báo và định dạng có điều kiện áp dụng cho cả bốn.
-\input{tables/p8b_dashboard_matrix}
-\todo{Nhóm đánh dấu từng mục checklist (mục 10 của DB*.md) sau khi dựng dashboard trên Power BI, chụp ảnh drill-through, tooltip, Key Influencers và đường dự báo.}
-
-
-\subsection{Publish và mã QR}\label{sec:dash-publish}
-Báo cáo Power BI được publish công khai bằng \emph{Publish to web} (File $\rightarrow$ Embed report $\rightarrow$ Publish to web, không cần đăng nhập để xem); cả bốn dashboard nằm trong cùng một link, người xem chuyển trang ở dưới cùng. Mã QR của link được tạo bằng chức năng \emph{Create QR code for this page} của Microsoft Edge (hoặc công cụ tạo QR bất kỳ) và đặt ở slide cuối cùng. Vì Publish to web là công khai nên chỉ dùng dữ liệu công khai của Olist.
-\khunganh{[Mã QR và link của báo cáo đã publish]}{Mã QR của báo cáo Power BI}
-\todo{Nhóm publish báo cáo, dán link và đặt mã QR vào figures/4\_qr\_dashboard.png (cũng đặt vào slide cuối).}
-
-
-\subsection{Bài học}\label{sec:bai-hoc}
-Quá trình dựng và đối chiếu số liệu cho dashboard để lại hai nhóm bài học: về chỉ số và về quy trình.
-
-\paragraph{Về chỉ số: cùng một khái niệm có thể cho hai con số.}
-\begin{itemize}
-  \item \textbf{GMV}: tính chỉ đơn không thuộc nhóm Failed là 13.494.400,74 BRL (13,49 triệu), còn tổng giá hàng của mọi đơn là 13.591.643,70 BRL (13,59 triệu); chênh 97.242,96 BRL là giá hàng của các đơn bị hủy hoặc không khả dụng. Dashboard dùng định nghĩa thứ nhất và ghi rõ cạnh con số.
-  \item \textbf{Orders và Orders placed}: Orders (đơn có doanh thu) là 98.199, Orders placed (mọi đơn đã đặt) là 99.441; AOV chia theo Orders, tỷ lệ hủy chia theo Orders placed. Dùng nhầm mẫu số làm AOV hoặc tỷ lệ hủy lệch.
-  \item \textbf{Điểm review nhóm đúng hạn}: ban đầu 4,21 vì 2.871 review của đơn chưa giao bị tính vào nhóm đúng hạn; sau khi thêm cột \code{is\_delivered} vào \code{fact\_review} điểm đúng là 4,29.
-  \item \textbf{380 so với 379 seller có đơn}: 380 deal đã chốt có đơn ở mọi trạng thái, nhưng chỉ 379 seller có đơn không thuộc nhóm Failed; KPI dùng 379, con số 380 chỉ thuộc khám phá dữ liệu.
-\end{itemize}
-
-\paragraph{Về quy trình.}
-\begin{itemize}
-  \item \textbf{Khoá thay thế từng không cố định giữa các lần dựng}: khi chèn dimension không có \code{ORDER BY}, giá trị khoá phụ thuộc kế hoạch truy vấn nên \code{dim\_sales\_rep} đổi khoá giữa hai lần dựng; nhóm sửa bằng cách mọi procedure nạp dimension chèn theo thứ tự khoá tự nhiên và so sánh hai lần dựng bằng \code{compare\_databases.py --keys}.
-  \item \textbf{Sửa ở ETL, không sửa ở BI}: lỗi điểm review đúng hạn được sửa ở bảng fact chứ không bù bằng DAX trong Power BI, để mọi dashboard và mọi công cụ dùng chung một con số.
-  \item \textbf{Số liệu trong tài liệu sinh từ cơ sở dữ liệu}: bảng và hình trong báo cáo, bảng giá trị kỳ vọng của dashboard đều sinh bằng script từ kho, nên khi dữ liệu đổi chỉ cần chạy lại script thay vì sửa tay từng con số.
-\end{itemize}
-\todo{Nhóm bổ sung bài học về làm việc nhóm, công cụ (Git, Power BI) và khó khăn thực tế khi dựng dashboard; viết lại các ý trên bằng lời của nhóm.}
+\section{Publish và mã QR}\label{sec:dash-publish}
+Bộ dashboard được đưa lên web bằng chức năng Publish to web của Power BI. Người xem quét mã QR ở Hình \ref{fig:qr} hoặc mở \href{https://app.powerbi.com/view?r=eyJrIjoiOTZkZTFhY2ItYmNiNC00M2Y1LTljYmQtMWMzZGNjMDUzNGM5IiwidCI6IjI5YjgwYmVkLTk2ZmQtNDFiZi04M2NlLWViNzEzZWU2ZGU1MyIsImMiOjEwfQ\%3D\%3D&pageName=db1_tong_quan}{\textcolor{blue}{\underline{liên kết tới bộ dashboard}}}. Trang mở ngay trên trình duyệt, không cần tài khoản hay cài Power BI. Liên kết này công khai với mọi người, nên chỉ phù hợp vì dữ liệu Olist đã được công bố và ẩn danh.
+\hinh{bao-cao/4_QR.png}{Mã QR của bộ dashboard}{fig:qr}{0.32}
