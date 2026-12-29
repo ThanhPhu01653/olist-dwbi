@@ -6,13 +6,14 @@
 \usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
 \usepackage{setspace}
 \setstretch{1.3}
-\usepackage{graphicx,booktabs,longtable,array,tabularx,float,caption,xcolor,amssymb,enumitem,fancyhdr,titlesec,listings}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,float,caption,xcolor,amssymb,enumitem,rotating,pdflscape,fancyhdr,titlesec,listings}
 \usepackage[colorinlistoftodos,textsize=small]{todonotes}
 \presetkeys{todonotes}{inline}{}   % mọi \todo hiện ngay trong dòng văn bản (khung vàng), dễ thấy khi soát
 \usepackage[hidelinks]{hyperref}
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \setlist{itemsep=2pt,topsep=3pt}
 \emergencystretch=3em
+\renewcommand{\arraystretch}{1.15}
 \setlength{\parindent}{1.0cm}
 \setlength{\parskip}{3pt}
 \pagestyle{plain}
@@ -22,3 +23,6 @@
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=false,columns=fullflexible,frame=single,framesep=3pt,numbers=none,keepspaces=true,showstringspaces=false,
   upquote=false,xleftmargin=0pt,literate={→}{{$\rightarrow$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1}
 \lstdefinelanguage{SQLvi}{morekeywords={SELECT,FROM,WHERE,GROUP,BY,ORDER,JOIN,LEFT,ON,AND,OR,NOT,NULL,CASE,WHEN,THEN,ELSE,END,AS,WITH,INSERT,INTO,UPDATE,SET,DELETE,CREATE,OR,REPLACE,PROCEDURE,FUNCTION,LANGUAGE,BEGIN,DECLARE,RETURNS,DISTINCT,ROLLUP,CUBE,GROUPING,SETS,FILTER,COUNT,SUM,AVG,OVER,PARTITION,UNION,ALL,EXISTS,IN,IS,CONFLICT,DO,NOTHING,USING,INOUT,CALL,RETURNING,HAVING,LIMIT},sensitive=false,morecomment=[l]{--},morestring=[b]'}
+% Hình lớn đặt ngang trang (chữ trong hình giữ được cỡ đọc)
+\newcommand{\hinhngang}[4]{\begin{sidewaysfigure}[p]\centering\includegraphics[width=#4\textheight,height=0.86\textwidth,keepaspectratio]{figures/#1}\caption{#2}\label{#3}\end{sidewaysfigure}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}

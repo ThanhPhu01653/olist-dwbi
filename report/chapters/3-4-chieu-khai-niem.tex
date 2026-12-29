@@ -1,18 +1,103 @@
-\section{Hệ thống chiều khái niệm}\label{sec:chieu}
-\subsubsection*{Bảng chiều (dimension)}
-Kho dữ liệu có 10 bảng chiều. Mỗi bảng có khoá thay thế dạng số nguyên tự tăng, khoá tự nhiên ràng buộc duy nhất, và một dòng Unknown với khoá -1 để bảng fact không bao giờ có khoá rỗng. Chiều thời gian \code{dim\_\allowbreak{}date} phủ 1.461 ngày từ 2016 đến 2019 với ngày lễ Brazil và Black Friday, và được dùng lại cho nhiều mốc thời gian của đơn hàng qua 11 view đóng vai. Chiều địa lý \code{dim\_\allowbreak{}geography} có một dòng cho mỗi mã bưu chính, hợp nhất từ bảng toạ độ, khách hàng và người bán, với phân cấp Zip $\rightarrow$ Thành phố $\rightarrow$ Bang $\rightarrow$ Vùng. Chiều khách hàng \code{dim\_\allowbreak{}customer} áp dụng SCD loại 2: khi một khách đổi mã bưu chính qua các đơn, hệ thống đóng phiên bản cũ và mở phiên bản mới; trên dữ liệu đầy đủ có 96.096 khách và thêm 242 phiên bản (khoảng 0,25\%), nên chi phí lưu lịch sử thấp. Chiều người bán \code{dim\_\allowbreak{}seller} là chiều dùng chung (conformed) nối quy trình bán hàng với quy trình thu hút seller, dùng SCD loại 1; 462 seller chỉ có trong CRM vẫn có dòng với địa chỉ chưa biết. Chiều sản phẩm gom 73 danh mục vào 13 nhóm ngành hàng và phân loại cỡ hàng theo cân nặng. Các thuộc tính nhỏ của deal được gom vào một chiều rác (junk dimension) gồm 503 tổ hợp, và nhân viên sales được tách thành hai vai trò SDR và SR trong cùng một bảng. Toàn bộ 39 phép kiểm thử dimension đều đạt: mỗi chiều có đúng một dòng Unknown, mỗi khách có đúng một phiên bản hiện hành và các khoảng hiệu lực không chồng lấn.
+\section{Hệ thống chiều}\label{sec:chieu}
+Mục này gồm hai phần. Phần phân tích trả lời câu hỏi ``người dùng muốn nhìn số liệu theo những góc nào'' và chỉ dùng tên nghiệp vụ. Phần thiết kế chuyển từng góc nhìn thành bảng dimension trong kho, với khoá, số dòng và cách xử lý khi dữ liệu thay đổi.
+
+\subsection{Phân tích: hệ thống chiều khái niệm}\label{sec:he-thong-chieu}
+\textbf{Chiều} (dimension) là một góc nhìn dùng để chia nhỏ số liệu. Khi người quản lý hỏi ``doanh thu \emph{theo tháng}, \emph{theo vùng}, \emph{theo ngành hàng}'', thời gian, địa lý và sản phẩm là ba chiều. Mỗi chiều có các \textbf{cấp} xếp từ tổng quát đến chi tiết, gọi là phân cấp. Đi từ cấp trên xuống cấp dưới là drill-down, đi ngược lên là roll-up.
+
+Từ các câu hỏi phân tích ở mục \ref{sec:chu-diem-khia-canh}, nhóm rút ra sáu nhóm chiều (Hình \ref{fig:chieu-khai-niem}). Mỗi hàng trong hình là một phân cấp, ô trái là cấp tổng quát nhất; dòng dưới của mỗi ô là một giá trị thật trong dữ liệu Olist.
+
+\hinh{bao-cao/3-4_he_thong_chieu_khai_niem.png}{Hệ thống chiều khái niệm: sáu nhóm chiều, các phân cấp và ví dụ thật}{fig:chieu-khai-niem}{1.0}
+
+\begin{itemize}
+  \item \textbf{Thời gian.} Lịch đi từ năm, quý, tháng đến ngày. Ngoài lịch, mỗi ngày còn có loại ngày (ngày thường, cuối tuần, ngày lễ Brazil, Black Friday), vì nhu cầu mua thay đổi theo loại ngày. Một đơn hàng có nhiều mốc thời gian (mua, duyệt, bàn giao, giao, ngày hứa), nên cùng một chiều thời gian được nhìn theo nhiều vai.
+  \item \textbf{Địa lý.} Brazil có 5 vùng, 27 bang. Dưới bang là thành phố và mã bưu chính. Cả khách hàng và người bán đều có địa chỉ, nên chiều này cho phép so nơi mua với nơi bán.
+  \item \textbf{Đối tượng.} Ba nhóm người tham gia: khách hàng, người bán và nhân viên sales. Nhân viên sales có hai vai trò: người sàng lọc lead (SDR) và người chốt hợp đồng (SR).
+  \item \textbf{Sản phẩm.} Danh mục được gom thành nhóm ngành để người quản lý nhìn vài nhóm lớn trước khi xuống chi tiết. Cỡ hàng (S, M, L, XL) chia theo cân nặng và cần cho câu hỏi về phí vận chuyển.
+  \item \textbf{Trạng thái, thanh toán.} Trạng thái đơn được gom thành hoàn tất, đang xử lý và thất bại. Hình thức thanh toán được gom thành thẻ, phiếu ngân hàng (boleto) và phiếu mua hàng (voucher).
+  \item \textbf{Marketing.} Kênh đưa người bán tiềm năng (lead) đến Olist, và hồ sơ họ khai khi đăng ký: loại người bán, ngành hàng, quy mô.
+\end{itemize}
+
+Mỗi nhóm chiều tồn tại vì có câu hỏi cần đến nó. Bảng \ref{tab:chieu-cau-hoi} nối từng nhóm với câu hỏi và dashboard trả lời.
+
+\begin{table}[htbp]\centering\small
+\caption{Mỗi nhóm chiều dùng để trả lời câu hỏi nào}\label{tab:chieu-cau-hoi}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}Xl}\toprule
+\textbf{Nhóm chiều} & \textbf{Câu hỏi tiêu biểu} & \textbf{Dashboard}\\\midrule
+Thời gian & Doanh thu tăng hay giảm? Tháng cao điểm giao trễ nhiều hơn bao nhiêu? & DB1, DB2\\
+Địa lý & Bang nào mua nhiều? Bang nào chịu phí vận chuyển nặng, giao chậm? & DB1, DB3, DB5\\
+Đối tượng & Khách có quay lại mua? Người bán mới có bán được hàng? & DB2, DB4\\
+Sản phẩm & Ngành nào tạo 80\% doanh thu? Cỡ hàng nào tốn phí nhất? & DB1, DB3\\
+Trạng thái, thanh toán & Bao nhiêu đơn bị huỷ? Khách trả bằng cách nào? & DB1, DB2\\
+Marketing & Kênh nào đưa về người bán chốt được hợp đồng và bán được hàng? & DB4\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\paragraph{Điều kiện của một phân cấp đúng.} Mỗi giá trị ở cấp dưới phải thuộc đúng một giá trị ở cấp trên; nếu không, tổng sẽ bị cộng trùng khi roll-up. Có hai chỗ dễ sai. Thứ nhất, \emph{tháng phải đi kèm năm}: ``tháng 11'' một mình không xác định được là tháng 11 của năm nào. Thứ hai, \emph{thành phố phải đi kèm bang}: Brazil có 303 tên thành phố xuất hiện ở từ hai bang trở lên, riêng \emph{bom jesus} và \emph{sao domingos} có ở 6 bang. Phần thiết kế dưới đây kiểm tra điều kiện này trên dữ liệu thật.
+
+\subsection{Thiết kế: các bảng dimension}\label{sec:phan-nhom-dim}
+Sáu nhóm chiều khái niệm trở thành mười bảng dimension, tổng cộng 154.439 dòng (Bảng \ref{tab:dims}). Mỗi bảng chỉ thuộc một nhóm. Cột \emph{SCD} cho biết cách xử lý khi thuộc tính thay đổi: loại 1 ghi đè giá trị cũ, loại 2 giữ lịch sử bằng cách thêm dòng mới; dấu gạch là bảng không đổi theo thời gian.
 
 \input{tables/dims}
 
-\subsection{Hệ thống chiều khái niệm}\label{sec:he-thong-chieu}
-Mỗi chiều có một hoặc hai phân cấp; các bảng dưới đây liệt kê từng cấp thành một cột, vài giá trị ví dụ thật ở các dòng giữa và số giá trị phân biệt của từng cấp ở dòng cuối (đếm từ kho, không tính dòng Unknown). Chiều thời gian đi từ năm xuống ngày (5 năm, 20 quý, 60 tháng, 1.827 ngày); chiều địa lý từ vùng xuống mã bưu chính (5 vùng, 27 bang, 6.190 cặp bang--thành phố, 19.177 mã); chiều sản phẩm từ 13 nhóm ngành xuống 74 danh mục và 32.951 sản phẩm; chiều seller dùng cùng phân cấp địa lý (3.557 seller) và thêm phân cấp kênh thu hút; chiều khách hàng thêm cấp khách thật (96.096) và phiên bản địa chỉ (96.338 dòng) vì dùng SCD loại 2.
-\input{tables/p8_dim_hier}
+Nhóm áp dụng ba quy tắc chung cho cả mười bảng:
+\begin{itemize}
+  \item \textbf{Khoá thay thế.} Mỗi dòng có một khoá số nguyên do kho cấp (\code{product\_key}, \code{seller\_key}\ldots), không dùng mã 32 ký tự của nguồn để nối. Khoá của nguồn vẫn được giữ làm khoá tự nhiên và ràng buộc duy nhất.
+  \item \textbf{Dòng Unknown.} Mỗi bảng có đúng một dòng khoá $-1$. Khi fact thiếu thông tin, nó trỏ về dòng này thay vì để khoá rỗng, nên phép nối không làm mất dòng.
+  \item \textbf{Dùng chung.} \code{dim\_date}, \code{dim\_customer} và \code{dim\_seller} được nhiều fact dùng chung, nhờ vậy số liệu bán hàng, giao hàng và thu hút người bán so được với nhau. Riêng \code{dim\_seller} nối quy trình bán hàng với quy trình thu hút người bán: 3.095 người bán có trong hệ thống bán hàng và 462 người chỉ có trong CRM.
+\end{itemize}
 
-\subsection{Kiểm tra tính đúng của các phân cấp}\label{sec:kiem-tra-phan-cap}
-Một phân cấp đúng khi mỗi giá trị ở cấp dưới thuộc đúng một giá trị ở cấp trên. Bảng \ref{tab:hier-checks} ghi kết quả đếm trên kho cho các phân cấp dễ sai nhất. \textbf{Tháng phải đi kèm năm}: chỉ có 12 số tháng nhưng 60 cặp (năm, tháng), nên cấp tháng dùng \code{year\_month} chứ không dùng số tháng một mình. \textbf{Thành phố phải đi kèm bang}: có 5.814 tên thành phố nhưng 6.190 cặp (bang, thành phố), và 303 tên thành phố xuất hiện ở từ hai bang trở lên (nhiều nhất \code{bom jesus} và \code{sao domingos}, mỗi tên ở 6 bang); vì vậy cấp thành phố luôn gắn với bang và không gộp theo tên. Các phân cấp còn lại đều là quan hệ một nhiều: mỗi mã bưu chính thuộc một thành phố và một bang, mỗi bang thuộc một vùng, mỗi danh mục thuộc một nhóm ngành và mỗi origin thuộc một nhóm kênh.
+\paragraph{Một bảng, nhiều vai.} Đơn hàng có năm mốc thời gian nhưng kho chỉ có một \code{dim\_date}. Bảng fact giữ nhiều khoá ngày cùng trỏ về bảng này; 11 view (\code{v\_dim\_purchase\_date}, \code{v\_dim\_delivered\_date}\ldots) đặt tên cho từng vai để truy vấn dễ đọc. \code{dim\_sales\_rep} cũng đóng hai vai SDR và SR.
+
+\paragraph{Bảng \code{dim\_date}.} Bảng có 1.828 dòng: 1.827 ngày từ 01/01/2016 đến 31/12/2020 và một dòng Unknown. Khoá ngày là số \code{yyyymmdd}, ví dụ \code{20171124}. Ngoài năm, quý, tháng, thứ, bảng còn có cờ ngày lễ Brazil, cờ Black Friday và hai cột lấy từ API ở chương 5 (tỷ giá USD, chỉ số giá IPCA).
+
+\paragraph{Gom thuộc tính nhỏ.} Bảy thuộc tính người bán tiềm năng khai khi đăng ký được gom vào \code{dim\_lead\_profile} (chiều rác, junk dimension): 502 tổ hợp có thật thay cho bảy bảng nhỏ.
+
+\subsubsection*{Giữ lịch sử địa chỉ khách hàng (SCD loại 2)}
+Một khách có thể đổi địa chỉ giữa hai lần mua. Nếu ghi đè, đơn cũ sẽ bị tính cho thành phố mới. Vì vậy \code{dim\_customer} dùng SCD loại 2: khi mã bưu chính đổi, dòng cũ được đóng lại và một dòng mới được mở. Bảng \ref{tab:scd2-vi-du} là một khách thật có hai địa chỉ ở Belo Horizonte; đơn mua ngày 24/10/2017 trỏ về dòng 15081, đơn mua sau ngày 09/11/2017 trỏ về dòng 15082.
+
+\begin{table}[htbp]\centering\small
+\caption{Hai phiên bản địa chỉ của khách \code{570eb70f\ldots} trong \code{dim\_customer}}\label{tab:scd2-vi-du}
+\begin{tabular}{rllllc}\toprule
+\textbf{customer\_key} & \textbf{Mã bưu chính} & \textbf{Thành phố} & \textbf{Hiệu lực từ} & \textbf{Đến} & \textbf{Hiện hành}\\\midrule
+15081 & 31930 & belo horizonte & 1900-01-01 & 2017-11-08 & không\\
+15082 & 31130 & belo horizonte & 2017-11-09 & 9999-12-31 & có\\
+\bottomrule\end{tabular}
+\end{table}
+
+Trên toàn bộ dữ liệu có 96.096 khách thật và chỉ thêm 242 phiên bản (khoảng 0,25\%), nên giữ lịch sử gần như không tốn thêm dung lượng.
+
+\subsubsection*{Kiểm tra phân cấp trên dữ liệu}\label{sec:kiem-tra-phan-cap}
+Bảng \ref{tab:hier-counts} cho số giá trị phân biệt ở từng cấp, đếm từ kho và không tính dòng Unknown. Bảng \ref{tab:hier-checks} ghi kết quả kiểm tra điều kiện ``mỗi con một cha''. Mọi phân cấp đều đạt sau khi cấp tháng dùng cặp năm--tháng và cấp thành phố dùng cặp bang--thành phố.
+
+\begin{table}[htbp]\centering\small
+\caption{Số giá trị phân biệt ở từng cấp của các phân cấp}\label{tab:hier-counts}
+\begin{tabularx}{\textwidth}{lX}\toprule
+\textbf{Bảng} & \textbf{Số giá trị theo cấp, từ tổng quát đến chi tiết}\\\midrule
+\code{dim\_date} & 5 năm $\rightarrow$ 20 quý $\rightarrow$ 60 tháng $\rightarrow$ 1.827 ngày\\
+\code{dim\_geography} & 5 vùng $\rightarrow$ 27 bang $\rightarrow$ 6.190 thành phố $\rightarrow$ 19.177 mã bưu chính\\
+\code{dim\_customer} & 5 vùng $\rightarrow$ 27 bang $\rightarrow$ 4.310 thành phố $\rightarrow$ 14.994 mã bưu chính $\rightarrow$ 96.096 khách $\rightarrow$ 96.338 phiên bản\\
+\code{dim\_seller} & 23 bang $\rightarrow$ 636 thành phố $\rightarrow$ 3.557 người bán\\
+\code{dim\_product} & 13 nhóm ngành $\rightarrow$ 74 danh mục $\rightarrow$ 32.951 sản phẩm\\
+\code{dim\_order\_status} & 3 nhóm $\rightarrow$ 8 trạng thái\\
+\code{dim\_payment\_type} & 4 nhóm $\rightarrow$ 5 hình thức\\
+\code{dim\_lead\_origin} & 6 nhóm kênh $\rightarrow$ 10 kênh\\
+\code{dim\_sales\_rep} & 2 vai trò $\rightarrow$ 54 nhân viên\\
+\bottomrule\end{tabularx}
+\end{table}
+
 \input{tables/p8_dim_checks}
 
-\subsection{Phân nhóm các dimension}\label{sec:phan-nhom-dim}
-Mười bảng chiều được chia theo vai trò trong mô hình (Bảng \ref{tab:dim-groups}): \emph{chiều dùng chung} (conformed) là chiều được từ hai bảng fact trở lên dùng chung, gồm \code{dim\_date} (6 fact), \code{dim\_customer} (4), \code{dim\_seller} (3), \code{dim\_geography} và \code{dim\_order\_status} (2); \emph{chiều đóng vai} (role-playing) là \code{dim\_date} (11 view cho các mốc mua, duyệt, bàn giao, giao, dự kiến, liên hệ, chốt) và \code{dim\_sales\_rep} (hai vai SDR và SR); \emph{chiều SCD loại 2} là \code{dim\_customer}; \emph{chiều rác} là \code{dim\_lead\_profile} (503 tổ hợp của 7 thuộc tính của deal); \emph{danh mục nhỏ} là các bảng tra cứu 6 đến 11 dòng; và \code{dim\_product} là chiều của một quy trình (chỉ \code{fact\_order\_item} dùng).
-\input{tables/p8_dim_groups}
-\todo{Nhóm vẽ lại hệ thống chiều khái niệm (cây phân cấp từng chiều) bằng draw.io từ các bảng trên; bus matrix ở docs/DW\_DESIGN.md mục 4.}
+\subsubsection*{Thuộc tính dẫn xuất}
+Một số thuộc tính không có ở nguồn mà được tính trong kho, để mọi dashboard dùng chung một định nghĩa (Bảng \ref{tab:thuoc-tinh-dan-xuat}).
+
+\begin{table}[htbp]\centering\small
+\caption{Các thuộc tính dẫn xuất chính và quy tắc tính}\label{tab:thuoc-tinh-dan-xuat}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.4cm}X}\toprule
+\textbf{Thuộc tính} & \textbf{Nằm ở} & \textbf{Quy tắc}\\\midrule
+Nhóm ngành & \code{dim\_product} & Gom 74 danh mục (71 từ bảng dịch của nguồn, 2 bổ sung, 1 unknown) vào 13 nhóm\\
+Cỡ hàng & \code{dim\_product} & S dưới 500 g, M dưới 2 kg, L dưới 10 kg, XL từ 10 kg; thiếu cân nặng thì Unknown\\
+Số ngày giao, số ngày vận chuyển & \code{fact\_order\_fulfillment} & Chênh lệch giữa hai mốc; ra số âm thì để trống và đếm vào cờ lỗi\\
+Giao trễ & \code{fact\_order\_fulfillment} & 1 khi đơn đã giao và ngày giao sau ngày hứa\\
+Khoảng cách người bán đến khách & \code{v\_shipping\_distance} & Công thức haversine trên toạ độ của hai mã bưu chính\\
+\bottomrule\end{tabularx}
+\end{table}

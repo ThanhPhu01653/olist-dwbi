@@ -1,21 +1,18 @@
-\begin{table}[htbp]
-\centering\small
-\caption{Các bảng chiều: grain, số dòng (gồm dòng Unknown $-1$) và loại SCD}
-\label{tab:dims}
-\begin{tabular}{llrc}
-\toprule
-\textbf{Chiều} & \textbf{Grain} & \textbf{Số dòng} & \textbf{SCD} \\
-\midrule
-dim\_date & 1 ngày (2016-01-01 → 2020-12-31) & 1.828 & -- \\
-dim\_geography & 1 mã bưu chính (zip) & 19.178 & 1 \\
-dim\_customer & 1 phiên bản địa chỉ của 1 khách thật & 96.339 & 2 \\
-dim\_seller & 1 seller (chiều dùng chung) & 3.558 & 1 \\
-dim\_product & 1 sản phẩm & 32.952 & 1 \\
-dim\_order\_status & 1 trạng thái đơn & 9 & 1 \\
-dim\_payment\_type & 1 hình thức thanh toán & 6 & 1 \\
-dim\_lead\_origin & 1 giá trị origin của MQL & 11 & 1 \\
-dim\_lead\_profile & 1 tổ hợp thuộc tính deal (junk dimension) & 503 & -- \\
-dim\_sales\_rep & 1 nhân viên và vai trò (SDR/SR) & 55 & -- \\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]\centering\small
+\caption{Mười bảng dimension theo sáu nhóm (số dòng gồm dòng Unknown)}\label{tab:dims}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.0cm}l>{\raggedright\arraybackslash}Xrc>{\raggedright\arraybackslash}p{3.2cm}}\toprule
+\textbf{Nhóm} & \textbf{Bảng} & \textbf{Mỗi dòng là} & \textbf{Số dòng} & \textbf{SCD} & \textbf{Fact sử dụng}\\\midrule
+Thời gian & \code{dim\_date} & một ngày & 1.828 & -- & cả 6 fact\\\midrule
+Địa lý & \code{dim\_geography} & một mã bưu chính & 19.178 & 1 & dòng hàng, giao hàng\\\midrule
+Đối tượng & \code{dim\_customer} & một phiên bản địa chỉ của khách & 96.339 & 2 & dòng hàng, giao hàng, thanh toán, đánh giá\\
+ & \code{dim\_seller} & một người bán & 3.558 & 1 & dòng hàng, thu hút, seller theo tháng\\
+ & \code{dim\_sales\_rep} & một nhân viên và vai trò & 55 & -- & thu hút\\\midrule
+Sản phẩm & \code{dim\_product} & một sản phẩm & 32.952 & 1 & dòng hàng\\\midrule
+Trạng thái, thanh toán & \code{dim\_order\_status} & một trạng thái đơn & 9 & 1 & dòng hàng, giao hàng\\
+ & \code{dim\_payment\_type} & một hình thức thanh toán & 6 & 1 & thanh toán\\\midrule
+Marketing & \code{dim\_lead\_origin} & một kênh & 11 & 1 & thu hút\\
+ & \code{dim\_lead\_profile} & một tổ hợp thuộc tính lead & 503 & -- & thu hút\\
+\bottomrule\end{tabularx}
+
+\smallskip{\footnotesize Tên fact viết gọn: dòng hàng = \code{fact\_order\_item}; giao hàng = \code{fact\_order\_fulfillment}; thanh toán = \code{fact\_payment}; đánh giá = \code{fact\_review}; thu hút = \code{fact\_lead\_funnel}; seller theo tháng = \code{fact\_seller\_monthly}.\par}
 \end{table}
