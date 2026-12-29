@@ -1,10 +1,12 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Giới hạn của dữ liệu ảnh hưởng tới KPI}\label{tab:gioi-han}
-\begin{tabular}{p{2.85cm}p{7.03cm}p{4.56cm}}\toprule
-\textbf{Giới hạn} & \textbf{Số liệu} & \textbf{Cách xử lý trong KPI}\\\midrule
-GMV có hai cách đo & GMV (chỉ đơn không thuộc nhóm Failed) là 13.494.400,74 BRL; tổng giá hàng của mọi đơn là 13.591.643,70 BRL (chênh 97.242,96 BRL) & Dashboard dùng GMV loại đơn Failed; ghi rõ định nghĩa cạnh con số\\
-Orders khác Orders placed & Orders (đơn có doanh thu) là 98.199; Orders placed (mọi đơn đã đặt) là 99.441; chênh 1.242 đơn gồm 1.234 đơn hủy hoặc không khả dụng và 8 đơn không có dòng hàng & AOV = GMV chia Orders; Cancel rate chia Orders placed\\
-380 so với 379 seller có đơn & 380 deal đã chốt có đơn ở mọi trạng thái; chỉ 379 seller có đơn không thuộc nhóm Failed (first\_sale\_date) & KPI Sellers with first sale dùng 379; con số 380 chỉ xuất hiện ở khám phá dữ liệu\\
-Năm 2016 thưa, tháng 2018-09 bị cắt & 2016 chỉ có 329 đơn; 2018-09 có 16 đơn và 2018-10 có 4 đơn (nguồn dừng giữa tháng) & Dashboard DB1 đến DB4 lọc giai đoạn 2017-01 đến 2018-08 (cột InWindow); xu hướng ngoài cửa sổ không diễn giải\\
-Đơn có nhiều review & 547 trong 98.673 đơn có review có từ 2 đến 3 review (tổng 99.224 review); điểm trung bình tính theo review là 4,0864, theo đơn là 4,0868 & Avg review tính theo review; chênh lệch nhỏ nên không đổi kết luận\\
-Điểm review nhóm đúng hạn & Trước 07/11 đơn chưa giao bị tính vào nhóm đúng hạn nên điểm là 4,21; sau khi thêm is\_delivered vào fact\_review điểm đúng là 4,29 & Sửa ở tầng kho (cột is\_delivered), không sửa ở Power BI\\
-\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Giới hạn của dữ liệu và cách xử lý}\label{tab:gioi-han}
+\begin{tabular}{L{2.8cm}L{7.0cm}L{5.0cm}}\toprule
+\textbf{Vấn đề} & \textbf{Số liệu} & \textbf{Cách xử lý}\\\midrule
+GMV có hai cách đo & 13.494.400,74 BRL nếu bỏ đơn huỷ và không khả dụng; 13.591.643,70 BRL nếu tính mọi đơn & dashboard dùng cách thứ nhất, ghi rõ định nghĩa\\
+Orders khác Orders placed & 98.199 so với 99.441 đơn; chênh 1.242 đơn gồm 1.234 đơn huỷ, không khả dụng và 8 đơn không có dòng hàng & AOV chia cho Orders; Cancel rate chia cho Orders placed\\
+380 so với 379 seller có đơn & 380 deal có đơn ở mọi trạng thái; 379 seller có đơn không bị huỷ & KPI dùng 379\\
+Hai đầu dữ liệu thưa & năm 2016 có 329 đơn; 09/2018 có 16 đơn, 10/2018 có 4 đơn & dashboard chỉ dùng 01/2017--08/2018; so cùng kỳ chỉ cho tháng 1--8\\
+Mẫu nhỏ theo kênh & vài kênh chỉ có ít seller có bán & đã có measure cảnh báo mẫu dưới 30 seller; không kết luận kênh tốt nhất khi mẫu nhỏ\\
+Một đơn có nhiều review & 547 đơn có 2--3 review; điểm trung bình 4,0864 theo review, 4,0868 theo đơn & tính theo review; chênh lệch không đổi kết luận\\
+Điểm của nhóm đúng hạn & 4,21 khi gộp cả đơn chưa giao; 4,29 khi chỉ tính đơn đã giao & thêm cột \code{is\_delivered} ở bảng fact\\
+Chuỗi thời gian ngắn & 20 tháng & dự báo 3 tháng chỉ để thấy hướng; không kết luận mùa vụ theo năm\\\bottomrule
+\end{tabular}\end{table}

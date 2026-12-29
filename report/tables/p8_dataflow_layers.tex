@@ -1,11 +1,11 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Luồng dữ liệu đề xuất: lớp, thành phần, công nghệ, tần suất và ghi chú}\label{tab:p8-dataflow}
-\begin{tabular}{p{1.43cm}p{3.22cm}p{3.22cm}p{2.86cm}p{2.86cm}}\toprule
-\textbf{Lớp} & \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Tần suất} & \textbf{Ghi chú}\\\midrule
-Nguồn & oltp (9 bảng), crm (2 bảng) & PostgreSQL 18; nạp từ 11 file CSV bằng Python (COPY) & mô phỏng cập nhật theo tháng (ban đầu đến 31/12/2017, rồi 11 đợt) & hai hệ thống độc lập, chỉ gặp nhau qua seller\_id\\
-Staging & stg\_* (bản sao thô) & PostgreSQL; extract bằng Python + SQL & mỗi lần chạy pipeline (full hoặc incremental) & thêm mã lô nạp và thời điểm nạp để truy vết\\
-ODS & ods.* (dữ liệu sạch, cờ chất lượng) & PostgreSQL procedure (PL/pgSQL) & mỗi lần chạy pipeline & dòng lỗi ghi \code{rejected\_rows}, không xoá âm thầm\\
-Kho dữ liệu & dw: 10 dimension + 6 fact & PostgreSQL procedure; khoá thay thế, SCD1/SCD2 & mỗi lần chạy pipeline; nạp tăng dần theo watermark & 11 view đóng vai cho \code{dim\_date}\\
-Data mart & mart\_sales, mart\_fulfillment, mart\_cx, mart\_acquisition & PostgreSQL view và materialized view & làm mới materialized view mỗi lần chạy & tổng hợp sẵn cho dashboard DB1--DB4\\
-Giám sát & etl\_log: job\_run, rejected\_rows, dq\_check... & PostgreSQL; Python ghi log & ghi ở mọi bước & nguồn cho bảng giám sát ở mục 3.3\\
-BI & 37 file CSV, mô hình ngữ nghĩa, 4 dashboard & Python xuất CSV; Power BI Desktop (Import, DAX) & làm mới sau mỗi lần xuất CSV & Publish to web\\
-\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Luồng dữ liệu đề xuất: thông tin truyền, công nghệ và tần suất}\label{tab:p8-dataflow}
+\begin{tabular}{L{2.9cm}L{5.2cm}L{4.0cm}L{2.7cm}}\toprule
+\textbf{Từ $\rightarrow$ đến} & \textbf{Thông tin truyền} & \textbf{Công nghệ} & \textbf{Tần suất}\\\midrule
+Nguồn (ODS) $\rightarrow$ Staging khu 1 & đơn, dòng hàng, thanh toán, review, khách, sản phẩm, seller; lead và deal & Python và SQL, chỉ lấy dòng mới theo mốc thời gian & mỗi ngày một lô\\
+Staging khu 1 $\rightarrow$ khu 2 & bản ghi đã làm sạch, chuẩn hoá mã, có cờ lỗi; dòng bị loại kèm lý do & thủ tục PL/pgSQL & cùng lô\\
+Staging khu 2 $\rightarrow$ Kho & 10 chiều và 6 bảng fact & thủ tục PL/pgSQL, khoá thay thế & cùng lô\\
+Kho $\rightarrow$ Data mart & số đo tổng hợp theo chủ đề & 17 view, trong đó 4 materialized view & sau mỗi lần nạp\\
+Kho, Data mart $\rightarrow$ Power BI & bảng fact, bảng chiều, view mart & 45 file CSV, chế độ Import & sau mỗi lần xuất\\
+Mọi bước $\rightarrow$ Nhật ký & số dòng, thời gian chạy, dòng bị loại, kết quả kiểm thử & bảng trong \code{etl\_log} & mọi bước\\\bottomrule
+\end{tabular}\end{table}

@@ -1,26 +1,79 @@
 \section{Yêu cầu phân tích}\label{sec:yeu-cau}
-Các yêu cầu phân tích được tổ chức theo chủ điểm (bán hàng, xử lý đơn, thanh toán, trải nghiệm khách, seller, thu hút seller) và theo các khía cạnh cần quan tâm (thời gian, địa lý, sản phẩm, kênh thu hút); Hình \ref{fig:cay-yeu-cau} là cây yêu cầu phân tích.
-\hinh{3-2-6_cay_yeu_cau_phan_tich.png}{Cây yêu cầu phân tích (bản nháp)}{fig:cay-yeu-cau}{0.85}
-\begin{table}[htbp]\centering\small\caption{Chủ điểm phân tích và câu hỏi chính}\label{tab:chu-diem}
-\begin{tabular}{p{2.8cm}p{8cm}p{3.6cm}}\toprule
-\textbf{Chủ điểm} & \textbf{Câu hỏi} & \textbf{Khía cạnh}\\\midrule
-Bán hàng & GMV, số đơn, AOV theo thời gian / danh mục / vùng; tăng trưởng MoM, YoY; quy luật 80/20 & thời gian, sản phẩm, địa lý\\
-Xử lý đơn & Mỗi chặng mất bao lâu; tỷ lệ trễ, hủy; vùng nào chậm; ngày hứa giao so với thực tế & thời gian, địa lý, trạng thái\\
-Thanh toán & Cơ cấu hình thức thanh toán, số kỳ trả góp & thời gian, hình thức\\
-Trải nghiệm khách & Giao trễ ảnh hưởng điểm review thế nào; khách có quay lại không & mức trễ, khách\\
-Seller & Seller nào doanh thu cao nhưng hay trễ & seller, thời gian\\
-Thu hút seller & Tỷ lệ chuyển đổi MQL sang seller theo kênh; thời gian chốt; GMV theo kênh & kênh, thời gian, phân khúc\\\bottomrule
-\end{tabular}\end{table}
-\todo{Nhóm bổ sung hoặc điều chỉnh yêu cầu phân tích theo cách trình bày trên lớp (theo chủ điểm, khía cạnh, dạng cây).}
+\subsection{Sáu chủ điểm phân tích}\label{sec:chu-diem-khia-canh}
+Yêu cầu được chia thành sáu chủ điểm theo câu hỏi kinh doanh, mỗi chủ điểm gồm \emph{chỉ số} (đo cái gì) và \emph{khía cạnh} (nhìn theo góc nào). Hình \ref{fig:cay-yeu-cau} là cây yêu cầu. Chỉ số trở thành số đo trong bảng fact, khía cạnh trở thành chiều, nên cây này là đầu vào trực tiếp của mô hình dữ liệu ở chương 3.
+\hinh{bao-cao/2-2_cay_yeu_cau.png}{Cây yêu cầu phân tích: sáu chủ điểm, chỉ số và khía cạnh}{fig:cay-yeu-cau}{1.0}
 
-\subsection{Hiện trạng và yêu cầu cải tiến}\label{sec:hien-trang}
-Bảng \ref{tab:hien-trang} đối chiếu hiện trạng của hệ thống nguồn với yêu cầu cải tiến mà kho dữ liệu đáp ứng; cột cuối chỉ mục báo cáo trình bày giải pháp.
-\input{tables/p8_gap}
+\newcommand{\chudiem}[2]{\paragraph{#1} \emph{Người dùng:} #2.}
+\chudiem{Chủ điểm 1 -- Bán hàng.}{ban điều hành, quản lý kinh doanh và danh mục}
+Theo dõi quy mô và tăng trưởng doanh số, tìm ngành hàng và thị trường đóng góp nhiều nhất.
+\begin{enumerate}[nosep]
+\item Doanh số, số đơn và giá trị đơn trung bình mỗi tháng là bao nhiêu? Doanh số tăng nhờ nhiều đơn hơn hay nhờ đơn lớn hơn?
+\item Doanh số 1--8/2018 tăng bao nhiêu so với cùng kỳ, ngành nào đóng góp nhiều nhất? Bao nhiêu danh mục tạo ra 80\% doanh số?
+\item Doanh số phân bổ theo vùng, bang thế nào? São Paulo chiếm bao nhiêu phần trăm?
+\end{enumerate}
+\emph{Trả lời ở} DB1; phần địa lý ở DB3.
 
-\subsection{Đối tượng sử dụng}\label{sec:doi-tuong}
-Mỗi nhóm người dùng có câu hỏi riêng, dashboard riêng và tần suất xem khác nhau (Bảng \ref{tab:doi-tuong}).
+\chudiem{Chủ điểm 2 -- Xử lý đơn.}{quản lý vận hành và logistics}
+Tìm chặng và khu vực gây chậm, giữ đúng ngày hẹn giao, giảm huỷ.
+\begin{enumerate}[nosep]
+\item Mỗi chặng (duyệt, bàn giao, vận chuyển) mất bao lâu, chặng nào chậm nhất?
+\item Tỷ lệ đúng hạn có đạt 95\% không, giảm bao nhiêu vào tháng Black Friday? Ngày hẹn chênh bao nhiêu so với thực tế?
+\item Bao nhiêu phần trăm đơn bị huỷ hoặc không khả dụng, dừng ở giai đoạn nào?
+\item Bang nào giao lâu và trễ nhiều nhất? Đơn giao xa khác đơn giao gần thế nào?
+\end{enumerate}
+\emph{Trả lời ở} DB2 và DB3; thời gian từng chặng, giai đoạn huỷ và khoảng cách tính trong kho (mục \ref{sec:kham-pha}).
+
+\chudiem{Chủ điểm 3 -- Thanh toán.}{chăm sóc khách hàng, quản lý vận hành}
+Hiểu khách trả bằng gì để chọn cổng thanh toán và chính sách trả góp.
+\begin{enumerate}[nosep]
+\item Mỗi hình thức chiếm bao nhiêu phần trăm giá trị? Có khác nhau giữa các vùng không?
+\item Khách trả góp trung bình bao nhiêu kỳ?
+\end{enumerate}
+\emph{Trả lời} bằng truy vấn trên \code{fact\_payment}: thẻ tín dụng 78,3\%, boleto 17,9\%, voucher 2,4\%, thẻ ghi nợ 1,4\% giá trị thanh toán; trung bình 2,9 kỳ. Chủ điểm này chưa có biểu đồ trên dashboard.
+
+\chudiem{Chủ điểm 4 -- Trải nghiệm khách.}{chăm sóc khách hàng}
+Đo mức hài lòng, tìm yếu tố đi kèm đánh giá thấp, biết khách có quay lại không.
+\begin{enumerate}[nosep]
+\item Điểm trung bình và tỷ lệ đánh giá tiêu cực là bao nhiêu?
+\item Đơn trễ bị chấm thấp hơn đơn đúng hạn bao nhiêu điểm? Trễ đến mức nào thì điểm giảm mạnh?
+\item Yếu tố nào hay đi kèm đánh giá tiêu cực: trễ, thời gian giao, phí, giá trị đơn, bang?
+\item Bao nhiêu phần trăm khách mua lần thứ hai?
+\end{enumerate}
+\emph{Trả lời ở} DB2; phân khúc RFM và cohort có sẵn trong data mart.
+
+\chudiem{Chủ điểm 5 -- Seller.}{quản lý seller, đội sales}
+Đánh giá chất lượng seller do đội sales mang về, phát hiện sớm seller có vấn đề.
+\begin{enumerate}[nosep]
+\item Mỗi seller từ funnel bán được bao nhiêu, giao trễ bao nhiêu?
+\item Seller nào có doanh số cao nhưng tỷ lệ trễ vượt 10\%?
+\item Seller nào ngừng bán, từ tháng nào?
+\end{enumerate}
+\emph{Trả lời ở} DB4, bảng điểm seller và trang chi tiết seller.
+
+\chudiem{Chủ điểm 6 -- Thu hút seller.}{đội sales (SDR, SR), marketing}
+Biết kênh nào biến khách tiềm năng thành seller bán được hàng.
+\begin{enumerate}[nosep]
+\item Mỗi tháng có bao nhiêu lead, từ kênh nào?
+\item Bao nhiêu phần trăm lead được chốt, kênh nào cao nhất và thấp nhất?
+\item Mất bao lâu để chốt và để có đơn đầu tiên? Bao nhiêu seller đã ký mà chưa bán?
+\item Seller từ mỗi kênh bán được bao nhiêu trong 90 ngày đầu?
+\end{enumerate}
+\emph{Trả lời ở} DB4.
+
+\subsection{Nhu cầu theo người dùng}\label{sec:doi-tuong}
+Cùng một dữ liệu nhưng mỗi nhóm người dùng cần một góc nhìn và một nhịp xem khác nhau (Bảng \ref{tab:doi-tuong}). Đây là lý do nhóm tách thành nhiều dashboard thay vì dồn vào một trang.
 \input{tables/p8_audience}
 
-\subsection{Chủ điểm, khía cạnh và chỉ số}\label{sec:chu-diem-khia-canh}
-Bảng \ref{tab:chu-diem-khia-canh} gắn từng chủ điểm phân tích với các khía cạnh (chiều) cần cắt và các chỉ số cần tính; đây là cơ sở để chọn dimension và fact ở chương 3.
-\input{tables/p8_topics}
+\subsection{Yêu cầu phi chức năng}
+Ngoài nội dung phân tích, hệ thống phải đáp ứng các yêu cầu về vận hành và cách dùng ở Bảng \ref{tab:phi-chuc-nang}. Mỗi yêu cầu đi kèm cách nhóm đã làm để đáp ứng.
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Yêu cầu phi chức năng và cách đáp ứng}\label{tab:phi-chuc-nang}
+\begin{tabular}{L{2.6cm}L{5.0cm}L{7.2cm}}\toprule
+\textbf{Yêu cầu} & \textbf{Mô tả} & \textbf{Cách đáp ứng}\\\midrule
+Cập nhật & Dashboard phản ánh dữ liệu mới sau mỗi lần nạp & nạp tăng dần theo lô; materialized view làm mới trong pipeline\\
+Tốc độ & Không phải chờ khi lọc hoặc đi sâu & truy vấn trên materialized view dưới 0,2 giây (mục \ref{sec:hieu-nang})\\
+Nhất quán & Một KPI cho cùng một số ở mọi dashboard & mỗi KPI định nghĩa một lần bằng DAX, đối chiếu với SQL\\
+Chất lượng & Không mất dữ liệu âm thầm & dòng lỗi được gắn cờ; dòng bị loại được ghi lại kèm lý do\\
+Dễ đọc & Người không chuyên đọc được ngay & tiêu đề nêu rõ chỉ số và đơn vị; màu cảnh báo chỉ dùng cho giá trị xấu\\
+Truy cập & Xem được mà không cài Power BI & publish lên web, kèm mã QR (mục \ref{sec:dash-publish})\\
+Bảo mật & Không lộ thông tin cá nhân & mã khách và seller đã ẩn danh từ nguồn; dashboard không hiển thị nội dung bình luận\\\bottomrule
+\end{tabular}\end{table}

@@ -1,13 +1,21 @@
 \section{KPI và cây phân tích}\label{sec:kpi}
-Bảng \ref{tab:kpi} liệt kê các KPI chính; mỗi KPI được định nghĩa một lần bằng công thức DAX (Phụ lục A) và đối chiếu với giá trị tính bằng SQL trên kho. \textbf{GMV} chỉ tính đơn không thuộc nhóm Failed (hủy hoặc không khả dụng), vì vậy nhỏ hơn tổng giá hàng của mọi đơn (13,49 triệu so với 13,59 triệu BRL). KPI \emph{ngày hứa giao so với ngày giao thực tế} so sánh số ngày Olist hứa với số ngày giao thực tế: ngày dự kiến rất rộng rãi (trung bình 24,4 ngày) trong khi giao thực tế trung bình 12,6 ngày, nên tỷ lệ ``đúng hạn'' cao (93,2\%) chưa phản ánh trải nghiệm.
+\subsection{Bảng KPI}
+Mỗi KPI ở Bảng \ref{tab:kpi} được định nghĩa một lần bằng DAX (Phụ lục A) rồi đối chiếu với SQL trên kho. Bảng có hai cột giá trị vì dashboard chỉ dùng giai đoạn 01/2017--08/2018; lý do ở mục \ref{sec:gioi-han}. Các chương sau nêu số của giai đoạn này khi nói về dashboard và số toàn bộ dữ liệu khi nói về kho.
 \input{tables/kpi}
-Bộ dashboard có bốn dashboard (DB1--DB4; mục \ref{sec:dashboard}), mỗi dashboard có một cây phân tích đi từ mục tiêu đến câu hỏi, chỉ số và chiều (Hình \ref{fig:cay-db1} đến \ref{fig:cay-db4}); cột \emph{Dashboard} của Bảng \ref{tab:kpi} cho biết mỗi KPI được dashboard nào dùng.
-\hinh{2-3_cay_phan_tich_DB1.png}{Cây phân tích dashboard DB1 -- Tổng quan và doanh thu}{fig:cay-db1}{0.75}
-\hinh{2-3_cay_phan_tich_DB2.png}{Cây phân tích dashboard DB2 -- Giao hàng và trải nghiệm khách}{fig:cay-db2}{0.75}
-\hinh{2-3_cay_phan_tich_DB3.png}{Cây phân tích dashboard DB3 -- Địa lý và phí vận chuyển}{fig:cay-db3}{0.75}
-\hinh{2-3_cay_phan_tich_DB4.png}{Cây phân tích dashboard DB4 -- Thu hút và hiệu quả seller}{fig:cay-db4}{0.75}
-\todo{Người 1 vẽ lại bốn cây phân tích bằng draw.io nếu muốn thống nhất kiểu trình bày (giữ tên file hình 2-3\_cay\_phan\_tich\_DB1 đến DB4); thêm bảng KPI đầy đủ theo định nghĩa trong docs/DW\_DESIGN.md mục 9 (công thức, nguồn, đơn vị).}
+Tỷ lệ đúng hạn 93,2\% cần đọc cùng ngày hẹn giao. Olist hẹn trung bình 24,4 ngày trong khi giao thực tế 12,6 ngày. Lời hẹn rộng làm tỷ lệ đúng hạn đẹp hơn trải nghiệm thật, nên nhóm đặt thêm KPI \emph{Promised vs actual}.
 
-\subsection{Giới hạn của dữ liệu ảnh hưởng tới KPI}\label{sec:gioi-han}
-Một số đặc điểm của dữ liệu làm cùng một khái niệm có thể cho hai con số khác nhau; Bảng \ref{tab:gioi-han} nêu từng trường hợp, số liệu đo được và cách dashboard xử lý. Điểm chung là chọn một định nghĩa, ghi rõ định nghĩa cạnh con số, và sửa sai lệch ở tầng ETL hoặc kho chứ không sửa ở lớp BI.
+\subsection{Cây phân tích của từng dashboard}
+Cây phân tích đi từ dashboard đến nhánh phân tích, rồi đến chỉ số và khía cạnh. Nhánh nét liền có biểu đồ trên dashboard; nhánh nét đứt đã tính được trong kho nhưng chưa đưa lên dashboard. Dashboard DB5 về thị trường Brazil dùng dữ liệu ngoài và được trình bày riêng ở mục \ref{sec:d8}.
+
+\textbf{DB1} (Hình \ref{fig:cay-db1}) phục vụ ban điều hành: từ một con số doanh số, người xem tách được theo thời gian, ngành, vùng và cỡ hàng.
+\hinh{bao-cao/2-3_cay_DB1.png}{Cây phân tích DB1 -- Tổng quan và doanh thu}{fig:cay-db1}{1.0}
+\textbf{DB2} (Hình \ref{fig:cay-db2}) nối giao hàng với đánh giá. Bốn nhánh cuối chưa có trên dashboard; nhóm giữ chúng trong cây vì là yêu cầu thật và data mart đã có số liệu.
+\hinh{bao-cao/2-3_cay_DB2.png}{Cây phân tích DB2 -- Giao hàng và trải nghiệm khách. Nét đứt: chỉ có trong kho}{fig:cay-db2}{1.0}
+\textbf{DB3} (Hình \ref{fig:cay-db3}) cho đi từ vùng xuống bang và thành phố.
+\hinh{bao-cao/2-3_cay_DB3.png}{Cây phân tích DB3 -- Địa lý và phí vận chuyển. Nét đứt: chỉ có trong kho}{fig:cay-db3}{1.0}
+\textbf{DB4} (Hình \ref{fig:cay-db4}) theo người bán từ lúc là khách tiềm năng đến khi bán hàng.
+\hinh{bao-cao/2-3_cay_DB4.png}{Cây phân tích DB4 -- Thu hút và hiệu quả seller}{fig:cay-db4}{1.0}
+
+\subsection{Giới hạn của dữ liệu}\label{sec:gioi-han}
+Cùng một khái niệm có thể cho hai con số khác nhau (Bảng \ref{tab:gioi-han}). Nhóm theo một nguyên tắc: chọn một định nghĩa, ghi định nghĩa cạnh con số, và sửa sai lệch ở ETL hoặc kho chứ không sửa ở Power BI.
 \input{tables/p8_data_limits}

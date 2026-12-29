@@ -1,13 +1,14 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Business Model Canvas: câu hỏi quản trị, chỉ số và dashboard tương ứng}\label{tab:bmc-cau-hoi}
-\begin{tabular}{p{2.66cm}p{4.08cm}p{5.32cm}p{1.95cm}}\toprule
-\textbf{Khối Canvas} & \textbf{Câu hỏi quản trị} & \textbf{Chỉ số} & \textbf{Dashboard}\\\midrule
-Phân khúc khách hàng & Ai mua và mua ở đâu; ai là seller bán tốt? & số khách, Repeat customer rate, tỷ trọng vùng (Sudeste 65,4\% GMV) & DB1, DB3, DB2\\
-Giá trị đề xuất & Giao có đúng hạn và đủ rẻ để seller nhỏ vẫn bán được? & On-time rate, Promised vs actual, Freight ratio (16,6\%) & DB2, DB3\\
-Kênh & Kênh marketing nào đưa về seller chốt được? & MQLs, MQL to won rate theo kênh & DB4\\
-Quan hệ khách hàng & Khách có hài lòng không; đội sales chốt nhanh không? & Avg review (4,09), \% negative, Avg days to close & DB2, DB4\\
-Dòng doanh thu & Doanh số trên sàn tăng hay giảm? & GMV, Orders, AOV (dữ liệu không có doanh thu của Olist) & DB1\\
-Nguồn lực chính & Nền tảng và đội sales đang phục vụ bao nhiêu seller? & số seller có đơn, số thương vụ trên mỗi nhân viên sales & DB4\\
-Hoạt động chính & Xử lý đơn và thu hút seller mất bao lâu ở từng chặng? & approval\_hours, handling\_days, Avg lead days, Avg days to close & DB2, DB4\\
-Đối tác chính & Seller và đơn vị vận chuyển nào làm chậm đơn? & tỷ lệ trễ theo seller và bang, scorecard seller & DB2, DB3, DB4\\
-Cấu trúc chi phí & Chi phí vận chuyển chiếm bao nhiêu giá hàng? & Freight ratio theo vùng và nhóm ngành (dữ liệu không có chi phí marketing) & DB1, DB3\\
-\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Business Model Canvas: câu hỏi quản trị, chỉ số, dữ liệu và dashboard}\label{tab:bmc-cau-hoi}
+\begin{tabular}{L{2.4cm}L{4.4cm}L{3.8cm}L{2.5cm}L{1.5cm}}\toprule
+\textbf{Khối} & \textbf{Câu hỏi quản trị} & \textbf{Chỉ số} & \textbf{Bảng nguồn} & \textbf{Dash\-board}\\\midrule
+1. Phân khúc khách hàng & Ai mua, mua ở đâu; khách có quay lại không? & số khách, tỷ trọng GMV theo vùng, Repeat customer rate & customers, orders & DB1, DB2, DB3\\
+2. Giá trị đề xuất & Giao có đúng hẹn và đủ rẻ để seller nhỏ vẫn bán được? & On-time rate, Promised vs actual, Freight ratio & orders, order\_items & DB2, DB3\\
+3. Kênh & Kênh marketing nào đưa về seller chốt được? & MQLs, MQL to won rate theo kênh & mql & DB4\\
+4. Quan hệ khách hàng & Khách có hài lòng; đội sales chốt có nhanh? & Avg review, \% negative, Avg days to close & order\_reviews, closed\_deals & DB2, DB4\\
+5. Dòng doanh thu & Doanh số trên sàn tăng hay giảm? & GMV, Orders, AOV & order\_items, orders & DB1\\
+6. Nguồn lực chính & Nền tảng đang phục vụ bao nhiêu seller, danh mục? & số seller có bán, Sellers with first sale & sellers, products, closed\_deals & DB4\\
+7. Hoạt động chính & Xử lý đơn và thu hút seller mất bao lâu? & Avg lead days, thời gian từng chặng, Avg days to close & orders, closed\_deals & DB2, DB4\\
+8. Đối tác chính & Seller, khu vực vận chuyển nào làm chậm đơn? & Seller late rate, Late rate theo bang & orders, sellers & DB2, DB3, DB4\\
+9. Cơ cấu chi phí & Phí vận chuyển chiếm bao nhiêu giá hàng? & Freight ratio theo vùng, nhóm ngành & order\_items & DB1, DB3\\\bottomrule
+\end{tabular}\end{table}

@@ -6,10 +6,10 @@
 \toprule
 \textbf{Lớp} & \textbf{Schema} & \textbf{Số bảng} & \textbf{Số dòng} \\
 \midrule
-Nguồn bán hàng & oltp & 9 & 1.550.922 \\
-Nguồn marketing & crm & 2 & 8.842 \\
-Staging & staging & 11 & 1.559.764 \\
-ODS & ods & 18 & 678.183 \\
+Nguồn (ODS) bán hàng & oltp & 9 & 1.550.922 \\
+Nguồn (ODS) marketing & crm & 2 & 8.842 \\
+Staging, khu 1 (bản sao nguyên trạng) & staging & 11 & 1.559.764 \\
+Staging, khu 2 (đã làm sạch) & ods & 18 & 678.183 \\
 Kho (dimension + fact) & dw & 16 & 614.223 \\
 Giám sát ETL & etl\_log & 6 & 2.637 \\
 Data mart (view và materialized view) & mart\_* & 17 view & -- \\

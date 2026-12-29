@@ -1,103 +1,153 @@
 \section{Khám phá dữ liệu}\label{sec:kham-pha}
+Trước khi thiết kế kho, nhóm khám phá toàn bộ 11 bảng nguồn để trả lời bốn câu hỏi: dữ liệu sai ở đâu, phân bố thế nào, các yếu tố liên hệ với nhau ra sao và có xu hướng gì theo thời gian. Mỗi biểu đồ dưới đây được đọc theo ba ý: \emph{thấy gì}, \emph{vì sao đáng chú ý} và \emph{dẫn tới quyết định nào}. Trừ khi ghi khác, số liệu tính trên toàn bộ dữ liệu 09/2016--10/2018.
 
-\subsection{Khám phá dữ liệu}
-Trước khi thiết kế kho dữ liệu, nhóm khám phá toàn bộ 11 bảng nguồn với 1.559.764 dòng. Dữ liệu đơn hàng trải từ tháng 9/2016 đến tháng 10/2018, nhưng 99,6\% đơn tập trung trong giai đoạn 01/2017–08/2018; năm 2016 chỉ có 329 đơn và hai tháng cuối chỉ có 20 đơn, nên các phân tích xu hướng giới hạn ở giai đoạn này. Về chất lượng, nhóm thực hiện 58 phép kiểm tra và phát hiện 45 loại bất thường có ít nhất một dòng bị ảnh hưởng. Bảng toạ độ địa lý có 1.000.163 dòng nhưng chỉ 19.015 mã bưu chính; 93,5\% mã có nhiều toạ độ khác nhau và 26,2\% dòng trùng hoàn toàn nên phải gom về một điểm cho mỗi mã. Ở bảng đơn hàng, 1.359 đơn (1,4\%) có thời điểm bàn giao vận chuyển sớm hơn thời điểm duyệt, và 8 đơn "đã giao" không có ngày giao. Mã bưu chính trong bản dữ liệu này đã đủ 5 chữ số, không mất số 0 đầu. Về phân phối, giá sản phẩm lệch phải rõ rệt (trung vị 74,99 BRL so với trung bình 120,65 BRL); 18 trong 74 nhóm danh mục (24,3\%) tạo ra 80\% tổng GMV 13,49 triệu BRL, và 540 trong 3.053 seller (17,7\%) tạo ra 80\% GMV. Thời gian giao hàng có trung vị 10,2 ngày, và 91,9\% đơn được giao sớm hơn ngày dự kiến, trong khi 6,8\% giao trễ. Giao trễ ảnh hưởng mạnh đến trải nghiệm: điểm đánh giá trung bình giảm từ 4,29 với đơn giao sớm xuống 1,70 với đơn trễ hơn 7 ngày. Trễ hạn tập trung ở miền Bắc và Đông Bắc: thời gian giao trung vị của vùng Norte là 20,2 ngày so với 8,7 ngày của Sudeste. Với dữ liệu Marketing Funnel, 8.000 khách tiềm năng được chốt thành 842 seller (10,5\%), nhưng chỉ 380 seller (45,1\%) xuất hiện trong hệ thống bán hàng, đóng góp 4,99\% GMV; vì vậy việc nối hai hệ thống qua \code{seller\_\allowbreak{}id} chỉ cho phép phân tích hiệu suất trên một phần nhỏ doanh thu.
-
-\hinh{3-3-1_data_quality.png}{Các lỗi dữ liệu đo được, xếp theo tỷ lệ}{fig:dq}{0.95}
-\hinh{3-3-1_null_heatmap.png}{Tỷ lệ ô rỗng của các cột}{fig:null}{0.95}
-\hinh{3-3-1_distributions_numeric.png}{Phân bố các biến số (giá, phí vận chuyển, thanh toán, lead time, số ngày trễ)}{fig:dist}{0.95}
-\hinh{3-3-1_pareto_category.png}{Quy luật 80/20 theo danh mục sản phẩm (Pareto)}{fig:pareto-cat}{0.85}
-\hinh{3-3-1_pareto_seller.png}{Quy luật 80/20 theo seller (Pareto)}{fig:pareto-seller}{0.85}
-\hinh{3-3-1_orders_per_month.png}{Số đơn theo tháng (2016 thưa, 09--10/2018 gần như trống)}{fig:orders-month}{0.85}
-\hinh{3-3-1_delay_vs_review.png}{Điểm đánh giá theo mức trễ giao hàng}{fig:delay-review}{0.85}
-\hinh{3-3-1_lead_time_by_region.png}{Lead time theo vùng}{fig:lead-region}{0.85}
-\hinh{3-3-1_late_rate_by_state.png}{Tỷ lệ giao trễ theo bang}{fig:late-state}{0.85}
-\hinh{3-1_spearman_slide.png}{Ma trận tương quan Spearman giữa tám biến số của đơn đã giao (nửa dưới tam giác); $\dagger$ là tương quan do định nghĩa: ngày vận chuyển là một phần của lead time. Tổng thanh toán đã bỏ vì bằng tiền hàng cộng phí vận chuyển ($\rho = 0{,}99$)}{fig:corr}{0.78}
-\hinh{3-3-1_funnel_seller_overlap.png}{Seller của funnel có và không có đơn hàng}{fig:funnel-overlap}{0.8}
-\hinh{3-3-1_funnel_win_rate_by_origin.png}{Tỷ lệ chốt deal theo kênh (origin)}{fig:funnel-origin}{0.85}
-\input{tables/review_delay}
-\input{tables/funnel_channel}
-\todo{Chọn các hình cần đưa vào thân báo cáo (các hình còn lại chuyển sang phụ lục); thêm hình \texttt{3-3-1\_funnel\_*} khác nếu cần. Bổ sung kết quả Excel Data Analysis ToolPak (thống kê mô tả, tương quan) theo hướng dẫn handoff/excel-toolpak-guide.md.}
-
-\subsection{Cơ sở dữ liệu địa lý}
-Dự án không dùng PostGIS nên khoảng cách giữa seller và khách được tính bằng công thức haversine viết thành hàm SQL trên hai cột vĩ độ và kinh độ của mã bưu chính (lấy trung vị các điểm hợp lệ của từng mã). Với 112.650 dòng hàng, 555 dòng (0,49\%) không tính được khoảng cách vì thiếu toạ độ và được giữ lại với giá trị trống thay vì bị loại âm thầm. Khoảng cách trung bình là 598 km và 36\% dòng hàng có seller và khách cùng bang. Khi khoảng cách tăng từ dưới 100 km lên trên 1.000 km, phí vận chuyển trung bình tăng từ 11,75 lên 31,65 BRL (từ 24\% lên 43\% giá hàng), lead time từ 6,5 lên 19,0 ngày và tỷ lệ giao trễ từ 4,5\% lên 10,3\%; tương quan Spearman giữa khoảng cách với phí vận chuyển là 0,63 và với lead time là 0,54. So với PostGIS, haversine thuần không cần cài thêm nhưng không có chỉ mục không gian GiST nên không phù hợp với các truy vấn bán kính hoặc láng giềng gần nhất trên dữ liệu lớn.
-
-\input{tables/distance}
-\hinh{3-5-2_distance_vs_freight.png}{Khoảng cách seller -- khách và phí vận chuyển}{fig:dist-freight}{1.0}
-\hinh{3-5-2_distance_vs_leadtime.png}{Khoảng cách seller -- khách, lead time và tỷ lệ trễ}{fig:dist-lead}{1.0}
-\begin{table}[htbp]\centering\small\caption{So sánh haversine bằng SQL thuần và PostGIS}\label{tab:haversine-postgis}
-\begin{tabular}{p{2.6cm}p{6cm}p{6cm}}\toprule
- & \textbf{Haversine SQL thuần} & \textbf{PostGIS}\\\midrule
-Dữ liệu & hai cột vĩ độ, kinh độ kiểu số thực & kiểu \code{geometry} hoặc \code{geography}\\
-Khoảng cách & công thức cầu, sai số tối đa khoảng 0,5\% & có tính trên ellipsoid chính xác hơn\\
-Chỉ mục & chỉ B-tree, không hỗ trợ truy vấn bán kính hay láng giềng gần nhất & chỉ mục không gian GiST (cây R)\\
-Phép toán & khoảng cách điểm--điểm & đa giác, giao cắt, diện tích, hệ toạ độ\\
-Chi phí & không cần cài thêm & cần cài extension\\\bottomrule
+\subsection{Chất lượng dữ liệu}\label{sec:chat-luong}
+Nhóm chạy 58 phép kiểm tra và tìm thấy 45 loại bất thường có ít nhất một dòng. Bảng \ref{tab:eda-loi} nêu các loại đáng kể nhất; danh sách và cách xử lý đầy đủ ở Bảng \ref{tab:dq-errors}.
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Vấn đề chất lượng dữ liệu tiêu biểu}\label{tab:eda-loi}
+\begin{tabular}{L{4.8cm}L{4.6cm}L{5.4cm}}\toprule
+\textbf{Vấn đề} & \textbf{Kết quả kiểm tra} & \textbf{Hướng xử lý}\\\midrule
+Một mã bưu chính có nhiều toạ độ & 17.781 trong 19.015 mã (93,5\%) & lấy trung vị vĩ độ, kinh độ theo mã\\
+Dòng toạ độ trùng hoàn toàn & 261.831 dòng (26,2\%) & gom theo mã bưu chính\\
+Toạ độ ngoài Brazil & 42 dòng & loại, ghi vào nhật ký\\
+Tên thành phố viết không thống nhất & 73.440 dòng (7,3\%) & chữ thường, bỏ dấu, bỏ khoảng trắng thừa\\
+Bàn giao trước khi duyệt & 1.359 đơn (1,4\%) & khoảng thời gian âm chuyển thành NULL\\
+Đơn đã giao thiếu ngày giao & 8 đơn & gắn cờ, khoá ngày bằng $-1$\\
+Sản phẩm thiếu danh mục & 610 sản phẩm (1,9\%) & gán \code{unknown}\\
+Sản phẩm nặng 0 g & 4 sản phẩm & gắn cờ, cỡ hàng \code{Unknown}\\
+Deal chưa có seller trong hệ thống bán hàng & 462 trong 842 deal (54,9\%) & vẫn tạo dòng trong chiều seller\\\bottomrule
 \end{tabular}\end{table}
-\todo{Nhóm bổ sung phần lý thuyết cơ sở dữ liệu địa lý (mô hình vector/raster, kiểu dữ liệu không gian, chỉ mục không gian) từ tài liệu PostGIS \cite{postgis_docs} và công thức haversine \cite{sinnott1984}; thêm bản đồ bong bóng từ dashboard DB3 khi dựng xong. Hàm dw.haversine\_km: Phụ lục B.}
 
-\subsection{Phát hiện ngoại lai}\label{sec:ngoai-lai}
-Nhóm dùng hai phương pháp độc lập. \emph{IQR}: một giá trị là ngoại lai nếu nằm ngoài khoảng $[Q_1 - 1{,}5\,\mathrm{IQR},\; Q_3 + 1{,}5\,\mathrm{IQR}]$. \emph{Isolation Forest} (scikit-learn, 200 cây, \code{contamination} $= 0{,}05$, \code{random\_state} $= 42$, mô hình một chiều cho từng biến) cô lập các điểm hiếm bằng phân chia ngẫu nhiên. Năm biến được xét là giá, phí vận chuyển, cân nặng sản phẩm (trên 112.650 dòng hàng), lead time và số ngày trễ so với dự kiến (trên 96.476 đơn đã giao). Bảng \ref{tab:outliers} cho số ngoại lai theo từng phương pháp và phần giao nhau; cộng cả năm biến, IQR đánh dấu 45.568 giá trị, iForest 26.212 và 24.213 giá trị bị cả hai phương pháp đánh dấu. Ví dụ điển hình: đơn \code{0812eb90} có giá 6.735 BRL (danh mục \code{utilidades\_domesticas}); đơn \code{a77e1550} có phí vận chuyển 409,68 BRL cho kiện nặng 14.675 g giao tới bang PI; lead time lớn nhất là 210 ngày (các ví dụ chi tiết ở \code{handoff/2026-11-14-P8-eda.md}).
-\input{tables/p8_outliers}
-\hinh{3-1_outliers_boxplot.png}{Boxplot năm biến số (thang symlog cho tiền và cân nặng) kèm số ngoại lai theo hai phương pháp}{fig:out-box}{1.0}
-\emph{Nhận xét.} Giá, phí vận chuyển và cân nặng có đuôi phải rất dài nên phải vẽ bằng thang symlog; ở ba biến này IQR đánh dấu nhiều hơn iForest (ví dụ phí vận chuyển: 12.134 so với 5.591), còn ở lead time và số ngày trễ hai phương pháp gần nhau (4.899 so với 4.816; 4.301 so với 4.655).
-\hinh{3-1_outliers_hexbin.png}{Giá và phí vận chuyển (hexbin, thang log); đường cam là ngưỡng IQR}{fig:out-hex}{0.72}
-\emph{Nhận xét.} Tương quan Spearman giữa giá và phí vận chuyển là 0,43; 2.995 dòng vượt cả hai ngưỡng, bằng 35,5\% số dòng có giá ngoại lai, nên ngoại lai về giá và về phí phần lớn là hai nhóm khác nhau.
-\hinh{3-1_outliers_hist_lead.png}{Phân bố lead time và ngưỡng ngoại lai IQR}{fig:out-lead}{0.72}
-\emph{Nhận xét.} Lead time có trung vị 10,2 ngày, P95 là 29,3 ngày và đuôi kéo dài đến 210 ngày; ngưỡng IQR là 29,2 ngày, tức 5,1\% số đơn đã giao.
-\paragraph{Giữ hay loại?} Nhóm \textbf{giữ} toàn bộ ngoại lai về giá, phí vận chuyển, lead time và số ngày trễ vì đó là ngoại lai hợp lệ: giá cao tập trung ở các danh mục như \code{beleza\_saude} và \code{relogios\_presentes}, 12.134 dòng có phí cao có cân nặng trung vị 5.700 g so với 700 g của toàn bộ, và 76,9\% đơn có lead time ngoại lai đều trễ so với ngày dự kiến, tức chậm thật chứ không phải nhập sai. Chính các giá trị này là đối tượng phân tích (giao trễ, chi phí vận chuyển); loại chúng sẽ làm sai GMV và che mất vấn đề giao hàng. Ngoại lệ duy nhất là 8 dòng hàng có cân nặng bằng 0 g, vô lý về vật lý nên là lỗi dữ liệu nguồn: dòng hàng vẫn được giữ vì có doanh thu, chỉ không dùng cân nặng khi phân tích phí vận chuyển theo cân nặng. Vì phân phối lệch, báo cáo mô tả giá, phí và thời gian bằng trung vị bên cạnh trung bình.
+\hinh{bao-cao/68_gia_tri_thieu.png}{Tỷ lệ giá trị trống theo cột}{fig:null}{0.95}
+\emph{Thấy gì.} Bốn cột khai báo của deal trống trên 91\%, tiêu đề review trống 88,3\% và nội dung review trống 58,7\% (Hình \ref{fig:null}). \emph{Vì sao đáng chú ý.} Trống không phải lúc nào cũng là lỗi: khách không viết bình luận, đơn chưa giao thì chưa có ngày giao. Trường hợp là lỗi chỉ có vài dòng, như 8 đơn đã giao mà thiếu ngày. \emph{Quyết định.} Xử lý theo từng cột (giữ NULL, gán \code{Unknown} hoặc gắn cờ), không xoá đồng loạt.
 
-\subsection{Tương quan giữa các biến rời rạc}\label{sec:tuong-quan-roi-rac}
-Ma trận tương quan Spearman ở trên chỉ áp dụng cho biến số. Để đo liên hệ giữa các biến phân loại (hình thức thanh toán, nhóm ngành hàng, vùng khách, vùng seller, trạng thái đơn, cờ giao trễ, nhóm review) nhóm dùng \textbf{hệ số Cramér's V} có hiệu chỉnh Bergsma. Với bảng chéo $r \times k$ của hai biến, $n$ quan sát và thống kê $\chi^2$, đặt $\varphi^2 = \chi^2 / n$:
-\[ V = \sqrt{\frac{\varphi^2}{\min(r-1,\; k-1)}}, \qquad
-\tilde{\varphi}^2 = \max\Bigl(0,\; \varphi^2 - \frac{(k-1)(r-1)}{n-1}\Bigr), \quad
-\tilde{r} = r - \frac{(r-1)^2}{n-1}, \quad \tilde{k} = k - \frac{(k-1)^2}{n-1}, \quad
-\tilde{V} = \sqrt{\frac{\tilde{\varphi}^2}{\min(\tilde{k}-1,\; \tilde{r}-1)}}. \]
-Hiệu chỉnh Bergsma loại bỏ độ chệch dương của $V$ khi bảng chéo có nhiều ô. Với liên hệ giữa biến phân loại $c$ (nhóm $g$ có $n_g$ quan sát, trung bình $\bar{x}_g$) và biến số $x$ (trung bình chung $\bar{x}$) nhóm dùng \textbf{tỉ số tương quan}
-\[ \eta = \sqrt{\frac{\sum_g n_g\,(\bar{x}_g - \bar{x})^2}{\sum_i (x_i - \bar{x})^2}} \in [0, 1], \]
-trong đó $\eta^2$ là tỉ lệ phương sai của $x$ do các nhóm giải thích. Cả hai hệ số nhận giá trị từ 0 đến 1 và không có dấu. \textbf{Thang đọc} (quy ước như hệ số tương quan): dưới 0,1 không đáng kể; 0,1--0,3 yếu; 0,3--0,5 vừa; trên 0,5 mạnh. Bảng \ref{tab:chon-he-so} tóm tắt dùng hệ số nào khi nào.
-\begin{table}[htbp]\centering\scriptsize\caption{Chọn hệ số theo loại hai biến}\label{tab:chon-he-so}
-\begin{tabular}{p{3.6cm}p{3.6cm}p{7.2cm}}\toprule
-\textbf{Cặp biến} & \textbf{Hệ số} & \textbf{Điều kiện và ghi chú}\\\midrule
-số -- số, quan hệ tuyến tính & Pearson & nhạy với ngoại lai; dữ liệu này lệch phải mạnh nên ít dùng\\
-số -- số (hoặc thứ bậc), đơn điệu & Spearman & dựa trên hạng nên bền với ngoại lai; dùng ở ma trận tương quan\\
-phân loại -- phân loại & Cramér's V (hiệu chỉnh Bergsma) & từ 0 đến 1, không dấu; hiệu chỉnh để không phóng đại khi bảng chéo nhiều ô\\
-phân loại -- số & tỉ số tương quan $\eta$ & từ 0 đến 1; $\eta^2$ là tỉ lệ phương sai giải thích\\\bottomrule
-\end{tabular}\end{table}
-\hinh{3-1_cramer_v_heatmap.png}{Cramér's V (hiệu chỉnh Bergsma) giữa bảy biến phân loại}{fig:cramer}{0.78}
-\input{tables/p8_association_v}
-\emph{Nhận xét.} Cặp liên hệ mạnh nhất là cờ giao trễ và nhóm review với $V = 0{,}403$ (mức vừa): đơn trễ có xác suất bị review tiêu cực cao hơn rõ rệt. Trạng thái đơn và nhóm review có $V = 0{,}221$ (yếu): tỷ lệ review tiêu cực là 12,8\% ở đơn đã giao so với 76,7\% ở đơn hủy và 69,4\% ở đơn đang vận chuyển. Các cặp còn lại (ví dụ vùng khách và vùng seller $V = 0{,}072$; hình thức thanh toán và trạng thái đơn $V = 0{,}048$) liên hệ yếu hoặc không đáng kể, nên có thể dùng làm chiều phân tích riêng rẽ.
-\hinh{3-1_eta_heatmap.png}{Tỉ số tương quan $\eta$ giữa biến phân loại (cột) và biến số (hàng)}{fig:eta}{0.85}
-\input{tables/p8_association_eta}
-\emph{Nhận xét.} Điểm review theo cờ giao trễ có $\eta = 0{,}392$ ($\eta^2 = 0{,}154$): khoảng 15,4\% phương sai điểm review gắn với việc đơn có giao trễ hay không; ngày trễ theo vùng khách chỉ có $\eta = 0{,}075$ và điểm review theo nhóm ngành $\eta = 0{,}054$. Cặp (ngày trễ, cờ giao trễ) bị bỏ khỏi bảng xếp hạng vì cờ trễ được định nghĩa từ chính ngày trễ. \textbf{Đối chiếu với Spearman}: Spearman giữa ngày trễ và điểm review là $-0{,}176$ và giữa lead time và điểm review là $-0{,}235$, cùng hướng kết luận nhưng yếu hơn nhiều so với $\eta = 0{,}392$ theo cờ trễ; điều đó cho thấy ảnh hưởng của giao trễ lên review mang tính ngưỡng (đơn trễ mới tụt điểm mạnh) hơn là tuyến tính theo số ngày, và $V$ cùng $\eta$ mở rộng việc đo liên hệ sang biến phân loại mà Spearman không đo được.
+\hinh{bao-cao/71_don_theo_thang.png}{Số đơn theo tháng trên toàn bộ dữ liệu}{fig:orders-month}{0.95}
+\emph{Thấy gì.} 99,6\% số đơn nằm trong 01/2017--08/2018 (Hình \ref{fig:orders-month}); các tháng ngoài đoạn này có từ 0 đến 324 đơn. \emph{Vì sao đáng chú ý.} Nếu tính cả hai đầu, tăng trưởng của tháng 01/2017 và mức giảm của tháng 09/2018 đều là ảo. \emph{Quyết định.} Dashboard chỉ dùng 20 tháng này; kho vẫn giữ đủ dữ liệu.
 
-\paragraph{Kiểm định $\chi^2$, Theil's U và odds ratio.}
-Với bảy biến phân loại, nhóm kiểm định tính độc lập bằng $\chi^2$ cho cả 21 cặp. Vì cỡ mẫu khoảng 100.000 đơn nên 19 trên 21 cặp có $p < 0{,}05$, kể cả cặp có $V$ chỉ 0,01; do đó $p$ chỉ cho biết có liên hệ hay không và nhóm đọc độ mạnh $V$ chứ không đọc $p$ (chỉ ba cặp có $V$ từ 0,1 trở lên). Sáu cặp có hơn 20\% ô kỳ vọng nhỏ hơn 5 nên $p$ được tính bằng Monte Carlo với 2.000 lần hoán vị. Để biết chiều của liên hệ, nhóm tính thêm hệ số bất định Theil's $U(X \mid Y) = \bigl(H(X) - H(X \mid Y)\bigr) / H(X)$: biết $Y$ thì độ bất định về $X$ giảm bao nhiêu phần. Với cặp mạnh nhất, biết nhóm review giảm 22,2\% độ bất định về cờ giao trễ, còn biết cờ giao trễ chỉ giảm 8,3\% độ bất định về nhóm review (bảng \ref{tab:p12c-chi2}).
-\input{tables/p12c_chi2}
-\hinh{3-1_theils_u_heatmap.png}{Theil's $U$: biết biến ở cột thì độ bất định của biến ở hàng giảm bao nhiêu}{fig:theils-u}{0.78}
-Cuối cùng, nhóm đo độ mạnh của cặp đáng chú ý nhất bằng odds ratio. Review tiêu cực (1--2 sao) chiếm 62,4\% ở đơn trễ so với 9,3\% ở đơn đúng hạn hoặc sớm, tương ứng odds ratio 16,3 (khoảng tin cậy 95\% từ 15,4 đến 17,2). Khi kiểm soát vùng khách và nhóm ngành bằng hồi quy logistic, odds ratio của cờ giao trễ gần như không đổi (16,3), nghĩa là ảnh hưởng của giao trễ không đến từ vùng hay ngành hàng. Đây vẫn là tương quan chứ không phải nhân quả (bảng \ref{tab:p12c-or}). Phân tích đa biến MCA trên bốn biến (giao trễ, nhóm review, vùng khách, trạng thái đơn) cho bản đồ hai trục giải thích 31,5\% quán tính nên chỉ dùng để đọc vị trí tương đối, và được để ở slide dự phòng.
-\input{tables/p12c_or}
+\subsection{Phân bố và mức độ tập trung}
+\hinh{bao-cao/3-1_phan_bo.png}{Phân bố các biến số chính. Vạch liền: trung vị; vạch đứt: trung bình; phần cam: vượt ngưỡng ngoại lai IQR}{fig:dist}{1.0}
+\emph{Thấy gì.} Giá, phí, cân nặng và thời gian giao đều có đuôi dài bên phải (Hình \ref{fig:dist}). Giá trung bình 121 BRL nhưng trung vị chỉ 75 BRL. Điểm review dồn về hai đầu: 58\% cho 5 sao, 12\% cho 1 sao. \emph{Vì sao đáng chú ý.} Trung bình bị một ít đơn lớn kéo lên, không đại diện cho đơn điển hình. Số ngày trễ có trung vị $-12$: một đơn điển hình đến sớm hơn hẹn 12 ngày. \emph{Quyết định.} Nêu trung vị bên cạnh trung bình, dùng thang log cho tiền, và thêm KPI so ngày hẹn với ngày thực tế.
 
-\subsection{Khuynh hướng và mùa vụ}\label{sec:mua-vu}
-Phân tích giới hạn ở đoạn đủ dữ liệu 01/2017--08/2018 (608 ngày). Hình \ref{fig:series} cho thấy số đơn và GMV tăng gần như liên tục từ đầu 2017, đạt đỉnh ở tuần chứa Black Friday rồi giữ mặt bằng mới cao hơn trước đó; GMV tháng 11/2017 cao hơn tháng 10/2017 52,1\%.
-\hinh{3-1_seasonality_series.png}{Số đơn và GMV theo tuần và theo tháng, 2017-01 đến 2018-08}{fig:series}{1.0}
-Nhóm phân rã chuỗi bằng STL (\emph{Seasonal-Trend decomposition using Loess}, thư viện statsmodels, \code{robust=True} để đỉnh Black Friday không làm lệch kết quả): $y_t = T_t + S_t + R_t$ gồm xu hướng, mùa vụ và phần dư. Độ mạnh của xu hướng và của mùa vụ lấy theo công thức
-\[ F_T = \max\Bigl(0,\; 1 - \frac{\mathrm{Var}(R_t)}{\mathrm{Var}(T_t + R_t)}\Bigr), \qquad F_S = \max\Bigl(0,\; 1 - \frac{\mathrm{Var}(R_t)}{\mathrm{Var}(S_t + R_t)}\Bigr), \]
-gần 1 nghĩa là thành phần đó chi phối chuỗi, gần 0 nghĩa là gần như không có.
-\hinh{3-1_stl_daily.png}{Phân rã STL số đơn theo ngày (chu kỳ 7 ngày)}{fig:stl-day}{0.95}
-\input{tables/p8_stl}
-\emph{Nhận xét.} Số đơn theo ngày có xu hướng mạnh ($F_T = 0{,}734$) và mùa vụ theo tuần vừa phải ($F_S = 0{,}223$): thứ Hai có nhiều đơn nhất và thứ Bảy ít nhất, chênh khoảng 63 đơn giữa ngày cao nhất và thấp nhất của thành phần mùa vụ.
-\hinh{3-1_stl_monthly.png}{Phân rã STL số đơn theo tháng (chu kỳ 12 tháng, chỉ 20 điểm)}{fig:stl-month}{0.8}
-\textbf{Giới hạn.} Với chu kỳ 12 tháng STL cho $F_T = 0{,}948$ và $F_S = 0{,}800$ trên chỉ 20 tháng. Dữ liệu dưới hai năm, mỗi tháng của năm chỉ xuất hiện một hoặc hai lần, nên STL không tách được mùa vụ theo năm khỏi xu hướng tăng; vì vậy nhóm \textbf{không} kết luận có mùa vụ theo năm, chỉ ghi nhận Black Friday 2017 là một cú tăng đột biến.
-\hinh{3-1_heatmap_dow_hour.png}{Số đơn theo thứ trong tuần và giờ mua hàng}{fig:heat-dow}{1.0}
-\emph{Nhận xét.} Giờ cao điểm là 16 giờ; chỉ 4,8\% số đơn được đặt từ 0 giờ đến 5 giờ sáng, và thứ Hai có nhiều đơn nhất.
-\hinh{3-1_black_friday.png}{Số đơn mỗi ngày quanh Black Friday 24/11/2017}{fig:bf}{0.8}
-\emph{Nhận xét.} Black Friday 24/11/2017 có 1.176 đơn, gấp 6,6 lần mức trung bình 23 ngày đầu tháng 11 (178 đơn/ngày) với GMV 152.653,74 BRL; sau đó số đơn trung bình 292 đơn/ngày, cao hơn trước ngày này.
+\hinh{bao-cao/72_pareto_danh_muc.png}{Mức tập trung doanh số theo danh mục}{fig:pareto-cat}{0.95}
+\emph{Thấy gì.} 18 trong 74 danh mục (24,3\%) tạo ra 80\% GMV; năm danh mục đầu chiếm gần 40\% (Hình \ref{fig:pareto-cat}). \emph{Vì sao đáng chú ý.} Doanh số tập trung nhưng không lệ thuộc: danh mục lớn nhất chỉ chiếm 9,3\%. \emph{Quyết định.} DB1 có trang sản phẩm với biểu đồ Pareto.
+
+\hinh{bao-cao/73_pareto_seller.png}{Mức tập trung doanh số theo seller}{fig:pareto-seller}{0.95}
+\emph{Thấy gì.} 540 trong 3.053 seller có doanh số (17,7\%) tạo ra 80\% GMV (Hình \ref{fig:pareto-seller}). \emph{Vì sao đáng chú ý.} Năm seller lớn nhất chỉ chiếm 7,7\%, nên rủi ro không nằm ở một người bán mà ở cả nhóm hơn 500 seller này. \emph{Quyết định.} Kho cần chiều seller và một bảng fact theo dõi từng seller mỗi tháng.
+
+\hinh{bao-cao/3-1_pareto_bang.png}{Doanh số theo bang của khách và tỷ trọng cộng dồn, 01/2017--08/2018}{fig:pareto-bang}{0.9}
+\emph{Thấy gì.} São Paulo chiếm 38,3\% GMV, ba bang đầu chiếm 63,4\%, bảy bang đầu vượt mốc 80\% (Hình \ref{fig:pareto-bang}). \emph{Vì sao đáng chú ý.} So các bang bằng tổng tiền thì São Paulo luôn đứng đầu và che mất vấn đề ở bang nhỏ. \emph{Quyết định.} DB3 so các bang bằng tỷ lệ: phí trên giá hàng, phần trăm đơn trễ.
 
 \subsection{Thống kê đặc trưng}\label{sec:thong-ke}
-Bảng \ref{tab:describe} cho trung bình, trung vị, độ lệch chuẩn, skewness, kurtosis, giá trị nhỏ nhất và lớn nhất của các biến số chính trên toàn bộ dữ liệu. Giá lệch phải mạnh (trung bình 120,65 so với trung vị 74,99, skewness 7,92, kurtosis 120,83), phí vận chuyển cũng vậy; điểm review lệch trái (skewness $-1{,}36$) và số ngày trễ có trung vị âm: phần lớn đơn giao sớm hơn dự kiến. Để đối chiếu với công cụ Excel Data Analysis ToolPak, nhóm xuất mẫu 5.000 đơn (\code{exports/eda\_sample.xlsx}) kèm sheet \code{python\_doi\_chieu} chứa các số tương ứng tính bằng Python (hướng dẫn: \code{handoff/excel-toolpak-guide.md}).
 \input{tables/p8_describe}
-\todo{Nhóm chạy Data Analysis ToolPak trên exports/eda\_sample.xlsx (Descriptive Statistics, Correlation, Histogram), chụp ảnh kết quả và so với sheet python\_doi\_chieu trước khi đưa vào báo cáo.}
+Bảng \ref{tab:describe} xác nhận bằng số điều thấy trên biểu đồ. Độ lệch (skewness) của giá là 7,92 và của giá trị thanh toán là 9,25, tức lệch phải rất mạnh; điểm review lệch trái ($-1{,}36$). Độ nhọn (kurtosis) lớn cho biết có nhiều giá trị ở rất xa trung bình. Với phân bố như vậy, các phép đo dựa trên thứ hạng đáng tin hơn các phép đo giả định phân bố chuẩn, và điều này quyết định cách chọn hệ số tương quan ở mục \ref{sec:tuong-quan-roi-rac}.
+
+\paragraph{Đối chiếu bằng Excel.} Nhóm chạy Data Analysis ToolPak (Descriptive Statistics) trên một mẫu 5.000 đơn và so với kết quả Python trên cùng mẫu. Hình \ref{fig:toolpak} là kết quả từ Excel; Bảng \ref{tab:toolpak} cho thấy hai công cụ khớp ở mọi chỉ số đối chiếu. Số của mẫu hơi khác Bảng \ref{tab:describe} vì mẫu tính theo đơn, còn bảng đó tính theo dòng hàng.
+\hinh{bao-cao/3-1_toolpak.png}{Kết quả Descriptive Statistics của Excel ToolPak, trích sáu trong mười bốn cột}{fig:toolpak}{0.95}
+\begin{table}[htbp]\centering\small\caption{Đối chiếu Excel ToolPak và Python trên mẫu 5.000 đơn}\label{tab:toolpak}
+\begin{tabular}{L{4.6cm}rrrr}\toprule
+ & \multicolumn{2}{c}{\textbf{Trung bình}} & \multicolumn{2}{c}{\textbf{Độ lệch chuẩn}}\\
+\textbf{Biến} & \textbf{Excel} & \textbf{Python} & \textbf{Excel} & \textbf{Python}\\\midrule
+Tiền hàng mỗi đơn (BRL) & 138,219 & 138,22 & 204,062 & 204,06\\
+Thời gian giao (ngày) & 12,429 & 12,43 & 8,855 & 8,86\\
+Điểm review & 4,145 & 4,15 & 1,292 & 1,29\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Phát hiện ngoại lai}\label{sec:ngoai-lai}
+Nhóm dùng hai phương pháp độc lập. \emph{IQR} coi một giá trị là ngoại lai nếu nằm ngoài $[Q_1 - 1{,}5\,\mathrm{IQR},\; Q_3 + 1{,}5\,\mathrm{IQR}]$, với $\mathrm{IQR} = Q_3 - Q_1$. \emph{Isolation Forest} chia dữ liệu ngẫu nhiên nhiều lần; điểm nào bị tách riêng chỉ sau vài lần chia là điểm hiếm. Nhóm dùng 200 cây và giả định 5\% dữ liệu là ngoại lai.
+\input{tables/p8_outliers}
+\emph{Thấy gì.} Cộng cả năm biến, IQR đánh dấu 45.568 lượt, Isolation Forest 26.212 lượt, trong đó 24.213 lượt trùng nhau (Bảng \ref{tab:outliers}). IQR đánh dấu nhiều hơn hẳn ở phí và cân nặng vì hai biến này lệch mạnh. \emph{Vì sao đáng chú ý.} Phần lớn ngoại lai là thật. Các dòng có phí cao bất thường có cân nặng trung vị 5.700 g so với 700 g chung; 76,9\% đơn có thời gian giao bất thường cũng trễ hẹn. Đó là hàng nặng và đơn giao chậm, không phải lỗi nhập.
+
+\emph{Quyết định.} Nhóm giữ toàn bộ ngoại lai về giá, phí và thời gian. Loại chúng sẽ làm sai GMV và giấu đi chính vấn đề giao hàng cần phân tích. Chỉ giá trị vô lý về vật lý mới bị gắn cờ: bốn sản phẩm nặng 0 g, xuất hiện ở tám dòng hàng, vẫn giữ doanh số nhưng không dùng khi phân tích theo cân nặng.
+
+\subsection{Tương quan}\label{sec:tuong-quan-roi-rac}
+Hệ số tương quan được chọn theo kiểu của hai biến (Bảng \ref{tab:chon-he-so}). Mọi hệ số ở đây đo mức hai yếu tố \emph{đi cùng nhau}, không chứng minh yếu tố này gây ra yếu tố kia. Thang đọc chung: dưới 0,1 không đáng kể; 0,1--0,3 yếu; 0,3--0,5 vừa; trên 0,5 mạnh.
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Chọn hệ số theo kiểu của hai biến}\label{tab:chon-he-so}
+\begin{tabular}{L{3.2cm}L{4.0cm}L{7.4cm}}\toprule
+\textbf{Cặp biến} & \textbf{Hệ số} & \textbf{Lý do}\\\midrule
+số -- số & Spearman $\rho$ & dựa trên thứ hạng nên không bị giá trị cực lớn chi phối; không dùng Pearson vì dữ liệu lệch mạnh\\
+phân loại -- phân loại & Cramér's $V$, hiệu chỉnh Bergsma & từ 0 đến 1; hiệu chỉnh để không phóng đại khi bảng chéo có nhiều ô\\
+phân loại -- số & tỷ số tương quan $\eta$ & từ 0 đến 1; $\eta^2$ là phần biến động của biến số gắn với khác biệt giữa các nhóm\\\bottomrule
+\end{tabular}\end{table}
+
+\subsubsection{Giữa các biến số}
+\hinh{3-1_spearman_slide.png}{Tương quan Spearman giữa các biến số, tính theo đơn đã giao}{fig:corr}{0.72}
+\emph{Thấy gì.} Tiền hàng, cân nặng và phí vận chuyển đi cùng nhau ở mức vừa đến mạnh (0,47--0,54); thời gian giao và điểm review ngược chiều nhưng yếu ($-0{,}23$) (Hình \ref{fig:corr}). Ô 0,89 là hiển nhiên vì thời gian vận chuyển là một phần của thời gian giao. \emph{Vì sao đáng chú ý.} Không biến số nào giải thích tốt điểm review nếu chỉ nhìn theo số ngày. \emph{Quyết định.} Xét thêm mức độ trễ như một biến phân loại.
+
+\hinh{bao-cao/79_gia_phi.png}{Giá và phí vận chuyển theo dòng hàng; đường cam là trung vị phí theo mức giá}{fig:gia-phi}{0.9}
+\emph{Thấy gì.} Tính theo dòng hàng, giá và phí liên hệ ở mức vừa ($\rho = 0{,}43$); phần lớn phí nằm trong 8--30 BRL (Hình \ref{fig:gia-phi}). \emph{Vì sao đáng chú ý.} Hàng giá 14 BRL chịu phí trung vị 14 BRL, bằng cả giá hàng; hàng 570 BRL chỉ chịu 28 BRL. Hàng rẻ chịu phí nặng hơn nhiều. \emph{Quyết định.} Dùng tỷ lệ phí trên giá hàng thay cho phí tuyệt đối.
+
+\subsubsection{Giữa các biến phân loại}
+Với bảng chéo $r \times k$, $n$ quan sát và thống kê $\chi^2$, đặt $\varphi^2 = \chi^2/n$. Hệ số Cramér's $V$ sau hiệu chỉnh Bergsma là
+\[ \tilde V = \sqrt{\frac{\max\bigl(0,\; \varphi^2 - \frac{(k-1)(r-1)}{n-1}\bigr)}{\min(\tilde k-1,\; \tilde r-1)}}, \qquad \tilde r = r - \frac{(r-1)^2}{n-1}, \quad \tilde k = k - \frac{(k-1)^2}{n-1}. \]
+\hinh{bao-cao/80_cramer_v.png}{Cramér's $V$ giữa bảy biến phân loại}{fig:cramer}{0.9}
+\emph{Thấy gì.} Cặp mạnh nhất là giao trễ và nhóm review, $V = 0{,}40$, mức vừa; tiếp theo là trạng thái đơn và nhóm review, $V = 0{,}22$ (Hình \ref{fig:cramer}). \emph{Vì sao đáng chú ý.} Đơn bị huỷ có 77\% review tiêu cực, đơn đã giao chỉ 13\%. Các cặp còn lại gần 0. \emph{Quyết định.} Các biến như vùng, ngành, hình thức thanh toán đứng độc lập, dùng làm các chiều riêng được.
+
+Với cỡ mẫu gần 100.000 đơn, kiểm định $\chi^2$ cho kết quả có ý nghĩa ở 19 trong 21 cặp, kể cả cặp có $V$ chỉ 0,01. Vì vậy nhóm đọc độ mạnh $V$ chứ không đọc giá trị $p$. Bảng \ref{tab:p12c-chi2} có thêm hệ số Theil's $U$, cho biết chiều của liên hệ: biết nhóm review làm giảm 22\% độ bất định về việc đơn có trễ không, còn biết đơn trễ chỉ giảm 8\% độ bất định về nhóm review.
+\input{tables/p12c_chi2}
+
+\subsubsection{Giữa biến phân loại và biến số}
+Với các nhóm $g$ có $n_g$ quan sát và trung bình $\bar x_g$, tỷ số tương quan là
+\[ \eta = \sqrt{\frac{\sum_g n_g(\bar x_g - \bar x)^2}{\sum_i (x_i - \bar x)^2}}. \]
+\hinh{bao-cao/81_eta.png}{Tỷ số tương quan $\eta$ giữa biến phân loại (cột) và biến số (hàng)}{fig:eta}{0.9}
+\emph{Thấy gì.} Giao trễ gắn với 15\% biến động của điểm review ($\eta = 0{,}39$); vùng khách gắn với thời gian giao ($\eta = 0{,}33$); ngành hàng gần như không gắn với điểm review (0,05) (Hình \ref{fig:eta}). Hai ô 0,60 của cột giao trễ là hiển nhiên vì cờ trễ tính từ ngày giao. \emph{Vì sao đáng chú ý.} Khách chấm điểm theo việc hàng đến đúng hẹn hơn là theo loại hàng. \emph{Quyết định.} DB2 lấy mức độ trễ làm trục chính, DB3 lấy vùng và bang.
+
+\subsubsection{Giao trễ và điểm review}
+\hinh{bao-cao/83_tre_va_review.png}{Điểm review trung bình và tỷ lệ review tiêu cực theo mức trễ, đơn đã giao}{fig:delay-review}{0.95}
+\emph{Thấy gì.} Đơn giao sớm được 4,29 điểm, đơn trễ trên 7 ngày còn 1,70 điểm; tỷ lệ tiêu cực đi từ 9\% lên 79\% (Hình \ref{fig:delay-review}). \emph{Vì sao đáng chú ý.} Điểm không giảm đều mà giảm mạnh sau ngày thứ ba: từ mức trễ 4 ngày, phần lớn khách không hài lòng. Kiểu quan hệ có ngưỡng này giải thích vì sao hệ số Spearman theo số ngày chỉ $-0{,}18$. \emph{Quyết định.} Chia mức trễ thành năm nhóm trong chiều giao hàng và đặt KPI tỷ lệ đúng hạn ở DB2.
+
+So trực tiếp hai nhóm: 62,4\% đơn trễ bị đánh giá tiêu cực, so với 9,3\% ở đơn không trễ, tương ứng tỷ số odds 16,3 (Bảng \ref{tab:p12c-or}). Giữ nguyên vùng khách và ngành hàng trong mô hình hồi quy logistic, tỷ số này không đổi, nên liên hệ không phải do khác biệt vùng hay ngành tạo ra. Đây vẫn là tương quan, chưa phải bằng chứng nhân quả.
+\input{tables/p12c_or}
+
+\hinh{bao-cao/84_tre_theo_bang.png}{Mười bốn bang có tỷ lệ giao trễ cao nhất}{fig:late-state}{0.95}
+\emph{Thấy gì.} Alagoas trễ 21\% số đơn, Maranhão 17\%, trong khi cả nước là 6,8\% (Hình \ref{fig:late-state}). \emph{Vì sao đáng chú ý.} Tám trong 14 bang này thuộc vùng Nordeste, nhưng Rio de Janeiro (12\%) và Espírito Santo (11\%) ở vùng Sudeste phát triển cũng cao. Chỉ nhìn theo vùng sẽ bỏ sót hai bang này. \emph{Quyết định.} DB3 cho đi từ vùng xuống bang rồi thành phố.
+
+\subsubsection{Thu hút seller và bán hàng}
+\input{tables/funnel_channel}
+\emph{Thấy gì.} Trong 8.000 lead có 842 deal chốt và 379 seller có đơn. Tỷ lệ chốt của kênh tìm kiếm tự nhiên (11,4\%) và trả phí (11,5\%) gấp đôi mạng xã hội (5,6\%) (Bảng \ref{tab:funnel-channel}). \emph{Vì sao đáng chú ý.} 462 deal có seller chỉ xuất hiện trong CRM, không có trong hệ thống bán hàng. Đây là đặc điểm giao nhau của hai nguồn, không phải lỗi cần xoá. Nhóm kênh \code{Unknown} có tỷ lệ chốt cao nhất nhưng không cho biết nên đầu tư vào đâu. \emph{Quyết định.} Giữ mọi deal trong kho, kể cả deal chưa bán; DB4 theo dõi riêng bước từ chốt đến đơn đầu.
+
+\subsection{Phân tích địa lý}\label{sec:dia-ly}
+Dữ liệu địa lý có hai cách biểu diễn: \emph{vector} (điểm, đường, vùng) và \emph{raster} (lưới ô). Olist chỉ có điểm: vĩ độ và kinh độ theo mã bưu chính. Khoảng cách giữa hai điểm trên mặt cầu bán kính $R$ tính bằng công thức haversine \cite{sinnott1984}:
+\[ d = 2R\arcsin\sqrt{\sin^2\frac{\varphi_2-\varphi_1}{2} + \cos\varphi_1\cos\varphi_2\sin^2\frac{\lambda_2-\lambda_1}{2}}, \]
+với $\varphi$ là vĩ độ, $\lambda$ là kinh độ. Phần mở rộng PostGIS \cite{postgis_docs} có kiểu dữ liệu không gian và chỉ mục GiST, cần thiết khi phải tìm điểm gần nhất hoặc xét điểm thuộc vùng. Dự án chỉ cần khoảng cách giữa từng cặp seller và khách, nên nhóm viết haversine thành hàm SQL \code{dw.haversine\_km} (Phụ lục B) và không cài PostGIS.
+
+\hinh{bao-cao/82_khoang_cach.png}{Phí vận chuyển và thời gian giao theo khoảng cách seller -- khách, đơn không huỷ}{fig:dist-freight}{0.95}
+\emph{Thấy gì.} Từ dưới 100 km lên trên 1.000 km, phí trung bình tăng từ 11,8 lên 31,6 BRL và thời gian giao từ 6,5 lên 19 ngày (Hình \ref{fig:dist-freight}). \emph{Vì sao đáng chú ý.} Khoảng cách liên hệ mạnh với phí ($\rho = 0{,}63$) và với thời gian (0,54); tỷ lệ trễ cũng tăng từ 4,5\% lên 10,3\% (Bảng \ref{tab:distance}). Chỉ 36\% dòng hàng có seller và khách cùng bang. \emph{Quyết định.} Kho giữ hai vai trò địa lý, của khách và của seller, trên cùng một chiều; DB3 đặt hai bên cạnh nhau.
+\input{tables/distance}
+Có 555 dòng hàng (0,49\%) thiếu toạ độ nên không tính được khoảng cách; chúng vẫn được giữ với giá trị trống.
+
+\subsection{Xu hướng và mùa vụ}\label{sec:mua-vu}
+\hinh{bao-cao/86_don_gmv_thang.png}{Số đơn và GMV theo tháng, 01/2017--08/2018}{fig:series}{0.95}
+\emph{Thấy gì.} Đơn và GMV tăng suốt năm 2017, đạt đỉnh vào tháng 11/2017 với 7.421 đơn và 1,00 triệu BRL, cao hơn tháng trước 52\% (Hình \ref{fig:series}). \emph{Vì sao đáng chú ý.} Từ đầu 2018, cả hai dao động ở mức cao và không còn tăng như năm 2017. \emph{Quyết định.} DB1 đặt GMV và số đơn cạnh nhau, có so sánh với tháng trước.
+
+\hinh{bao-cao/90_black_friday.png}{Số đơn mỗi ngày quanh Black Friday 24/11/2017}{fig:bf}{0.9}
+\emph{Thấy gì.} Ngày 24/11/2017 có 1.176 đơn, gấp 6,6 lần trung bình 23 ngày trước đó (Hình \ref{fig:bf}). \emph{Vì sao đáng chú ý.} Sau ngày này, số đơn vẫn giữ 292 đơn mỗi ngày đến 10/12, cao hơn mức 178 trước đó; đội vận chuyển phải chịu tải cao trong nhiều tuần. \emph{Quyết định.} Chiều ngày có cờ Black Friday để so tháng 11 với các tháng khác.
+
+\hinh{bao-cao/87_thu_gio.png}{Số đơn theo thứ trong tuần và giờ đặt hàng}{fig:heat-dow}{0.95}
+\emph{Thấy gì.} Đơn dồn vào 10--16 giờ từ thứ Hai đến thứ Sáu và còn cao lúc 20--22 giờ (Hình \ref{fig:heat-dow}). \emph{Vì sao đáng chú ý.} Từ 0 đến 6 giờ sáng chỉ có 4,8\% số đơn; thứ Bảy là ngày thấp nhất. \emph{Quyết định.} Chạy ETL vào ban đêm để không cạnh tranh với hệ thống bán hàng.
+
+\subsubsection{Tách xu hướng và mùa vụ bằng STL}
+STL (\emph{Seasonal-Trend decomposition using Loess}) tách chuỗi thành ba phần: $y_t = T_t + S_t + R_t$, gồm xu hướng, mùa vụ và phần dư. Độ mạnh của xu hướng và của mùa vụ là
+\[ F_T = \max\Bigl(0,\; 1 - \frac{\mathrm{Var}(R_t)}{\mathrm{Var}(T_t + R_t)}\Bigr), \qquad F_S = \max\Bigl(0,\; 1 - \frac{\mathrm{Var}(R_t)}{\mathrm{Var}(S_t + R_t)}\Bigr), \]
+gần 1 là rất rõ, gần 0 là gần như không có.
+\input{tables/p8_stl}
+\hinh{bao-cao/88_stl_ngay.png}{Phân rã số đơn theo ngày, chu kỳ 7 ngày}{fig:stl-day}{0.95}
+\emph{Thấy gì.} Theo ngày, xu hướng rõ ($F_T = 0{,}73$), nhịp trong tuần yếu ($F_S = 0{,}22$) (Hình \ref{fig:stl-day}). \emph{Vì sao đáng chú ý.} Thứ Hai cao nhất với 188 đơn mỗi ngày, thứ Bảy thấp nhất với 126; phần dư lớn nhất rơi đúng Black Friday. \emph{Quyết định.} Chiều ngày cần thứ trong tuần, cờ cuối tuần và cờ Black Friday.
+
+\hinh{bao-cao/89_stl_thang.png}{Phân rã số đơn theo tháng, chu kỳ 12 tháng}{fig:stl-month}{0.95}
+\emph{Thấy gì.} Theo tháng, xu hướng tăng rất rõ ($F_T = 0{,}95$), thành phần 12 tháng đo được 0,80 (Hình \ref{fig:stl-month}). \emph{Vì sao đáng chú ý.} Con số 0,80 chưa đáng tin: 20 tháng chưa đủ hai chu kỳ, nên thuật toán không phân biệt được mùa vụ với biến động riêng của từng tháng. \emph{Quyết định.} Không kết luận mùa vụ theo năm; dự báo trên DB1 chỉ 3 tháng và kèm khoảng tin cậy.
 
 \subsection{Từ điển dữ liệu nguồn}\label{sec:tu-dien-nguon}
-Từ điển 11 bảng nguồn (71 cột) ghi kiểu dữ liệu, miền giá trị, tỷ lệ rỗng và vai trò của từng cột trong kho; bản đầy đủ ở \code{huong-dan/06-tu-dien-du-lieu-nguon.md}. Có 22 trong 71 cột chứa giá trị rỗng và 7 cột rỗng trên 5\%: ba thuộc tính khai báo của deal (\code{has\_company} 92,5\%, \code{has\_gtin} 92,4\%, \code{average\_stock} 92,2\%), \code{declared\_product\_catalog\_size} (91,8\%), tiêu đề và nội dung review (88,3\% và 58,7\%) và \code{lead\_behaviour\_profile} (21,0\%).
+Nhóm lập từ điển cho 71 cột của 11 bảng, ghi kiểu dữ liệu, miền giá trị, tỷ lệ trống và vai trò của từng cột trong kho (file \code{huong-dan/06-tu-dien-du-lieu-nguon.md} trong kho mã nguồn). Có 22 cột chứa giá trị trống, trong đó 7 cột trống trên 5\%: bốn cột khai báo của deal, tiêu đề review, nội dung review và cột hồ sơ hành vi của lead.
+
+\subsection{Từ khám phá đến thiết kế}
+Bảng \ref{tab:eda-quyet-dinh} gom các phát hiện chính và quyết định thiết kế đi kèm; các mục sau của chương này triển khai từng quyết định.
+\begin{table}[htbp]\centering\small\caption{Phát hiện khi khám phá và quyết định thiết kế}\label{tab:eda-quyet-dinh}
+\begin{tabular}{L{6.6cm}L{8.2cm}}\toprule
+\textbf{Phát hiện} & \textbf{Quyết định thiết kế}\\\midrule
+93,5\% mã bưu chính có nhiều toạ độ & gom thành một toạ độ trung vị cho mỗi mã\\
+Ngày hẹn giao rộng gần gấp đôi thực tế & thêm KPI so ngày hẹn với ngày thực tế\\
+Ngoại lai về giá, phí, thời gian là thật & giữ lại, chỉ gắn cờ lỗi vật lý\\
+Giá trị trống thường có ý nghĩa & giữ NULL, không loại đồng loạt\\
+Một đơn có nhiều dòng hàng, nhiều lần thanh toán, nhiều review & mỗi loại một bảng fact với mức chi tiết riêng, không nối thẳng với nhau\\
+Điểm review giảm mạnh khi trễ từ 4 ngày & chia mức trễ thành nhóm, đặt làm khía cạnh chính của DB2\\
+Chỉ có 20 tháng đủ dữ liệu & không kết luận mùa vụ theo năm, dự báo chỉ để định hướng\\\bottomrule
+\end{tabular}\end{table}

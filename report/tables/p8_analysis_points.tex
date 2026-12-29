@@ -1,15 +1,18 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Điểm phân tích trên quy trình: bước BPMN, dashboard, KPI và khía cạnh phân tích}\label{tab:diem-phan-tich}
-\begin{tabular}{p{0.76cm}p{3.72cm}p{1.60cm}p{3.89cm}p{3.63cm}}\toprule
-\textbf{Mã} & \textbf{Bước trên quy trình (BPMN)} & \textbf{Dashboard} & \textbf{KPI} & \textbf{Khía cạnh phân tích}\\\midrule
-A1 & Quy trình đơn: đặt hàng và thanh toán & DB1, DB2 & GMV, Orders, AOV, cơ cấu thanh toán, số kỳ trả góp & thời gian, sản phẩm, địa lý, hình thức thanh toán\\
-A2 & Quy trình đơn: duyệt thanh toán & DB2 & approval\_hours (trung bình 10,3 giờ) & thời gian, trạng thái đơn\\
-A3 & Quy trình đơn: seller chuẩn bị và bàn giao & DB2, DB4 & handling\_days (trung bình 2,9 ngày) & seller, vùng, thời gian\\
-A4 & Quy trình đơn: vận chuyển và giao hàng & DB2, DB3 & Avg lead days, On-time rate, Promised vs actual, Freight ratio & bang và vùng, khoảng cách, thời gian\\
-A5 & Quy trình đơn: khách đánh giá & DB2 & Avg review, \% negative, Repeat customer rate & mức trễ giao hàng, nhóm ngành, khách\\
-A6 & Quy trình đơn: hủy hoặc không khả dụng & DB1, DB2 & Cancel rate, phễu trạng thái đơn & trạng thái, thời gian\\
-A7 & Quy trình seller: khách tiềm năng để lại thông tin (MQL) & DB4 & MQLs theo tháng liên hệ đầu & kênh (origin), thời gian\\
-A8 & Quy trình seller: SDR sàng lọc, SR tư vấn & DB4 & Avg days to close & nhân viên sales (SDR, SR), phân khúc\\
-A9 & Quy trình seller: chốt thương vụ & DB4 & Won deals, MQL to won rate & kênh, phân khúc kinh doanh\\
-A10 & Quy trình seller: seller bán đơn đầu tiên & DB4, DB1 & Sellers with first sale, Won to first sale rate, GMV 90 ngày đầu & kênh, thời gian, seller\\
-A11 & Vận hành dữ liệu: nạp và kiểm thử kho & mục 3.3 (bảng giám sát ETL) & số dòng nạp, thời gian chạy, số dòng bị loại, số kiểm thử đạt & lô nạp, bảng\\
-\bottomrule\end{tabular}\end{table}
+% Sửa tay ở P15b theo bản khảo sát mới: thêm cột giá trị hiện tại, bỏ A11, bổ sung A8, A9.
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Chỉ số và khía cạnh cần quan tâm tại từng bước quy trình}\label{tab:diem-phan-tich}
+\begin{tabular}{L{0.7cm}L{2.5cm}L{3.5cm}L{3.2cm}L{2.7cm}L{1.6cm}}\toprule
+\textbf{Mã} & \textbf{Bước} & \textbf{Chỉ số} & \textbf{Khía cạnh} & \textbf{Giá trị hiện tại} & \textbf{Dash\-board}\\\midrule
+A1 & Đặt hàng, thanh toán & GMV, Orders, AOV; tỷ trọng hình thức thanh toán, số kỳ trả góp & thời gian; sản phẩm; địa lý; hình thức thanh toán & 13,49 triệu BRL; AOV 137 BRL; thẻ tín dụng 78\%; 2,9 kỳ & DB1, kho$^\dagger$\\
+A2 & Duyệt đơn & Avg approval hours & thời gian; trạng thái đơn & 10,3 giờ & kho$^\dagger$\\
+A3 & Đóng gói, bàn giao & Avg handling days; Seller late rate & seller; vùng, bang; thời gian & 2,9 ngày; 6,7\% đơn trễ (seller từ funnel) & kho$^\dagger$, DB4\\
+A4 & Giao tới khách & Avg transit days, Avg lead days, On-time rate, Promised vs actual, Freight ratio & vùng, bang, thành phố; khoảng cách; thời gian; mức trễ & vận chuyển 9,3 ngày; tổng 12,6 ngày; đúng hạn 93,2\%; phí 16,6\% giá hàng & DB2, DB3\\
+A5 & Khảo sát, chấm điểm & Avg review, \% negative, Repeat customer rate & mức trễ; yếu tố của đơn; vùng; phân khúc khách & 4,09 điểm; 14,7\% tiêu cực; 3,1\% mua lại & DB2, DB1\\
+A6 & Huỷ, hết hàng & Cancel rate; số đơn dừng ở từng giai đoạn & trạng thái đơn; thời gian & 1,2\%: 625 đơn huỷ, 609 đơn không khả dụng & DB1, kho$^\dagger$\\\midrule
+A7 & Ghi nhận lead & MQLs & kênh; thời gian & 8.000 lead & DB4\\
+A8 & SDR sàng lọc, SR tư vấn & Avg days to close & kênh; phân khúc; thời gian; SDR, SR phụ trách$^*$ & 48,5 ngày (trung vị 14 ngày) & DB4\\
+A9 & Ký hợp đồng & Won deals, MQL to won rate & kênh; phân khúc$^*$; thời gian & 842 deal; 10,5\% & DB4\\
+A10 & Đơn bán đầu tiên & Sellers with first sale, Won to first sale rate, GMV 90 ngày đầu & kênh; thời gian; seller & 379 seller; 45\%; sau 51,9 ngày; 538 nghìn BRL & DB4\\\bottomrule
+\end{tabular}
+\\[3pt]\parbox{15.5cm}{\footnotesize Giá trị tính trên toàn bộ dữ liệu 09/2016--10/2018. $^\dagger$ Đã tính trong kho, chưa có biểu đồ riêng trên dashboard. $^*$ SDR, SR và phân khúc chỉ được ghi ở deal đã chốt, nên không tính được tỷ lệ chốt theo ba khía cạnh này.}
+\end{table}

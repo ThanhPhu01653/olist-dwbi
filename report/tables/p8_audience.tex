@@ -1,10 +1,11 @@
-\begin{table}[htbp]\centering\scriptsize\caption{Đối tượng sử dụng, câu hỏi, dashboard và tần suất xem}\label{tab:doi-tuong}
-\begin{tabular}{p{3.36cm}p{5.61cm}p{1.68cm}p{3.36cm}}\toprule
-\textbf{Người dùng} & \textbf{Câu hỏi} & \textbf{Dashboard} & \textbf{Tần suất xem}\\\midrule
-Ban điều hành & Doanh thu có tăng không? Giao hàng và khách hàng ra sao? & DB1 & hằng tuần, hằng tháng\\
-Quản lý kinh doanh và danh mục & Nhóm ngành nào bán chạy; giá và phí vận chuyển theo ngành? & DB1 & hằng tuần\\
-Quản lý vận hành và logistics & Chặng nào chậm; bang nào trễ nhiều; phí vận chuyển theo khoảng cách? & DB2, DB3 & hằng ngày đến hằng tuần\\
-Chăm sóc khách hàng & Vì sao review thấp; khách nào quay lại? & DB2 & hằng tuần\\
-Quản lý seller và đội sales (SDR, SR) & Kênh nào chuyển đổi tốt; seller từ funnel bán ra sao? & DB4 & hằng tuần, hằng tháng\\
-Quản trị dữ liệu & Lần nạp gần nhất có đúng không; dòng nào bị loại? & mục 3.3 (bảng giám sát ETL) & hằng ngày (mỗi lần chạy ETL)\\
-\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Nhu cầu theo nhóm người dùng}\label{tab:doi-tuong}
+\begin{tabular}{L{2.7cm}L{4.4cm}L{4.4cm}L{1.4cm}L{1.9cm}}\toprule
+\textbf{Người dùng} & \textbf{Nhu cầu chính} & \textbf{Chỉ số theo dõi} & \textbf{Dash\-board} & \textbf{Tần suất}\\\midrule
+Ban điều hành & Doanh số có tăng không; giao hàng và khách hàng ra sao & GMV, MoM, YoY, dự báo, On-time rate, Cancel rate, Avg review & DB1 & hằng tuần, hằng tháng\\
+Quản lý kinh doanh và danh mục & Ngành nào kéo tăng trưởng; danh mục chủ lực; phí vận chuyển theo ngành & GMV, Items, AOV, Pareto, Freight ratio & DB1 & hằng tuần\\
+Quản lý vận hành và logistics & Bang nào trễ; chặng nào chậm; phí theo vùng & Late rate, Avg lead days, Promised vs actual, Freight ratio & DB2, DB3 & hằng ngày đến hằng tuần\\
+Chăm sóc khách hàng & Vì sao đánh giá thấp; khách có quay lại không & Avg review, \% negative, Repeat customer rate & DB2 & hằng tuần\\
+Quản lý seller và đội sales & Kênh nào chuyển đổi tốt; seller từ funnel bán ra sao & MQL to won rate, Avg days to close, Won to first sale rate, Seller late rate & DB4 & hằng tuần, hằng tháng\\
+Quản trị dữ liệu & Lần nạp gần nhất có đúng không; dòng nào bị loại & số dòng nạp, số dòng bị loại, số kiểm thử đạt & giám sát ETL & mỗi lần nạp\\\bottomrule
+\end{tabular}\end{table}
