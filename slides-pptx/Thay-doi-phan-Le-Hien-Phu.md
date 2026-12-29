@@ -97,7 +97,7 @@ Từ số cũ 137 trở đi: vị trí sau khi ghép = số mới + 4.
 | --- | --- | --- | --- |
 | 175 → 169 | "dashboard D5" | "dashboard DB5" | Tên dashboard |
 | 176 → 170 | Vào thẳng bảng so sánh | Thêm hai thẻ: kho hiện tại còn thiếu gì, lakehouse giải quyết gì | Dễ hiểu |
-| 179 → 173 | Ảnh nhiều chữ, mũi tên đỏ chéo | Vẽ lại bằng shape, mỗi khối một dòng dễ hiểu, "Kho PostgreSQL" | Kiến trúc, logo |
+| 179 → 173 | Ảnh nhiều chữ, mũi tên đỏ chéo | Vẽ lại bằng shape, có logo chín công cụ, mỗi khối một dòng dễ hiểu, "Kho PostgreSQL" | Kiến trúc, logo |
 | 187, 192 → 181, 186 | 13.494.400,74 BRL | 13,49 triệu BRL | Con số có nghĩa |
 | 188 → 182 | Thẻ "190 / 270" | "16/16" | Số sai |
 | 189 → 183 | Bảng khái niệm; "staging, ODS" | Sơ đồ API → landing zone → staging → kho → DB5 | Thống nhất ODS |
@@ -184,14 +184,15 @@ Chỉ gồm các nhận xét thuộc phần Lê, Hiền, Phú, hoặc chạm c�
 | Story telling | 138, 144, 150, 155 | Đã xử lý |
 | Phân tích theo thời gian | 142 | Đã xử lý |
 | Kiến trúc chưa hợp lý, ODS | 54, 58, 62, 183, 196 | Xong trong phần Lê, Phú. **Còn chờ** phần Phúc và slide 15 của Phương Anh |
-| Kiến trúc lakehouse có logo | 173 | **Một phần**: có logo PostgreSQL; tám công cụ còn lại dùng nhãn màu |
+| Kiến trúc lakehouse có logo | 173 | Đã xử lý: đủ logo chín công cụ |
 | Bài học | 191–194 | Đã xử lý |
 | Tách chiều khái niệm với bảng dimension | 194 | Có bài học; **còn chờ** Phúc sửa sơ đồ chiều |
 | Tập trung 1–2 hướng mở rộng | 169, 197 | Giữ hai hướng lakehouse và API, không thêm hướng mới |
 
 ## 10. Chỗ chưa xong và ngoại lệ
 
-- **Logo** Debezium, Kafka, Spark, dbt, Trino, Superset, MinIO, Iceberg: không có sẵn trong repo nên dùng nhãn màu.
+- **Nguồn logo** ở slide 173 (tải 29/12/2026, file ở `figures/p15/logo_*.png`): Debezium, Trino, Superset, Iceberg lấy từ repo GitHub của chính dự án; Kafka, Spark, dbt từ `gilbarbara/logos`; MinIO từ `homarr-labs/dashboard-icons`; PostgreSQL cắt từ hình công nghệ của nhóm.
+- Slide 183 (thu thập API) ghi tên bốn nguồn bằng chữ, chưa có logo nguồn.
 - **Lỗi trong file Power BI, chưa sửa** (P15a không đổi `.pbix`): tooltip DB2 hiện điểm trung bình 3,08 thay vì 4,09; trang chi tiết seller của DB4 hiện bang Acre thay vì São Paulo; bộ lọc ngành seller làm tỷ lệ chốt thành 100%. Trên slide đã cắt phần sai, nhưng **khi demo trực tiếp hoặc mở link publish vẫn thấy**.
 - Thanh tiêu đề trên ảnh dashboard vẫn ghi D1–D5; slide 134 và 189 có ghi chú.
 - Slide 189: ảnh DB5 đang lọc năm 2017, đã ghi ở dòng nguồn.
