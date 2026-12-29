@@ -62,7 +62,7 @@ Cấu hình trong file tổng khớp ba bước này: trang loại *Drillthrough
 | Phát hiện | Nguyên nhân (yếu tố đi kèm) | Hành động |
 | --- | --- | --- |
 | MA phí **26,2%** giá hàng (toàn sàn 16,6%), giao **21,5 ngày** (toàn sàn 12,5), trễ **17,5%** (toàn sàn 6,8%) [GUI4; SQL] | Seller ở xa: khoảng cách seller → khách TB ở MA **2.106 km** so với **248 km** ở SP; chỉ **1,8%** dòng hàng MA có seller cùng bang, SP là 75,8% [SQL: `v_shipping_distance`, toàn bộ dữ liệu có toạ độ, không gồm đơn Failed] | Làm việc với hãng vận chuyển theo tuyến đến MA, bắt đầu từ São Luís (50.343 BRL) |
-| Hai đỉnh giao chậm: **30,4 ngày (11/2017)** và **29,3 ngày (02/2018)** [GUI4; SQL] | Nguyên nhân của hai đỉnh chưa kiểm: `[__]` (hỏi Người 3, không đoán) | Chỉ nêu hành động sau khi biết nguyên nhân |
+| Hai đỉnh giao chậm: **30,4 ngày (11/2017)** và **29,3 ngày (02/2018)** [GUI4; SQL] | Hãng vận chuyển chậm: 26,4 và 25,1 ngày (thường khoảng 16); seller vẫn khoảng 4 ngày. Cả sàn cùng chậm (Black Friday 11/2017). Mẫu nhỏ: 53 và 55 đơn [CSV gốc Olist, đơn delivered, theo tháng mua] | Báo trước hãng vận chuyển, nới ngày hứa giao cho Norte, Nordeste vào tháng 11 và tháng 2 |
 | **77/121** thành phố của MA phí trên 27% [SQL] | Phần lớn là thành phố nhỏ, ít đơn (São Luís chiếm 42% GMV của MA) | Xem xét seller hoặc điểm nhận hàng gần hơn cho cụm thành phố nhỏ |
 
 Lưu ý khi nói: các nguyên nhân là yếu tố **đi kèm** quan sát được, không phải kết luận nhân quả (`handoff/geo-distance.md`: tương quan không chứng minh nhân quả). Quan hệ chung giữa khoảng cách, phí và lead time toàn sàn: dưới 100 km → trên 1.000 km, phí TB 11,75 → 31,65 BRL và lead time 6,5 → 19,0 ngày [GEO].
@@ -73,4 +73,4 @@ Lưu ý khi nói: các nguyên nhân là yếu tố **đi kèm** quan sát đư�
 
 ## Việc còn mở
 - Bốn ảnh OLAP và ảnh cắt thanh phí: cần chụp từ file tổng (xem `danh-sach-anh-can-chup.md`). `4_DB3_drill_down.png` của Người 3 có thể dùng lại làm `4_OLAP_drill_down.png` nếu cùng số.
-- `[__]` nguyên nhân giao chậm tháng 02/2018 ở MA: **hỏi Người 3**; không đoán, nếu chưa có thì không nêu trên slide.
+- Nguyên nhân hai đỉnh giao chậm ở MA: đã kiểm từ CSV gốc (29/11/2026). Seller → hãng 3,98 và 4,13 ngày (bình thường khoảng 3–4,6); hãng → khách 26,42 và 25,14 ngày (bình thường 13,4–17,8). Cả sàn: giao TB 15,16 (11/2017) và 16,95 ngày (02/2018), trễ 12% và 14%; đơn delivered 10/2017 → 11/2017: 4.478 → 7.288.

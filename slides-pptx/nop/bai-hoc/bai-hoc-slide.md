@@ -40,7 +40,7 @@ Nguồn số: B1 (handoff/2026-11-19-P10-lakehouse.md (mục đối soát)); B2 
 | --- | --- |
 | 1  Measure trùng tên | Chép trang DB3 sang file tổng vẫn chạy bản cũ: cỡ XL ra 12,5 ngày và 6,8% thay vì 15,2 ngày và 9,5%. Sửa thẳng measure có sẵn. |
 | 2  Dim chỉ nối một fact | dim_product chỉ nối fact_order_item nên slicer không tới 7 measure. Thêm TREATAS qua order_id, lọc cả tử lẫn mẫu. |
-| 3  Làm việc nhóm | [__] chờ nhóm bổ sung (phân công, Git, khó khăn thực tế): xem mau-gop-y.md. Gợi ý số sẵn có: 45 CSV và hơn 50 file handoff cho cả nhóm làm từ file. |
+| 3  Làm việc nhóm | Chia việc theo tầng (nghiệp vụ, nguồn, kho, dashboard), trao đổi qua Git: 45 CSV, hơn 50 file handoff. Khó nhất là khớp số giữa các thành viên, nên chốt một bảng số liệu chung làm chuẩn. |
 
 Nguồn số: C1 (powerbi/SUA-DB3-FILE-TONG.md mục 1 đến 4); C2 (PBIP file tổng (_Measures.tmdl)).
 

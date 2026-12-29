@@ -1,0 +1,106 @@
+goc 7: N1 replacement slides kept
+goc 8 -> N3 8 content (text): Business Model Canvas
+goc 9 -> N3 9 content (text): Liên kết BMC với dashboard
+CONFLICT goc 11 N1 12 ['text'] / N3 11 ['text']: Yêu cầu hệ thống mới -> keep N1
+CONFLICT goc 39 N1 40 ['pics', 'text'] / N3 39 ['pics']: Cây phân tích DB1 – Tổng quan và doanh thu -> keep N1
+CONFLICT goc 40 N1 41 ['pics', 'text'] / N3 40 ['pics']: Cây phân tích DB2 – Giao hàng và trải nghiệm khách -> keep N1
+CONFLICT goc 41 N1 42 ['pics', 'text'] / N3 41 ['pics']: Cây phân tích DB3 – Địa lý và phí vận chuyển -> keep N1
+CONFLICT goc 42 N1 43 ['pics', 'text'] / N3 42 ['pics']: Cây phân tích DB4 – Thu hút và hiệu quả seller -> keep N1
+NEW from N3 46: Data flow of IT system
+CONFLICT goc 46 N1 47 ['text'] / N3 47 ['pics']: Tần suất cập nhật dữ liệu -> keep N1 + N3 pictures
+NEW from N3 48: Công nghệ đề xuất
+CONFLICT goc 54 N1 55 ['pics'] / N3 56 ['pics']: Cây phân loại dữ liệu -> keep N1
+CONFLICT goc 55 N1 56 ['pics', 'text'] / N3 57 ['pics']: Nhánh giao dịch -> keep N1
+CONFLICT goc 56 N1 57 ['pics', 'text'] / N3 58 ['pics']: Nhánh master -> keep N1
+CONFLICT goc 57 N1 58 ['pics', 'text'] / N3 59 ['pics']: Nhánh tham chiếu -> keep N1
+CONFLICT goc 58 N1 59 ['pics', 'text'] / N3 60 ['pics']: Nhánh tương tác -> keep N1
+goc 59 -> N3 61 content (pics): Data flow hiện trạng
+goc 60 -> N3 62 content (pics): Data flow đề xuất
+goc 61 -> N3 63 content (pics,text): ERD OLTP tổng thể
+goc 62 -> N3 65 content (pics,text): ERD OLTP và cột đi sang kho
+goc 63 -> N3 66 content (pics): Nguồn nuôi dimension và fact
+placeholder->shape Google Shape;970;p65
+placeholder->shape Google Shape;971;p65
+goc 65 -> N3 67 content (text): Khám phá dữ liệu, kiến trúc, ETL, OLTP → OLAP, chiều
+goc 66 -> N3 68 content (text): Nội dung khám phá dữ liệu
+goc 67 -> N3 69 content (pics): Bản đồ nhiệt giá trị thiếu
+goc 70 -> N3 72 content (pics): Phân bố giá, phí và lead time
+goc 71 -> N3 73 content (pics): Phân bố đơn hàng theo thời gian
+goc 72 -> N3 74 content (pics,text): Pareto GMV theo danh mục
+goc 73 -> N3 75 content (pics): Pareto seller
+goc 74 -> N3 76 content (pics): Pareto bang của khách
+goc 77 -> N3 79 content (pics): Giá trị ngoại lai
+goc 79 -> N3 81 content (pics): Tương quan fact–fact
+goc 80 -> N3 82 content (pics): Tương quan dim–fact (1/2)
+goc 81 -> N3 83 content (pics): Tương quan dim–fact (2/2)
+goc 82 -> N3 84 content (pics): Tương quan dim–dim
+goc 84 -> N3 86 content (pics): Phân rã STL
+goc 85 -> N3 87 content (pics): Mùa vụ và Black Friday
+goc 87 -> N3 89 content (notes,pics): Kiến trúc Data Warehouse
+goc 88 -> N3 90 content (notes,pics,text): Kiến trúc kho dữ liệu
+goc 89 -> N3 91 content (notes): Vai trò từng lớp
+goc 90 -> N3 92 content (notes,pics): Công nghệ từng tầng
+goc 91 -> N3 93 content (notes): Tầng staging
+goc 92 -> N3 94 content (notes): Data pipeline
+goc 93 -> N3 95 content (notes): Tổng hợp hoạt động ETL
+goc 94 -> N3 96 content (notes): Làm sạch ở tầng ODS (1/2)
+goc 95 -> N3 97 content (notes): Làm sạch ở tầng ODS (2/2)
+goc 96 -> N3 98 content (notes,pics,text): Sơ đồ job ETL
+goc 97 -> N3 99 content (notes): Một đơn hàng qua các lớp
+goc 98 -> N3 100 content (notes): Khoảng cách haversine
+goc 99 -> N3 101 content (notes,pics,text): Before – After: orders
+goc 100 -> N3 102 content (notes): Before – After: geolocation
+goc 101 -> N3 103 content (notes): Before – After: sản phẩm, seller, MQL
+goc 102 -> N3 104 content (notes): Chuyển đổi OLTP sang OLAP (1/2)
+goc 103 -> N3 105 content (notes): Chuyển đổi OLTP sang OLAP (2/2)
+goc 104 -> N3 106 content (notes): Mapping bảng nguồn → bảng đích (1/2)
+goc 105 -> N3 107 content (notes): Mapping bảng nguồn → bảng đích (2/2)
+goc 106 -> N3 108 content (notes): Công cụ ETL
+goc 107 -> N3 109 content (notes): Số dòng trước và sau ETL
+goc 108 -> N3 110 content (notes): Nạp tăng dần
+placeholder->shape Google Shape;1591;p109
+goc 109 -> N3 111 content (notes,text): Kiểm thử ETL
+goc 110 -> N3 112 content (notes): Thời gian dựng lại
+placeholder->shape Google Shape;1613;p111
+goc 111 -> N3 113 content (notes,text): Số dòng từng dimension
+placeholder->shape Google Shape;1624;p112
+goc 112 -> N3 114 content (notes,text): Nhóm dimension
+goc 113 -> N3 115 content (notes,pics,text): Hệ thống chiều khái niệm
+goc 114 -> N3 116 content (notes,pics): Phân cấp của chiều
+goc 115 -> N3 117 content (notes): SCD2 địa chỉ khách
+goc 116 -> N3 118 content (notes): Thuộc tính dẫn xuất và quy tắc
+goc 117 -> N3 119 content (notes): Xây dựng dim_date
+goc 118 -> N3 120 content (notes): Lựa chọn fact
+goc 119 -> N3 121 content (notes): Bus matrix
+goc 120 -> N3 122 content (notes,pics,text): Constellation (1/2): bán hàng, giao hàng, khách hàng
+NEW from N3 123: Constellation (2/2): thu hút seller
+goc 121 -> N3 124 content (notes,pics): Mô hình logic
+NEW from N3 125: Mô hình vật lý
+goc 122 -> N3 126 content (notes,pics): Mô hình vật lý
+goc 123 -> N3 127 content (notes,pics): Mô hình lớp ODS
+goc 124 -> N3 128 content (notes): Ba loại fact
+goc 125 -> N3 129 content (notes,pics): Data mart
+goc 126 -> N3 130 content (notes,text): OLAP – Truy vấn roll-up, drill-down
+goc 127 -> N3 131 content (notes): OLAP – Slice, dice và pivot
+goc 128 -> N3 132 content (notes,pics): Hiệu năng truy vấn
+goc 129 -> N3 133 content (notes,pics): Thời gian dựng lại theo bước
+CONFLICT goc 148 N1 149 ['pics', 'text'] / N3 152 ['notes', 'pics', 'text']: DB3 – Địa lý và phí vận chuyển -> keep N1 + N3 notes
+CONFLICT goc 149 N1 150 ['pics', 'text'] / N3 153 ['notes', 'pics', 'text']: DB3 – Câu chuyện -> keep N1 + N3 notes
+goc 150 -> N3 154 content (notes,pics,text): DB3 – Drill-through
+goc 151 -> N3 155 content (notes,text): DB3 – Phát hiện và khuyến nghị
+goc 152 -> N3 156 content (notes,text): DB3 – DAX chính
+goc 188 -> N3 192 content (pics): GMV theo dân số của bang
+goc 189 -> N3 193 content (pics): GMV danh nghĩa, thực và USD
+goc 204 -> N3 208 content (pics): Trễ chỉ 6,8% đơn nhưng tạo 27,4% review tiêu cực; điểm 4,29 → 1,70; ngày dự kiến quá rộng
+goc 205 -> N3 209 content (notes,pics): Dữ liệu nhỏ; giá trị là truy vấn đơn giản, KPI nhất quán; tốc độ từ materialized view và index
+goc 223 -> N3 227 content (pics): 77 cạnh phụ thuộc; 71/71 phép kiểm thử dbt đạt
+goc 224 -> N3 228 content (pics): Số dưới mã bang là hạng theo GMV; DF hạng 9 theo GMV, hạng 3 theo đầu người
+goc 233 -> N3 237 content (pics): Tầng 2 (unaccent, chuẩn hoá) đưa zip từ 47,0% lên 96,1%
+goc 234 -> N3 238 content (pics): Ngày thường có lễ: 124,7 đơn; không lễ: 172,9 đơn
+goc 235 -> N3 239 content (pics): Liên hệ thống kê; mưa đo ở thủ phủ bang, không ở nơi khách ở
+goc 239 -> N3 243 content (pics): Theo tháng: xu hướng 0,948, mùa vụ 0,800 nhưng chỉ có 20 điểm
+goc 249 -> N3 253 content (pics): ERD fact_order_item
+goc 252 -> N3 256 content (text): Mart | Số view | Dashboard | mart_sales | 6 | DB1 | mart_fulfillment | 4 | DB2 | mart_cx | 4 (RFM, cohort materialized) | DB2 | mart_acquisition | 3 (scorecard, theo kênh materialized) | DB4
+goc 260 -> N3 264 content (pics): 6 lần đo: 10,9 đến 37,8 giây; Debezium chỉ mất dưới 1 giây
+goc 262 -> N3 266 content (pics): Vận chuyển – lead time 0,89 do định nghĩa; tiền hàng – thanh toán 0,99 đã bỏ
+goc 264 -> N3 268 content (pics): Hai trục giải thích 31,5%; giao trễ và review tiêu cực cùng phía trục 2

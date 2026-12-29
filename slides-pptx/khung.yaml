@@ -3029,7 +3029,7 @@ slides:
   y: bảng 3 cột
   hinh: '-'
   ket_luan: ''
-  ghi_chu: 'Nguyên nhân MA giao chậm 02/2018: [__] Người 3 (không đoán)'
+  ghi_chu: 'Hai đỉnh giao chậm ở MA do khâu vận chuyển (hãng → khách), cả sàn cùng chậm; mẫu MA nhỏ'
   nguoi: Người 4
   cach: Vừa
   giay: 12
@@ -3199,7 +3199,7 @@ slides:
   y: Bài học theo khuôn vấn đề, con số, cách xử lý
   hinh: '-'
   ket_luan: ''
-  ghi_chu: 'Dòng 3 (làm việc nhóm): [__] chờ nhóm bổ sung, xem mau-gop-y.md'
+  ghi_chu: 'Dòng 3 (làm việc nhóm): chia việc theo tầng, Git, bảng số liệu chung'
   nguoi: Người 4
   cach: Vừa
   giay: 12

@@ -612,7 +612,7 @@ def apply_p13c(out):
     O("s3-40")["bullets"] = ["Khoảng 2 phút trên link công khai và mã QR", "Thứ tự: DB1 → DB2 → DB3 → DB4, mỗi dashboard một thao tác lọc hoặc drill-through"]
     O("s3-40")["notes"] = "Link Publish to web và mã QR nằm ở slide Publish và QR."
     # --- Nguoi 4: line about teamwork
-    O("s5-04")["steps"][2]["d"] = "[__ Người 4] dòng làm việc nhóm: phân công, Git, khó khăn thực tế. Số sẵn có: 45 CSV và hơn 50 file handoff cho cả nhóm làm từ file."
+    O("s5-04")["steps"][2]["d"] = "Chia việc theo tầng (nghiệp vụ, nguồn, kho, dashboard), trao đổi qua Git: 45 CSV, hơn 50 file handoff. Khó nhất là khớp số giữa các thành viên, nên chốt một bảng số liệu chung làm chuẩn."
     O("s5-04")["notes"] = O("s5-04").get("notes", "") + " Gợi ý nội dung dòng thứ ba: xem mau-gop-y.md."
     # --- reviewed slides written by Claude Code (P13c, 4c)
     O("s2-48")["table"] = dict(head=["Thuộc tính", "Bảng", "Tính từ", "Quy tắc"], rows=[

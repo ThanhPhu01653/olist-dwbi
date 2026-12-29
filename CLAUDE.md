@@ -2,13 +2,13 @@
 
 File hướng dẫn cho Claude Code; thành viên nhóm không cần đọc.
 
-## Trạng thái hiện tại (cập nhật 27/11/2026) – đọc đầu tiên
+## Trạng thái hiện tại (cập nhật 29/12/2026) – đọc đầu tiên
 
-- **Session mới: đọc `handoff/2026-11-27-chuyen-session.md` trước.** Nó ghi trạng thái `main`, các prompt P8–P12g đã chạy, quy ước và lệnh hay dùng.
-- Kho, ETL, lakehouse, API, báo cáo LaTeX, 4 dashboard (thiết kế, PBIP sinh sẵn) đã xong; bộ Beamer (`slides/`) giữ nguyên nhưng không còn dùng để thuyết trình.
-- Slide thuyết trình mới là **pptx** theo `docs/prompts/P13-slide-pptx.md` và `slides-pptx/template/`; P13, P13b, P13c và P13d đã chạy (bản `slides-pptx/Olist_Nhom19.pptx`, 267 slide, 32,1 phút; thứ tự chạy: `p13d_khung.py` → `p13_noi_dung.py` → `gen_pptx.py` → `kiem_tra_pptx.py`). Còn chờ ảnh dashboard chụp lại, link Publish và QR; đọc mục P13b trong `handoff/2026-11-28-P13-pptx.md`.
-- Đang chờ: nhóm nộp slide vào `slides-pptx/nop/Nguoi-X`; ảnh D8 `4_D8_mot_trang.png`; file ghép Power BI `powerbi/DB_nhom_19_half_done.pbix` (đang làm dở); Publish to web bị tenant HUST chặn.
-- Không commit `.pbix`, `attach/`, `.env`; file Power BI Desktop tự lưu đè trong `powerbi/olist_base/` chỉ commit khi có thay đổi thật (lineageTag, định dạng, đường dẫn thì restore).
+- **Session mới: đọc `handoff/2026-12-29-chuyen-session.md` trước** (trạng thái repo, file chốt, quyết định, số lệch, việc còn lại, câu hỏi cho Phú). Sau đó đọc `slides-pptx/BAN-CHOT.md`.
+- Kho, ETL, lakehouse, API, 4 dashboard đã xong. Bộ Beamer (`slides/`) giữ nguyên nhưng không dùng để thuyết trình.
+- **Bản slide chốt (30/11): `slides-pptx/Olist_Nhom19_final.pptx` (203 slide chính) và `slides-pptx/Olist_Nhom19_final_phuluc.pptx` (65 phụ lục).** Sửa tay trực tiếp trên hai file này; không ghi đè, không sinh lại từ `khung.yaml`/`noi-dung.yaml`. Bản dashboard chốt: `powerbi/DB_nhom_19_publish_final.pbix`; ảnh chụp: `slides-pptx/DB takes/`.
+- Báo cáo LaTeX (`report/chapters/`) còn 62 `\todo`; `5-1-lakehouse.tex` gần như trống. Chi tiết từng chương ở handoff 29/12.
+- Không commit `.pbix`, `attach/`, `.env`, `docs/*.pdf`, `docs/*.xlsx`; file Power BI Desktop tự lưu đè trong `powerbi/olist_base/` chỉ commit khi có thay đổi thật (lineageTag, định dạng, đường dẫn thì restore).
 
 ## Dự án là gì
 Xây kho dữ liệu chủ đề **Order Management** trên bộ Olist Brazilian E-Commerce, tích hợp thêm bộ **Olist Marketing Funnel**
@@ -124,8 +124,8 @@ figures/                        # hình xuất ra cho báo cáo (png, 200 dpi)
 - `python scripts/benchmark.py` – benchmark gọn (oltp vs dw, index FK, view vs materialized view) → `handoff/benchmark.md`, `figures/3-5-1_benchmark.png`
 - `python scripts/geo_analysis.py` – khoảng cách seller → khách vs freight / lead time → `handoff/geo-distance.md`, `figures/3-5-2_*.png`
 - `python scripts/export_latex.py` – sinh `report/tables/*.tex`, `report/code/*.sql` từ database; báo cáo: `cd report && latexmk -xelatex main.tex`; zip Overleaf: `python scripts/make_overleaf_zip.py`
-- `python scripts/p13_khung.py` → `python scripts/p13_noi_dung.py` → `python scripts/gen_pptx.py` → `python scripts/kiem_tra_pptx.py` – P13: khung và số liệu chốt, chữ từng slide, sinh `slides-pptx/Olist_Nhom19.pptx`, kiểm tra (`slides-pptx/_kiem_tra.md`); đổi ảnh hoặc chữ thì chạy lại từ `gen_pptx.py`
-- `python scripts/gen_beamer.py` – (**đã lỗi thời sau P8, không chạy**: sinh theo cấu trúc cũ) sinh `slides/sections/*.tex` từ `slides/slide-script.md`; slide: `cd slides && latexmk -lualatex main.tex` (bản có ghi chú: `slides-notes.tex`); zip: `python scripts/make_slides_zip.py`
+- **KHÔNG CHẠY** (sinh lại pptx sẽ làm mất mẫu Người 1, ảnh dashboard, vòng số; lý do ở `slides-pptx/BAN-CHOT.md`; gồm cả `p13d_khung.py`, `p13e_khung.py`): `python scripts/p13_khung.py` → `python scripts/p13_noi_dung.py` → `python scripts/gen_pptx.py` → `python scripts/kiem_tra_pptx.py` – P13: khung và số liệu chốt, chữ từng slide, sinh `slides-pptx/Olist_Nhom19.pptx`, kiểm tra (`slides-pptx/_kiem_tra.md`); đổi ảnh hoặc chữ thì chạy lại từ `gen_pptx.py`
+- `python scripts/gen_beamer.py` – (**KHÔNG CHẠY**, đã lỗi thời sau P8: sinh theo cấu trúc cũ) sinh `slides/sections/*.tex` từ `slides/slide-script.md`; slide: `cd slides && latexmk -lualatex main.tex` (bản có ghi chú: `slides-notes.tex`); zip: `python scripts/make_slides_zip.py`
 - `python -m etl.test_orphan_retry` – kịch bản thử lại dòng mồ côi (chạy trong transaction rồi rollback)
 - `python scripts/export_powerbi.py` – xuất CSV cho Power BI vào `exports/powerbi/`
 - `python scripts/report_stats.py` – sinh `handoff/stats.md` (số dòng mọi bảng, từng dim và từng fact)
