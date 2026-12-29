@@ -1,9 +1,124 @@
 \section{Mở rộng: Data lakehouse}\label{sec:lakehouse}
-\subsection{Kiến trúc}
-\todo{P10 điền: kiến trúc lakehouse (lớp lưu trữ, định dạng bảng, engine truy vấn, quan hệ với kho PostgreSQL hiện có); nêu lý do chọn công nghệ và so sánh với kho quan hệ.}
-\subsection{Triển khai}
-\todo{P10 điền: các bước dựng lakehouse (nạp dữ liệu nguồn, phân lớp dữ liệu, truy vấn mẫu), kèm mã và lệnh chạy.}
-\subsection{Kết quả}
-\todo{P10 điền: số liệu đo được (số bảng, số dòng, thời gian truy vấn so với PostgreSQL), hình minh hoạ, hạn chế.}
+
+\subsection{Vấn đề của kho hiện tại}\label{sec:lh-van-de}
+Kho ở chương 3 đủ cho báo cáo theo tháng, nhưng có năm giới hạn (Bảng \ref{tab:lh-gioi-han}). Nhóm dựng thêm một lakehouse chạy song song trên cùng dữ liệu nguồn để thử cách khắc phục. Kho cũ giữ nguyên và được dùng làm chuẩn để đối soát.
+
+\begin{table}[htbp]\centering\small
+\caption{Giới hạn của kho và cách lakehouse xử lý}\label{tab:lh-gioi-han}
+\begin{tabularx}{\textwidth}{L{3.6cm}XX}\toprule
+\textbf{Giới hạn} & \textbf{Biểu hiện trong dự án} & \textbf{Lakehouse xử lý}\\\midrule
+Nạp theo lô & Thay đổi ở nguồn phải chờ đến đợt nạp sau & Bắt từng thay đổi, có mặt sau vài chục giây\\\addlinespace
+Ghi đè trạng thái & Mỗi đơn chỉ còn trạng thái mới nhất & Giữ mọi sự kiện, tra được trạng thái tại một thời điểm\\\addlinespace
+Không giữ dữ liệu thô & Vùng tạm bị xoá và nạp lại & Tầng Bronze chỉ thêm, không sửa\\\addlinespace
+Lưu trữ và tính toán chung một máy & Truy vấn nặng làm chậm việc nạp & Tách nơi lưu tệp và công cụ tính\\\addlinespace
+Sửa nhầm khó quay lại & Phải khôi phục từ bản sao lưu & Quay về phiên bản cũ bằng một lệnh\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\paragraph{Lakehouse là gì.} \textbf{Data lake} lưu tệp thô mọi định dạng, rẻ nhưng không có giao dịch nên khó tin cậy. \textbf{Lakehouse} thêm một lớp quản lý bảng lên trên các tệp đó, nhờ vậy có được độ tin cậy gần như kho dữ liệu (Bảng \ref{tab:lh-so-sanh}).
+
+\begin{table}[htbp]\centering\small
+\caption{So sánh kho dữ liệu, data lake và lakehouse}\label{tab:lh-so-sanh}
+\begin{tabularx}{\textwidth}{L{3.0cm}XXX}\toprule
+\textbf{Tiêu chí} & \textbf{Kho dữ liệu} & \textbf{Data lake} & \textbf{Lakehouse}\\\midrule
+Dữ liệu lưu & Bảng đã làm sạch & Tệp thô mọi định dạng & Tệp dạng cột kèm lớp quản lý bảng\\\addlinespace
+Giao dịch, cập nhật, xoá & Có & Không & Có\\\addlinespace
+Xem lại phiên bản cũ & Chỉ khi tự thiết kế (SCD2) & Không & Có sẵn\\\addlinespace
+Lưu trữ và tính toán & Chung một hệ thống & Tách rời & Tách rời\\\addlinespace
+Cách nạp & Theo lô & Lô hoặc luồng & Lô và luồng\\\addlinespace
+Vận hành & Ít thành phần & Trung bình & Nhiều thành phần\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Kiến trúc}\label{sec:lh-kien-truc}
+\hinh{bao-cao/5-1_kien_truc_lakehouse.png}{Kiến trúc lakehouse và cách đối soát với kho PostgreSQL}{fig:lh-kien-truc}{1.0}
+
+Hình \ref{fig:lh-kien-truc} đọc từ trái sang phải:
+\begin{enumerate}
+  \item \textbf{Bắt thay đổi} (CDC, Change Data Capture). Debezium đọc nhật ký ghi của PostgreSQL nguồn. Mỗi lần thêm hoặc sửa một dòng sinh ra một sự kiện, xếp vào hàng chờ Kafka.
+  \item \textbf{Bronze} giữ nguyên từng sự kiện, không sửa và không xoá.
+  \item \textbf{Silver} là dữ liệu đã làm sạch, bỏ trùng, theo đúng quy tắc của kho. Spark thực hiện hai tầng này, cứ 30 giây chạy một lượt.
+  \item \textbf{Gold} là mô hình sao với đúng tên bảng và tên cột của kho chương 3, dựng bằng dbt.
+  \item \textbf{Khai thác}: Trino chạy SQL trên Gold, Superset vẽ dashboard.
+\end{enumerate}
+Tệp của ba tầng nằm trong MinIO (kho tệp tương thích S3), định dạng Parquet. Apache Iceberg quản lý bảng trên các tệp đó; mỗi lần ghi tạo một phiên bản mới (snapshot).
+
+\subsection{Triển khai}\label{sec:lh-trien-khai}
+\paragraph{Môi trường.} Stack chạy bằng Docker trên một máy có 13,9 GB RAM, trong đó máy ảo Linux được cấp 4 GB. Vì vậy nhóm chọn cấu hình rút gọn: mỗi công cụ một tiến trình, và dùng script Python để điều phối thay cho Airflow. Bảy dịch vụ chạy cùng lúc dùng cao nhất khoảng 3,6 GB (Bảng \ref{tab:lh-dich-vu}).
+
+\begin{table}[htbp]\centering\small
+\caption{Các dịch vụ của lakehouse, phiên bản và bộ nhớ dùng cao nhất}\label{tab:lh-dich-vu}
+\begin{tabularx}{\textwidth}{L{4.4cm}XR{2.6cm}}\toprule
+\textbf{Dịch vụ} & \textbf{Vai trò} & \textbf{RAM (MiB)}\\\midrule
+PostgreSQL 17.7 & Hệ thống nguồn, bật ghi nhật ký mức logical & 169\\
+Kafka 3.9.1 & Hàng chờ sự kiện, 11 topic (mỗi bảng nguồn một topic) & 339\\
+Debezium 3.2 & Đọc nhật ký, gửi sự kiện vào Kafka & 408\\
+MinIO & Lưu tệp Parquet & 183\\
+Iceberg REST catalog & Danh mục bảng & 152\\
+Spark 3.5.6 & Xử lý luồng Bronze và Silver & 1.534\\
+Trino 477 & Truy vấn SQL, chạy dbt và đối soát & 857\\\midrule
+Superset 4.1.2 & Dashboard, bật khi trình bày & khoảng 230\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\paragraph{Các bước đã chạy.}
+\begin{enumerate}
+  \item Nạp nguồn đến hết 31/12/2017 bằng chính mã nạp của kho. Debezium chụp 11 bảng, được 1.273.620 dòng trong khoảng 35 giây.
+  \item Phát lại dữ liệu từ 01/2018 đến 11/2018 theo đúng thứ tự thời gian: 446.935 sự kiện, trong đó 160.791 là cập nhật trạng thái đơn.
+  \item Spark ghi vào Bronze và Silver. Silver dùng lệnh \code{MERGE}: có khoá thì cập nhật, chưa có thì thêm. Một sự kiện gửi hai lần không tạo ra hai dòng.
+  \item dbt dựng 20 bảng Gold (10 dimension, 6 fact, 4 bảng tổng hợp) trong 70 giây, rồi chạy 71 kiểm thử.
+  \item Đối soát Gold với kho PostgreSQL.
+\end{enumerate}
+
+\begin{lstlisting}[language=SQLvi,caption={Ghi Silver bằng MERGE: sự kiện cũ không ghi đè dữ liệu mới hơn},label={lst:lh-merge}]
+MERGE INTO silver.orders t USING v_orders s ON t.order_id = s.order_id
+WHEN MATCHED AND s.src_ts_ms >= t.src_ts_ms THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+\end{lstlisting}
+
+\hinh{5-1_minio_console_tc.png}{Các tầng Bronze, Silver, Gold và vùng vận hành (ops) trong MinIO}{fig:lh-minio}{0.8}
+\hinh{5-1_dbt_lineage_fact_tc.png}{Nguồn gốc của \code{fact\_order\_item} do dbt ghi lại: từ bảng Silver qua dimension đến fact}{fig:lh-lineage}{0.85}
+
+\subsection{Kết quả}\label{sec:lh-ket-qua}
+\paragraph{Đủ dữ liệu.} Tổng cộng 1.720.555 sự kiện đi qua Kafka và đều có trong Bronze. Cả 10 bảng Silver được so đều khớp số dòng với nguồn. dbt đạt 71/71 kiểm thử.
+
+\paragraph{Khớp với kho.} Cùng một câu SQL chạy trên hai hệ thống, so số dòng, tổng số đo, khoá và nội dung từng dòng. Kết quả: 16/16 bảng khớp, 2 mã bưu chính lệch cách viết tên thành phố do quy tắc chọn khi hoà điểm. Cụ thể, ở mã 13848 hai cách viết ``mogi-guacu'' và ``mogi guacu'' đều xuất hiện 97 lần, và hai hệ thống phá thế hoà theo thứ tự chữ khác nhau. GMV hai bên cùng bằng 13.494.400,74 BRL (toàn bộ dữ liệu).
+\hinh{5-1_reconcile_tc.png}{Kết quả đối soát 16 bảng giữa kho PostgreSQL và tầng Gold}{fig:lh-doi-soat}{1.0}
+
+\paragraph{Độ trễ.} Một thay đổi ở nguồn mất trung bình 22,6 giây để có mặt trong Silver (Hình \ref{fig:lh-do-tre}), và 29,9 giây để đọc được qua Trino. Phần lớn thời gian là chờ lượt chạy kế tiếp của Spark, vì lượt chạy cách nhau 30 giây. Khi dồn 20.000 cập nhật trong một giao dịch, Silver mất 82,9 giây để theo kịp, tức 241 sự kiện mỗi giây.
+\hinh{bao-cao/5-1_do_tre.png}{Độ trễ từ nguồn đến Silver trong sáu lần đo}{fig:lh-do-tre}{1.0}
+
+\paragraph{Xem lại quá khứ.} Bảng đơn hàng của Silver có 31 phiên bản, bản đầu có 307 đơn, bản mới nhất có 99.441 đơn. Đọc một phiên bản cũ mất dưới 0,2 giây. Nhóm thử sửa nhầm trên một bản sao, đổi toàn bộ đơn đã giao thành đã huỷ, làm số đơn huỷ tăng lên 97.103. Lệnh rollback đưa bảng về đúng trạng thái trước đó trong khoảng 0,1 giây, vì chỉ đổi con trỏ chứ không chép dữ liệu. Ngoài ra, bảng lịch sử trạng thái có 310.725 dòng, trả lời được câu ``đơn này ở trạng thái nào lúc T'', điều mà kho hiện tại không làm được.
+
+\paragraph{Hai lỗi chỉ lộ ra khi đối soát.}
+\begin{itemize}
+  \item \textbf{Silver thiếu 21.206 đơn} (24.765 thay vì 45.971) dù nhật ký không báo lỗi. Spark tính lại dữ liệu tạm sau khi các đơn đang chờ đã bị xoá, nên mất những đơn đến trước thông tin khách. Cách sửa là chốt dữ liệu tạm xuống đĩa (\code{localCheckpoint}) trước khi xoá.
+  \item \textbf{Số review có bình luận lệch 18 dòng} (40.950 so với 40.968). Hàm \code{trim()} của Trino bỏ cả ký tự xuống dòng, còn của PostgreSQL chỉ bỏ dấu cách.
+\end{itemize}
+
 \subsection{DB1 trên Superset}\label{sec:db1-superset}
-\todo{P10 điền: dựng lại dashboard DB1 (tổng quan và doanh thu) trên Apache Superset, đọc tầng Gold của lakehouse qua Trino; so sánh với DB1 trên Power BI (cùng số liệu, khác công cụ); ảnh chụp figures/5-1\_superset\_db1.png.}
+Để kiểm tra Gold dùng được cho báo cáo, nhóm dựng lại phần chính của DB1 trên Apache Superset (Hình \ref{fig:lh-superset}). Superset đọc Gold trực tiếp qua Trino bằng một tài khoản chỉ có quyền đọc tầng Gold.
+\hinh{5-1_superset_db1_tc.png}{DB1 rút gọn trên Superset, đọc trực tiếp tầng Gold: GMV tổng, theo tháng, theo bang và theo danh mục}{fig:lh-superset}{1.0}
+
+Kết quả khớp với kho: tổng GMV 13.494.400,74 BRL; bang SP đứng đầu với 5,16 triệu BRL; danh mục dẫn đầu là \code{health\_beauty} với 1,26 triệu BRL. Con số này tính trên toàn bộ dữ liệu, nên cao hơn một chút so với 13,45 triệu trên DB1 của Power BI, vốn chỉ tính giai đoạn 01/2017--08/2018.
+
+\begin{table}[htbp]\centering\small
+\caption{DB1 trên Power BI và trên Superset}\label{tab:lh-pbi-superset}
+\begin{tabularx}{\textwidth}{L{3.2cm}XX}\toprule
+\textbf{Tiêu chí} & \textbf{Power BI} & \textbf{Superset}\\\midrule
+Nguồn đọc & CSV xuất từ kho, nạp vào mô hình & Truy vấn thẳng tầng Gold qua Trino\\
+Dữ liệu mới & Cần Refresh & Thấy ngay khi bảng Gold được dựng lại\\
+Công thức & DAX, có hàm thời gian và dự báo & SQL, phép tính cơ bản\\
+Tương tác & Drill-through, tooltip, Key Influencers & Lọc và lọc chéo cơ bản\\
+Vai trò trong dự án & Bộ dashboard chính & Minh chứng rằng Gold dùng được\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Hạn chế và nhận xét}\label{sec:lh-han-che}
+\begin{itemize}
+  \item \textbf{Nặng hơn nhiều.} Bảy dịch vụ dùng gần hết 4 GB RAM; kho PostgreSQL chỉ cần một dịch vụ.
+  \item \textbf{Truy vấn nhỏ không nhanh hơn.} Với bảng lớn nhất khoảng một triệu dòng, PostgreSQL trả lời nhanh hơn Trino.
+  \item \textbf{Chưa có điều phối tự động.} Các bước chạy bằng script; tầng Gold vẫn phải gọi dbt để dựng lại.
+  \item \textbf{Mới thử trên một máy}, nên chưa chứng minh được khả năng mở rộng ra nhiều máy.
+\end{itemize}
+Với khoảng 1,56 triệu dòng nguồn và báo cáo theo tháng, kho PostgreSQL là đủ. Lakehouse đáng dùng khi cần số liệu gần thời gian thực, cần giữ lịch sử thay đổi hoặc cần quay lại phiên bản cũ.
