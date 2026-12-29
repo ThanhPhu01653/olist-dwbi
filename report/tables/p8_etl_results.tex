@@ -4,7 +4,7 @@
 \code{dim\_date} & dimension (role-playing) & 18 & 1.828 & 1.827 ngày 2016-01-01 $\rightarrow$ 2020-12-31: 1.827 (+1 dòng Unknown) khớp & 4/4\\
 \code{dim\_geography} & dimension (SCD1) & 11 & 19.178 & số mã bưu chính trong geolocation, customers, sellers: 19.177 (+1 dòng Unknown) khớp & 8/8\\
 \code{dim\_customer} & dimension (SCD2) & 12 & 96.339 & 96.096 khách thật + phiên bản khi đổi mã bưu chính & 8/8\\
-\code{dim\_seller} & dimension (SCD1, conformed) & 17 & 3.558 & seller trong oltp và crm: 3.557 (+1 dòng Unknown) khớp & 5/5\\
+\code{dim\_seller} & dimension (SCD1, conformed) & 17 & 3.558 & người bán trong oltp và crm: 3.557 (+1 dòng Unknown) khớp & 5/5\\
 \code{dim\_product} & dimension (SCD1) & 16 & 32.952 & oltp.products: 32.951 (+1 dòng Unknown) khớp & 5/5\\
 \code{dim\_order\_status} & dimension (lookup) & 6 & 9 & seed order\_status & 3/3\\
 \code{dim\_payment\_type} & dimension (lookup) & 6 & 6 & seed payment\_type & 3/3\\
@@ -16,5 +16,5 @@
 \code{fact\_payment} & fact giao dịch & 8 & 103.886 & oltp.order\_payments: 103.886 khớp & 3/3\\
 \code{fact\_review} & fact giao dịch & 14 & 99.224 & oltp.order\_reviews: 99.224 khớp & 7/7\\
 \code{fact\_lead\_funnel} & fact snapshot tích luỹ & 18 & 8.000 & crm.mql: 8.000 khớp & 9/9\\
-\code{fact\_seller\_monthly} & fact snapshot định kỳ & 14 & 36.583 & seller × tháng, lưới dày đặc & 8/8\\
+\code{fact\_seller\_monthly} & fact snapshot định kỳ & 14 & 36.583 & người bán × tháng, lưới dày đặc & 8/8\\
 \bottomrule\end{tabular}\end{table}

@@ -12,8 +12,8 @@
 \endfoot
 \multicolumn{4}{l}{\textbf{\code{mart\_acquisition}}}\\
 \code{v\_funnel\_by\_origin\_month} & view & 113 & Funnel theo tháng liên hệ đầu × origin: MQL, đã chốt, đã có đơn, tỷ lệ, số ngày TB, GMV 90 ngày đầu \\
-\code{v\_seller\_by\_channel} & m. view & 7 & Theo kênh thu hút seller: số seller, số seller có đơn, GMV, GMV / seller, trễ, review; cờ mẫu nhỏ (dưới 30 seller có đơn) \\
-\code{v\_seller\_scorecard} & m. view & 3.095 & 1 dòng / seller có đơn: GMV, đơn, trễ, hủy, review, hạng và tỷ trọng luỹ kế (Pareto), cờ mẫu nhỏ (dưới 10 đơn) \\
+\code{v\_seller\_by\_channel} & m. view & 7 & Theo kênh thu hút người bán: số người bán, số người bán có đơn, GMV, GMV / người bán, trễ, review; cờ mẫu nhỏ (dưới 30 người bán có đơn) \\
+\code{v\_seller\_scorecard} & m. view & 3.095 & 1 dòng / người bán có đơn: GMV, đơn, trễ, hủy, review, hạng và tỷ trọng luỹ kế (Pareto), cờ mẫu nhỏ (dưới 10 đơn) \\
 \addlinespace \multicolumn{4}{l}{\textbf{\code{mart\_cx}}}\\
 \code{v\_customer\_cohort} & m. view & 220 & Cohort theo tháng mua đầu tiên: số khách còn mua lại sau 0,1,2... tháng và tỷ lệ quay lại \\
 \code{v\_customer\_rfm} & m. view & 94.983 & 1 dòng / khách thật (customer\_unique\_id): recency, frequency, monetary, điểm R-F-M 1-5 và phân khúc; đơn không thuộc nhóm Failed \\
@@ -22,12 +22,12 @@
 \addlinespace \multicolumn{4}{l}{\textbf{\code{mart\_fulfillment}}}\\
 \code{v\_fulfillment\_order} & view & 99.441 & 1 dòng / đơn: mốc ngày, thời gian từng chặng, số ngày hứa và trễ, nhóm trễ (delay\_bucket), bang và vùng của khách \\
 \code{v\_fulfillment\_state\_month} & view & 565 & Theo tháng mua × bang: số đơn, tỷ lệ đúng hạn / hủy, thời gian trung bình từng chặng (chỉ đơn đã giao) \\
-\code{v\_shipping\_distance} & view & 112.650 & Khoảng cách seller $\rightarrow$ khách (km, haversine) cho từng dòng hàng, nhóm 0-100 / 100-500 / 500-1000 / trên 1.000 km; distance\_km NULL nếu thiếu toạ độ (has\_distance = false) \\
+\code{v\_shipping\_distance} & view & 112.650 & Khoảng cách người bán $\rightarrow$ khách (km, haversine) cho từng dòng hàng, nhóm 0-100 / 100-500 / 500-1000 / trên 1.000 km; distance\_km NULL nếu thiếu toạ độ (has\_distance = false) \\
 \code{v\_status\_funnel} & view & 125 & Số đơn đi qua từng chặng (đặt, duyệt, bàn giao, giao, hủy) theo tháng mua, dạng dài \\
 \addlinespace \multicolumn{4}{l}{\textbf{\code{mart\_sales}}}\\
 \code{v\_category\_pareto} & view & 74 & Pareto 80/20 của GMV theo danh mục: xếp hạng, tỷ trọng, tỷ trọng luỹ kế, hạng A/B/C \\
-\code{v\_geo\_state} & view & 27 & Dữ liệu bản đồ theo bang: toạ độ tâm (trung bình các zip có toạ độ), số khách, đơn, GMV, freight ratio, số seller, lead time, tỷ lệ trễ \\
-\code{v\_geo\_zip} & view & 14.889 & Dữ liệu bản đồ theo zip có toạ độ và có khách hoặc seller: toạ độ, thành phố, số đơn và GMV phía khách, số seller \\
+\code{v\_geo\_state} & view & 27 & Dữ liệu bản đồ theo bang: toạ độ tâm (trung bình các zip có toạ độ), số khách, đơn, GMV, freight ratio, số người bán, lead time, tỷ lệ trễ \\
+\code{v\_geo\_zip} & view & 14.889 & Dữ liệu bản đồ theo zip có toạ độ và có khách hoặc người bán: toạ độ, thành phố, số đơn và GMV phía khách, số người bán \\
 \code{v\_sales\_category\_month} & view & 1.282 & GMV, đơn, dòng hàng theo tháng × nhóm ngành hàng × danh mục (số đơn không cộng được giữa các danh mục) \\
 \code{v\_sales\_daily} & view & 614 & GMV, số đơn, số dòng hàng, phí vận chuyển, AOV theo ngày mua (chỉ đơn không thuộc nhóm Failed) \\
 \code{v\_sales\_state\_month} & view & 558 & GMV, đơn, phí vận chuyển, tỷ lệ freight/price theo tháng × bang của khách \\

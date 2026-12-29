@@ -72,7 +72,7 @@ Vài cột của \code{dim\_date} (tỷ giá, chỉ số giá, ngày lễ chính
 \subsection{Data mart}\label{sec:data-mart}
 Trên lược đồ sao, nhóm dựng bốn data mart gồm 17 view. Mỗi mart phục vụ một chủ đề (Bảng \ref{tab:mart-cau-hoi}). Bốn view tốn công tính nhất là materialized view: kết quả được lưu sẵn và làm mới sau mỗi lần nạp. Danh sách đầy đủ ở Bảng \ref{tab:marts}.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[H]\centering\small
 \caption{Bốn data mart và câu hỏi mà mỗi mart trả lời}\label{tab:mart-cau-hoi}
 \begin{tabularx}{\textwidth}{L{3.0cm}XL{4.6cm}l}\toprule
 \textbf{Mart} & \textbf{Câu hỏi} & \textbf{Fact dùng} & \textbf{Dashboard}\\\midrule
@@ -84,6 +84,8 @@ Trên lược đồ sao, nhóm dựng bốn data mart gồm 17 view. Mỗi mart 
 \end{table}
 
 DB3 không đọc view của mart: các measure tính thẳng trên hai fact dòng hàng và giao hàng. Số liệu khoảng cách trong báo cáo lấy từ view \code{v\_shipping\_distance} bằng SQL.
+
+\needspace{14\baselineskip}
 \input{tables/marts}
 
 \subsection{Thao tác OLAP}\label{sec:olap}

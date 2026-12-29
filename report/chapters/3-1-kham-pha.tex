@@ -14,7 +14,7 @@ Bàn giao trước khi duyệt & 1.359 đơn (1,4\%) & khoảng thời gian âm 
 Đơn đã giao thiếu ngày giao & 8 đơn & gắn cờ, khoá ngày bằng $-1$\\
 Sản phẩm thiếu danh mục & 610 sản phẩm (1,9\%) & gán \code{unknown}\\
 Sản phẩm nặng 0 g & 4 sản phẩm & gắn cờ, cỡ hàng \code{Unknown}\\
-Deal chưa có seller trong hệ thống bán hàng & 462 trong 842 deal (54,9\%) & vẫn tạo dòng trong chiều seller\\\bottomrule
+Deal chưa có người bán trong hệ thống bán hàng & 462 trong 842 deal (54,9\%) & vẫn tạo dòng trong chiều người bán\\\bottomrule
 \end{tabular}\end{table}
 
 \hinh{bao-cao/68_gia_tri_thieu.png}{Tỷ lệ giá trị trống theo cột}{fig:null}{0.95}
@@ -30,8 +30,8 @@ Deal chưa có seller trong hệ thống bán hàng & 462 trong 842 deal (54,9\%
 \hinh{bao-cao/72_pareto_danh_muc.png}{Mức tập trung doanh số theo danh mục}{fig:pareto-cat}{0.95}
 \emph{Thấy gì.} 18 trong 74 danh mục (24,3\%) tạo ra 80\% GMV; năm danh mục đầu chiếm gần 40\% (Hình \ref{fig:pareto-cat}). \emph{Vì sao đáng chú ý.} Doanh số tập trung nhưng không lệ thuộc: danh mục lớn nhất chỉ chiếm 9,3\%. \emph{Quyết định.} DB1 có trang sản phẩm với biểu đồ Pareto.
 
-\hinh{bao-cao/73_pareto_seller.png}{Mức tập trung doanh số theo seller}{fig:pareto-seller}{0.95}
-\emph{Thấy gì.} 540 trong 3.053 seller có doanh số (17,7\%) tạo ra 80\% GMV (Hình \ref{fig:pareto-seller}). \emph{Vì sao đáng chú ý.} Năm seller lớn nhất chỉ chiếm 7,7\%, nên rủi ro không nằm ở một người bán mà ở cả nhóm hơn 500 seller này. \emph{Quyết định.} Kho cần chiều seller và một bảng fact theo dõi từng seller mỗi tháng.
+\hinh{bao-cao/73_pareto_seller.png}{Mức tập trung doanh số theo người bán}{fig:pareto-seller}{0.95}
+\emph{Thấy gì.} 540 trong 3.053 người bán có doanh số (17,7\%) tạo ra 80\% GMV (Hình \ref{fig:pareto-seller}). \emph{Vì sao đáng chú ý.} Năm người bán lớn nhất chỉ chiếm 7,7\%, nên rủi ro không nằm ở một người bán mà ở cả nhóm hơn 500 người bán này. \emph{Quyết định.} Kho cần chiều người bán và một bảng fact theo dõi từng người bán mỗi tháng.
 
 \hinh{bao-cao/3-1_pareto_bang.png}{Doanh số theo bang của khách và tỷ trọng cộng dồn, 01/2017--08/2018}{fig:pareto-bang}{0.9}
 \emph{Thấy gì.} São Paulo chiếm 38,3\% GMV, ba bang đầu chiếm 63,4\%, bảy bang đầu vượt mốc 80\% (Hình \ref{fig:pareto-bang}). \emph{Vì sao đáng chú ý.} So các bang bằng tổng tiền thì São Paulo luôn đứng đầu và che mất vấn đề ở bang nhỏ. \emph{Quyết định.} DB3 so các bang bằng tỷ lệ: phí trên giá hàng, phần trăm đơn trễ.
@@ -100,17 +100,17 @@ So trực tiếp hai nhóm: 62,4\% đơn trễ bị đánh giá tiêu cực, so 
 \hinh{bao-cao/84_tre_theo_bang.png}{Mười bốn bang có tỷ lệ giao trễ cao nhất}{fig:late-state}{0.95}
 \emph{Thấy gì.} Alagoas trễ 21\% số đơn, Maranhão 17\%, trong khi cả nước là 6,8\% (Hình \ref{fig:late-state}). \emph{Vì sao đáng chú ý.} Tám trong 14 bang này thuộc vùng Nordeste, nhưng Rio de Janeiro (12\%) và Espírito Santo (11\%) ở vùng Sudeste phát triển cũng cao. Chỉ nhìn theo vùng sẽ bỏ sót hai bang này. \emph{Quyết định.} DB3 cho đi từ vùng xuống bang rồi thành phố.
 
-\subsubsection{Thu hút seller và bán hàng}
+\subsubsection{Thu hút người bán và bán hàng}
 \input{tables/funnel_channel}
-\emph{Thấy gì.} Trong 8.000 lead có 842 deal chốt và 379 seller có đơn. Tỷ lệ chốt của kênh tìm kiếm tự nhiên (11,4\%) và trả phí (11,5\%) gấp đôi mạng xã hội (5,6\%) (Bảng \ref{tab:funnel-channel}). \emph{Vì sao đáng chú ý.} 462 deal có seller chỉ xuất hiện trong CRM, không có trong hệ thống bán hàng. Đây là đặc điểm giao nhau của hai nguồn, không phải lỗi cần xoá. Nhóm kênh \code{Unknown} có tỷ lệ chốt cao nhất nhưng không cho biết nên đầu tư vào đâu. \emph{Quyết định.} Giữ mọi deal trong kho, kể cả deal chưa bán; DB4 theo dõi riêng bước từ chốt đến đơn đầu.
+\emph{Thấy gì.} Trong 8.000 lead có 842 deal chốt và 379 người bán có đơn. Tỷ lệ chốt của kênh tìm kiếm tự nhiên (11,4\%) và trả phí (11,5\%) gấp đôi mạng xã hội (5,6\%) (Bảng \ref{tab:funnel-channel}). \emph{Vì sao đáng chú ý.} 462 deal có người bán chỉ xuất hiện trong CRM, không có trong hệ thống bán hàng. Đây là đặc điểm giao nhau của hai nguồn, không phải lỗi cần xoá. Nhóm kênh \code{Unknown} có tỷ lệ chốt cao nhất nhưng không cho biết nên đầu tư vào đâu. \emph{Quyết định.} Giữ mọi deal trong kho, kể cả deal chưa bán; DB4 theo dõi riêng bước từ chốt đến đơn đầu.
 
 \subsection{Phân tích địa lý}\label{sec:dia-ly}
 Dữ liệu địa lý có hai cách biểu diễn: \emph{vector} (điểm, đường, vùng) và \emph{raster} (lưới ô). Olist chỉ có điểm: vĩ độ và kinh độ theo mã bưu chính. Khoảng cách giữa hai điểm trên mặt cầu bán kính $R$ tính bằng công thức haversine \cite{sinnott1984}:
 \[ d = 2R\arcsin\sqrt{\sin^2\frac{\varphi_2-\varphi_1}{2} + \cos\varphi_1\cos\varphi_2\sin^2\frac{\lambda_2-\lambda_1}{2}}, \]
-với $\varphi$ là vĩ độ, $\lambda$ là kinh độ. Phần mở rộng PostGIS \cite{postgis_docs} có kiểu dữ liệu không gian và chỉ mục GiST, cần thiết khi phải tìm điểm gần nhất hoặc xét điểm thuộc vùng. Dự án chỉ cần khoảng cách giữa từng cặp seller và khách, nên nhóm viết haversine thành hàm SQL \code{dw.haversine\_km} (Phụ lục B) và không cài PostGIS.
+với $\varphi$ là vĩ độ, $\lambda$ là kinh độ. Phần mở rộng PostGIS \cite{postgis_docs} có kiểu dữ liệu không gian và chỉ mục GiST, cần thiết khi phải tìm điểm gần nhất hoặc xét điểm thuộc vùng. Dự án chỉ cần khoảng cách giữa từng cặp người bán và khách, nên nhóm viết haversine thành hàm SQL \code{dw.haversine\_km} (Phụ lục B) và không cài PostGIS.
 
-\hinh{bao-cao/82_khoang_cach.png}{Phí vận chuyển và thời gian giao theo khoảng cách seller -- khách, đơn không huỷ}{fig:dist-freight}{0.95}
-\emph{Thấy gì.} Từ dưới 100 km lên trên 1.000 km, phí trung bình tăng từ 11,8 lên 31,6 BRL và thời gian giao từ 6,5 lên 19 ngày (Hình \ref{fig:dist-freight}). \emph{Vì sao đáng chú ý.} Khoảng cách liên hệ mạnh với phí ($\rho = 0{,}63$) và với thời gian (0,54); tỷ lệ trễ cũng tăng từ 4,5\% lên 10,3\% (Bảng \ref{tab:distance}). Chỉ 36\% dòng hàng có seller và khách cùng bang. \emph{Quyết định.} Kho giữ hai vai trò địa lý, của khách và của seller, trên cùng một chiều; DB3 đặt hai bên cạnh nhau.
+\hinh{bao-cao/82_khoang_cach.png}{Phí vận chuyển và thời gian giao theo khoảng cách người bán -- khách, đơn không huỷ}{fig:dist-freight}{0.95}
+\emph{Thấy gì.} Từ dưới 100 km lên trên 1.000 km, phí trung bình tăng từ 11,8 lên 31,6 BRL và thời gian giao từ 6,5 lên 19 ngày (Hình \ref{fig:dist-freight}). \emph{Vì sao đáng chú ý.} Khoảng cách liên hệ mạnh với phí ($\rho = 0{,}63$) và với thời gian (0,54); tỷ lệ trễ cũng tăng từ 4,5\% lên 10,3\% (Bảng \ref{tab:distance}). Chỉ 36\% dòng hàng có người bán và khách cùng bang. \emph{Quyết định.} Kho giữ hai vai trò địa lý, của khách và của người bán, trên cùng một chiều; DB3 đặt hai bên cạnh nhau.
 \input{tables/distance}
 Có 555 dòng hàng (0,49\%) thiếu toạ độ nên không tính được khoảng cách; chúng vẫn được giữ với giá trị trống.
 

@@ -61,7 +61,14 @@ Lẫn chiều khái niệm với bảng dimension & 10 bảng \code{dim\_*} tron
 Phân tích trả lời ``cần xem gì'', thiết kế trả lời ``lưu thế nào''. Ở lần đầu, nhóm đi thẳng vào bảng và cột nên khó giải thích vì sao có từng bảng. Báo cáo này trình bày lại theo đúng thứ tự: chiều khái niệm ở mục \ref{sec:chieu}, bảng ở mục \ref{sec:data-model}.
 
 \subsection{Làm việc nhóm}
-\todo{Cả nhóm: mỗi người viết 2--3 câu về một khó khăn thật khi phối hợp và cách đã giải quyết (Phương Anh, Hiền, Lê, Phúc, Phú). Không có dữ liệu trong repo để viết thay phần này.}
+Nhóm có năm người, làm việc chủ yếu từ xa và không cùng lúc. Bốn khó khăn đáng kể:
+\begin{itemize}
+\item \textbf{Khớp số liệu.} Mỗi người lấy số ở một thời điểm và một phạm vi khác nhau, nên cùng một chỉ số có hai giá trị, ví dụ thời gian giao 12,6 và 12,5 ngày. Nhóm lập một bảng số liệu chung, mỗi số ghi rõ phạm vi và nguồn.
+\item \textbf{Database chỉ nằm trên một máy.} Các thành viên khác không truy vấn trực tiếp được. Nhóm xuất 45 file CSV và viết tài liệu bàn giao để mọi người vẫn dựng được dashboard.
+\item \textbf{Ghép sản phẩm.} Hai người từng sửa cùng một số slide trên hai bản khác nhau, nên khi ghép phải so từng slide. Sau đó, mỗi người gửi kèm một file ghi rõ đã sửa gì và ảnh hưởng tới phần nào.
+\item \textbf{Publish dashboard.} Tài khoản của trường tắt chức năng Publish to web, nên nhóm phải publish bằng tài khoản khác.
+\end{itemize}
+Lần sau, nhóm sẽ chốt bảng số liệu, khuôn trình bày và quy tắc đặt tên trước khi chia việc.
 
 \section{Hạn chế và hướng phát triển}
 Bảng \ref{tab:han-che} nêu từng hạn chế kèm việc nên làm tiếp.
@@ -76,4 +83,5 @@ Khoảng cách là đường chim bay giữa hai mã bưu chính & dùng PostGIS
 Phân tích mới tìm được yếu tố đi kèm, chưa chứng minh nguyên nhân & thử nghiệm có đối chứng, ví dụ rút ngắn ngày hẹn ở một số bang\\
 Một số yêu cầu mới có trong kho: thời gian từng chặng, thanh toán, RFM & thêm trang vào DB2\\\bottomrule
 \end{tabular}\end{table}
+
 Hướng ưu tiên đầu tiên là lưu lịch sử trạng thái đơn. Khi có nó, kho trả lời được đơn đang kẹt ở đâu ngay hôm nay, thay vì chỉ giải thích những đơn đã giao xong.

@@ -8,13 +8,13 @@ Tên cột được giữ nguyên như bản gốc, kể cả hai cột sai chí
 \input{tables/layers}
 
 \subsection{Phân loại dữ liệu}\label{sec:taxonomy}
-Mười một bảng nguồn chia thành bốn nhóm theo vai trò (Hình \ref{fig:taxonomy}). Nhóm quyết định cách nạp: dữ liệu giao dịch tăng liên tục nên nạp phần mới; dữ liệu chủ ít đổi nhưng cần giữ lịch sử địa chỉ khách; dữ liệu tham chiếu gần như tĩnh nên chỉ nạp lại khi thay đổi. Bảng \ref{tab:taxonomy} xét thêm độ nhạy cảm: nguồn đã ẩn danh mã khách và mã seller, chỉ còn nội dung bình luận có thể chứa thông tin cá nhân nên không được đưa lên dashboard.
+Mười một bảng nguồn chia thành bốn nhóm theo vai trò (Hình \ref{fig:taxonomy}). Nhóm quyết định cách nạp: dữ liệu giao dịch tăng liên tục nên nạp phần mới; dữ liệu chủ ít đổi nhưng cần giữ lịch sử địa chỉ khách; dữ liệu tham chiếu gần như tĩnh nên chỉ nạp lại khi thay đổi. Bảng \ref{tab:taxonomy} xét thêm độ nhạy cảm: nguồn đã ẩn danh mã khách và mã người bán, chỉ còn nội dung bình luận có thể chứa thông tin cá nhân nên không được đưa lên dashboard.
 \hinh{bao-cao/2-4_phan_loai_du_lieu.png}{Cây phân loại dữ liệu nguồn, kèm số dòng và ví dụ giá trị}{fig:taxonomy}{1.0}
 \input{tables/p8_source_taxonomy}
 
 \subsection{Tần suất cập nhật và công nghệ xử lý}\label{sec:tan-suat}
 \hinh{bao-cao/47_don_moi_ngay.png}{Số đơn mới mỗi ngày, 01/2017--08/2018}{fig:tan-suat}{0.95}
-Hình \ref{fig:tan-suat} cho thấy hệ thống nhận trung bình 163 đơn mỗi ngày; ngày cao nhất là Black Friday 24/11/2017 với 1.176 đơn, gấp 7,2 lần. Điều đáng chú ý là ngay cả ngày cao nhất vẫn rất nhỏ so với khả năng của một máy chủ cơ sở dữ liệu. Vì vậy nhóm chọn nạp theo lô, mỗi ngày một lần, chỉ lấy dữ liệu mới, và dùng thủ tục PostgreSQL thay cho công cụ xử lý phân tán. Bảng \ref{tab:tan-suat} nêu lựa chọn cho từng bảng.
+Hình \ref{fig:tan-suat} cho thấy hệ thống nhận trung bình 163 đơn mỗi ngày; ngày cao nhất là Black Friday 24/11/2017 với 1.176 đơn, gấp 7,2 lần mức trung bình 163 đơn mỗi ngày của cả giai đoạn 01/2017--08/2018. (Mục \ref{sec:mua-vu} so với 23 ngày ngay trước đó nên tỷ lệ là 6,6 lần.) Điều đáng chú ý là ngay cả ngày cao nhất vẫn rất nhỏ so với khả năng của một máy chủ cơ sở dữ liệu. Vì vậy nhóm chọn nạp theo lô, mỗi ngày một lần, chỉ lấy dữ liệu mới, và dùng thủ tục PostgreSQL thay cho công cụ xử lý phân tán. Bảng \ref{tab:tan-suat} nêu lựa chọn cho từng bảng.
 \input{tables/p8_source_frequency}
 Dữ liệu Kaggle là ảnh chụp tĩnh, nên để thử cách nạp này nhóm mô phỏng nguồn: nạp ban đầu 45.430 đơn đến hết năm 2017, sau đó 11 đợt theo tháng với 286.144 bản ghi mới (mục \ref{sec:nap-tang-dan}). Trường hợp cần số liệu gần thời gian thực được thử riêng ở mục \ref{sec:lakehouse}.
 

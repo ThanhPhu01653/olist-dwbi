@@ -1,7 +1,7 @@
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Hiện trạng và yêu cầu cải tiến}\label{tab:hien-trang}
 \begin{tabular}{L{6.08cm}L{6.65cm}L{1.71cm}}\toprule
 \textbf{Hiện trạng} & \textbf{Yêu cầu cải tiến} & \textbf{Mục báo cáo}\\\midrule
-Hai hệ thống nguồn (bán hàng, CRM) tách rời, chỉ gặp nhau qua seller\_id & Tích hợp bằng chiều dùng chung dim\_seller để hỏi được seller đến từ kênh nào thì bán tốt & 2.4, 3.4\\
+Hai hệ thống nguồn (bán hàng, CRM) tách rời, chỉ gặp nhau qua seller\_id & Tích hợp bằng chiều dùng chung dim\_seller để hỏi được người bán đến từ kênh nào thì bán tốt & 2.4, 3.4\\
 Báo cáo phải nối nhiều bảng chuẩn hóa của hệ thống giao dịch & Mô hình chiều (fact và dimension) và data mart tổng hợp sẵn cho từng chủ điểm & 3.5\\
 Trạng thái đơn chỉ là giá trị hiện tại, không có lịch sử các mốc & Bảng fact snapshot tích luỹ ghi 5 mốc thời gian và thời gian từng chặng & 3.5\\
 Địa chỉ khách chỉ giữ bản mới nhất & SCD loại 2 cho dim\_customer để gắn đơn với địa chỉ tại ngày mua & 3.4\\

@@ -2,7 +2,7 @@
 \subsection{Lĩnh vực quản lý đơn hàng và doanh nghiệp Olist}
 \textbf{Quản lý đơn hàng} (Order Management) là toàn bộ công việc từ lúc khách đặt mua đến lúc nhận hàng và đánh giá: tiếp nhận đơn, xác nhận thanh toán, chuẩn bị hàng, vận chuyển, xử lý huỷ và phản hồi. Với một sàn thương mại điện tử, đây là phần khách cảm nhận trực tiếp: giao trễ hay hết hàng đều dẫn tới điểm đánh giá thấp.
 
-Olist là sàn trung gian ở Brazil. Một người bán nhỏ ký một hợp đồng với Olist thì hàng của họ được đăng cùng lúc trên nhiều sàn lớn. Olist không giữ kho: seller tự đóng gói và giao cho đơn vị vận chuyển, còn Olist lo phần đăng bán, thanh toán và theo dõi đơn. Vì vậy Olist có hai việc chính, xử lý đơn hàng cho người mua và thu hút thêm người bán. Hai bộ dữ liệu công khai của Olist \cite{olist_ecommerce,olist_marketing} ghi lại đúng hai việc này; Bảng \ref{tab:quy-mo} cho quy mô của chúng.
+Olist là sàn trung gian ở Brazil. Một người bán nhỏ ký một hợp đồng với Olist thì hàng của họ được đăng cùng lúc trên nhiều sàn lớn. Olist không giữ kho: người bán tự đóng gói và giao cho đơn vị vận chuyển, còn Olist lo phần đăng bán, thanh toán và theo dõi đơn. Vì vậy Olist có hai việc chính, xử lý đơn hàng cho người mua và thu hút thêm người bán. Hai bộ dữ liệu công khai của Olist \cite{olist_ecommerce,olist_marketing} ghi lại đúng hai việc này; Bảng \ref{tab:quy-mo} cho quy mô của chúng.
 
 \begin{table}[htbp]\centering\small\caption{Quy mô hoạt động của Olist trong dữ liệu (09/2016--10/2018)}\label{tab:quy-mo}
 \begin{tabular}{L{5.2cm}R{3.4cm}L{6cm}}\toprule
@@ -17,14 +17,14 @@ Khách tiềm năng $\rightarrow$ chốt $\rightarrow$ có đơn & 8.000 $\right
 \textbf{Bài toán.} Xây một kho dữ liệu nối hai quy trình trên để trả lời ba nhóm câu hỏi: doanh số đến từ đâu, đơn hàng chậm ở đâu và khách phản ứng thế nào, kênh marketing nào mang về người bán tốt. Câu hỏi thứ ba chỉ trả lời được khi nối hai hệ thống qua mã người bán, và đó là lý do chính cần một kho dữ liệu chung.
 
 \subsection{Quy trình tổng quát}
-Hình \ref{fig:quy-trinh} đặt hai quy trình cạnh nhau. Quy trình thu hút seller kết thúc ở đơn bán đầu tiên; từ đó seller tham gia quy trình xử lý đơn ở bước chuẩn bị và bàn giao hàng. Mã \code{seller\_id} là điểm nối duy nhất.
+Hình \ref{fig:quy-trinh} đặt hai quy trình cạnh nhau. Quy trình thu hút người bán kết thúc ở đơn bán đầu tiên; từ đó người bán tham gia quy trình xử lý đơn ở bước chuẩn bị và bàn giao hàng. Mã \code{seller\_id} là điểm nối duy nhất.
 \hinh{bao-cao/2-1_quy_trinh_tong_quat.png}{Hai quy trình chính của Olist và điểm nối giữa chúng}{fig:quy-trinh}{1.0}
 
 \subsection{Quy trình xử lý đơn hàng}
-Hình \ref{fig:bpmn-don} mô tả quy trình bằng ký hiệu BPMN với năm làn: khách hàng, sàn Olist, cổng thanh toán, seller và đơn vị vận chuyển. Dấu tròn vàng là điểm phân tích, tức bước sinh ra dữ liệu mà nhóm đo; chữ đỏ là thời gian trung bình của chặng. Hàng cuối cho biết xem số liệu ở dashboard nào; ``kho'' nghĩa là đã tính trong kho nhưng chưa có biểu đồ riêng.
+Hình \ref{fig:bpmn-don} mô tả quy trình bằng ký hiệu BPMN với năm làn: khách hàng, sàn Olist, cổng thanh toán, người bán và đơn vị vận chuyển. Dấu tròn vàng là điểm phân tích, tức bước sinh ra dữ liệu mà nhóm đo; chữ đỏ là thời gian trung bình của chặng. Hàng cuối cho biết xem số liệu ở dashboard nào; ``kho'' nghĩa là đã tính trong kho nhưng chưa có biểu đồ riêng.
 \hinhngang{bao-cao/2-1_bpmn_don_hang.png}{Quy trình xử lý đơn hàng (BPMN) với các điểm phân tích A1--A6. Số là thứ tự bước trong Bảng \ref{tab:buoc-don}}{fig:bpmn-don}{1.0}
 
-Đơn hàng đi qua bốn mốc: đặt, duyệt, bàn giao, giao. Trung bình một đơn mất 12,6 ngày, trong đó chặng vận chuyển chiếm 9,3 ngày, dài nhất. Olist hẹn khách 24,4 ngày, gần gấp đôi thời gian thực tế. Quy trình có hai lối kết thúc sớm: đơn bị huỷ và đơn không khả dụng vì seller báo hết hàng. Trong 625 đơn bị huỷ có 484 đơn huỷ \emph{sau khi} đã duyệt, nên sơ đồ có nhánh huỷ thứ hai sau bước duyệt; 609 đơn không khả dụng đều đã được duyệt.
+Đơn hàng đi qua bốn mốc: đặt, duyệt, bàn giao, giao. Trung bình một đơn mất 12,6 ngày, trong đó chặng vận chuyển chiếm 9,3 ngày, dài nhất. Olist hẹn khách 24,4 ngày, gần gấp đôi thời gian thực tế. Quy trình có hai lối kết thúc sớm: đơn bị huỷ và đơn không khả dụng vì người bán báo hết hàng. Trong 625 đơn bị huỷ có 484 đơn huỷ \emph{sau khi} đã duyệt, nên sơ đồ có nhánh huỷ thứ hai sau bước duyệt; 609 đơn không khả dụng đều đã được duyệt.
 
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Mô tả các bước xử lý đơn hàng}\label{tab:buoc-don}
 \begin{tabular}{R{0.6cm}L{4.6cm}L{2.5cm}L{5.0cm}L{1.6cm}}\toprule
@@ -33,10 +33,10 @@ Hình \ref{fig:bpmn-don} mô tả quy trình bằng ký hiệu BPMN với năm l
 2 & Đặt hàng & khách hàng & mã đơn, thời điểm mua, sản phẩm, giá, phí vận chuyển & A1\\
 3 & Xử lý thanh toán: thẻ, boleto, voucher & cổng thanh toán & hình thức, số kỳ trả góp, giá trị & A1\\
 4 & Thanh toán được duyệt? Không thì huỷ đơn & sàn Olist & trạng thái \code{canceled} & A6\\
-5 & Duyệt đơn, xuất hoá đơn, báo seller & sàn Olist & thời điểm duyệt & A2\\
-6 & Khách hoặc seller huỷ đơn? & sàn Olist & trạng thái \code{canceled} & A6\\
-7 & Còn hàng? Không thì báo hết hàng & seller & trạng thái \code{unavailable} & A6\\
-8 & Đóng gói, bàn giao vận chuyển & seller & thời điểm bàn giao & A3\\
+5 & Duyệt đơn, xuất hoá đơn, báo người bán & sàn Olist & thời điểm duyệt & A2\\
+6 & Khách hoặc người bán huỷ đơn? & sàn Olist & trạng thái \code{canceled} & A6\\
+7 & Còn hàng? Không thì báo hết hàng & người bán & trạng thái \code{unavailable} & A6\\
+8 & Đóng gói, bàn giao vận chuyển & người bán & thời điểm bàn giao & A3\\
 9 & Vận chuyển & đơn vị vận chuyển & không có hành trình chi tiết & \\
 10 & Giao tới khách & đơn vị vận chuyển & ngày giao thực tế, ngày hẹn giao & A4\\
 11 & Nhận hàng & khách hàng & & \\
@@ -52,13 +52,13 @@ Người bán tiềm năng điền biểu mẫu trên trang đích và trở th�
 \begin{tabular}{R{0.6cm}L{4.9cm}L{2.5cm}L{4.7cm}L{1.6cm}}\toprule
  & \textbf{Công việc} & \textbf{Người thực hiện} & \textbf{Dữ liệu ghi nhận} & \textbf{Điểm phân tích}\\\midrule
 1 & Chạy kênh thu hút: tìm kiếm, quảng cáo, mạng xã hội, email & marketing & kênh (\code{origin}) & \\
-2 & Vào trang đích, điền biểu mẫu & seller tiềm năng & mã trang đích & \\
+2 & Vào trang đích, điền biểu mẫu & người bán tiềm năng & mã trang đích & \\
 3 & Ghi nhận khách tiềm năng & marketing & mã MQL, ngày liên hệ đầu & A7\\
 4 & Liên hệ, sàng lọc; không phù hợp thì loại & SDR & mã SDR, chỉ với deal đã chốt & A8\\
 5 & Tư vấn, đàm phán; không chốt thì kết thúc & SR & mã SR, chỉ với deal đã chốt & A8\\
-6 & Ký hợp đồng, khai báo hồ sơ & seller tiềm năng & ngày chốt, phân khúc, loại lead & A9\\
+6 & Ký hợp đồng, khai báo hồ sơ & người bán tiềm năng & ngày chốt, phân khúc, loại lead & A9\\
 7 & Kích hoạt gian hàng, đăng sản phẩm & sàn Olist & không có trong dữ liệu & \\
-8 & Có đơn bán đầu tiên & sàn Olist & ngày đơn đầu, nối qua mã seller & A10\\\bottomrule
+8 & Có đơn bán đầu tiên & sàn Olist & ngày đơn đầu, nối qua mã người bán & A10\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Hệ thống hiện tại và yêu cầu cho hệ thống mới}\label{sec:hien-trang}
@@ -68,7 +68,7 @@ Hiện trạng dưới đây được nhóm suy ra từ cấu trúc hai bộ d�
 Tổng hợp lại, hệ thống mới cần đáp ứng bốn nhóm yêu cầu:
 \begin{itemize}[nosep]
 \item \textbf{Dữ liệu}: tích hợp 11 bảng của hai nguồn, làm sạch, giữ đủ các mốc thời gian của đơn.
-\item \textbf{Phân tích}: mô hình hình sao với chiều seller dùng chung; bốn data mart theo chủ đề; mỗi KPI một công thức.
+\item \textbf{Phân tích}: mô hình hình sao với chiều người bán dùng chung; bốn data mart theo chủ đề; mỗi KPI một công thức.
 \item \textbf{Trình bày}: dashboard riêng cho từng nhóm người dùng, đi được từ tổng quan xuống chi tiết.
 \item \textbf{Vận hành}: nạp tăng dần, kiểm thử sau mỗi lần nạp, dòng bị loại phải có lý do.
 \end{itemize}
@@ -80,10 +80,10 @@ Hình \ref{fig:he-thong-moi} là hệ thống đề xuất. Hai hệ thống ngu
 \subsection{Chỉ số và khía cạnh tại từng bước quy trình}\label{sec:diem-phan-tich}
 Bảng \ref{tab:diem-phan-tich} trả lời cho từng bước: cần nhìn chỉ số nào, theo khía cạnh nào, giá trị hiện nay bao nhiêu và xem ở đâu. Nhờ đó mỗi biểu đồ trên dashboard truy ngược được về một bước nghiệp vụ cụ thể.
 \input{tables/p8_analysis_points}
-Ba bước đáng chú ý nhất theo giá trị hiện tại là A4 (vận chuyển chiếm ba phần tư thời gian giao), A5 (chỉ 3,1\% khách mua lại) và A10 (hơn nửa số seller đã ký chưa bán được đơn nào). Các dashboard ở chương 4 tập trung vào ba bước này.
+Ba bước đáng chú ý nhất theo giá trị hiện tại là A4 (vận chuyển chiếm ba phần tư thời gian giao), A5 (chỉ 3,1\% khách mua lại) và A10 (hơn nửa số người bán đã ký chưa bán được đơn nào). Các dashboard ở chương 4 tập trung vào ba bước này.
 
 \subsection{Mô hình kinh doanh và liên kết với dashboard}\label{sec:bmc-cau-hoi}
-Hình \ref{fig:bmc} tóm tắt mô hình kinh doanh theo chín khối của Business Model Canvas, đọc theo thứ tự 1 đến 9. Olist là mô hình hai phía: seller vừa là khách hàng trả phí để được bán trên nhiều sàn, vừa là đối tác cung cấp hàng; người mua là phía còn lại. Nội dung canvas do nhóm suy luận từ dữ liệu và mô tả công khai về Olist.
+Hình \ref{fig:bmc} tóm tắt mô hình kinh doanh theo chín khối của Business Model Canvas, đọc theo thứ tự 1 đến 9. Olist là mô hình hai phía: người bán vừa là khách hàng trả phí để được bán trên nhiều sàn, vừa là đối tác cung cấp hàng; người mua là phía còn lại. Nội dung canvas do nhóm suy luận từ dữ liệu và mô tả công khai về Olist.
 \hinhngang{bao-cao/2-1_business_model_canvas.png}{Business Model Canvas của Olist; trong ngoặc là dashboard theo dõi nội dung đó}{fig:bmc}{1.0}
 Từ mỗi khối, nhóm rút ra một câu hỏi quản trị (Bảng \ref{tab:bmc-cau-hoi}). Dữ liệu chỉ có giá hàng và phí vận chuyển, không có doanh thu hay chi phí marketing của Olist, nên khối 5 và khối 9 dùng GMV và phí vận chuyển làm chỉ số thay thế.
 \input{tables/p8_bmc_questions}

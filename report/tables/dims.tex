@@ -5,7 +5,7 @@
 Thời gian & \code{dim\_date} & một ngày & 1.828 & -- & cả 6 fact\\\midrule
 Địa lý & \code{dim\_geography} & một mã bưu chính & 19.178 & 1 & dòng hàng, giao hàng\\\midrule
 Đối tượng & \code{dim\_customer} & một phiên bản địa chỉ của khách & 96.339 & 2 & dòng hàng, giao hàng, thanh toán, đánh giá\\
- & \code{dim\_seller} & một người bán & 3.558 & 1 & dòng hàng, thu hút, seller theo tháng\\
+ & \code{dim\_seller} & một người bán & 3.558 & 1 & dòng hàng, thu hút, người bán theo tháng\\
  & \code{dim\_sales\_rep} & một nhân viên và vai trò & 55 & -- & thu hút\\\midrule
 Sản phẩm & \code{dim\_product} & một sản phẩm & 32.952 & 1 & dòng hàng\\\midrule
 Trạng thái, thanh toán & \code{dim\_order\_status} & một trạng thái đơn & 9 & 1 & dòng hàng, giao hàng\\
@@ -14,5 +14,5 @@ Marketing & \code{dim\_lead\_origin} & một kênh & 11 & 1 & thu hút\\
  & \code{dim\_lead\_profile} & một tổ hợp thuộc tính lead & 503 & -- & thu hút\\
 \bottomrule\end{tabularx}
 
-\smallskip{\footnotesize Tên fact viết gọn: dòng hàng = \code{fact\_order\_item}; giao hàng = \code{fact\_order\_fulfillment}; thanh toán = \code{fact\_payment}; đánh giá = \code{fact\_review}; thu hút = \code{fact\_lead\_funnel}; seller theo tháng = \code{fact\_seller\_monthly}.\par}
+\smallskip{\footnotesize Tên fact viết gọn: dòng hàng = \code{fact\_order\_item}; giao hàng = \code{fact\_order\_fulfillment}; thanh toán = \code{fact\_payment}; đánh giá = \code{fact\_review}; thu hút = \code{fact\_lead\_funnel}; người bán theo tháng = \code{fact\_seller\_monthly}.\par}
 \end{table}

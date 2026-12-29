@@ -21,7 +21,7 @@ BI & Trả lời câu hỏi của người quản lý bằng biểu đồ. & Gó
 Power BI đọc cả bảng fact, dimension của kho lẫn các view của data mart, qua 45 file CSV do Python xuất ra. Nhờ vậy dashboard mở được trên máy không cài PostgreSQL.
 
 \subsection{Quy ước tên gọi: ODS và Staging}\label{sec:quy-uoc-ods}
-\textbf{ODS} (Operational Data Store) là kho dữ liệu tác nghiệp: nó chứa dữ liệu hiện tại, chi tiết, được cập nhật liên tục và phục vụ công việc hằng ngày. Trong báo cáo này, ODS là hai hệ thống nguồn đang vận hành: hệ thống bán hàng (\code{oltp}) và hệ thống marketing (\code{crm}). ODS khác kho dữ liệu ở ba điểm (Bảng \ref{tab:ods-kho}).
+\textbf{ODS} (Operational Data Store) là kho dữ liệu tác nghiệp: nó chứa dữ liệu hiện tại, chi tiết, được cập nhật liên tục và phục vụ công việc hằng ngày. Trong báo cáo này, ODS là hai hệ thống nguồn đang vận hành: hệ thống bán hàng (\code{oltp}) và hệ thống marketing (\code{crm}). Cách hiểu này theo bài giảng của môn học \cite[slide 17, 35, 36, 39]{baigiang_bai4}: ODS là nguồn dữ liệu hoạt động, đứng trước staging. ODS khác kho dữ liệu ở ba điểm (Bảng \ref{tab:ods-kho}).
 
 \begin{table}[htbp]\centering\small
 \caption{ODS khác kho dữ liệu ở đâu}\label{tab:ods-kho}

@@ -41,22 +41,22 @@ Hiểu khách trả bằng gì để chọn cổng thanh toán và chính sách 
 \end{enumerate}
 \emph{Trả lời ở} DB2; phân khúc RFM và cohort có sẵn trong data mart.
 
-\chudiem{Chủ điểm 5 -- Seller.}{quản lý seller, đội sales}
-Đánh giá chất lượng seller do đội sales mang về, phát hiện sớm seller có vấn đề.
+\chudiem{Chủ điểm 5 -- Người bán.}{quản lý người bán, đội sales}
+Đánh giá chất lượng người bán do đội sales mang về, phát hiện sớm người bán có vấn đề.
 \begin{enumerate}[nosep]
-\item Mỗi seller từ funnel bán được bao nhiêu, giao trễ bao nhiêu?
-\item Seller nào có doanh số cao nhưng tỷ lệ trễ vượt 10\%?
-\item Seller nào ngừng bán, từ tháng nào?
+\item Mỗi người bán từ funnel bán được bao nhiêu, giao trễ bao nhiêu?
+\item Người bán nào có doanh số cao nhưng tỷ lệ trễ vượt 10\%?
+\item Người bán nào ngừng bán, từ tháng nào?
 \end{enumerate}
-\emph{Trả lời ở} DB4, bảng điểm seller và trang chi tiết seller.
+\emph{Trả lời ở} DB4, bảng điểm người bán và trang chi tiết người bán.
 
-\chudiem{Chủ điểm 6 -- Thu hút seller.}{đội sales (SDR, SR), marketing}
-Biết kênh nào biến khách tiềm năng thành seller bán được hàng.
+\chudiem{Chủ điểm 6 -- Thu hút người bán.}{đội sales (SDR, SR), marketing}
+Biết kênh nào biến khách tiềm năng thành người bán bán được hàng.
 \begin{enumerate}[nosep]
 \item Mỗi tháng có bao nhiêu lead, từ kênh nào?
 \item Bao nhiêu phần trăm lead được chốt, kênh nào cao nhất và thấp nhất?
-\item Mất bao lâu để chốt và để có đơn đầu tiên? Bao nhiêu seller đã ký mà chưa bán?
-\item Seller từ mỗi kênh bán được bao nhiêu trong 90 ngày đầu?
+\item Mất bao lâu để chốt và để có đơn đầu tiên? Bao nhiêu người bán đã ký mà chưa bán?
+\item Người bán từ mỗi kênh bán được bao nhiêu trong 90 ngày đầu?
 \end{enumerate}
 \emph{Trả lời ở} DB4.
 
@@ -75,5 +75,5 @@ Nhất quán & Một KPI cho cùng một số ở mọi dashboard & mỗi KPI đ
 Chất lượng & Không mất dữ liệu âm thầm & dòng lỗi được gắn cờ; dòng bị loại được ghi lại kèm lý do\\
 Dễ đọc & Người không chuyên đọc được ngay & tiêu đề nêu rõ chỉ số và đơn vị; màu cảnh báo chỉ dùng cho giá trị xấu\\
 Truy cập & Xem được mà không cài Power BI & publish lên web, kèm mã QR (mục \ref{sec:dash-publish})\\
-Bảo mật & Không lộ thông tin cá nhân & mã khách và seller đã ẩn danh từ nguồn; dashboard không hiển thị nội dung bình luận\\\bottomrule
+Bảo mật & Không lộ thông tin cá nhân & mã khách và người bán đã ẩn danh từ nguồn; dashboard không hiển thị nội dung bình luận\\\bottomrule
 \end{tabular}\end{table}
